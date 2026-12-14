@@ -1,0 +1,178 @@
+class_name Catalogo
+extends RefCounted
+## Dados fixos do jogo: opções de personagem, pets, origens e regiões.
+## Números de equilíbrio marcados com [proposta] ainda vão ser calibrados em teste.
+
+# ---------- Personagem ----------
+const SEXOS := [["m", "Masculino"], ["f", "Feminino"]]
+const CORPOS := [["magro", "Magro"], ["medio", "Médio"], ["gordo", "Gordo"]]
+const ALTURAS := [["baixo", "Baixo"], ["medio", "Médio"], ["alto", "Alto"]]
+const CABELOS := [["baguncado", "Bagunçado"], ["longo", "Longo"], ["cacheado", "Cacheado"], ["raspado", "Raspado"]]
+const PELES := [["f2d0b0", "Pele clara"], ["f2b48a", "Pele média clara"], ["e9a070", "Pele média"], ["c08552", "Pele morena"], ["8a5a3a", "Pele marrom"], ["5a3a24", "Pele escura"]]
+const CORES_CABELO := [["1a1423", "Preto"], ["3b2418", "Castanho escuro"], ["6b3a1e", "Castanho"], ["c0652a", "Ruivo"], ["e8c060", "Loiro"], ["a8a8bc", "Grisalho"]]
+const PECAS := [["moletom", "Moletom"], ["camisa", "Camisa"]]
+const CORES_ROUPA := [["e0475a", "Vermelho"], ["3f8fd6", "Azul"], ["3fa060", "Verde"], ["8e5bd6", "Roxo"], ["f2c14e", "Amarelo"], ["3d3d4d", "Grafite"]]
+const CORES_CALCA := [["34508a", "Jeans"], ["2a2a35", "Preta"], ["8a7a5a", "Bege"], ["5a6a4a", "Verde oliva"]]
+
+
+static func personagem_padrao() -> Dictionary:
+	return {
+		"nome": "Dev", "sexo": "m", "corpo": "medio", "altura": "medio",
+		"pele": "f2b48a", "cabelo": "baguncado", "cor_cabelo": "3b2418",
+		"oculos": false, "barba": false,
+		"peca": "moletom", "cor_roupa": "e0475a", "cor_calca": "34508a",
+	}
+
+
+# ---------- Pets ----------
+const TIPOS_PET := [["nenhum", "Sem pet"], ["peixe", "Peixe"], ["gato", "Gato"], ["cachorro", "Cachorro"]]
+const RACAS := {
+	"peixe": [
+		{"id": "peixe", "nome": "Peixinho", "traco": "Pouca manutenção. +1 de humor por dia e um aquário pra olhar no meio do bug."},
+	],
+	"gato": [
+		{"id": "laranja", "nome": "Laranja", "traco": "Mais humor, mas dorme no teclado e já fez commit sozinho."},
+		{"id": "frajola", "nome": "Frajola", "traco": "Aparece de surpresa nas calls e rouba a cena. Mais humor."},
+		{"id": "siames", "nome": "Siamês", "traco": "Mia alto na daily. Mais humor, menos concentração."},
+		{"id": "persa", "nome": "Persa", "traco": "Precisa de escova todo dia. Muito humor, menos energia."},
+	],
+	"cachorro": [
+		{"id": "caramelo", "nome": "Caramelo", "traco": "Vira-lata raiz. Pede passeio 2x ao dia e faz amizade no parque."},
+		{"id": "pug", "nome": "Pug", "traco": "Ronca nas calls. Mais humor, passeios curtos."},
+		{"id": "golden", "nome": "Golden", "traco": "Amigo de todo mundo. O passeio rende contatos e indicação de vaga."},
+		{"id": "salsicha", "nome": "Salsicha", "traco": "Late pro entregador em toda reunião. Mais humor, menos paciência do chefe."},
+	],
+}
+const EXEMPLO_NOME_PET := {"peixe": "Ex.: Nemo", "gato": "Ex.: Bug", "cachorro": "Ex.: Deploy"}
+
+
+static func raca(tipo: String, id: String) -> Dictionary:
+	for r in RACAS.get(tipo, []):
+		if r["id"] == id:
+			return r
+	return {}
+
+
+## Texto curto do pet para resumos. Pet vazio = sem pet.
+static func descrever_pet(pet: Dictionary) -> String:
+	if pet.is_empty():
+		return "Sem pet"
+	var r := raca(pet["tipo"], pet["raca"])
+	var nome: String = pet.get("nome", "")
+	if nome.is_empty() or nome == r.get("nome", ""):
+		return str(r.get("nome", ""))
+	return "%s, %s" % [nome, str(r.get("nome", "")).to_lower()]
+
+
+# ---------- Origens ----------
+## [proposta] dívidas em reais para a Paraíba. Em outras regiões a parcela acompanha o custo de vida.
+const ORIGENS := {
+	"faculdade": {
+		"nome": "Faculdade", "tempo": "4 anos de curso",
+		"pros": ["Teoria e algoritmos", "Rede de contatos", "Passa fácil no filtro de RH"],
+		"contras": ["Começa com dívida estudantil"],
+		"frase": "\"Pra que serve cálculo 3?\" Você ainda não sabe.",
+		"divida": {"nome": "Financiamento estudantil", "parcela": 30000, "vezes": 24},
+		"stacks": {"back": 2, "dados": 1},
+	},
+	"bootcamp": {
+		"nome": "Bootcamp", "tempo": "6 meses intensivos",
+		"pros": ["Prática e projetos prontos", "Portfólio no GitHub"],
+		"contras": ["Pouca teoria", "Parcela do curso por 1 ano"],
+		"frase": "Prometeram emprego em 3 meses. Prometeram.",
+		"divida": {"nome": "Parcela do bootcamp", "parcela": 25000, "vezes": 12},
+		"stacks": {"front": 2, "back": 1},
+	},
+	"autodidata": {
+		"nome": "Autodidata", "tempo": "Tutoriais de madrugada",
+		"pros": ["Começa sem dívida", "Resiliência alta", "Se vira com qualquer stack"],
+		"contras": ["\"Cadê o diploma?\" no RH"],
+		"frase": "Formado na Universidade do Vídeo das 3 da manhã.",
+		"divida": {},
+		"stacks": {"front": 1, "back": 1, "devops": 1},
+	},
+}
+const ORDEM_ORIGENS := ["faculdade", "bootcamp", "autodidata"]
+
+
+# ---------- Regiões ----------
+## custo, vagas e remoto vão de 0 a 100. salario_pleno em centavos da moeda local.
+const REGIOES := {
+	"brasil": {
+		"nome": "Brasil", "idioma": "Português", "moeda": "R$",
+		"aluguel_base": 65000, "custo_base": 40,
+		"lugares": [
+			{"nome": "São Paulo", "salario_pleno": 1100000, "custo": 90, "vagas": 95, "remoto": 55, "piada": "Muita vaga, muito trânsito. A daily começa no carro."},
+			{"nome": "Rio de Janeiro", "salario_pleno": 950000, "custo": 80, "vagas": 70, "remoto": 50, "piada": "Home office com vista. Mas a internet cai quando chove."},
+			{"nome": "Minas Gerais", "salario_pleno": 850000, "custo": 60, "vagas": 65, "remoto": 55, "piada": "Pão de queijo na sprint review. Moral alta."},
+			{"nome": "Paraná", "salario_pleno": 880000, "custo": 60, "vagas": 60, "remoto": 50, "piada": "Frio bom pra codar. Café obrigatório."},
+			{"nome": "Santa Catarina", "salario_pleno": 920000, "custo": 70, "vagas": 60, "remoto": 55, "piada": "Polo de startups. Muito pitch no happy hour."},
+			{"nome": "Rio Grande do Sul", "salario_pleno": 840000, "custo": 60, "vagas": 50, "remoto": 50, "piada": "Chimarrão na daily. Ninguém fala, todo mundo concorda."},
+			{"nome": "Distrito Federal", "salario_pleno": 1050000, "custo": 85, "vagas": 55, "remoto": 40, "piada": "Muito concurso. O chefe pode ser o governo."},
+			{"nome": "Pernambuco", "salario_pleno": 780000, "custo": 50, "vagas": 55, "remoto": 60, "piada": "Porto Digital. Tem evento de tech toda semana."},
+			{"nome": "Paraíba", "salario_pleno": 700000, "custo": 40, "vagas": 35, "remoto": 70, "piada": "Custo baixo e praia. Trabalho remoto rende mais."},
+			{"nome": "Ceará", "salario_pleno": 720000, "custo": 45, "vagas": 45, "remoto": 65, "piada": "Ninguém marca reunião depois do pôr do sol na praia."},
+			{"nome": "Bahia", "salario_pleno": 740000, "custo": 50, "vagas": 45, "remoto": 60, "piada": "O deploy sai, mas sem pressa."},
+			{"nome": "Amazonas", "salario_pleno": 760000, "custo": 50, "vagas": 35, "remoto": 60, "piada": "Zona Franca. Hardware barato, calor caro."},
+		],
+	},
+	"latam": {
+		"nome": "América Latina", "idioma": "Espanhol", "moeda": "US$",
+		"aluguel_base": 30000, "custo_base": 50,
+		"lugares": [
+			{"nome": "Argentina", "salario_pleno": 220000, "custo": 45, "vagas": 55, "remoto": 80, "piada": "Salário em dólar vale ouro. A inflação muda o cardápio."},
+			{"nome": "Chile", "salario_pleno": 280000, "custo": 70, "vagas": 55, "remoto": 60, "piada": "Mercado estável. Reuniões em espanhol rápido."},
+			{"nome": "Colômbia", "salario_pleno": 230000, "custo": 50, "vagas": 55, "remoto": 70, "piada": "Café de verdade. Energético pra quê?"},
+			{"nome": "México", "salario_pleno": 260000, "custo": 55, "vagas": 70, "remoto": 65, "piada": "Perto dos EUA. Muita vaga com fuso amigo."},
+			{"nome": "Uruguai", "salario_pleno": 270000, "custo": 70, "vagas": 40, "remoto": 70, "piada": "Tranquilo. O incidente de produção espera o mate."},
+		],
+	},
+	"eua": {
+		"nome": "EUA", "idioma": "Inglês", "moeda": "US$",
+		"aluguel_base": 150000, "custo_base": 70,
+		"lugares": [
+			{"nome": "Califórnia", "salario_pleno": 1100000, "custo": 100, "vagas": 95, "remoto": 45, "piada": "Salário alto, aluguel mais alto. Todo mundo tem uma startup."},
+			{"nome": "Washington", "salario_pleno": 1050000, "custo": 90, "vagas": 80, "remoto": 45, "piada": "Chove muito. Ótimo pra ficar em casa codando."},
+			{"nome": "Nova York", "salario_pleno": 1000000, "custo": 100, "vagas": 85, "remoto": 40, "piada": "Fintech em todo prédio. O café custa 8 dólares."},
+			{"nome": "Texas", "salario_pleno": 900000, "custo": 65, "vagas": 80, "remoto": 45, "piada": "Sem imposto estadual. O churrasco compensa o calor."},
+			{"nome": "Flórida", "salario_pleno": 820000, "custo": 70, "vagas": 60, "remoto": 55, "piada": "Remoto na praia. Furacão derruba a VPN."},
+		],
+	},
+	"europa": {
+		"nome": "Europa", "idioma": "Vários", "moeda": "€",
+		"aluguel_base": 70000, "custo_base": 60,
+		"lugares": [
+			{"nome": "Portugal", "salario_pleno": 280000, "custo": 60, "vagas": 60, "remoto": 60, "piada": "Mesma língua, outro sotaque. O chefe diz \"fixe\"."},
+			{"nome": "Espanha", "salario_pleno": 320000, "custo": 65, "vagas": 60, "remoto": 55, "piada": "Siesta não é oficial no código. Mas tentam."},
+			{"nome": "Alemanha", "salario_pleno": 550000, "custo": 75, "vagas": 80, "remoto": 45, "piada": "Tudo documentado. Até a pausa do café."},
+			{"nome": "Holanda", "salario_pleno": 520000, "custo": 80, "vagas": 70, "remoto": 50, "piada": "Bicicleta até o escritório. Feedback direto demais."},
+			{"nome": "Irlanda", "salario_pleno": 580000, "custo": 85, "vagas": 75, "remoto": 45, "piada": "Sede das big techs. Chove e o salário sobe."},
+			{"nome": "Polônia", "salario_pleno": 360000, "custo": 50, "vagas": 65, "remoto": 60, "piada": "Muito outsourcing. Fuso bom pro Brasil."},
+		],
+	},
+}
+const ORDEM_REGIOES := ["brasil", "latam", "eua", "europa"]
+
+
+static func lugar(grupo: String, nome: String) -> Dictionary:
+	for l in REGIOES[grupo]["lugares"]:
+		if l["nome"] == nome:
+			return l
+	return REGIOES[grupo]["lugares"][0]
+
+
+## Aluguel da quitinete: o valor base da região ajustado pelo custo de vida, arredondado de 10 em 10.
+static func aluguel(grupo: String, nome_lugar: String) -> int:
+	var r: Dictionary = REGIOES[grupo]
+	var valor := float(r["aluguel_base"]) * float(lugar(grupo, nome_lugar)["custo"]) / float(r["custo_base"])
+	return roundi(valor / 1000.0) * 1000
+
+
+## [proposta] começa com cerca de 2,3 aluguéis no bolso, arredondado de 100 em 100.
+static func saldo_inicial(valor_aluguel: int) -> int:
+	return roundi(valor_aluguel * 2.3 / 10000.0) * 10000
+
+
+## [proposta] a parcela da dívida acompanha o custo de vida da região (base: aluguel de R$ 650).
+static func parcela_na_regiao(parcela_base: int, valor_aluguel: int) -> int:
+	return roundi(parcela_base * float(valor_aluguel) / 65000.0 / 1000.0) * 1000

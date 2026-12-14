@@ -6,9 +6,12 @@ const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 const HORA_ANOITECER := 17 * 60
 const HORA_NOITE := 19 * 60
 const TEMPO_AVISO := 2.5
+## Cor que multiplica o quarto à noite (azulado e escuro).
+const TOM_NOITE := Color(0.42, 0.45, 0.75)
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 
-@onready var _noite: TextureRect = %QuartoNoite
+@onready var _noite: ColorRect = %Noite
+@onready var _moradores: Moradores = %Moradores
 @onready var _data: Label = %Data
 @onready var _hora: Label = %Hora
 @onready var _saldo: Label = %Saldo
@@ -26,6 +29,10 @@ var _tween_aviso: Tween
 func _ready() -> void:
 	if Game.state == null:
 		Game.novo_jogo() # deixa rodar esta cena direto no editor (F6)
+	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	var multiplicar := CanvasItemMaterial.new()
+	multiplicar.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	_noite.material = multiplicar
 	Game.tempo_mudou.connect(_atualizar)
 	Game.evento.connect(_on_evento)
 	%Pausar.pressed.connect(_pausar)
@@ -68,10 +75,10 @@ func _notification(what: int) -> void:
 func _atualizar(s: GameState) -> void:
 	_data.text = "%s · Dia %d" % [GameClock.nome_dia(s.dia), s.dia]
 	_hora.text = GameClock.formatar_hora(s.minuto)
-	_saldo.text = Finance.formatar_reais(s.saldo)
+	_saldo.text = Finance.formatar_moeda(s.saldo, s.moeda)
 	_energia.value = s.energia
 	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
-	_noite.modulate.a = clampf(t, 0.0, 1.0)
+	_noite.color = Color.WHITE.lerp(TOM_NOITE, clampf(t, 0.0, 1.0))
 
 
 func _on_evento(nome: String) -> void:
@@ -80,7 +87,7 @@ func _on_evento(nome: String) -> void:
 			Game.rodando = false
 			_mostrar_fim_do_dia()
 		"aluguel_cobrado":
-			_avisar("Aluguel cobrado: %s" % Finance.formatar_reais(Game.state.aluguel))
+			_avisar("Contas do mês pagas: %s" % Finance.formatar_moeda(Simulation.total_contas_do_mes(Game.state), Game.state.moeda))
 		"acordou_cansado":
 			_avisar("Você apagou ontem. Acordou com %d de energia." % Game.state.energia)
 

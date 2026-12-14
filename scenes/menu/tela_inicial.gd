@@ -3,6 +3,7 @@ extends Control
 ## "Continuar" só aparece quando existe save. "Sair" some no celular.
 
 const CENA_CASA := "res://scenes/casa/casa.tscn"
+const CENA_NOVO_JOGO := "res://scenes/novo_jogo/novo_jogo.tscn"
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 
 @onready var _continuar: Button = %Continuar
@@ -57,7 +58,7 @@ func _atualizar_save() -> bool:
 
 func _resumo_do_save() -> String:
 	var s := GameState.from_dict(SaveSystem.ler())
-	return "Dia %d · %s · %s" % [s.dia, GameClock.nome_dia(s.dia), Finance.formatar_reais(s.saldo)]
+	return "%s · Dia %d · %s" % [s.nome, s.dia, Finance.formatar_curto(s.saldo, s.moeda)]
 
 
 func _atualizar_seta(botao: Button, focado: bool) -> void:
@@ -81,9 +82,8 @@ func _on_novo_jogo() -> void:
 			_novo.set_meta("rotulo", "Novo jogo")
 			_atualizar_seta(_novo, _novo.has_focus())
 		return
-	# TODO: quando a criação de personagem existir, ir para ela em vez da casa.
-	Game.novo_jogo()
-	Transicao.ir_para(CENA_CASA)
+	# O save antigo só é substituído quando o jogador confirma no fim do Novo jogo.
+	Transicao.ir_para(CENA_NOVO_JOGO)
 
 
 func _abrir_opcoes() -> void:

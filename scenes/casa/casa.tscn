@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scenes/casa/casa.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete.png" id="2_dia"]
-[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete_noite.png" id="3_noite"]
+[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete_vazia.png" id="2_dia"]
+[ext_resource type="Script" path="res://ui/moradores.gd" id="3_moradores"]
 
 [node name="Casa" type="Control"]
 process_mode = 3
@@ -46,14 +46,20 @@ offset_bottom = 390.0
 mouse_filter = 2
 texture = ExtResource("2_dia")
 
-[node name="QuartoNoite" type="TextureRect" parent="Palco"]
+[node name="Moradores" type="Control" parent="Palco"]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
 mouse_filter = 2
-texture = ExtResource("3_noite")
+script = ExtResource("3_moradores")
+
+[node name="Noite" type="ColorRect" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
 
 [node name="ChipTempo" type="PanelContainer" parent="Palco"]
 layout_mode = 0

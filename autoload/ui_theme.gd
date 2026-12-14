@@ -50,6 +50,7 @@ func criar_tema() -> Theme:
 	t.set_stylebox("normal", "Button", _caixa(Paleta.PAPEL, Paleta.TINTA))
 	t.set_stylebox("hover", "Button", _caixa(Paleta.AMARELO, Paleta.TINTA))
 	t.set_stylebox("pressed", "Button", _caixa(Paleta.AMARELO_ESCURO, Paleta.TINTA))
+	t.set_stylebox("hover_pressed", "Button", _caixa(Paleta.AMARELO_ESCURO, Paleta.TINTA))
 	t.set_stylebox("disabled", "Button", _caixa(Paleta.DESATIVADO, Paleta.TINTA))
 	t.set_stylebox("focus", "Button", _foco())
 	for estado in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
@@ -58,7 +59,7 @@ func criar_tema() -> Theme:
 
 	# Item do menu principal: texto solto, amarelo quando selecionado
 	t.set_type_variation("ItemMenu", "Button")
-	for estado in ["normal", "hover", "pressed", "disabled"]:
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		t.set_stylebox(estado, "ItemMenu", StyleBoxEmpty.new())
 	t.set_stylebox("focus", "ItemMenu", StyleBoxEmpty.new())
 	t.set_font_size("font_size", "ItemMenu", 26)
@@ -82,6 +83,35 @@ func criar_tema() -> Theme:
 	var preenchimento := StyleBoxFlat.new()
 	preenchimento.bg_color = Paleta.VERDE
 	t.set_stylebox("fill", "ProgressBar", preenchimento)
+	# Botão principal (avançar, confirmar): amarelo
+	t.set_type_variation("Primario", "Button")
+	t.set_stylebox("normal", "Primario", _caixa(Paleta.AMARELO, Paleta.TINTA, 2, 6))
+	t.set_stylebox("hover", "Primario", _caixa(Paleta.AMARELO_ESCURO, Paleta.TINTA, 2, 6))
+	t.set_stylebox("pressed", "Primario", _caixa(Paleta.AMARELO_ESCURO, Paleta.TINTA, 2, 6))
+	t.set_font_size("font_size", "Primario", 21)
+
+	# Cartão escolhível (origem): janela azul que acende a borda quando escolhida
+	t.set_type_variation("Cartao", "Button")
+	t.set_stylebox("normal", "Cartao", _caixa(Paleta.AZUL_NOITE, Paleta.PAPEL, 4, 12))
+	t.set_stylebox("hover", "Cartao", _caixa(Paleta.AZUL_NOITE, Paleta.AMARELO_ESCURO, 4, 12))
+	t.set_stylebox("pressed", "Cartao", _caixa(Paleta.AZUL_NOITE, Paleta.AMARELO, 4, 12))
+	t.set_stylebox("hover_pressed", "Cartao", _caixa(Paleta.AZUL_NOITE, Paleta.AMARELO, 4, 12))
+
+	# Campo de texto (nomes)
+	var campo := _caixa(Color("14213d"), Paleta.PAPEL, 2, 4)
+	t.set_stylebox("normal", "LineEdit", campo)
+	var campo_foco := _caixa(Color("14213d"), Paleta.AZUL_FOCO, 2, 4)
+	t.set_stylebox("focus", "LineEdit", campo_foco)
+	t.set_color("font_color", "LineEdit", Paleta.PAPEL)
+	t.set_color("font_placeholder_color", "LineEdit", Paleta.LILAS)
+	t.set_color("caret_color", "LineEdit", Paleta.AMARELO)
+
+	# Caixa de dica (texto explicativo dentro das janelas)
+	t.set_type_variation("Dica", "PanelContainer")
+	var dica := _caixa(Color("14213d"), Paleta.AZUL_FOCO, 2, 6)
+	dica.border_width_bottom = 2
+	t.set_stylebox("panel", "Dica", dica)
+
 	# Controles deslizantes (volume)
 	var trilho := _caixa(Paleta.TINTA, Paleta.PAPEL, 2, 0)
 	trilho.border_width_bottom = 2

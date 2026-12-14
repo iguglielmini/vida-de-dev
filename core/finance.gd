@@ -50,8 +50,13 @@ static func clt_pagamentos(bruto: int, com_adiantamento: bool) -> Array[Dictiona
 
 
 ## 123456 vira "R$ 1.234,56".
-@warning_ignore("integer_division")
 static func formatar_reais(centavos: int) -> String:
+	return formatar_moeda(centavos, "R$")
+
+
+## Valor com a moeda da região, no formato brasileiro: "US$ 1.234,56".
+@warning_ignore("integer_division")
+static func formatar_moeda(centavos: int, simbolo: String) -> String:
 	var negativo := centavos < 0
 	var v := absi(centavos)
 	var inteiro := str(v / 100)
@@ -59,4 +64,10 @@ static func formatar_reais(centavos: int) -> String:
 	while inteiro.length() > 3:
 		milhares = "." + inteiro.substr(inteiro.length() - 3) + milhares
 		inteiro = inteiro.substr(0, inteiro.length() - 3)
-	return "%sR$ %s%s,%02d" % ["-" if negativo else "", inteiro, milhares, v % 100]
+	return "%s%s %s%s,%02d" % ["-" if negativo else "", simbolo, inteiro, milhares, v % 100]
+
+
+## Versão curta, sem centavos quando é valor redondo: "R$ 650".
+static func formatar_curto(centavos: int, simbolo: String) -> String:
+	var completo := formatar_moeda(centavos, simbolo)
+	return completo.trim_suffix(",00")

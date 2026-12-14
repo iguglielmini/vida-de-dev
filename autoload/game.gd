@@ -17,8 +17,14 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 
 
+## Partida com as escolhas padrão. Serve para rodar uma cena direto no editor (F6).
 func novo_jogo() -> void:
-	state = GameState.new()
+	comecar_partida({"pet": {"tipo": "cachorro", "raca": "caramelo", "nome": ""}})
+
+
+## Cria a partida com as escolhas do Novo jogo e já salva.
+func comecar_partida(escolhas: Dictionary) -> void:
+	state = Simulation.nova_partida(escolhas)
 	_minutos_acumulados = 0.0
 	salvar()
 

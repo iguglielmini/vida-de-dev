@@ -29,3 +29,9 @@ func test_formatar_reais() -> void:
 	igual(Finance.formatar_reais(123456), "R$ 1.234,56")
 	igual(Finance.formatar_reais(123456789), "R$ 1.234.567,89")
 	igual(Finance.formatar_reais(-1005), "-R$ 10,05")
+
+
+func test_formatar_outras_moedas() -> void:
+	igual(Finance.formatar_moeda(150000, "US$"), "US$ 1.500,00")
+	igual(Finance.formatar_curto(65000, "R$"), "R$ 650")
+	igual(Finance.formatar_curto(65050, "€"), "€ 650,50")

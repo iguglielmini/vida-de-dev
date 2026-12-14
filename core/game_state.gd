@@ -1,24 +1,31 @@
 class_name GameState
 extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
-## Dinheiro sempre em centavos (int), para não ter erro de arredondamento.
+## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
-var regiao: String = "PB"
+var personagem: Dictionary = Catalogo.personagem_padrao()
+var pet: Dictionary = {}                  # {tipo, raca, nome}. Vazio = sem pet
+var origem: String = "bootcamp"
+var regiao_grupo: String = "brasil"
+var regiao_lugar: String = "Paraíba"
+var moeda: String = "R$"
 
-var dia: int = 1                       # dia 1 é uma segunda-feira
-var minuto: int = GameClock.INICIO_DIA # minuto do dia (0 a 1439)
+var dia: int = 1                          # dia 1 é uma segunda-feira
+var minuto: int = GameClock.INICIO_DIA    # minuto do dia (0 a 1439)
 
-var saldo: int = 120000                # R$ 1.200,00
-var aluguel: int = 65000               # R$ 650,00
+var saldo: int = 150000                   # R$ 1.500,00
+var aluguel: int = 65000                  # R$ 650,00
 var proximo_aluguel: int = DIAS_ENTRE_ALUGUEIS
+var dividas: Array[Dictionary] = []       # {nome, parcela, restantes}
 
 var energia: int = 100
 var humor: int = 70
 var estresse: int = 10
+var stacks: Dictionary = {"front": 0, "back": 0, "mobile": 0, "devops": 0, "dados": 0}
 
 var dias_de_trabalho: Array[int] = [1, 2, 3, 4, 5] # 1 = segunda ... 7 = domingo
 
@@ -27,15 +34,22 @@ func to_dict() -> Dictionary:
 	return {
 		"schema_version": SCHEMA_VERSION,
 		"nome": nome,
-		"regiao": regiao,
+		"personagem": personagem.duplicate(),
+		"pet": pet.duplicate(),
+		"origem": origem,
+		"regiao_grupo": regiao_grupo,
+		"regiao_lugar": regiao_lugar,
+		"moeda": moeda,
 		"dia": dia,
 		"minuto": minuto,
 		"saldo": saldo,
 		"aluguel": aluguel,
 		"proximo_aluguel": proximo_aluguel,
+		"dividas": dividas.duplicate(true),
 		"energia": energia,
 		"humor": humor,
 		"estresse": estresse,
+		"stacks": stacks.duplicate(),
 		"dias_de_trabalho": dias_de_trabalho.duplicate(),
 	}
 
@@ -45,15 +59,28 @@ static func from_dict(dados: Dictionary) -> GameState:
 	var d := migrar(dados)
 	var s := GameState.new()
 	s.nome = str(d.get("nome", s.nome))
-	s.regiao = str(d.get("regiao", s.regiao))
+	s.personagem.merge(d.get("personagem", {}), true)
+	s.pet = d.get("pet", {})
+	s.origem = str(d.get("origem", s.origem))
+	s.regiao_grupo = str(d.get("regiao_grupo", s.regiao_grupo))
+	s.regiao_lugar = str(d.get("regiao_lugar", s.regiao_lugar))
+	s.moeda = str(d.get("moeda", s.moeda))
 	s.dia = int(d.get("dia", s.dia))
 	s.minuto = int(d.get("minuto", s.minuto))
 	s.saldo = int(d.get("saldo", s.saldo))
 	s.aluguel = int(d.get("aluguel", s.aluguel))
 	s.proximo_aluguel = int(d.get("proximo_aluguel", s.proximo_aluguel))
+	for divida in d.get("dividas", []):
+		s.dividas.append({
+			"nome": str(divida["nome"]),
+			"parcela": int(divida["parcela"]),
+			"restantes": int(divida["restantes"]),
+		})
 	s.energia = int(d.get("energia", s.energia))
 	s.humor = int(d.get("humor", s.humor))
 	s.estresse = int(d.get("estresse", s.estresse))
+	for stack in d.get("stacks", {}):
+		s.stacks[stack] = int(d["stacks"][stack])
 	var dias: Array = d.get("dias_de_trabalho", [1, 2, 3, 4, 5])
 	s.dias_de_trabalho.assign(dias.map(func(x): return int(x)))
 	return s
@@ -63,9 +90,12 @@ static func from_dict(dados: Dictionary) -> GameState:
 static func migrar(dados: Dictionary) -> Dictionary:
 	var d := dados.duplicate(true)
 	var versao := int(d.get("schema_version", 1))
-	# Exemplo para o futuro:
-	# if versao < 2:
-	#     d["pet"] = {}
-	#     versao = 2
+	if versao < 2:
+		# v1 tinha só "regiao": "PB". A partir da v2 o personagem, o pet e a região completa entram no save.
+		d.erase("regiao")
+		d["regiao_grupo"] = "brasil"
+		d["regiao_lugar"] = "Paraíba"
+		d["pet"] = {"tipo": "cachorro", "raca": "caramelo", "nome": "Caramelo"}
+		versao = 2
 	d["schema_version"] = versao
 	return d

@@ -35,15 +35,16 @@ core/        Regras do jogo, sem cenas. Testável e independente da engine.
   game_state.gd    Dados da partida e formato do save (com versão e migração)
   game_clock.gd    1 dia = 5 min reais, dias da semana, dias úteis
   finance.gd       INSS, salário CLT, formatação em reais
-  simulation.gd    Avançar o tempo, dormir, cobrar aluguel
+  simulation.gd    Nova partida, avançar o tempo, dormir, contas do mês
+  catalogo.gd      Dados fixos: aparência, pets, origens, regiões e aluguel
 autoload/    Serviços globais (Projeto > Autoload)
   game.gd          Estado em andamento, relógio, sinais para as cenas
   save_system.gd   Save local em user://save.json
   settings.gd      Preferências (reduzir movimento, volumes)
   ui_theme.gd      Tema pixel art aplicado no jogo todo
   transicao.gd     Troca de cena com fade
-ui/          Peças reutilizáveis: paleta, camada com parallax, efeito de desligar
-scenes/      Telas: abertura, menu (tela inicial), opções e casa
+ui/          Peças reutilizáveis: paleta, parallax, desligar, boneco do dev, vitrine, moradores
+scenes/      Telas: abertura, menu, opções, novo jogo (5 etapas), mudança e casa
 assets/      Arte e fontes (Press Start 2P e VT323, licença OFL)
 tests/       Testes do núcleo
 ```
