@@ -1,0 +1,111 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/abertura/abertura.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/logo.png" id="2_logo"]
+
+[node name="Abertura" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431, 0.0314, 0.0863, 1)
+
+[node name="Palco" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -422.0
+offset_top = -195.0
+offset_right = 422.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Terminal" type="VBoxContainer" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 34.0
+offset_right = 640.0
+offset_bottom = 210.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LinhaCarreira" type="HBoxContainer" parent="Palco/Terminal"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Comando" type="Label" parent="Palco/Terminal/LinhaCarreira"]
+layout_mode = 2
+theme_type_variation = &"Terminal"
+theme_override_colors/font_color = Color(0.3686, 0.8784, 0.6275, 1)
+text = "$ npm run carreira"
+
+[node name="Barra" type="ProgressBar" parent="Palco/Terminal/LinhaCarreira"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+show_percentage = false
+
+[node name="Porcento" type="Label" parent="Palco/Terminal/LinhaCarreira"]
+layout_mode = 2
+theme_type_variation = &"Terminal"
+text = "87%"
+
+[node name="Cursor" type="Label" parent="Palco/Terminal/LinhaCarreira"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Terminal"
+theme_override_colors/font_color = Color(0.3686, 0.8784, 0.6275, 1)
+text = "█"
+
+[node name="Marca" type="VBoxContainer" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 250.0
+offset_right = 844.0
+offset_bottom = 340.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Logo" type="TextureRect" parent="Palco/Marca"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_logo")
+
+[node name="Subtitulo" type="Label" parent="Palco/Marca"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7882, 0.8118, 0.8784, 1)
+text = "um simulador de carreira"
+horizontal_alignment = 1
+
+[node name="Dica" type="Label" parent="Palco"]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 350.0
+offset_right = 828.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.5412, 0.5412, 0.7216, 1)
+theme_override_font_sizes/font_size = 18
+text = "Toque para pular ▶"
+horizontal_alignment = 2

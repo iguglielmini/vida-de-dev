@@ -1,0 +1,250 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/tela_inicial.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/camada_rolante.gd" id="2_camada"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/ceu.png" id="3_ceu"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/longe.png" id="4_longe"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/perto.png" id="5_perto"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/brilho.png" id="6_brilho"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/telhado.png" id="7_telhado"]
+[ext_resource type="Texture2D" path="res://assets/art/abertura/logo.png" id="8_logo"]
+
+[node name="TelaInicial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0784, 0.0471, 0.1804, 1)
+
+[node name="Palco" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -422.0
+offset_top = -195.0
+offset_right = 422.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ceu" type="TextureRect" parent="Palco"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+texture = ExtResource("3_ceu")
+
+[node name="Estrelas" type="Control" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+
+[node name="Estrela1" type="ColorRect" parent="Palco/Estrelas"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 84.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Estrela2" type="ColorRect" parent="Palco/Estrelas"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 120.0
+offset_right = 524.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(1, 0.9137, 0.6275, 1)
+
+[node name="Estrela3" type="ColorRect" parent="Palco/Estrelas"]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 68.0
+offset_right = 764.0
+offset_bottom = 72.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Estrela4" type="ColorRect" parent="Palco/Estrelas"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 140.0
+offset_right = 184.0
+offset_bottom = 144.0
+mouse_filter = 2
+color = Color(0.7882, 0.8118, 0.8784, 1)
+
+[node name="Longe" type="Control" parent="Palco"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+script = ExtResource("2_camada")
+textura = ExtResource("4_longe")
+velocidade = 9.4
+
+[node name="Perto" type="Control" parent="Palco"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+script = ExtResource("2_camada")
+textura = ExtResource("5_perto")
+velocidade = 18.8
+
+[node name="Brilho" type="TextureRect" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+texture = ExtResource("6_brilho")
+
+[node name="Telhado" type="TextureRect" parent="Palco"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+texture = ExtResource("7_telhado")
+
+[node name="Logo" type="TextureRect" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 201.0
+offset_top = 22.0
+offset_right = 643.0
+offset_bottom = 84.0
+mouse_filter = 2
+texture = ExtResource("8_logo")
+
+[node name="Subtitulo" type="Label" parent="Palco"]
+layout_mode = 0
+offset_top = 88.0
+offset_right = 844.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.7882, 0.8118, 0.8784, 1)
+text = "um simulador de carreira"
+horizontal_alignment = 1
+
+[node name="PainelMenu" type="PanelContainer" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 302.0
+offset_top = 124.0
+offset_right = 542.0
+offset_bottom = 300.0
+theme_type_variation = &"Janela"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/PainelMenu"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Continuar" type="Button" parent="Palco/PainelMenu/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ItemMenu"
+text = "Continuar"
+alignment = 0
+
+[node name="InfoSave" type="Label" parent="Palco/PainelMenu/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Sub"
+text = "   Dia 1"
+
+[node name="NovoJogo" type="Button" parent="Palco/PainelMenu/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ItemMenu"
+text = "Novo jogo"
+alignment = 0
+
+[node name="Opcoes" type="Button" parent="Palco/PainelMenu/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ItemMenu"
+text = "Opções"
+alignment = 0
+
+[node name="Sair" type="Button" parent="Palco/PainelMenu/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ItemMenu"
+text = "Sair"
+alignment = 0
+
+[node name="PainelOpcoes" type="PanelContainer" parent="Palco"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 252.0
+offset_top = 118.0
+offset_right = 592.0
+offset_bottom = 300.0
+theme_type_variation = &"Janela"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/PainelOpcoes"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Palco/PainelOpcoes/Itens"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "OPÇÕES"
+
+[node name="ReduzirMovimento" type="CheckButton" parent="Palco/PainelOpcoes/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reduzir movimento"
+
+[node name="Explicacao" type="Label" parent="Palco/PainelOpcoes/Itens"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"Sub"
+text = "Para as animações e a rolagem do fundo. Vale para o jogo todo."
+autowrap_mode = 3
+
+[node name="Voltar" type="Button" parent="Palco/PainelOpcoes/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Voltar"
+
+[node name="Versao" type="Label" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 356.0
+offset_right = 300.0
+offset_bottom = 380.0
+theme_type_variation = &"Sub"
+text = "v0.1 · protótipo"
+
+[node name="Dica" type="Label" parent="Palco"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 356.0
+offset_right = 828.0
+offset_bottom = 380.0
+theme_type_variation = &"Sub"
+text = "Toque para escolher"
+horizontal_alignment = 2

@@ -1,0 +1,247 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/casa/casa.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete.png" id="2_dia"]
+[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete_noite.png" id="3_noite"]
+
+[node name="Casa" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.102, 0.0784, 0.1373, 1)
+
+[node name="Palco" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -422.0
+offset_top = -195.0
+offset_right = 422.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Quarto" type="TextureRect" parent="Palco"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+texture = ExtResource("2_dia")
+
+[node name="QuartoNoite" type="TextureRect" parent="Palco"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 2
+texture = ExtResource("3_noite")
+
+[node name="ChipTempo" type="PanelContainer" parent="Palco"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 168.0
+offset_bottom = 60.0
+theme_type_variation = &"Chip"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/ChipTempo"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Data" type="Label" parent="Palco/ChipTempo/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Sub"
+theme_override_font_sizes/font_size = 18
+text = "Seg · Dia 1"
+
+[node name="Hora" type="Label" parent="Palco/ChipTempo/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 16
+text = "07:00"
+
+[node name="ChipStatus" type="PanelContainer" parent="Palco"]
+layout_mode = 0
+offset_left = 636.0
+offset_top = 8.0
+offset_right = 836.0
+offset_bottom = 60.0
+theme_type_variation = &"Chip"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/ChipStatus"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Saldo" type="Label" parent="Palco/ChipStatus/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3686, 0.8784, 0.6275, 1)
+theme_override_font_sizes/font_size = 22
+text = "R$ 1.200,00"
+horizontal_alignment = 2
+
+[node name="LinhaEnergia" type="HBoxContainer" parent="Palco/ChipStatus/Itens"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Rotulo" type="Label" parent="Palco/ChipStatus/Itens/LinhaEnergia"]
+layout_mode = 2
+theme_type_variation = &"Sub"
+text = "Energia"
+
+[node name="Energia" type="ProgressBar" parent="Palco/ChipStatus/Itens/LinhaEnergia"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="AvisoChip" type="PanelContainer" parent="Palco"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 222.0
+offset_top = 66.0
+offset_right = 622.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Aviso" type="Label" parent="Palco/AvisoChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8196, 0.4, 1)
+text = "Aviso"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Botoes" type="HBoxContainer" parent="Palco"]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 340.0
+offset_right = 836.0
+offset_bottom = 382.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Pausar" type="Button" parent="Palco/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pausar"
+
+[node name="Celular" type="Button" parent="Palco/Botoes"]
+layout_mode = 2
+tooltip_text = "Em breve: o celular vai ser o menu central."
+disabled = true
+text = "Celular"
+
+[node name="Dormir" type="Button" parent="Palco/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dormir"
+
+[node name="Pausa" type="Control" parent="Palco"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+
+[node name="Escurecer" type="ColorRect" parent="Palco/Pausa"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+color = Color(0.102, 0.0784, 0.1373, 0.6)
+
+[node name="Janela" type="PanelContainer" parent="Palco/Pausa"]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 120.0
+offset_right = 552.0
+offset_bottom = 220.0
+theme_type_variation = &"Janela"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/Pausa/Janela"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Palco/Pausa/Janela/Itens"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "PAUSADO"
+
+[node name="Retomar" type="Button" parent="Palco/Pausa/Janela/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="SalvarESair" type="Button" parent="Palco/Pausa/Janela/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salvar e voltar ao menu"
+
+[node name="FimDoDia" type="Control" parent="Palco"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+
+[node name="Escurecer" type="ColorRect" parent="Palco/FimDoDia"]
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+color = Color(0.102, 0.0784, 0.1373, 0.6)
+
+[node name="Janela" type="PanelContainer" parent="Palco/FimDoDia"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 120.0
+offset_right = 582.0
+offset_bottom = 220.0
+theme_type_variation = &"Janela"
+
+[node name="Itens" type="VBoxContainer" parent="Palco/FimDoDia/Janela"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Palco/FimDoDia/Janela/Itens"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "23:00"
+
+[node name="TextoFimDoDia" type="Label" parent="Palco/FimDoDia/Janela/Itens"]
+custom_minimum_size = Vector2(296, 0)
+layout_mode = 2
+text = "Você apagou de sono. Amanhã acorda com menos energia."
+autowrap_mode = 3
+
+[node name="DormirAgora" type="Button" parent="Palco/FimDoDia/Janela/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Dormir ▶"

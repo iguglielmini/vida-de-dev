@@ -1,0 +1,40 @@
+; Configuração do projeto Godot. Editar pelo menu Projeto > Configurações do Projeto.
+
+config_version=5
+
+[application]
+
+config/name="Vida de Dev"
+config/description="Simulador satírico de carreira dev em pixel art."
+config/version="0.1.0"
+run/main_scene="res://scenes/abertura/abertura.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://autoload/settings.gd"
+SaveSystem="*res://autoload/save_system.gd"
+UiTheme="*res://autoload/ui_theme.gd"
+Transicao="*res://autoload/transicao.gd"
+Game="*res://autoload/game.gd"
+
+[display]
+
+window/size/viewport_width=844
+window/size/viewport_height=390
+window/size/window_width_override=1688
+window/size/window_height_override=780
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
