@@ -135,7 +135,7 @@ static func atualizar(s: GameState) -> Array[String]:
 		match c["etapa"]:
 			"enviada":
 				if c.get("sem_resposta", false):
-					if s.dia >= int(c["dia_envio"]) + DIAS_ATE_SUMIR:
+					if s.dia >= int(c.get("dia_envio", s.dia)) + DIAS_ATE_SUMIR:
 						c["etapa"] = "sem_resposta"
 						c["dia_resultado"] = s.dia
 				elif t >= int(c.get("teste_em", 0)):
@@ -151,16 +151,20 @@ static func atualizar(s: GameState) -> Array[String]:
 						"O prazo do teste para %s acabou. Vaga que espera é vaga que não existe. Você pode tentar de novo daqui a %d dias." % [c["cargo"], DIAS_PARA_REFAZER])
 					eventos.append("mensagem_nova")
 			"aprovada":
-				if t >= int(c["convite_em"]):
+				# Saves antigos não têm convite_em: o convite sai na hora.
+				if t >= int(c.get("convite_em", 0)):
 					c["etapa"] = "entrevista"
+					c["recrutador"] = sortear_recrutador(s, c)
 					c["entrevista_em"] = proximo_dia_util(s.dia) * MINUTOS_POR_DIA + HORA_ENTREVISTA
 					_mensagem_convite(s, c)
 					eventos.append("mensagem_nova")
 			"entrevista":
+				if not c.has("entrevista_em"):
+					c["entrevista_em"] = proximo_dia_util(s.dia) * MINUTOS_POR_DIA + HORA_ENTREVISTA
 				if t > int(c["entrevista_em"]) + TOLERANCIA:
 					c["etapa"] = "faltou"
 					c["dia_resultado"] = s.dia
-					enviar_mensagem(s, "Lia · RH " + c["empresa"], "Você não apareceu na entrevista",
+					enviar_mensagem(s, _de(c), "Você não apareceu na entrevista",
 						"Esperamos você na chamada e você não entrou. Vamos seguir com outros candidatos. Dá para tentar de novo daqui a %d dias." % DIAS_PARA_REFAZER)
 					eventos.append("mensagem_nova")
 	return eventos
@@ -174,8 +178,7 @@ static func montar_teste(s: GameState, c: Dictionary, banco: Array, rng: RandomN
 	var nivel: String = c["nivel"]
 	var stack: String = c["stack"]
 	var sorteadas := BancoPerguntas.sortear(banco, stack, nivel, PERGUNTAS[nivel], rng)
-	@warning_ignore("integer_division")
-	var ajudas := mini(int(s.stacks.get(stack, 0)), sorteadas.size() / 2)
+	var ajudas := mini(int(s.stacks.get(stack, 0)), sorteadas.size() >> 1)
 	var perguntas: Array = []
 	for i in sorteadas.size():
 		var p: Dictionary = sorteadas[i]
@@ -254,7 +257,7 @@ static func remarcar_entrevista(s: GameState, id: String) -> Array[String]:
 		return eventos
 	c["remarcada"] = true
 	c["entrevista_em"] = proximo_dia_util(dia_de(int(c["entrevista_em"]))) * MINUTOS_POR_DIA + HORA_ENTREVISTA
-	enviar_mensagem(s, "Lia · RH " + c["empresa"], "Entrevista remarcada",
+	enviar_mensagem(s, _de(c), "Entrevista remarcada",
 		"Sem problemas, remarcamos para %s. O link da chamada está nesta mensagem. (Anotado aqui: remarcou.)" % formatar_momento(int(c["entrevista_em"])),
 		{"tipo": "entrevista", "candidatura": c["id"]})
 	eventos.append("mensagem_nova")
@@ -270,8 +273,26 @@ static func impressao_inicial(s: GameState, c: Dictionary) -> int:
 	return valor
 
 
-static func nervoso_inicial(s: GameState) -> int:
-	return NERVOSO_CANSADO if s.energia < ENERGIA_CANSADO else NERVOSO_INICIAL
+static func nervoso_inicial(s: GameState, c: Dictionary = {}) -> int:
+	var base := NERVOSO_CANSADO if s.energia < ENERGIA_CANSADO else NERVOSO_INICIAL
+	if c.has("recrutador"):
+		base += int(Catalogo.recrutador(c["recrutador"])["nervoso"])
+	return clampi(base, 0, 100)
+
+
+## Rodízio: cada entrevista nova pega a próxima pessoa da lista (começando num ponto
+## que depende da empresa), então duas entrevistas seguidas nunca têm a mesma pessoa.
+static func sortear_recrutador(s: GameState, c: Dictionary) -> String:
+	var feitas := 0
+	for outra in s.candidaturas:
+		if outra.has("recrutador") and outra != c:
+			feitas += 1
+	var n := Catalogo.RECRUTADORES.size()
+	return Catalogo.RECRUTADORES[(str(c["empresa"]).length() + feitas) % n]["id"]
+
+
+static func _de(c: Dictionary) -> String:
+	return Catalogo.assinatura(Catalogo.recrutador(c.get("recrutador", "lia")), c["empresa"])
 
 
 static func nota_final_entrevista(impressao: int, nervoso: int) -> int:
@@ -288,13 +309,13 @@ static func registrar_entrevista(s: GameState, id: String, impressao: int, nervo
 	c["nota_entrevista"] = nota
 	if nota >= IMPRESSAO_MINIMA[c["nivel"]]:
 		c["etapa"] = "proposta"
-		enviar_mensagem(s, "Lia · RH " + c["empresa"], "Temos uma proposta pra você!",
+		enviar_mensagem(s, _de(c), "Temos uma proposta pra você!",
 			"Gostamos muito da conversa, %s! Queremos você no time como %s. A proposta com salário e data de início chega por aqui." % [s.nome, c["cargo"]])
 		eventos.append("entrevista_aprovada")
 	else:
 		c["etapa"] = "reprovada"
-		enviar_mensagem(s, "Lia · RH " + c["empresa"], "Retorno da entrevista",
-			"Obrigada pela conversa. Decidimos seguir com outro perfil para %s neste momento. Seu currículo fica no nosso banco de talentos (que ninguém consulta). Dá para tentar de novo em %d dias." % [c["cargo"], DIAS_PARA_REFAZER])
+		enviar_mensagem(s, _de(c), "Retorno da entrevista",
+			"Obrigado pela conversa. Decidimos seguir com outro perfil para %s neste momento. Seu currículo fica no nosso banco de talentos (que ninguém consulta). Dá para tentar de novo em %d dias." % [c["cargo"], DIAS_PARA_REFAZER])
 		eventos.append("entrevista_reprovada")
 	eventos.append("mensagem_nova")
 	return eventos
@@ -345,9 +366,10 @@ static func _mensagem_teste(s: GameState, c: Dictionary) -> void:
 
 
 static func _mensagem_convite(s: GameState, c: Dictionary) -> void:
-	enviar_mensagem(s, "Lia · RH " + c["empresa"], "Convite: entrevista para " + c["cargo"],
-		"Oi, %s! Sou a Lia, do RH. Sua entrevista ficou para %s, por chamada de vídeo. O link abre 15 minutos antes. Se não puder, dá para remarcar uma vez." % [
-			s.nome, formatar_momento(int(c["entrevista_em"]))],
+	var r := Catalogo.recrutador(c["recrutador"])
+	enviar_mensagem(s, _de(c), "Convite: entrevista para " + c["cargo"],
+		"Oi, %s! Aqui é %s (%s, %s). Sua entrevista ficou para %s, por chamada de vídeo. O link abre 15 minutos antes. Se não puder, dá para remarcar uma vez." % [
+			s.nome, r["nome"], r["cargo"], c["empresa"], formatar_momento(int(c["entrevista_em"]))],
 		{"tipo": "entrevista", "candidatura": c["id"]})
 
 

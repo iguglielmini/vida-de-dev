@@ -11,6 +11,9 @@ var _lista: VBoxContainer
 var _de: Label
 var _assunto: Label
 var _texto: Label
+var _quando: Label
+var _corpo_rolagem: ScrollContainer
+var _rodape: HBoxContainer
 var _link: LinkButton
 var _situacao: Label
 var _acao: Button
@@ -45,6 +48,7 @@ func montar() -> void:
 	painel.theme_type_variation = "Dica"
 	painel.position = Vector2(210, 0)
 	painel.size = Vector2(LARGURA - 210, ALTURA)
+	painel.clip_contents = true
 	add_child(painel)
 	var coluna := VBoxContainer.new()
 	coluna.add_theme_constant_override("separation", 4)
@@ -60,10 +64,23 @@ func montar() -> void:
 	_apagar.tooltip_text = "Apagar esta mensagem"
 	_apagar.pressed.connect(_ao_apagar)
 	topo.add_child(_apagar)
-	_assunto = _rotulo(coluna, 19, Paleta.AMARELO)
-	_texto = _rotulo(coluna, 16, Paleta.PAPEL)
+	# O corpo rola dentro do painel; os botões ficam sempre visíveis embaixo.
+	_corpo_rolagem = ScrollContainer.new()
+	_corpo_rolagem.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_corpo_rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	coluna.add_child(_corpo_rolagem)
+	var corpo := VBoxContainer.new()
+	corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	corpo.add_theme_constant_override("separation", 4)
+	_corpo_rolagem.add_child(corpo)
+	var largura_texto := LARGURA - 262
+	_assunto = _rotulo(corpo, 19, Paleta.AMARELO)
+	_assunto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_assunto.custom_minimum_size = Vector2(largura_texto, 0)
+	_quando = _rotulo(corpo, 14, Paleta.CINZA_CLARO)
+	_texto = _rotulo(corpo, 16, Paleta.PAPEL)
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_texto.custom_minimum_size = Vector2(LARGURA - 240, 0)
+	_texto.custom_minimum_size = Vector2(largura_texto, 0)
 	# O link do teste, como num e-mail de verdade.
 	_link = LinkButton.new()
 	_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
@@ -73,14 +90,14 @@ func montar() -> void:
 	_link.add_theme_color_override("font_focus_color", Paleta.AMARELO)
 	_link.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
 	_link.pressed.connect(_executar_acao)
-	coluna.add_child(_link)
-	var espaco := Control.new()
-	espaco.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	coluna.add_child(espaco)
-	_situacao = _rotulo(coluna, 15, Paleta.CINZA_CLARO)
+	_link.clip_text = true
+	_link.custom_minimum_size = Vector2(largura_texto, 0)
+	corpo.add_child(_link)
+	_situacao = _rotulo(corpo, 15, Paleta.CINZA_CLARO)
 	_situacao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_situacao.custom_minimum_size = Vector2(LARGURA - 240, 0)
+	_situacao.custom_minimum_size = Vector2(largura_texto, 0)
 	var rodape := HBoxContainer.new()
+	_rodape = rodape
 	rodape.alignment = BoxContainer.ALIGNMENT_END
 	rodape.add_theme_constant_override("separation", 8)
 	coluna.add_child(rodape)
@@ -104,6 +121,8 @@ func _abrir_mais_nova() -> void:
 	if mensagens.is_empty():
 		_aberta = {}
 		_de.text = ""
+		_quando.text = ""
+		_rodape.hide()
 		_assunto.text = "Nenhuma mensagem"
 		_texto.text = "Candidate-se em Vagas. Cada RH responde no seu tempo, e alguns nunca respondem."
 		_link.hide()
@@ -144,7 +163,10 @@ func _abrir(m: Dictionary) -> void:
 	_apagar.show()
 	var nova: bool = not m["lida"]
 	m["lida"] = true
-	_de.text = "%s · %s, dia %d às %s" % [m["de"], GameClock.nome_dia(int(m["dia"])), int(m["dia"]), GameClock.formatar_hora(int(m["minuto"]))]
+	_de.text = str(m["de"])
+	_de.tooltip_text = _de.text
+	_quando.text = "%s, dia %d às %s" % [GameClock.nome_dia(int(m["dia"])), int(m["dia"]), GameClock.formatar_hora(int(m["minuto"]))]
+	_corpo_rolagem.scroll_vertical = 0
 	_assunto.text = m["assunto"]
 	_texto.text = m["texto"]
 	_mostrar_acao(m)
@@ -166,6 +188,8 @@ func _mostrar_acao(m: Dictionary) -> void:
 			_mostrar_teste(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
 		"entrevista":
 			_mostrar_entrevista(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
+	_rodape.visible = _acao.visible or _remarcar.visible
+	_situacao.visible = _situacao.text != ""
 
 
 func _mostrar_teste(c: Dictionary) -> void:
@@ -174,8 +198,7 @@ func _mostrar_teste(c: Dictionary) -> void:
 	match c.get("etapa", ""):
 		"teste":
 			var falta := int(c["prazo"]) - ProcessoSeletivo.agora(Game.state)
-			@warning_ignore("integer_division")
-			var horas := falta / 60
+			var horas := int(falta / 60.0)
 			_situacao_com_cor("Prazo: %s. Faltam %dh%02d." % [ProcessoSeletivo.formatar_momento(int(c["prazo"])), horas, falta % 60],
 				Paleta.AMARELO if horas >= 6 else Paleta.ROSA)
 			_link.disabled = false
@@ -223,8 +246,12 @@ func _situacao_com_cor(texto: String, cor: Color) -> void:
 	_situacao.add_theme_color_override("font_color", cor)
 
 
+## "Banco Itaquá" → "banco-itaqua", como num endereço de verdade.
 func _slug(c: Dictionary) -> String:
-	return str(c.get("empresa", "")).to_lower().replace(" ", "-")
+	var texto := str(c.get("empresa", "")).to_lower().replace(" ", "-")
+	for de_para in [["á", "a"], ["à", "a"], ["â", "a"], ["ã", "a"], ["é", "e"], ["ê", "e"], ["í", "i"], ["ó", "o"], ["ô", "o"], ["õ", "o"], ["ú", "u"], ["ç", "c"]]:
+		texto = texto.replace(de_para[0], de_para[1])
+	return texto
 
 
 ## Na lista, mensagens com ação mostram a situação depois do assunto.

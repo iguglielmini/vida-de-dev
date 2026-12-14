@@ -1,5 +1,6 @@
 extends AppCelular
-## App de vagas: lista as vagas com o estado de cada candidatura.
+## Linkadão, o app de vagas: um feed que ganha vagas novas todo dia (GeradorVagas),
+## no estilo das redes de vagas, com as pérolas de sempre nos anúncios.
 ## Candidatar → cada empresa responde no tempo dela (algumas somem). O botão leva ao próximo passo.
 
 const CENA_TESTE := "res://scenes/teste/teste_tecnico.tscn"
@@ -9,11 +10,13 @@ var _primeiro: Button
 
 
 func titulo() -> String:
-	return "VAGAS"
+	return "LINKADÃO"
 
 
 func subtitulo() -> String:
-	return "%s e remoto · %d vagas" % [Game.state.regiao_lugar, Catalogo.VAGAS.size()]
+	var novas := GeradorVagas.novas_hoje(Game.state)
+	var total := Game.state.vagas.size()
+	return "%d vagas · %d novas hoje" % [total, novas] if novas > 0 else "%d vagas abertas" % total
 
 
 func montar() -> void:
@@ -25,53 +28,122 @@ func montar() -> void:
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lista.add_theme_constant_override("separation", 6)
 	rolagem.add_child(lista)
-	for v in Catalogo.VAGAS:
-		lista.add_child(_linha(v))
+	# Feed: mais nova primeiro.
+	var vagas := Game.state.vagas.duplicate()
+	vagas.sort_custom(func(a, b): return int(a["postada_dia"]) > int(b["postada_dia"]) \
+		or (int(a["postada_dia"]) == int(b["postada_dia"]) and str(a["id"]).naturalnocasecmp_to(str(b["id"])) > 0))
+	for v in vagas:
+		lista.add_child(_cartao(v))
+	if vagas.is_empty():
+		_texto(lista, "Nenhuma vaga hoje. O mercado tá aquecido, dizem.", 17, Paleta.CINZA_CLARO)
 
 
 func primeiro_foco() -> Control:
 	return _primeiro
 
 
-func _linha(v: Dictionary) -> PanelContainer:
+## Cartão no estilo de rede social de vagas: logo, cargo, empresa, quando, candidatos, selos,
+## o anúncio (com as pérolas de sempre) e o botão do próximo passo.
+func _cartao(v: Dictionary) -> PanelContainer:
 	var s := Game.state
 	var painel := PanelContainer.new()
 	var fundo := StyleBoxFlat.new()
 	fundo.bg_color = Paleta.AZUL_NOITE
-	fundo.border_color = Paleta.AZUL_FOCO
+	fundo.border_color = Paleta.AMARELO if int(v["postada_dia"]) == s.dia else Paleta.AZUL_FOCO
 	fundo.set_border_width_all(2)
 	fundo.set_content_margin_all(6)
 	painel.add_theme_stylebox_override("panel", fundo)
 	var linha := HBoxContainer.new()
-	linha.add_theme_constant_override("separation", 10)
+	linha.add_theme_constant_override("separation", 8)
 	painel.add_child(linha)
+
+	linha.add_child(_logo(v))
 
 	var textos := VBoxContainer.new()
 	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	textos.add_theme_constant_override("separation", 0)
 	linha.add_child(textos)
-	_texto(textos, "%s · %s" % [v["empresa"], v["cargo"]], 19, Paleta.PAPEL)
-	_texto(textos, "%s · %s" % [v["contrato"], v["escala"]], 15, Paleta.AZUL_FOCO)
-	var req := _texto(textos, v["requisito"], 15, Paleta.CINZA_CLARO)
-	req.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	req.custom_minimum_size = Vector2(300, 0)
+	var cargo := _texto(textos, v["cargo"], 18, Paleta.PAPEL)
+	cargo.clip_text = true
+	cargo.custom_minimum_size = Vector2(300, 0)
+	cargo.tooltip_text = v["cargo"]
+	_texto(textos, "%s · %s" % [v["empresa"], v.get("local", "")], 15, Paleta.AZUL_FOCO)
+	_texto(textos, _meta(v), 14, Paleta.VERDE if int(v["postada_dia"]) == s.dia else Paleta.CINZA_CLARO)
+	var selos: Array = v.get("selos", [])
+	if not selos.is_empty():
+		_texto(textos, " · ".join(selos), 14, Paleta.AMARELO)
+	for frase in v.get("descricao", []):
+		_paragrafo(textos, "\"%s\"" % frase, Paleta.PAPEL)
+	_paragrafo(textos, v["requisito"], Paleta.ROSA)
+	if str(v.get("beneficio", "")) != "":
+		_paragrafo(textos, v["beneficio"], Paleta.CINZA_CLARO)
 
 	var lado := VBoxContainer.new()
 	lado.custom_minimum_size = Vector2(150, 0)
 	lado.add_theme_constant_override("separation", 2)
 	linha.add_child(lado)
-	var salario := Catalogo.salario_da_vaga(v, s.regiao_grupo, s.regiao_lugar)
-	_texto(lado, Finance.formatar_curto(salario, s.moeda) + "/mês", 19, Paleta.AMARELO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var salario := "Salário a combinar"
+	if not v.get("salario_oculto", false):
+		salario = Finance.formatar_curto(Catalogo.salario_da_vaga(v, s.regiao_grupo, s.regiao_lugar), s.moeda) + "/mês"
+	_texto(lado, salario, 18, Paleta.AMARELO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_texto(lado, v["contrato"], 14, Paleta.AZUL_FOCO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var escala := _texto(lado, v["escala"], 14, Paleta.CINZA_CLARO)
+	escala.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	escala.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	escala.custom_minimum_size = Vector2(150, 0)
 	var nivel: String = v["nivel"]
-	_texto(lado, "Teste: %d perguntas, mín. %d%%" % [ProcessoSeletivo.PERGUNTAS[nivel], ProcessoSeletivo.NOTA_MINIMA[nivel]], 14, Paleta.CINZA_CLARO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_texto(lado, "Teste: %d perguntas, mín. %d%%" % [ProcessoSeletivo.PERGUNTAS[nivel], ProcessoSeletivo.NOTA_MINIMA[nivel]], 13, Paleta.CINZA_CLARO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var expira := int(v["expira_dia"]) - s.dia
+	_texto(lado, "Fecha hoje" if expira <= 0 else "Fecha em %d dia%s" % [expira, "" if expira == 1 else "s"], 13, Paleta.ROSA if expira <= 1 else Paleta.CINZA_CLARO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var b := Button.new()
-	b.add_theme_font_size_override("font_size", 17)
+	b.add_theme_font_size_override("font_size", 16)
 	b.pressed.connect(_ao_tocar.bind(b, v))
 	lado.add_child(b)
 	_estado_do_botao(b, v["id"])
 	if _primeiro == null:
 		_primeiro = b
 	return painel
+
+
+## "Postada hoje · 37 candidatos" / "há 3 dias · Mais de 100 candidatos"
+func _meta(v: Dictionary) -> String:
+	var dias := Game.state.dia - int(v["postada_dia"])
+	var quando := "● Nova, postada hoje" if dias <= 0 else ("Postada ontem" if dias == 1 else "Postada há %d dias" % dias)
+	var n := int(v.get("candidatos", 0))
+	var candidatos := "Mais de 100 candidatos" if n > 100 else "%d candidato%s" % [n, "" if n == 1 else "s"]
+	return "%s · %s" % [quando, candidatos]
+
+
+## Quadradinho com as iniciais da empresa, na cor dela.
+func _logo(v: Dictionary) -> Label:
+	var logo := Label.new()
+	# Maiúsculas do nome: "ByteCaju" → BC, "Banco PixHub" → BP.
+	var iniciais := ""
+	for letra in str(v["empresa"]):
+		if iniciais.length() < 2 and letra != letra.to_lower():
+			iniciais += letra
+	if iniciais.length() < 2:
+		iniciais = str(v["empresa"]).left(2).to_upper()
+	logo.text = iniciais
+	logo.theme_type_variation = "Titulo"
+	logo.add_theme_font_size_override("font_size", 12)
+	logo.add_theme_color_override("font_color", Paleta.PAPEL)
+	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	logo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	logo.custom_minimum_size = Vector2(44, 44)
+	logo.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var caixa := StyleBoxFlat.new()
+	caixa.bg_color = Color(str(v.get("cor", "3f6fc4")))
+	caixa.border_color = Paleta.TINTA
+	caixa.set_border_width_all(2)
+	logo.add_theme_stylebox_override("normal", caixa)
+	return logo
+
+
+func _paragrafo(pai: Control, texto: String, cor: Color) -> void:
+	var r := _texto(pai, texto, 15, cor)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(300, 0)
 
 
 func _estado_do_botao(b: Button, vaga_id: String) -> void:

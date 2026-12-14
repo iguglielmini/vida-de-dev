@@ -102,6 +102,9 @@ func _on_evento(nome: String) -> void:
 			if OS.has_feature("mobile"):
 				Input.vibrate_handheld(250) # vibra o celular de verdade
 			_atualizar_notificacoes()
+		"vagas_novas":
+			var n := GeradorVagas.novas_hoje(Game.state)
+			_avisar("Linkadão: %d vaga%s nova%s hoje" % [n, "" if n == 1 else "s", "" if n == 1 else "s"])
 		"lembrete":
 			_avisar(" ".join(ProcessoSeletivo.lembretes(Game.state)))
 		"acordou_cansado":

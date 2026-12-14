@@ -245,3 +245,17 @@ func test_banco_da_entrevista() -> void:
 	verdadeiro(str(lista[-1]["pergunta"]).begins_with("Alguma pergunta"))
 	for p in lista:
 		igual(p["opcoes"].size(), 4)
+
+
+func test_quem_entrevista_muda() -> void:
+	var s := _partida()
+	var a := _ate_entrevista(s, "kaboom_jr")
+	var b := _ate_entrevista(s, "technorte_jr")
+	verdadeiro(a.has("recrutador") and b.has("recrutador"))
+	verdadeiro(a["recrutador"] != b["recrutador"], "duas seguidas, pessoas diferentes")
+	verdadeiro(str(s.mensagens[-1]["de"]).begins_with(Catalogo.recrutador(b["recrutador"])["nome"]))
+	var ids := {}
+	for r in Catalogo.RECRUTADORES:
+		ids[r["id"]] = true
+		verdadeiro(str(r["saudacao"]).contains("%s"), r["id"])
+	igual(ids.size(), Catalogo.RECRUTADORES.size(), "ids únicos")

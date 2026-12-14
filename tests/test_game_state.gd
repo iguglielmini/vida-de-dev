@@ -43,3 +43,17 @@ func test_save_v1_migra_para_v2() -> void:
 	igual(s.regiao_lugar, "Paraíba")
 	igual(s.pet["raca"], "caramelo", "save antigo já tinha o Caramelo na arte")
 	igual(s.saldo, 120000)
+
+
+func test_save_v3_migra_candidaturas_antigas() -> void:
+	var v3 := {"schema_version": 3, "dia": 4, "candidaturas": [
+		{"id": "c1", "vaga": "kaboom_jr", "empresa": "Kaboom Labs", "cargo": "Júnior React", "nivel": "junior",
+			"stack": "front", "etapa": "aprovada", "enviada_em": 1440.0 + 420.0, "prazo": 0, "dia_resultado": 2.0},
+	], "mensagens": [], "contador_ids": 3}
+	var s := GameState.from_dict(JSON.parse_string(JSON.stringify(v3)))
+	var c: Dictionary = s.candidaturas[0]
+	igual(int(c["dia_envio"]), 1)
+	igual(int(c["convite_em"]), 3 * 1440 + 480, "convite às 8h do dia seguinte ao teste")
+	verdadeiro(not c["sem_resposta"])
+	ProcessoSeletivo.atualizar(s)   # não pode quebrar com save antigo
+	igual(c["etapa"], "entrevista")

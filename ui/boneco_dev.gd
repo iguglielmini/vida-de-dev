@@ -62,8 +62,7 @@ static func gerar_imagem(o: Dictionary) -> Image:
 	var fy := 60
 	var legs_top := fy - 4 - Lg
 	var t_top := legs_top - T
-	@warning_ignore("integer_division")
-	var x0 := cx - tw / 2
+	var x0 := cx - (tw >> 1)
 
 	# Pernas e tênis
 	for lado in [-1, 1]:
@@ -117,8 +116,7 @@ static func gerar_imagem(o: Dictionary) -> Image:
 
 	# Cabeça
 	var hw := 18 if gordo else 16
-	@warning_ignore("integer_division")
-	var hx0 := cx - hw / 2
+	var hx0 := cx - (hw >> 1)
 	var ht := t_top - 16
 	var cabelo: String = a["cabelo"]
 	if cabelo == "longo":

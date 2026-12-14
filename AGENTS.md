@@ -1,0 +1,131 @@
+# Vida de Dev: contexto para agentes de código (Codex, Claude e outros)
+
+Leia este arquivo inteiro antes de mexer no projeto. Ele resume o jogo, as decisões já tomadas, as regras do código e o que falta fazer. O `README.md` tem como abrir e rodar; o `CLAUDE.md` tem as mesmas regras em versão curta.
+
+## O jogo
+
+Simulador satírico da carreira de dev, em pixel art, para celular (Android e iOS), só na horizontal. O jogador cria o personagem, escolhe pet, origem e região, se muda para uma quitinete e usa o celular do personagem como menu central para procurar vaga, fazer teste técnico, entrevista, trabalhar, pagar contas, fazer freela e abrir startup. A graça é a sátira da vida de dev (vagas absurdas, RH que some, chefe chato, reunião que podia ser e-mail).
+
+Fins de jogo previstos: aposentadoria, burnout, AVC por estresse ou falência.
+
+## Stack e ambiente
+
+- Godot 4.8 estável com GDScript (sem C#). Renderer `gl_compatibility`.
+- Resolução base 844×390, `canvas_items` + aspecto `expand`, orientação paisagem (sensor). Filtro Nearest, fontes sem antialiasing.
+- Fontes: VT323 (texto) e Press Start 2P (títulos), carregadas com `load()` no `UiTheme`.
+- O dono do projeto desenvolve num MacBook (Apple Silicon) com VS Code + godot-tools, e tem também um Windows.
+
+## Como rodar os testes (obrigatório antes de terminar qualquer tarefa)
+
+```bash
+godot --headless --import          # na primeira vez ou depois de adicionar arquivos/assets
+godot --headless -s tests/rodar_testes.gd
+```
+
+Cada `tests/test_*.gd` estende `"res://tests/caso_de_teste.gd"` e cada método `test_*` é um teste. Helpers: `igual(a, b, msg)` e `verdadeiro(cond, msg)`. A saída termina com "N testes, M falharam".
+
+## Arquitetura
+
+```
+core/       Regras puras. Funções estáticas que recebem GameState e devolvem eventos (Array[String]).
+            Não usam nós, cenas nem autoloads. Tudo testado em tests/.
+autoload/   Game (estado + relógio + sinais), SaveSystem, Settings, UiTheme, Transicao
+ui/         Peças reutilizáveis: Paleta, BonecoDev (desenha personagens), Vitrine, Moradores, efeitos
+scenes/     Telas. Só leem Game.state e reagem aos sinais Game.tempo_mudou e Game.evento
+data/       JSON gerados por scripts em tools/ (edite o .py e rode de novo, não edite o JSON à mão)
+tools/      Scripts Python de geração de dados (pasta ignorada pelo Godot via .gdignore)
+```
+
+### Fluxo de eventos
+
+1. Uma regra em `core/` muda o `GameState` e devolve eventos, por exemplo `["mensagem_nova", "fim_do_dia"]`.
+2. `Game` (autoload) repassa cada evento pelo sinal `evento(nome)`.
+3. As cenas escutam e reagem (toast, vibrar, atualizar HUD).
+
+Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrado`, `mensagem_nova`, `candidatura_enviada`, `teste_aprovado`, `teste_reprovado`, `entrevista_aprovada`, `entrevista_reprovada`, `lembrete`, `vagas_novas`.
+
+### Arquivos principais de core/
+
+| Arquivo | O que faz |
+|---|---|
+| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 5) |
+| `game_clock.gd` | Dia começa 07:00 (`INICIO_DIA` 420) e acaba 23:00 (`FIM_DIA` 1380). 1 dia = 300 s reais. Dia 1 é segunda |
+| `simulation.gd` | `nova_partida`, `avancar_tempo`, `dormir` (energia, contas do mês, processo seletivo, vagas novas, lembretes) |
+| `finance.gd` | INSS 2026, CLT líquido, adiantamento dia 15, formatação de moeda |
+| `catalogo.gd` | Dados fixos: aparência, pets, origens, regiões (com salário, custo, vagas, remoto), vagas fixas antigas, `RECRUTADORES` |
+| `processo_seletivo.gd` | Candidatura → resposta do RH (tempo por empresa, ghosting) → teste (prazo de 3 dias, nota mínima) → convite → entrevista → proposta. Refazer só após 30 dias. Mensagens do celular |
+| `banco_perguntas.gd` | Lê `data/perguntas.json` (teste técnico, 69 perguntas) e `data/entrevista.json` (entrevista, 15 perguntas) |
+| `gerador_vagas.gd` | Feed do Linkadão: vagas novas todo dia, determinísticas pela `semente` do save |
+
+### Cenas
+
+- `abertura` (intro terminal) → `menu/tela_inicial` (Continuar, Novo jogo, Opções, Sair com efeito de desligar)
+- `novo_jogo` (5 etapas: personagem, pet, origem, região, confirmar) → `mudanca` → `casa`
+- `casa`: quitinete com personagem e pet andando, HUD, noite progressiva, pausa, fim do dia, botão do celular que vibra com notificação
+- `celular`: aparelho na mão do personagem, apps em `scenes/celular/app_*.gd` (base `AppCelular`, área 548×204)
+  - `app_inicio` (grade de apps, dormir), `app_vagas` (Linkadão), `app_mensagens` (caixa de entrada, link do teste/chamada, remarcar, apagar com confirmação)
+- `teste/teste_tecnico`: perguntas com cronômetro, stack elimina alternativas, cansaço reduz o tempo
+- `entrevista/entrevista`: chamada de vídeo animada com entrevistador sorteado, barras de impressão e nervoso
+
+## Regras do código
+
+- Nomes do domínio em português (dia, saldo, aluguel, vaga), API do Godot em inglês.
+- Indentação com tab. Tipagem estática sempre que possível. Atenção: `:=` não infere tipo de valor `Variant` (ex. `event.pressed`); declare o tipo.
+- Dinheiro sempre em centavos (`int`). Formate só na interface (`Finance.formatar_moeda`, `formatar_curto`).
+- O JSON do save devolve números como `float`: use `int()` ao ler.
+- Campo novo no save: adicione em `to_dict`, `from_dict` e escreva um passo em `migrar` subindo `SCHEMA_VERSION`. Saves antigos nunca podem quebrar (já aconteceu: candidatura sem `convite_em`). Use `.get(campo, padrão)` em dados que vêm do save.
+- Toda regra nova em `core/` ganha teste.
+- Divisão inteira gera aviso no editor: use `>> 1`, `int(x / 60.0)` ou `@warning_ignore("integer_division")` na função.
+- Em autoloads, use `load()` e não `preload()` para assets (o preload falha na primeira importação).
+- Strings com aspas dentro de dicionários `const` precisam de escape (`\"fixe\"`).
+- Cores só pela `Paleta`. Estilos pelo tema (`theme_type_variation`: Janela, Chip, ItemMenu, Titulo, Sub, Terminal, Primario, Cartao, Dica).
+- Cenas novas seguem o padrão: raiz em tela cheia, `Fundo` (ColorRect), e um `Palco` de 844×390 centralizado (offsets −422, −195, 422, 195) com o conteúdo.
+- Dentro dos apps do celular, nada pode passar de 548×204: use `ScrollContainer` para texto que pode crescer e deixe botões numa barra fixa (já houve botão sobreposto ao Sair).
+
+## Regras de design (pedidas pelo dono do projeto)
+
+- **Toda cena nasce animada** (personagens respirando, falando, reagindo, transições), e toda animação tem a versão parada quando `Settings.reduzir_movimento` estiver ligado.
+- **Nada de NPC fixo repetido**: entrevistadores, chefes, colegas e clientes vêm de listas com modelos diferentes (aparência, jeito de falar, efeito no jogo) e se revezam. Exemplo pronto: `Catalogo.RECRUTADORES` com rodízio em `ProcessoSeletivo.sortear_recrutador`.
+- Personagens são desenhados pelo `BonecoDev` a partir de um dicionário de aparência (mesmo formato de `Catalogo.personagem_padrao()`), então um modelo novo é só dado.
+- **Sátira em tudo**, no estilo das redes de vagas e da vida corporativa, sem citar empresas reais (nomes inventados).
+- Celular é o menu central. O relógio continua andando com o celular aberto.
+- Textos em português do Brasil, com humor, curtos (tela pequena).
+
+## Decisões de jogo já tomadas
+
+- Economia: aluguel a cada 30 dias (R$ 650 na quitinete inicial, varia por região). CLT paga dia 15 (40%) e 30. PJ no 5º dia útil ou dia 10. Freela 50% ao fechar e 50% na entrega.
+- Processo seletivo:
+  - Tempo de resposta e chance de ghosting variam por empresa (`resposta` [min, max] em minutos, `ghosting` 0 a 1). Ghosting vira "sem resposta" após 10 dias, e aí pode se candidatar de novo na hora.
+  - Teste: júnior 5 perguntas (60%), pleno 8 (75%), sênior 10 (90%). Prazo até 23:00 do 3º dia. Reprovou ou perdeu o prazo: 30 dias para tentar a mesma vaga.
+  - Passou: convite às 8h do dia seguinte, entrevista no próximo dia útil às 10h. Link abre 15 min antes e fecha 1 h depois. Faltou = reprovado. Remarcar uma vez, com −10 de impressão.
+  - Entrevista: impressão inicial 50 (+5 faculdade, −10 se remarcou), nervoso 25 (50 se cansado) mais o efeito do entrevistador. Nervoso ≥ 80 tira 10 no fim. Mínimo: júnior 55, pleno 65, sênior 75. Aprovado recebe mensagem de proposta (etapa `proposta`).
+- Linkadão: 6 vagas no dia 1, 1 a 3 novas por dia, duram 5 a 12 dias, máximo 12 abertas, vaga com processo ativo não some. Tipos de empresa (startup, banco, consultoria, bigtech, agencia, agro) definem contrato, salário, resposta e ghosting. Selo "Contratação urgente" responde mais rápido; "Somos uma família" aumenta o ghosting.
+
+## Plano de desenvolvimento
+
+1. Novo jogo ✅
+2. Celular como menu central ✅
+3. Primeiro emprego: vagas ✅ → teste ✅ → entrevista ✅ → **proposta e contratação (próximo passo)**
+4. Dia de trabalho (escritório ou casa, daily, sprints de 7 a 15 dias úteis com minigames, chefe, onboarding como minigame com opção de não prestar atenção, desculpa para home office)
+5. Economia e casa (salário entrando, banco, upgrades de PC/setup/casa, mudança de moradia)
+6. Freela, startup (pode contratar) e finais
+
+### Próximo passo sugerido: proposta e contratação
+
+- A mensagem de proposta deve ter ação `{tipo: "proposta", candidatura}` com salário (da vaga, revelado se era "a combinar"), contrato, data de início e botões Aceitar e Recusar (talvez Negociar, com risco).
+- Aceitar cria `s.emprego` (empresa, cargo, contrato, salário, escala, dias de trabalho, chefe sorteado de uma lista de chefes no mesmo estilo de `RECRUTADORES`), muda `dias_de_trabalho`, agenda pagamentos (CLT ou PJ) e encerra os outros processos ou deixa o jogador continuar (decidir com o dono).
+- Proposta expira em alguns dias.
+- App "Empregos" do dock (hoje desativado) mostra o emprego atual.
+- Tudo com migração de save e testes.
+
+## Pendências conhecidas
+
+- O dono ainda não rodou os testes das últimas mudanças (feed do Linkadão, entrevista com vários entrevistadores, migração v5). Rode primeiro e corrija o que falhar.
+- Conferir no editor: altura dos entrevistadores atrás da mesa na cena da entrevista (posição calculada sem ver: `PESSOA` em `entrevista.gd`), altura dos cartões do Linkadão, opções da entrevista longas por cima da câmera.
+- `quitinete.png` e `quitinete_noite.png` em `assets/art/casa` não são mais usadas.
+- IR acima de R$ 5.000 ainda é TODO em `finance.gd`.
+
+## Assets
+
+- Arte gerada por código/pixel art em `assets/art/` (abertura, casa, novo_jogo, pets, celular, entrevista). `entrevista/chamada.png` tem a placa da empresa e a câmera do jogador vazias, preenchidas em tempo de execução, e não tem pessoa desenhada (o entrevistador é um `BonecoDev` ×4).
+- Não usar imagens de terceiros nem personagens conhecidos.

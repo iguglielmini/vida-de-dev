@@ -29,13 +29,13 @@ static func entrevista() -> Array:
 ## Sorteia perguntas da entrevista. "Pra começar, me fala de você" é sempre a primeira
 ## e "Alguma pergunta para mim?" é sempre a última, como na vida real.
 static func sortear_entrevista(quantidade: int, rng: RandomNumberGenerator) -> Array:
-	var todas := entrevista()
-	if todas.size() < 3:
-		return todas.slice(0, quantidade)
-	var primeira = todas[0]
+	var banco := entrevista()
+	if banco.size() < 3:
+		return banco.slice(0, quantidade)
+	var primeira = banco[0]
 	var ultima = null
 	var meio: Array = []
-	for p in todas.slice(1):
+	for p in banco.slice(1):
 		if str(p["pergunta"]).begins_with("Alguma pergunta"):
 			ultima = p
 		else:

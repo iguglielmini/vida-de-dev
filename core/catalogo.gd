@@ -208,3 +208,53 @@ static func vaga(id: String) -> Dictionary:
 static func salario_da_vaga(v: Dictionary, grupo: String, nome_lugar: String) -> int:
 	var pleno: int = lugar(grupo, nome_lugar)["salario_pleno"]
 	return roundi(pleno * float(v["salario"]) / 10000.0) * 10000
+
+
+# ---------- Quem entrevista ----------
+## Cada entrevista sorteia quem está do outro lado da chamada (em rodízio, para não repetir).
+## aparencia: mesmo formato do personagem (desenhado pelo BonecoDev).
+## nervoso: quanto essa pessoa mexe no seu nervoso logo de cara.
+const RECRUTADORES := [
+	{"id": "lia", "nome": "Lia", "cargo": "RH", "nervoso": 0,
+		"aparencia": {"sexo": "f", "corpo": "medio", "altura": "medio", "pele": "c08552", "cabelo": "longo", "cor_cabelo": "1a1423", "oculos": true, "barba": false, "peca": "moletom", "cor_roupa": "2a9d8f", "cor_calca": "34508a"},
+		"saudacao": "Oi, %s! Tá me ouvindo? Ótimo. Vou te fazer umas perguntas rapidinhas.",
+		"aprovado": "Adorei a conversa! Te mando o retorno por mensagem em breve. (Spoiler: é bom.)",
+		"reprovado": "Obrigada pelo seu tempo! Qualquer novidade a gente avisa. (Ela não vai avisar.)"},
+	{"id": "davi", "nome": "Davi", "cargo": "Tech Lead", "nervoso": 5,
+		"aparencia": {"sexo": "m", "corpo": "medio", "altura": "alto", "pele": "f2b48a", "cabelo": "baguncado", "cor_cabelo": "3b2418", "oculos": false, "barba": true, "peca": "camisa", "cor_roupa": "3f8fd6", "cor_calca": "2a2a35"},
+		"saudacao": "E aí, %s. Sou o Davi, Tech Lead. Tô entre dois deploys, então vamos direto ao ponto.",
+		"aprovado": "Curti. Acho que você aguenta o nosso legado. O RH te chama.",
+		"reprovado": "Valeu pelo papo. Preciso voltar pro incidente. O RH te dá um retorno."},
+	{"id": "bia", "nome": "Bia", "cargo": "Talent Acquisition", "nervoso": -5,
+		"aparencia": {"sexo": "f", "corpo": "magro", "altura": "medio", "pele": "f2d0b0", "cabelo": "cacheado", "cor_cabelo": "c0652a", "oculos": false, "barba": false, "peca": "camisa", "cor_roupa": "f2c14e", "cor_calca": "8a7a5a"},
+		"saudacao": "Oiê, %s! Pega um cafezinho aí, relaxa, aqui é um bate-papo, tá?",
+		"aprovado": "Amei demais! Vou levar seu nome lá pra dentro com carinho!",
+		"reprovado": "Foi um prazer! Vou guardar seu perfil com muito carinho no banco de talentos."},
+	{"id": "rogerio", "nome": "Rogério", "cargo": "Gerente de Engenharia", "nervoso": 10,
+		"aparencia": {"sexo": "m", "corpo": "gordo", "altura": "medio", "pele": "e9a070", "cabelo": "raspado", "cor_cabelo": "a8a8bc", "oculos": true, "barba": true, "peca": "camisa", "cor_roupa": "3d3d4d", "cor_calca": "2a2a35"},
+		"saudacao": "Boa tarde, %s. Rogério. Tenho outra reunião em 30 minutos. Pode começar.",
+		"aprovado": "Hm. Razoável. Vou recomendar. Não se acostume.",
+		"reprovado": "Certo. Obrigado. Próximo."},
+	{"id": "carol", "nome": "Carol", "cargo": "RH", "nervoso": 0,
+		"aparencia": {"sexo": "f", "corpo": "medio", "altura": "alto", "pele": "5a3a24", "cabelo": "cacheado", "cor_cabelo": "1a1423", "oculos": true, "barba": false, "peca": "moletom", "cor_roupa": "8e5bd6", "cor_calca": "34508a"},
+		"saudacao": "Olá, %s! Sou a Carol. Antes de começar: qual seu signo? Brincadeira. (Ou não.)",
+		"aprovado": "Mandou muito bem! Fica de olho nas mensagens.",
+		"reprovado": "Obrigada pela conversa! A gente segue em contato. (Não segue.)"},
+	{"id": "caio", "nome": "Caio", "cargo": "CTO e cofundador", "nervoso": -5,
+		"aparencia": {"sexo": "m", "corpo": "magro", "altura": "medio", "pele": "f2d0b0", "cabelo": "baguncado", "cor_cabelo": "e8c060", "oculos": false, "barba": false, "peca": "moletom", "cor_roupa": "e0475a", "cor_calca": "2a2a35"},
+		"saudacao": "Fala, %s, meu fera! Aqui a gente é tipo uma família. Uma família que bate meta.",
+		"aprovado": "Brabo demais! Bora disruptar juntos. O RH (que sou eu também) te chama.",
+		"reprovado": "Valeu, fera! Agora não é o fit, mas o universo é abundante."},
+]
+
+
+static func recrutador(id: String) -> Dictionary:
+	for r in RECRUTADORES:
+		if r["id"] == id:
+			return r
+	return RECRUTADORES[0]
+
+
+## Assinatura nas mensagens: "Davi · Tech Lead · TechNorte".
+static func assinatura(r: Dictionary, empresa: String) -> String:
+	return "%s · %s · %s" % [r["nome"], r["cargo"], empresa]

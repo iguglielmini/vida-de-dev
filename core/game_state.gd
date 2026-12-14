@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 3
+const SCHEMA_VERSION := 5
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -32,6 +32,8 @@ var dias_de_trabalho: Array[int] = [1, 2, 3, 4, 5] # 1 = segunda ... 7 = domingo
 var candidaturas: Array[Dictionary] = []  # ver ProcessoSeletivo
 var mensagens: Array[Dictionary] = []     # caixa de entrada do celular
 var contador_ids: int = 0
+var vagas: Array[Dictionary] = []        # feed do Linkadão, ver GeradorVagas
+var semente: int = 0                      # sorteios da partida (vagas do dia) saem daqui
 
 
 func to_dict() -> Dictionary:
@@ -58,6 +60,8 @@ func to_dict() -> Dictionary:
 		"candidaturas": candidaturas.duplicate(true),
 		"mensagens": mensagens.duplicate(true),
 		"contador_ids": contador_ids,
+		"vagas": vagas.duplicate(true),
+		"semente": semente,
 	}
 
 
@@ -93,10 +97,13 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.candidaturas.assign(d.get("candidaturas", []))
 	s.mensagens.assign(d.get("mensagens", []))
 	s.contador_ids = int(d.get("contador_ids", 0))
+	s.vagas.assign(d.get("vagas", []))
+	s.semente = int(d.get("semente", 0))
 	return s
 
 
 ## Atualiza saves antigos para o formato atual. Cada versão nova ganha um passo aqui.
+@warning_ignore("integer_division")
 static func migrar(dados: Dictionary) -> Dictionary:
 	var d := dados.duplicate(true)
 	var versao := int(d.get("schema_version", 1))
@@ -113,5 +120,28 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		d["mensagens"] = []
 		d["contador_ids"] = 0
 		versao = 3
+	if versao < 4:
+		# v4: tempo de resposta por empresa, ghosting, convite e entrevista.
+		for c in d.get("candidaturas", []):
+			var enviada := int(c.get("enviada_em", 0))
+			c["dia_envio"] = c.get("dia_envio", enviada / 1440)
+			c["teste_em"] = c.get("teste_em", enviada + 180)
+			c["sem_resposta"] = c.get("sem_resposta", false)
+			c["remarcada"] = c.get("remarcada", false)
+			if c.get("etapa", "") == "aprovada" and not c.has("convite_em"):
+				c["convite_em"] = (int(c.get("dia_resultado", 0)) + 1) * 1440 + 8 * 60
+		versao = 4
+	if versao < 5:
+		# v5: feed de vagas que muda todo dia. Saves antigos herdam as vagas fixas do catálogo.
+		var dia := int(d.get("dia", 1))
+		d["semente"] = hash(str(d.get("nome", "Dev")) + str(d.get("regiao_lugar", "")))
+		d["vagas"] = []
+		for v in Catalogo.VAGAS:
+			var nova: Dictionary = v.duplicate(true)
+			nova.merge({"tipo": "startup", "cor": "3f6fc4", "local": str(d.get("regiao_lugar", "")),
+				"salario_oculto": false, "descricao": [v["requisito"]], "beneficio": "", "selos": [],
+				"candidatos": 40, "postada_dia": dia, "expira_dia": dia + 7})
+			d["vagas"].append(nova)
+		versao = 5
 	d["schema_version"] = versao
 	return d

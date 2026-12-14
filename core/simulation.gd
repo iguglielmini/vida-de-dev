@@ -35,6 +35,11 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 			"parcela": Catalogo.parcela_na_regiao(divida["parcela"], s.aluguel),
 			"restantes": divida["vezes"],
 		})
+	if escolhas.has("semente"):
+		s.semente = int(escolhas["semente"])
+	else:
+		s.semente = randi()
+	GeradorVagas.preencher_inicio(s)
 	return s
 
 
@@ -60,6 +65,7 @@ static func dormir(s: GameState) -> Array[String]:
 	if s.dia >= s.proximo_aluguel:
 		eventos.append_array(cobrar_contas_do_mes(s))
 	eventos.append_array(ProcessoSeletivo.atualizar(s))
+	eventos.append_array(GeradorVagas.novo_dia(s))
 	if not ProcessoSeletivo.lembretes(s).is_empty():
 		eventos.append("lembrete")
 	eventos.append("dia_novo")

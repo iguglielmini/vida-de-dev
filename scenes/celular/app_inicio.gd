@@ -3,7 +3,7 @@ extends AppCelular
 
 ## [id, nome, descrição, cor do ícone, app pronto?]
 const APPS := [
-	["vagas", "Vagas", "Empregos", "3f6fc4", true],
+	["vagas", "Linkadão", "Vagas", "3f6fc4", true],
 	["freela", "FreelaJá", "Bicos", "2b9a68", false],
 	["loja", "Mercadão", "Loja", "e0a040", false],
 	["mochila", "Mochila", "Itens", "8e5bd6", false],
@@ -104,12 +104,15 @@ func _bloco(app: Array) -> Button:
 	textos.add_child(nome)
 	var sub := Label.new()
 	sub.text = app[2] if pronto else "em breve"
-	if app[0] == "mensagens":
-		var n := ProcessoSeletivo.nao_lidas(Game.state)
-		if n > 0:
-			sub.text = "%d nova%s" % [n, "" if n == 1 else "s"]
-			sub.add_theme_color_override("font_color", Paleta.VERMELHO)
 	sub.add_theme_color_override("font_color", Color("3d3d4d"))
+	var novas := 0
+	if app[0] == "mensagens":
+		novas = ProcessoSeletivo.nao_lidas(Game.state)
+	elif app[0] == "vagas":
+		novas = GeradorVagas.novas_hoje(Game.state)
+	if novas > 0:
+		sub.text = "%d nova%s" % [novas, "" if novas == 1 else "s"]
+		sub.add_theme_color_override("font_color", Paleta.VERMELHO)
 	sub.add_theme_font_size_override("font_size", 14)
 	textos.add_child(sub)
 	for no in [icone, textos, nome, sub]:
