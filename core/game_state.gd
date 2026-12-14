@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 5
+const SCHEMA_VERSION := 6
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -28,6 +28,7 @@ var estresse: int = 10
 var stacks: Dictionary = {"front": 0, "back": 0, "mobile": 0, "devops": 0, "dados": 0}
 
 var dias_de_trabalho: Array[int] = [1, 2, 3, 4, 5] # 1 = segunda ... 7 = domingo
+var emprego: Dictionary = {}              # vínculo atual e calendário; vazio = sem emprego
 
 var candidaturas: Array[Dictionary] = []  # ver ProcessoSeletivo
 var mensagens: Array[Dictionary] = []     # caixa de entrada do celular
@@ -57,6 +58,7 @@ func to_dict() -> Dictionary:
 		"estresse": estresse,
 		"stacks": stacks.duplicate(),
 		"dias_de_trabalho": dias_de_trabalho.duplicate(),
+		"emprego": emprego.duplicate(true),
 		"candidaturas": candidaturas.duplicate(true),
 		"mensagens": mensagens.duplicate(true),
 		"contador_ids": contador_ids,
@@ -95,11 +97,29 @@ static func from_dict(dados: Dictionary) -> GameState:
 	var dias: Array = d.get("dias_de_trabalho", [1, 2, 3, 4, 5])
 	s.dias_de_trabalho.assign(dias.map(func(x): return int(x)))
 	s.candidaturas.assign(d.get("candidaturas", []))
+	s.emprego = d.get("emprego", {}).duplicate(true)
+	_normalizar_contrato(s.emprego)
+	for c in s.candidaturas:
+		_normalizar_contrato(c.get("condicoes", {}))
+		_normalizar_contrato(c.get("proposta", {}))
 	s.mensagens.assign(d.get("mensagens", []))
 	s.contador_ids = int(d.get("contador_ids", 0))
 	s.vagas.assign(d.get("vagas", []))
 	s.semente = int(d.get("semente", 0))
 	return s
+
+
+static func _normalizar_contrato(contrato: Dictionary) -> void:
+	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia"]:
+		if contrato.has(campo):
+			contrato[campo] = int(contrato[campo])
+	if contrato.has("dias_de_trabalho"):
+		var dias: Array[int] = []
+		for dia in contrato["dias_de_trabalho"]:
+			dias.append(int(dia))
+		contrato["dias_de_trabalho"] = dias
+	for pagamento in contrato.get("pagamentos", []):
+		pagamento["dia"] = int(pagamento.get("dia", 1))
 
 
 ## Atualiza saves antigos para o formato atual. Cada versão nova ganha um passo aqui.
@@ -143,5 +163,9 @@ static func migrar(dados: Dictionary) -> Dictionary:
 				"candidatos": 40, "postada_dia": dia, "expira_dia": dia + 7})
 			d["vagas"].append(nova)
 		versao = 5
+	if versao < 6:
+		# v6: condições congeladas, propostas acionáveis e emprego atual.
+		Contratacao.migrar_save(d)
+		versao = 6
 	d["schema_version"] = versao
 	return d

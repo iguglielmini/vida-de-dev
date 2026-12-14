@@ -42,18 +42,19 @@ tools/      Scripts Python de geração de dados (pasta ignorada pelo Godot via 
 2. `Game` (autoload) repassa cada evento pelo sinal `evento(nome)`.
 3. As cenas escutam e reagem (toast, vibrar, atualizar HUD).
 
-Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrado`, `mensagem_nova`, `candidatura_enviada`, `teste_aprovado`, `teste_reprovado`, `entrevista_aprovada`, `entrevista_reprovada`, `lembrete`, `vagas_novas`.
+Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrado`, `mensagem_nova`, `candidatura_enviada`, `teste_aprovado`, `teste_reprovado`, `entrevista_aprovada`, `entrevista_reprovada`, `lembrete`, `vagas_novas`, `contratado`, `proposta_recusada`, `proposta_expirada`.
 
 ### Arquivos principais de core/
 
 | Arquivo | O que faz |
 |---|---|
-| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 5) |
+| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 6) |
 | `game_clock.gd` | Dia começa 07:00 (`INICIO_DIA` 420) e acaba 23:00 (`FIM_DIA` 1380). 1 dia = 300 s reais. Dia 1 é segunda |
 | `simulation.gd` | `nova_partida`, `avancar_tempo`, `dormir` (energia, contas do mês, processo seletivo, vagas novas, lembretes) |
 | `finance.gd` | INSS 2026, CLT líquido, adiantamento dia 15, formatação de moeda |
 | `catalogo.gd` | Dados fixos: aparência, pets, origens, regiões (com salário, custo, vagas, remoto), vagas fixas antigas, `RECRUTADORES` |
 | `processo_seletivo.gd` | Candidatura → resposta do RH (tempo por empresa, ghosting) → teste (prazo de 3 dias, nota mínima) → convite → entrevista → proposta. Refazer só após 30 dias. Mensagens do celular |
+| `contratacao.gd` | Condições congeladas na candidatura, proposta com prazo, aceitar/recusar, emprego atual, chefe e calendário previsto de pagamentos |
 | `banco_perguntas.gd` | Lê `data/perguntas.json` (teste técnico, 69 perguntas) e `data/entrevista.json` (entrevista, 15 perguntas) |
 | `gerador_vagas.gd` | Feed do Linkadão: vagas novas todo dia, determinísticas pela `semente` do save |
 
@@ -64,6 +65,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 - `casa`: quitinete com personagem e pet andando, HUD, noite progressiva, pausa, fim do dia, botão do celular que vibra com notificação
 - `celular`: aparelho na mão do personagem, apps em `scenes/celular/app_*.gd` (base `AppCelular`, área 548×204)
   - `app_inicio` (grade de apps, dormir), `app_vagas` (Linkadão), `app_mensagens` (caixa de entrada, link do teste/chamada, remarcar, apagar com confirmação)
+  - `app_empregos` (contrato atual, chefe animado, calendário previsto e propostas; apagar a mensagem não remove a proposta)
 - `teste/teste_tecnico`: perguntas com cronômetro, stack elimina alternativas, cansaço reduz o tempo
 - `entrevista/entrevista`: chamada de vídeo animada com entrevistador sorteado, barras de impressão e nervoso
 
@@ -99,28 +101,29 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
   - Teste: júnior 5 perguntas (60%), pleno 8 (75%), sênior 10 (90%). Prazo até 23:00 do 3º dia. Reprovou ou perdeu o prazo: 30 dias para tentar a mesma vaga.
   - Passou: convite às 8h do dia seguinte, entrevista no próximo dia útil às 10h. Link abre 15 min antes e fecha 1 h depois. Faltou = reprovado. Remarcar uma vez, com −10 de impressão.
   - Entrevista: impressão inicial 50 (+5 faculdade, −10 se remarcou), nervoso 25 (50 se cansado) mais o efeito do entrevistador. Nervoso ≥ 80 tira 10 no fim. Mínimo: júnior 55, pleno 65, sênior 75. Aprovado recebe mensagem de proposta (etapa `proposta`).
+  - Proposta: vence às 23h do terceiro dia, contando o recebimento. Início no primeiro dia da escala após o prazo. Aceitar mantém os outros processos abertos (decisão do dono); aceitar outra encerra o emprego anterior imediatamente. Recusa ou expiração: 30 dias para tentar a mesma vaga. Chefe sorteado sem repetir o anterior, com efeito inicial no estresse.
+  - Pagamentos: calendário previsto em meses de 30 dias. CLT dias 15/30; PJ e freela fixo no dia 10 ou quinto dia de segunda a sexta do mês seguinte. Crédito no saldo, proporcionalidade e acerto de saída ficam para Economia. Plantões condicionais não mudam os dias regulares da escala.
 - Linkadão: 6 vagas no dia 1, 1 a 3 novas por dia, duram 5 a 12 dias, máximo 12 abertas, vaga com processo ativo não some. Tipos de empresa (startup, banco, consultoria, bigtech, agencia, agro) definem contrato, salário, resposta e ghosting. Selo "Contratação urgente" responde mais rápido; "Somos uma família" aumenta o ghosting.
 
 ## Plano de desenvolvimento
 
 1. Novo jogo ✅
 2. Celular como menu central ✅
-3. Primeiro emprego: vagas ✅ → teste ✅ → entrevista ✅ → **proposta e contratação (próximo passo)**
-4. Dia de trabalho (escritório ou casa, daily, sprints de 7 a 15 dias úteis com minigames, chefe, onboarding como minigame com opção de não prestar atenção, desculpa para home office)
+3. Primeiro emprego: vagas ✅ → teste ✅ → entrevista ✅ → proposta e contratação ✅
+4. **Próximo passo: dia de trabalho** (escritório ou casa, daily, sprints de 7 a 15 dias úteis com minigames, chefe, onboarding como minigame com opção de não prestar atenção, desculpa para home office)
 5. Economia e casa (salário entrando, banco, upgrades de PC/setup/casa, mudança de moradia)
 6. Freela, startup (pode contratar) e finais
 
-### Próximo passo sugerido: proposta e contratação
+### Proposta e contratação implementadas
 
-- A mensagem de proposta deve ter ação `{tipo: "proposta", candidatura}` com salário (da vaga, revelado se era "a combinar"), contrato, data de início e botões Aceitar e Recusar (talvez Negociar, com risco).
-- Aceitar cria `s.emprego` (empresa, cargo, contrato, salário, escala, dias de trabalho, chefe sorteado de uma lista de chefes no mesmo estilo de `RECRUTADORES`), muda `dias_de_trabalho`, agenda pagamentos (CLT ou PJ) e encerra os outros processos ou deixa o jogador continuar (decidir com o dono).
-- Proposta expira em alguns dias.
-- App "Empregos" do dock (hoje desativado) mostra o emprego atual.
-- Tudo com migração de save e testes.
+- Ação `{tipo: "proposta", candidatura}` nas mensagens, salário revelado, aceitar/recusar e acesso pelo app Empregos.
+- `s.emprego` guarda empresa, cargo, contrato, salário em centavos, escala, dias de trabalho, início, chefe e próximos pagamentos previstos. As condições ficam congeladas na candidatura.
+- Save v6 recupera propostas antigas e renova seu prazo. Termos vêm do feed/catalogo; anúncio ausente usa padrão do nível e região. Negociação fica para depois.
+- `tests/test_contratacao.gd` cobre regras e migração. `godot --headless -s tests/verificar_celular.gd` verifica ações, limites e acessibilidade sem escrever no save do jogador.
 
 ## Pendências conhecidas
 
-- O dono ainda não rodou os testes das últimas mudanças (feed do Linkadão, entrevista com vários entrevistadores, migração v5). Rode primeiro e corrija o que falhar.
+- Testes de feed, entrevista, migrações e contratação verificados no Godot 4.8. Rode a suíte após cada alteração.
 - Conferir no editor: altura dos entrevistadores atrás da mesa na cena da entrevista (posição calculada sem ver: `PESSOA` em `entrevista.gd`), altura dos cartões do Linkadão, opções da entrevista longas por cima da câmera.
 - `quitinete.png` e `quitinete_noite.png` em `assets/art/casa` não são mais usadas.
 - IR acima de R$ 5.000 ainda é TODO em `finance.gd`.

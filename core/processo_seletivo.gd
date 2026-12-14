@@ -89,6 +89,8 @@ static func dias_para_refazer(s: GameState, vaga_id: String) -> int:
 
 
 static func pode_candidatar(s: GameState, vaga_id: String) -> bool:
+	if s.emprego.get("vaga", "") == vaga_id:
+		return false
 	var c := situacao(s, vaga_id)
 	if c.is_empty():
 		return true
@@ -122,6 +124,7 @@ static func candidatar(s: GameState, vaga: Dictionary, rng: RandomNumberGenerato
 		"prazo": 0,
 		"dia_resultado": 0,
 		"remarcada": false,
+		"condicoes": Contratacao.condicoes_da_vaga(vaga, s.regiao_grupo, s.regiao_lugar),
 	})
 	eventos.append("candidatura_enviada")
 	return eventos
@@ -133,6 +136,8 @@ static func atualizar(s: GameState) -> Array[String]:
 	var t := agora(s)
 	for c in s.candidaturas:
 		match c["etapa"]:
+			"proposta":
+				eventos.append_array(Contratacao.expirar(s, c))
 			"enviada":
 				if c.get("sem_resposta", false):
 					if s.dia >= int(c.get("dia_envio", s.dia)) + DIAS_ATE_SUMIR:
@@ -309,8 +314,7 @@ static func registrar_entrevista(s: GameState, id: String, impressao: int, nervo
 	c["nota_entrevista"] = nota
 	if nota >= IMPRESSAO_MINIMA[c["nivel"]]:
 		c["etapa"] = "proposta"
-		enviar_mensagem(s, _de(c), "Temos uma proposta pra você!",
-			"Gostamos muito da conversa, %s! Queremos você no time como %s. A proposta com salário e data de início chega por aqui." % [s.nome, c["cargo"]])
+		Contratacao.oferecer(s, c)
 		eventos.append("entrevista_aprovada")
 	else:
 		c["etapa"] = "reprovada"
@@ -350,7 +354,9 @@ static func nao_lidas(s: GameState) -> int:
 static func lembretes(s: GameState) -> Array[String]:
 	var textos: Array[String] = []
 	for c in s.candidaturas:
-		if c["etapa"] == "teste":
+		if c["etapa"] == "proposta":
+			textos.append("Proposta da %s: responda até %s." % [c["empresa"], formatar_momento(int(c.get("proposta", {}).get("prazo", 0)))])
+		elif c["etapa"] == "teste":
 			textos.append("Teste da %s aberto até %s." % [c["empresa"], formatar_momento(int(c["prazo"]))])
 		elif c["etapa"] == "entrevista" and dia_de(int(c["entrevista_em"])) == s.dia:
 			textos.append("Hoje às %s: entrevista na %s." % [GameClock.formatar_hora(int(c["entrevista_em"]) % MINUTOS_POR_DIA), c["empresa"]])

@@ -9,9 +9,10 @@ const APPS := {
 	"inicio": preload("res://scenes/celular/app_inicio.gd"),
 	"vagas": preload("res://scenes/celular/app_vagas.gd"),
 	"mensagens": preload("res://scenes/celular/app_mensagens.gd"),
+	"empregos": preload("res://scenes/celular/app_empregos.gd"),
 }
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
-const DOCK := [["vagas", "Vagas"], ["", "Empregos"], ["", "Banco"], ["mensagens", "Mensagens"], ["", "Agenda"], ["", "Saúde"]]
+const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["", "Banco"], ["mensagens", "Mensagens"], ["", "Agenda"], ["", "Saúde"]]
 const TEMPO_AVISO := 2.5
 
 @onready var _mangas: TextureRect = %Mangas
@@ -59,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func abrir_app(id: String) -> void:
 	if _app:
+		_conteudo.remove_child(_app)
 		_app.queue_free()
 	_app_id = id
 	_app = APPS[id].new()
@@ -75,6 +77,11 @@ func atualizar_cabecalho() -> void:
 	if _app:
 		_titulo.text = _app.titulo()
 		_subtitulo.text = _app.subtitulo()
+
+
+func abrir_proposta(id: String) -> void:
+	abrir_app("mensagens")
+	_app.call("abrir_proposta", id)
 
 
 func fechar() -> void:

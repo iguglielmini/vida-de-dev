@@ -1,0 +1,15 @@
+res://autoload/game.gd
+res://core/catalogo.gd
+res://core/game_state.gd
+res://core/simulation.gd
+res://scenes/celular/app_inicio.gd
+res://scenes/celular/app_vagas.gd
+res://scenes/celular/celular.gd
+res://scenes/celular/app_mensagens.gd
+res://core/banco_perguntas.gd
+res://core/processo_seletivo.gd
+res://tests/test_processo_seletivo.gd
+res://core/contratacao.gd
+res://core/gerador_vagas.gd
+res://tests/verificar_celular.gd
+res://tests/test_contratacao.gd

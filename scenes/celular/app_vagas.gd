@@ -178,6 +178,9 @@ func _estado_do_botao(b: Button, vaga_id: String) -> void:
 				b.text = "Entrevista %s %s" % [GameClock.nome_dia(ProcessoSeletivo.dia_de(int(c["entrevista_em"]))), GameClock.formatar_hora(int(c["entrevista_em"]) % ProcessoSeletivo.MINUTOS_POR_DIA)]
 		"proposta":
 			b.text = "★ Proposta!"
+			b.disabled = false
+		"contratada":
+			b.text = "Seu emprego atual"
 		_:
 			b.text = "De novo em %d dias" % ProcessoSeletivo.dias_para_refazer(s, vaga_id)
 
@@ -194,6 +197,9 @@ func _texto(pai: Control, texto: String, tamanho: int, cor: Color) -> Label:
 func _ao_tocar(botao: Button, v: Dictionary) -> void:
 	var c := ProcessoSeletivo.situacao(Game.state, v["id"])
 	match c.get("etapa", ""):
+		"proposta":
+			celular.abrir_app("empregos")
+			return
 		"teste":
 			Game.teste_candidatura = c["id"]
 			Transicao.ir_para(CENA_TESTE)

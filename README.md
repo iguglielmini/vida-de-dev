@@ -28,6 +28,14 @@ godot --headless -s tests/rodar_testes.gd
 
 Cada arquivo `tests/test_*.gd` estende `caso_de_teste.gd`, e cada método `test_*` vira um teste.
 
+Para validar os apps do celular, os botões de proposta, a rolagem e reduzir movimento, sem gravar no save do jogador:
+
+```bash
+godot --headless -s tests/verificar_celular.gd
+# Com janela e capturas em /tmp/vida-de-dev-*.png:
+godot -s tests/verificar_celular.gd -- --capturas
+```
+
 ## Estrutura
 
 ```
@@ -38,6 +46,7 @@ core/        Regras do jogo, sem cenas. Testável e independente da engine.
   simulation.gd    Nova partida, avançar o tempo, dormir, contas do mês
   catalogo.gd      Dados fixos: aparência, pets, origens, regiões, aluguel e vagas
   processo_seletivo.gd  Candidatura, mensagem com teste, nota mínima por nível, refazer em 30 dias
+  contratacao.gd       Proposta, contratação, troca de emprego e calendário previsto
   banco_perguntas.gd    Lê e sorteia as perguntas de data/perguntas.json
 autoload/    Serviços globais (Projeto > Autoload)
   game.gd          Estado em andamento, relógio, sinais para as cenas
@@ -60,6 +69,16 @@ data/        perguntas.json (gerado por tools/gerar_perguntas.py; edite o .py e 
 - **Núcleo separado das cenas**: as cenas só leem `Game.state` e reagem aos sinais `tempo_mudou` e `evento`.
 - **Reduzir movimento**: toda animação de enfeite checa `Settings.reduzir_movimento` e tem versão parada.
 - **Renderer GL Compatibility**, que roda no maior número de celulares.
+
+## Proposta e contratação
+
+Após passar na entrevista, a proposta aparece em Mensagens e no app Empregos do dock. Revela o salário da vaga, contrato, escala, início e pagamento. Vale até 23h do terceiro dia, contando o recebimento; o início fica no primeiro dia da escala após esse prazo.
+
+Aceitar cria o emprego e apresenta um chefe de um catálogo com quatro personalidades. Os outros processos continuam abertos. Aceitar outra proposta encerra o vínculo anterior imediatamente; a tela avisa sobre a troca. Recusar ou deixar expirar libera nova candidatura à mesma vaga após 30 dias. Apagar a mensagem não apaga a proposta: ela continua acessível em Empregos.
+
+O calendário usa meses de 30 dias: CLT nos dias 15 (40%) e 30; PJ e freela fixo no dia 10 ou no quinto dia de segunda a sexta do mês seguinte à prestação. Escalas especiais podem definir dias regulares; menções a plantões e entregas no fim de semana não alteram a semana regular de segunda a sexta. O crédito dos salários, proporcionalidade e acerto de saída ficam para o passo de economia.
+
+Save v6 preserva o emprego e as condições de cada candidatura. Propostas antigas ganham ação e um novo prazo ao migrar. Os termos vêm do feed salvo ou do catálogo; se o anúncio não existir mais, usam os valores padrão do nível e da região.
 
 ## Protótipo das telas
 

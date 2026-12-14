@@ -232,6 +232,8 @@ static func gerar(s: GameState, rng: RandomNumberGenerator) -> Dictionary:
 		"cor": _um(rng, tipo["cores"]),
 		"cargo": cargo,
 		"contrato": contrato,
+		"dias_de_trabalho": [1, 2, 3, 4, 5],
+		"pagamento": "clt" if contrato.begins_with("CLT") else _um(rng, ["dia_10", "quinto_util"]),
 		"local": local,
 		"nivel": nivel,
 		"stack": stack,

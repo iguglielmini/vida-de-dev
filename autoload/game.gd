@@ -51,6 +51,16 @@ func dormir() -> void:
 	tempo_mudou.emit(state)
 
 
+func responder_proposta(id: String, aceitar: bool) -> bool:
+	var eventos := Contratacao.aceitar(state, id) if aceitar else Contratacao.recusar(state, id)
+	if eventos.is_empty():
+		return false
+	salvar()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	return true
+
+
 func _process(delta: float) -> void:
 	if not rodando or state == null:
 		return

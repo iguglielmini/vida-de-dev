@@ -59,6 +59,8 @@ static func dormir(s: GameState) -> Array[String]:
 	var apagou := s.minuto >= GameClock.FIM_DIA
 	s.dia += 1
 	s.minuto = GameClock.INICIO_DIA
+	if not s.emprego.is_empty():
+		s.emprego["pagamentos"] = Contratacao.proximos_pagamentos(s.emprego, s.dia)
 	s.energia = ENERGIA_SE_APAGOU if apagou else ENERGIA_AO_ACORDAR
 	if apagou:
 		eventos.append("acordou_cansado")

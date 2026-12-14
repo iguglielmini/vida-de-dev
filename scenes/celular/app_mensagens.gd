@@ -15,9 +15,11 @@ var _quando: Label
 var _corpo_rolagem: ScrollContainer
 var _rodape: HBoxContainer
 var _link: LinkButton
+var _area_link: Control
 var _situacao: Label
 var _acao: Button
 var _remarcar: Button
+var _recusar: Button
 var _apagar: Button
 var _confirmando := false
 var _tween_apagar: Tween
@@ -90,9 +92,12 @@ func montar() -> void:
 	_link.add_theme_color_override("font_focus_color", Paleta.AMARELO)
 	_link.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
 	_link.pressed.connect(_executar_acao)
-	_link.clip_text = true
-	_link.custom_minimum_size = Vector2(largura_texto, 0)
-	corpo.add_child(_link)
+	# LinkButton não tem clip_text; limita o endereço sem alargar o painel.
+	_area_link = Control.new()
+	_area_link.custom_minimum_size = Vector2(largura_texto, 22)
+	_area_link.clip_contents = true
+	corpo.add_child(_area_link)
+	_area_link.add_child(_link)
 	_situacao = _rotulo(corpo, 15, Paleta.CINZA_CLARO)
 	_situacao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_situacao.custom_minimum_size = Vector2(largura_texto, 0)
@@ -106,6 +111,10 @@ func montar() -> void:
 	_remarcar.tooltip_text = "Só dá para remarcar uma vez, e o RH anota"
 	_remarcar.pressed.connect(_ao_remarcar)
 	rodape.add_child(_remarcar)
+	_recusar = Button.new()
+	_recusar.text = "Recusar"
+	_recusar.pressed.connect(_responder_proposta.bind(false))
+	rodape.add_child(_recusar)
 	_acao = Button.new()
 	_acao.theme_type_variation = "Primario"
 	_acao.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -114,6 +123,7 @@ func montar() -> void:
 
 	_montar_lista()
 	_abrir_mais_nova()
+	Game.tempo_mudou.connect(_atualizar_acao)
 
 
 func _abrir_mais_nova() -> void:
@@ -126,6 +136,7 @@ func _abrir_mais_nova() -> void:
 		_assunto.text = "Nenhuma mensagem"
 		_texto.text = "Candidate-se em Vagas. Cada RH responde no seu tempo, e alguns nunca respondem."
 		_link.hide()
+		_area_link.hide()
 		_situacao.text = ""
 		_acao.hide()
 		_remarcar.hide()
@@ -176,20 +187,75 @@ func _abrir(m: Dictionary) -> void:
 		celular.atualizar_cabecalho()
 
 
+func abrir_proposta(id: String) -> void:
+	for m in Game.state.mensagens:
+		var acao: Dictionary = m.get("acao", {})
+		if acao.get("tipo", "") == "proposta" and acao.get("candidatura", "") == id:
+			_abrir(m)
+			return
+	var c := ProcessoSeletivo.candidatura(Game.state, id)
+	if c.is_empty():
+		return
+	_abrir({"de": "RH · " + str(c["empresa"]), "assunto": "Proposta: " + str(c["cargo"]),
+		"texto": "Confira as condições antes de assinar.", "dia": Game.state.dia, "minuto": Game.state.minuto, "lida": true,
+		"acao": {"tipo": "proposta", "candidatura": id}})
+	_apagar.hide()
+
+
 ## Link e situação: teste (prazo, expirado, feito) ou entrevista (horário, chamada aberta, perdida).
 func _mostrar_acao(m: Dictionary) -> void:
 	var acao: Dictionary = m.get("acao", {})
 	_link.visible = false
 	_acao.visible = false
 	_remarcar.visible = false
+	_recusar.visible = false
 	_situacao.text = ""
 	match acao.get("tipo", ""):
 		"teste":
 			_mostrar_teste(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
 		"entrevista":
 			_mostrar_entrevista(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
-	_rodape.visible = _acao.visible or _remarcar.visible
+		"proposta":
+			_mostrar_proposta(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
+	_rodape.visible = _acao.visible or _remarcar.visible or _recusar.visible
+	_area_link.visible = _link.visible
 	_situacao.visible = _situacao.text != ""
+
+
+func _atualizar_acao(_s: GameState) -> void:
+	if not _aberta.is_empty() and not is_queued_for_deletion():
+		_mostrar_acao(_aberta)
+
+
+func _mostrar_proposta(c: Dictionary) -> void:
+	var p: Dictionary = c.get("proposta", {})
+	if p.is_empty():
+		_situacao_com_cor("Proposta indisponível.", Paleta.CINZA_CLARO)
+		return
+	_texto.text = "%s/mês · %s\n%s\nInício: %s, dia %d.\nPagamento: %s." % [
+		Finance.formatar_moeda(int(p.get("salario", 0)), Game.state.moeda), p.get("contrato", ""), p.get("escala", ""),
+		GameClock.nome_dia(int(p.get("inicio_dia", 1))), int(p.get("inicio_dia", 1)), _regra_pagamento(p)]
+	_texto.text += "\n\n" + str(_aberta.get("texto", ""))
+	if Contratacao.pode_responder(Game.state, c):
+		_situacao_com_cor("Responda até %s." % ProcessoSeletivo.formatar_momento(int(p.get("prazo", 0))), Paleta.AMARELO)
+		if not Game.state.emprego.is_empty():
+			_texto.text = "Ao aceitar, você sai da %s e assume este contrato. Os demais processos continuam abertos.\n\n" % Game.state.emprego.get("empresa", "empresa atual") + _texto.text
+		_acao.text = "Aceitar" if Game.state.emprego.is_empty() else "Aceitar troca"
+		_acao.visible = true
+		_recusar.visible = true
+	else:
+		var situacoes := {"contratada": "Aceita! Confira o app Empregos.", "encerrada": "Contrato anterior encerrado.",
+			"proposta_recusada": "Você recusou esta proposta.", "proposta_expirada": "O prazo da proposta acabou."}
+		_situacao_com_cor(situacoes.get(c.get("etapa", ""), "O prazo da proposta acabou."), Paleta.CINZA_CLARO)
+
+
+func _regra_pagamento(p: Dictionary) -> String:
+	match p.get("pagamento", "dia_10"):
+		"clt":
+			return "40% no dia 15; saldo no dia 30"
+		"quinto_util":
+			return "5º dia útil do mês seguinte"
+	return "dia 10 do mês seguinte"
 
 
 func _mostrar_teste(c: Dictionary) -> void:
@@ -262,6 +328,12 @@ func _marca_da_lista(m: Dictionary) -> String:
 		return ""
 	var c := ProcessoSeletivo.candidatura(Game.state, acao["candidatura"])
 	match [tipo, c.get("etapa", "")]:
+		["proposta", "proposta"]:
+			return " · responder"
+		["proposta", "proposta_recusada"]:
+			return " · recusada"
+		["proposta", "proposta_expirada"]:
+			return " · expirou"
 		["teste", "teste"]:
 			return " · aberto"
 		["teste", "expirada"]:
@@ -278,12 +350,27 @@ func _executar_acao() -> void:
 	if not _acao.visible:
 		return
 	match acao.get("tipo", ""):
+		"proposta":
+			_responder_proposta(true)
 		"teste":
 			Game.teste_candidatura = acao["candidatura"]
 			Transicao.ir_para(CENA_TESTE)
 		"entrevista":
 			Game.entrevista_candidatura = acao["candidatura"]
 			Transicao.ir_para(CENA_ENTREVISTA)
+
+
+func _responder_proposta(aceitar: bool) -> void:
+	var acao: Dictionary = _aberta.get("acao", {})
+	if not Game.responder_proposta(str(acao.get("candidatura", "")), aceitar):
+		_mostrar_acao(_aberta)
+		celular.avisar("Esta proposta não está mais disponível.")
+		return
+	if aceitar:
+		celular.abrir_app("empregos")
+		celular.avisar("Contrato fechado! O boleto agradece.")
+	else:
+		celular.avisar("Proposta recusada. A busca continua.")
 
 
 func _ao_remarcar() -> void:
