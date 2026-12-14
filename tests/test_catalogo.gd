@@ -29,3 +29,31 @@ func test_descrever_pet() -> void:
 	igual(Catalogo.descrever_pet({}), "Sem pet")
 	igual(Catalogo.descrever_pet({"tipo": "cachorro", "raca": "caramelo", "nome": ""}), "Caramelo")
 	igual(Catalogo.descrever_pet({"tipo": "gato", "raca": "laranja", "nome": "Bug"}), "Bug, laranja")
+
+
+func test_lado_negativo_das_vagas_antigas_nao_repete_anuncio() -> void:
+	var s := GameState.from_dict({"schema_version": 4})
+	for vaga in s.vagas:
+		var lado := Catalogo.lado_negativo_da_vaga(vaga)
+		verdadeiro(not lado.is_empty(), vaga["id"])
+		verdadeiro(lado != vaga["requisito"], "não repete o requisito")
+		verdadeiro(not vaga["descricao"].has(lado), "não repete a descrição migrada")
+
+
+func test_lado_negativo_gerado_e_estavel_e_compativel_com_save() -> void:
+	var s := Simulation.nova_partida({"semente": 42})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 123
+	var tipos := {}
+	for i in 200:
+		var vaga := GeradorVagas.gerar(s, rng)
+		var antes := vaga.duplicate(true)
+		var lado := Catalogo.lado_negativo_da_vaga(vaga)
+		tipos[vaga["tipo"]] = true
+		verdadeiro(Catalogo.LADO_NEGATIVO_TIPOS[vaga["tipo"]].has(lado))
+		verdadeiro(lado != vaga["requisito"] and not vaga["descricao"].has(lado))
+		igual(lado, Catalogo.lado_negativo_da_vaga(JSON.parse_string(JSON.stringify(vaga))))
+		igual(vaga, antes, "apresentação não altera a vaga salva")
+	igual(tipos.size(), GeradorVagas.TIPOS.size(), "cobre todos os tipos de empresa")
+	verdadeiro(not Catalogo.lado_negativo_da_vaga({}).is_empty())
+	verdadeiro(not Catalogo.lado_negativo_da_vaga({"id": "antiga", "tipo": "desconhecido"}).is_empty())

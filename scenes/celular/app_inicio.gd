@@ -22,7 +22,7 @@ func titulo() -> String:
 
 func subtitulo() -> String:
 	var s := Game.state
-	return "Saldo %s · aluguel em %d dias" % [Finance.formatar_curto(s.saldo, s.moeda), maxi(s.proximo_aluguel - s.dia, 0)]
+	return "Saldo %s · %d contas abertas" % [Finance.formatar_curto(s.saldo, s.moeda), Banco.contas_abertas(s).size()]
 
 
 func montar() -> void:

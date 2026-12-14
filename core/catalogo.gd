@@ -210,6 +210,64 @@ static func salario_da_vaga(v: Dictionary, grupo: String, nome_lugar: String) ->
 	return roundi(pleno * float(v["salario"]) / 10000.0) * 10000
 
 
+## Contraponto ao anúncio: o custo de trabalhar ali, contado com sátira.
+## Texto de apresentação derivado da vaga, sem adicionar campos ao save.
+const LADO_NEGATIVO_VAGAS := {
+	"technorte_jr": "Dois chefes: o da consultoria cobra, o do cliente cobra de novo.",
+	"kaboom_jr": "O sábado é da empresa. A equity ainda é imaginária.",
+	"itaqua_jr": "Seu domingo vira plantão. O banco de horas vira lenda.",
+	"zapfood_pl": "Você escolhe o horário. O chefe escolhe todos eles.",
+	"datacaju_pl": "Sem dados, mas com cobrança. O dashboard é uma obra de ficção.",
+	"nuvem_sr": "Seu sono depende de um servidor que ninguém sabe reiniciar.",
+}
+const LADO_NEGATIVO_TIPOS := {
+	"startup": [
+		"Equipe enxuta: três cargos, um salário e nenhum fim de semana.",
+		"O prazo é amanhã. O escopo muda hoje à noite.",
+		"Cultura de dono: o problema é seu, o lucro é deles.",
+	],
+	"banco": [
+		"Seu código espera seis aprovações. O prazo não espera nenhuma.",
+		"O legado é patrimônio histórico. Você é a equipe de restauração.",
+		"Cada correção pede uma reunião. Cada reunião gera outro erro.",
+	],
+	"consultoria": [
+		"Dois chefes disputam sua agenda. Nenhum disputa te dar aumento.",
+		"O cliente muda o escopo. Você muda a hora de ir embora.",
+		"Vendem suas oito horas para três projetos. A conta sobra pra você.",
+	],
+	"bigtech": [
+		"Seu impacto é global. Sua promoção está em análise desde março.",
+		"O jantar é grátis porque esperam que você ainda esteja lá.",
+		"Reunião em três fusos. Seu sono não entrou no planejamento.",
+	],
+	"agencia": [
+		"O cliente pede só um ajuste. Pela décima sétima vez hoje.",
+		"A campanha estreia amanhã. A aprovação chega depois de amanhã.",
+		"Urgência do cliente vira hora extra. O pagamento não acompanha.",
+	],
+	"agro": [
+		"A safra não para. Seu plantão também não.",
+		"Produção caiu no campo. O sinal do celular caiu junto.",
+		"Visita à fazenda: quatro horas de estrada para reiniciar o roteador.",
+	],
+	"geral": [
+		"O banco de horas aceita depósitos. Saques seguem indisponíveis.",
+		"Toda demanda é urgente. Seu aumento pode esperar.",
+		"A reunião acaba às seis. Seu trabalho começa quando ela termina.",
+	],
+}
+
+
+static func lado_negativo_da_vaga(v: Dictionary) -> String:
+	var id := str(v.get("id", ""))
+	if LADO_NEGATIVO_VAGAS.has(id):
+		return str(LADO_NEGATIVO_VAGAS[id])
+	var frases: Array = LADO_NEGATIVO_TIPOS.get(str(v.get("tipo", "geral")), LADO_NEGATIVO_TIPOS["geral"])
+	# A mesma vaga mantém a mesma piada ao reabrir o app ou carregar a partida.
+	return str(frases[posmod(hash(id), frases.size())])
+
+
 # ---------- Quem entrevista ----------
 ## Cada entrevista sorteia quem está do outro lado da chamada (em rodízio, para não repetir).
 ## aparencia: mesmo formato do personagem (desenhado pelo BonecoDev).

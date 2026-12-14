@@ -40,6 +40,7 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 	else:
 		s.semente = randi()
 	GeradorVagas.preencher_inicio(s)
+	Banco.atualizar(s)
 	return s
 
 
@@ -64,27 +65,16 @@ static func dormir(s: GameState) -> Array[String]:
 	s.energia = ENERGIA_SE_APAGOU if apagou else ENERGIA_AO_ACORDAR
 	if apagou:
 		eventos.append("acordou_cansado")
-	if s.dia >= s.proximo_aluguel:
-		eventos.append_array(cobrar_contas_do_mes(s))
+	eventos.append_array(Banco.atualizar(s))
+	for conta in Banco.contas_abertas(s):
+		if int(conta.get("vencimento", 0)) in [s.dia, s.dia - 1]:
+			eventos.append("conta_vencendo")
+			break
 	eventos.append_array(ProcessoSeletivo.atualizar(s))
 	eventos.append_array(GeradorVagas.novo_dia(s))
 	if not ProcessoSeletivo.lembretes(s).is_empty():
 		eventos.append("lembrete")
 	eventos.append("dia_novo")
-	return eventos
-
-
-## A cada 30 dias: aluguel e uma parcela de cada dívida.
-static func cobrar_contas_do_mes(s: GameState) -> Array[String]:
-	var eventos: Array[String] = ["aluguel_cobrado"]
-	s.saldo -= s.aluguel
-	s.proximo_aluguel += GameState.DIAS_ENTRE_ALUGUEIS
-	for divida in s.dividas:
-		if divida["restantes"] <= 0:
-			continue
-		s.saldo -= divida["parcela"]
-		divida["restantes"] -= 1
-		eventos.append("parcela_cobrada")
 	return eventos
 
 

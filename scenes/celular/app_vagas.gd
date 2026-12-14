@@ -72,9 +72,13 @@ func _cartao(v: Dictionary) -> PanelContainer:
 	var selos: Array = v.get("selos", [])
 	if not selos.is_empty():
 		_texto(textos, " · ".join(selos), 14, Paleta.AMARELO)
-	for frase in v.get("descricao", []):
+	var descricao: Array = v.get("descricao", [])
+	for frase in descricao:
 		_paragrafo(textos, "\"%s\"" % frase, Paleta.PAPEL)
-	_paragrafo(textos, v["requisito"], Paleta.ROSA)
+	var requisito := str(v.get("requisito", ""))
+	if not requisito.is_empty() and not descricao.has(requisito):
+		_paragrafo(textos, requisito, Paleta.PAPEL)
+	_paragrafo(textos, "Na prática: " + Catalogo.lado_negativo_da_vaga(v), Paleta.ROSA)
 	if str(v.get("beneficio", "")) != "":
 		_paragrafo(textos, v["beneficio"], Paleta.CINZA_CLARO)
 

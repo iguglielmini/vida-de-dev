@@ -1,5 +1,5 @@
 extends AppCelular
-## Caixa de entrada: lista à esquerda, mensagem aberta à direita.
+## Caixa de entrada: abas Não lidas/Lidas à esquerda, mensagem aberta à direita.
 ## Mensagens com teste técnico ou entrevista têm o link e o botão de ação.
 ## Apagar pede um segundo toque para confirmar (apagar não desiste da vaga).
 
@@ -8,6 +8,10 @@ const CENA_ENTREVISTA := "res://scenes/entrevista/entrevista.tscn"
 const SEGUNDOS_PARA_CONFIRMAR := 3.0
 
 var _lista: VBoxContainer
+var _rolagem_lista: ScrollContainer
+var _aba_nao_lidas: Button
+var _aba_lidas: Button
+var _mostrar_lidas := false
 var _de: Label
 var _assunto: Label
 var _texto: Label
@@ -37,8 +41,16 @@ func subtitulo() -> String:
 
 
 func montar() -> void:
+	var abas := HBoxContainer.new()
+	abas.size = Vector2(200, 28)
+	abas.add_theme_constant_override("separation", 4)
+	add_child(abas)
+	_aba_nao_lidas = _criar_aba(abas, false, 116)
+	_aba_lidas = _criar_aba(abas, true, 80)
 	var rolagem := ScrollContainer.new()
-	rolagem.size = Vector2(200, ALTURA)
+	_rolagem_lista = rolagem
+	rolagem.position = Vector2(0, 34)
+	rolagem.size = Vector2(200, ALTURA - 34)
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rolagem)
 	_lista = VBoxContainer.new()
@@ -122,40 +134,77 @@ func montar() -> void:
 	rodape.add_child(_acao)
 
 	_montar_lista()
-	_abrir_mais_nova()
+	_mostrar_vazio()
 	Game.tempo_mudou.connect(_atualizar_acao)
 
 
-func _abrir_mais_nova() -> void:
-	var mensagens := Game.state.mensagens
-	if mensagens.is_empty():
-		_aberta = {}
-		_de.text = ""
-		_quando.text = ""
-		_rodape.hide()
+func _criar_aba(pai: Control, lidas: bool, largura: float) -> Button:
+	var botao := Button.new()
+	botao.custom_minimum_size = Vector2(largura, 28)
+	botao.add_theme_font_size_override("font_size", 15)
+	botao.clip_text = true
+	botao.toggle_mode = true
+	botao.pressed.connect(_trocar_aba.bind(lidas))
+	pai.add_child(botao)
+	return botao
+
+
+func _trocar_aba(lidas: bool) -> void:
+	_mostrar_lidas = lidas
+	_rolagem_lista.scroll_vertical = 0
+	_montar_lista()
+	_mostrar_vazio()
+
+
+func _mostrar_vazio() -> void:
+	_cancelar_apagar()
+	_aberta = {}
+	_de.text = ""
+	_quando.text = ""
+	_corpo_rolagem.scroll_vertical = 0
+	_rodape.hide()
+	_link.hide()
+	_area_link.hide()
+	_situacao.text = ""
+	_situacao.hide()
+	_acao.hide()
+	_remarcar.hide()
+	_recusar.hide()
+	_apagar.hide()
+	if Game.state.mensagens.is_empty():
 		_assunto.text = "Nenhuma mensagem"
 		_texto.text = "Candidate-se em Vagas. Cada RH responde no seu tempo, e alguns nunca respondem."
-		_link.hide()
-		_area_link.hide()
-		_situacao.text = ""
-		_acao.hide()
-		_remarcar.hide()
-		_apagar.hide()
+	elif _botoes.is_empty():
+		_assunto.text = "Nenhuma mensagem lida" if _mostrar_lidas else "Tudo em dia!"
+		_texto.text = "As mensagens que você abrir ficam nesta aba." if _mostrar_lidas else "Nenhuma mensagem não lida. Seu histórico está na aba Lidas."
 	else:
-		_abrir(mensagens[mensagens.size() - 1])
+		_assunto.text = "Escolha uma mensagem"
+		_texto.text = "Toque em um assunto à esquerda para ler. Ao abrir, a mensagem vai para Lidas."
 
 
 func primeiro_foco() -> Control:
-	return _botoes[0] if not _botoes.is_empty() else null
+	return _botoes[0] if not _botoes.is_empty() else _aba_nao_lidas
 
 
 func _montar_lista() -> void:
 	for filho in _lista.get_children():
+		_lista.remove_child(filho)
 		filho.queue_free()
 	_botoes.clear()
 	var mensagens := Game.state.mensagens
+	var nao_lidas := ProcessoSeletivo.nao_lidas(Game.state)
+	_aba_nao_lidas.text = "Não lidas (%d)" % nao_lidas
+	_aba_lidas.text = "Lidas (%d)" % (mensagens.size() - nao_lidas)
+	_aba_nao_lidas.tooltip_text = _aba_nao_lidas.text
+	_aba_lidas.tooltip_text = _aba_lidas.text
+	_aba_nao_lidas.set_pressed_no_signal(not _mostrar_lidas)
+	_aba_lidas.set_pressed_no_signal(_mostrar_lidas)
+	_aba_nao_lidas.theme_type_variation = "" if _mostrar_lidas else "Primario"
+	_aba_lidas.theme_type_variation = "Primario" if _mostrar_lidas else ""
 	for i in range(mensagens.size() - 1, -1, -1): # mais nova primeiro
 		var m: Dictionary = mensagens[i]
+		if bool(m.get("lida", false)) != _mostrar_lidas:
+			continue
 		var b := Button.new()
 		b.text = ("● " if not m["lida"] else "") + str(m["assunto"]) + _marca_da_lista(m)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -166,6 +215,21 @@ func _montar_lista() -> void:
 		b.pressed.connect(_abrir.bind(m))
 		_lista.add_child(b)
 		_botoes.append(b)
+	if _botoes.is_empty():
+		var vazio := _rotulo(_lista, 16, Paleta.CINZA_CLARO)
+		vazio.text = "Nenhuma mensagem lida." if _mostrar_lidas else "Nenhuma mensagem não lida."
+		vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		vazio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+
+## Chegar mensagem nova atualiza as abas sem tirar o jogador da leitura atual.
+func atualizar_mensagens() -> void:
+	_montar_lista()
+	if _aberta.is_empty():
+		_mostrar_vazio()
+	else:
+		_mostrar_acao(_aberta)
+	celular.atualizar_cabecalho()
 
 
 func _abrir(m: Dictionary) -> void:
@@ -185,9 +249,12 @@ func _abrir(m: Dictionary) -> void:
 		Game.salvar()
 		_montar_lista()
 		celular.atualizar_cabecalho()
+		# O botão da mensagem saiu da aba Não lidas; mantém a navegação por teclado.
+		primeiro_foco().grab_focus()
 
 
 func abrir_proposta(id: String) -> void:
+	_trocar_aba(true)
 	for m in Game.state.mensagens:
 		var acao: Dictionary = m.get("acao", {})
 		if acao.get("tipo", "") == "proposta" and acao.get("candidatura", "") == id:
@@ -379,8 +446,8 @@ func _ao_remarcar() -> void:
 		return
 	Game.salvar()
 	celular.avisar("Entrevista remarcada. O RH anotou.")
-	_montar_lista()
-	_abrir_mais_nova()   # a confirmação nova, com o horário novo
+	_trocar_aba(true)
+	_abrir(Game.state.mensagens[-1]) # confirmação solicitada, com o horário novo
 	celular.atualizar_cabecalho()
 
 
@@ -400,7 +467,7 @@ func _ao_apagar() -> void:
 	Game.salvar()
 	_cancelar_apagar()
 	_montar_lista()
-	_abrir_mais_nova()
+	_mostrar_vazio()
 	celular.atualizar_cabecalho()
 	celular.avisar("Mensagem apagada.")
 	if not _botoes.is_empty():

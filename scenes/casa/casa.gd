@@ -94,8 +94,10 @@ func _on_evento(nome: String) -> void:
 			Game.rodando = false
 			_fechar_celular()
 			_mostrar_fim_do_dia()
-		"aluguel_cobrado":
-			_avisar("Contas do mês pagas: %s" % Finance.formatar_moeda(Simulation.total_contas_do_mes(Game.state), Game.state.moeda))
+		"conta_vencendo":
+			_avisar("Boleto não tira folga. Confira as contas no Banco.")
+		"salario_recebido":
+			_avisar("Pagamento na conta! O boleto já ficou sabendo.")
 		"mensagem_nova":
 			if not has_node("Palco/Celular"):
 				_avisar("Nova mensagem no celular")

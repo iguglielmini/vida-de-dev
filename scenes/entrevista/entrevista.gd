@@ -56,7 +56,7 @@ func _ready() -> void:
 		Game.novo_jogo() # rodar a cena direto no editor (F6)
 	_candidatura = ProcessoSeletivo.candidatura(Game.state, Game.entrevista_candidatura)
 	if _candidatura.is_empty() or _candidatura["etapa"] != "entrevista":
-		var r := Catalogo.RECRUTADORES[randi() % Catalogo.RECRUTADORES.size()]
+		var r: Dictionary = Catalogo.RECRUTADORES[randi() % Catalogo.RECRUTADORES.size()]
 		_candidatura = {"id": "", "empresa": "Exemplo", "cargo": "Júnior React", "nivel": "junior", "exemplo": true, "recrutador": r["id"]}
 	_recrutador = Catalogo.recrutador(_candidatura.get("recrutador", "lia"))
 	var rng := RandomNumberGenerator.new()

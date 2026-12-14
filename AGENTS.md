@@ -65,6 +65,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 - `casa`: quitinete com personagem e pet andando, HUD, noite progressiva, pausa, fim do dia, botão do celular que vibra com notificação
 - `celular`: aparelho na mão do personagem, apps em `scenes/celular/app_*.gd` (base `AppCelular`, área 548×204)
   - `app_inicio` (grade de apps, dormir), `app_vagas` (Linkadão), `app_mensagens` (caixa de entrada, link do teste/chamada, remarcar, apagar com confirmação)
+    - Mensagens: abas Não lidas/Lidas com contadores. Só abrir a mensagem marca como lida; o conteúdo continua visível ao sair da lista de Não lidas. Mensagens novas preservam a aba e a leitura atual.
   - `app_empregos` (contrato atual, chefe animado, calendário previsto e propostas; apagar a mensagem não remove a proposta)
 - `teste/teste_tecnico`: perguntas com cronômetro, stack elimina alternativas, cansaço reduz o tempo
 - `entrevista/entrevista`: chamada de vídeo animada com entrevistador sorteado, barras de impressão e nervoso
@@ -92,6 +93,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 - **Sátira em tudo**, no estilo das redes de vagas e da vida corporativa, sem citar empresas reais (nomes inventados).
 - Celular é o menu central. O relógio continua andando com o celular aberto.
 - Textos em português do Brasil, com humor, curtos (tela pequena).
+- No Linkadão, a linha vermelha "Na prática" mostra o lado negativo do trabalho com sátira. Requisitos e descrição ficam em texto neutro, sem duplicação nas vagas de saves antigos.
 
 ## Decisões de jogo já tomadas
 

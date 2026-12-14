@@ -10,9 +10,10 @@ const APPS := {
 	"vagas": preload("res://scenes/celular/app_vagas.gd"),
 	"mensagens": preload("res://scenes/celular/app_mensagens.gd"),
 	"empregos": preload("res://scenes/celular/app_empregos.gd"),
+	"banco": preload("res://scenes/celular/app_banco.gd"),
 }
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
-const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["", "Banco"], ["mensagens", "Mensagens"], ["", "Agenda"], ["", "Saúde"]]
+const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["", "Agenda"], ["", "Saúde"]]
 const TEMPO_AVISO := 2.5
 
 @onready var _mangas: TextureRect = %Mangas
@@ -116,7 +117,9 @@ func _atualizar_status(s: GameState) -> void:
 func _on_evento(nome: String) -> void:
 	if nome == "mensagem_nova":
 		avisar("Nova mensagem do RH. Veja em Mensagens.")
-		if _app_id == "inicio" or _app_id == "mensagens":
+		if _app_id == "mensagens":
+			_app.call("atualizar_mensagens")
+		elif _app_id == "inicio":
 			abrir_app(_app_id) # redesenha com a mensagem nova
 
 

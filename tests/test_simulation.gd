@@ -28,17 +28,24 @@ func test_apagar_de_sono_cansa() -> void:
 	verdadeiro(eventos.has("acordou_cansado"))
 
 
-func test_aluguel_a_cada_30_dias() -> void:
+## Desde o Banco, contas não são descontadas sozinhas: viram contas a pagar no app.
+func test_aluguel_vira_conta_a_pagar() -> void:
 	var s := GameState.new()
 	s.dia = 29
 	var saldo := s.saldo
-	var eventos := Simulation.dormir(s)
+	Simulation.dormir(s)
 	igual(s.dia, 30)
+	igual(s.saldo, saldo, "dormir não desconta nada")
+	var aluguel := Banco.conta(s, "aluguel:30")
+	verdadeiro(not aluguel.is_empty(), "conta do aluguel emitida")
+	verdadeiro(not aluguel["paga"])
+	igual(int(aluguel["valor"]), s.aluguel)
+	verdadeiro(Banco.pagar_conta(s, "aluguel:30").has("conta_paga"))
 	igual(s.saldo, saldo - s.aluguel)
-	igual(s.proximo_aluguel, 60)
-	verdadeiro(eventos.has("aluguel_cobrado"))
-	eventos = Simulation.dormir(s)
-	verdadeiro(not eventos.has("aluguel_cobrado"), "não cobra de novo no dia 31")
+	igual(Banco.pagar_conta(s, "aluguel:30").size(), 0, "não paga duas vezes")
+	Simulation.dormir(s)
+	igual(s.proximo_aluguel, 60, "o ciclo seguinte começa depois do vencimento")
+	verdadeiro(not Banco.conta(s, "aluguel:60").is_empty())
 
 
 func test_nova_partida_usa_as_escolhas() -> void:
@@ -68,20 +75,26 @@ func test_autodidata_comeca_sem_divida() -> void:
 	igual(Simulation.nova_partida({"origem": "autodidata"}).dividas.size(), 0)
 
 
-func test_contas_do_mes_cobram_aluguel_e_parcela() -> void:
+func test_contas_do_mes_tem_aluguel_e_parcela() -> void:
 	var s := Simulation.nova_partida({"origem": "bootcamp"})
 	var saldo := s.saldo
-	igual(Simulation.total_contas_do_mes(s), 65000 + 25000)
-	s.dia = 29
-	var eventos := Simulation.dormir(s)
-	igual(s.saldo, saldo - 90000)
-	igual(s.dividas[0]["restantes"], 11)
-	verdadeiro(eventos.has("parcela_cobrada"))
+	Simulation.dormir(s)
+	igual(Banco.total_em_aberto(s), Simulation.total_contas_do_mes(s))
+	igual(Simulation.total_contas_do_mes(s), s.aluguel + int(s.dividas[0]["parcela"]))
+	for c in Banco.contas_abertas(s):
+		Banco.pagar_conta(s, c["id"])
+	igual(s.saldo, saldo - Simulation.total_contas_do_mes(s))
+	igual(s.dividas[0]["restantes"], 11, "pagar a parcela abate uma")
 
 
-func test_divida_quitada_para_de_cobrar() -> void:
+## A conta do ciclo já emitida continua; o que muda é o ciclo seguinte não ter parcela.
+func test_divida_quitada_nao_gera_parcela() -> void:
 	var s := Simulation.nova_partida({"origem": "bootcamp"})
-	s.dividas[0]["restantes"] = 0
-	var saldo := s.saldo
-	Simulation.cobrar_contas_do_mes(s)
-	igual(s.saldo, saldo - s.aluguel)
+	s.dividas[0]["restantes"] = 1
+	Simulation.dormir(s)
+	for c in Banco.contas_abertas(s):
+		Banco.pagar_conta(s, c["id"])
+	igual(s.dividas[0]["restantes"], 0, "última parcela paga")
+	s.dia = 30
+	Simulation.dormir(s)
+	igual(Banco.total_em_aberto(s), s.aluguel, "no mês seguinte só vem o aluguel")

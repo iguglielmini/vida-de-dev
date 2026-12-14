@@ -61,6 +61,16 @@ func responder_proposta(id: String, aceitar: bool) -> bool:
 	return true
 
 
+func pagar_conta(id: String) -> bool:
+	var eventos := Banco.pagar_conta(state, id)
+	if eventos.is_empty():
+		return false
+	salvar()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	return true
+
+
 func _process(delta: float) -> void:
 	if not rodando or state == null:
 		return

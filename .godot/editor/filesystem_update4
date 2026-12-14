@@ -13,3 +13,6 @@ res://core/contratacao.gd
 res://core/gerador_vagas.gd
 res://tests/verificar_celular.gd
 res://tests/test_contratacao.gd
+res://scenes/entrevista/entrevista.gd
+res://core/finance.gd
+res://core/banco.gd

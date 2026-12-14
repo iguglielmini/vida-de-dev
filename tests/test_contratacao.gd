@@ -177,7 +177,8 @@ func test_calendario_pj_dia_10_e_quinto_util() -> void:
 	igual(Contratacao.proximos_pagamentos(e, 100)[0]["dia"], 127)
 
 
-func test_calendario_atualiza_ao_dormir_sem_creditar() -> void:
+## O calendário avança ao dormir e o Banco credita o adiantamento do dia 15 uma vez só.
+func test_calendario_atualiza_ao_dormir_e_credita_uma_vez() -> void:
 	var s := GameState.new()
 	var c := _proposta(s)
 	Contratacao.aceitar(s, c["id"])
@@ -186,7 +187,11 @@ func test_calendario_atualiza_ao_dormir_sem_creditar() -> void:
 	Simulation.dormir(s)
 	igual(s.emprego["pagamentos"][0]["dia"], 30)
 	igual(s.emprego["pagamentos"][1]["dia"], 45)
-	igual(s.saldo, saldo)
+	var adiantamento := int(s.folhas[0]["adiantamento"])
+	verdadeiro(adiantamento > 0, "começou no dia 4, tem adiantamento no dia 15")
+	igual(s.saldo, saldo + adiantamento)
+	Simulation.dormir(s)
+	igual(s.saldo, saldo + adiantamento, "não credita de novo")
 
 
 func test_save_json_preserva_proposta_emprego_e_inteiros() -> void:
@@ -229,7 +234,7 @@ func test_migracao_v5_recupera_proposta_sem_duplicar_mensagem() -> void:
 	var d := _save_v5(true)
 	var copia := d.duplicate(true)
 	var s := GameState.from_dict(JSON.parse_string(JSON.stringify(d)))
-	igual(s.to_dict()["schema_version"], 6)
+	igual(s.to_dict()["schema_version"], GameState.SCHEMA_VERSION)
 	verdadeiro(s.emprego.is_empty())
 	igual(s.mensagens.size(), 1)
 	igual(s.mensagens[0]["acao"]["tipo"], "proposta")

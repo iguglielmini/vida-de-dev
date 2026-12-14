@@ -1,6 +1,6 @@
 class_name Contratacao
 extends RefCounted
-## Propostas, vínculo atual e calendário previsto. O crédito dos salários fica para Economia.
+## Propostas, vínculo atual e calendário. Banco cuida da folha e do crédito dos salários.
 
 const DIAS_PARA_RESPONDER := 3
 const DIAS_DO_MES := 30
@@ -73,6 +73,7 @@ static func aceitar(s: GameState, id: String) -> Array[String]:
 	if not pode_responder(s, c):
 		return []
 	var chefe := sortear_chefe(s, c)
+	Banco.encerrar_emprego(s)
 	var anterior := ProcessoSeletivo.candidatura(s, str(s.emprego.get("candidatura", "")))
 	if not anterior.is_empty():
 		anterior["etapa"] = "encerrada"
@@ -90,7 +91,9 @@ static func aceitar(s: GameState, id: String) -> Array[String]:
 	# Os outros processos continuam abertos; só existe um emprego atual.
 	ProcessoSeletivo.enviar_mensagem(s, Catalogo.assinatura(Catalogo.chefe(chefe), c["empresa"]),
 		"Contrato fechado!", "Seu início é no dia %d. %s" % [int(s.emprego["inicio_dia"]), Catalogo.chefe(chefe)["saudacao"]])
-	return ["contratado", "mensagem_nova"]
+	var eventos: Array[String] = ["contratado", "mensagem_nova"]
+	eventos.append_array(Banco.atualizar(s))
+	return eventos
 
 
 ## Sorteio determinístico, sem repetir o chefe do vínculo anterior.
@@ -105,7 +108,7 @@ static func sortear_chefe(s: GameState, c: Dictionary) -> String:
 
 
 ## Meses do jogo têm 30 dias. CLT: 15/30; PJ e freela fixo: mês seguinte à prestação.
-## Os valores líquidos e o crédito no saldo serão tratados pelo módulo de Economia.
+## Os valores líquidos e o crédito no saldo são tratados pelo Banco.
 static func proximos_pagamentos(emprego: Dictionary, a_partir: int) -> Array[Dictionary]:
 	var agenda: Array[Dictionary] = []
 	if emprego.is_empty():

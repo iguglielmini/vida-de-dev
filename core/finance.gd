@@ -11,6 +11,11 @@ const FAIXAS_INSS := [
 ]
 const ISENCAO_IR := 500000 # salários até R$ 5.000,00 não pagam IR
 const ADIANTAMENTO_CLT := 0.4
+const DESCONTO_SIMPLIFICADO := 60720
+## Tabela mensal 2026, sem dependentes: [limite, alíquota, parcela a deduzir].
+## Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026
+const FAIXAS_IR := [[242880, 0.0, 0], [282665, 0.075, 18216],
+	[375105, 0.15, 39416], [466468, 0.225, 67549], [9223372036854775807, 0.275, 90873]]
 
 
 static func inss(bruto: int) -> int:
@@ -25,10 +30,16 @@ static func inss(bruto: int) -> int:
 	return roundi(total)
 
 
-## TODO: implementar a tabela acima de R$ 5.000 quando o jogo tiver salários maiores.
+## Usa a dedução mais favorável entre INSS e desconto simplificado; redução de 2026.
 static func ir(bruto: int) -> int:
-	if bruto > ISENCAO_IR:
-		push_warning("IR acima de R$ 5.000 ainda não implementado")
+	if bruto <= ISENCAO_IR:
+		return 0
+	var base := maxi(0, bruto - maxi(inss(bruto), DESCONTO_SIMPLIFICADO))
+	for faixa in FAIXAS_IR:
+		if base <= int(faixa[0]):
+			var imposto := maxi(0, roundi(base * float(faixa[1])) - int(faixa[2]))
+			var reducao := maxi(0, roundi(97862 - 0.133145 * bruto)) if bruto <= 735000 else 0
+			return maxi(0, imposto - reducao)
 	return 0
 
 

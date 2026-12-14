@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 6
+const SCHEMA_VERSION := 7
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -21,6 +21,9 @@ var saldo: int = 150000                   # R$ 1.500,00
 var aluguel: int = 65000                  # R$ 650,00
 var proximo_aluguel: int = DIAS_ENTRE_ALUGUEIS
 var dividas: Array[Dictionary] = []       # {nome, parcela, restantes}
+var extrato: Array[Dictionary] = []       # movimentações em centavos e saldo após cada uma
+var contas: Array[Dictionary] = []        # boletos emitidos; pagos continuam no histórico
+var folhas: Array[Dictionary] = []        # competências e parcelas de salário já creditadas
 
 var energia: int = 100
 var humor: int = 70
@@ -53,6 +56,9 @@ func to_dict() -> Dictionary:
 		"aluguel": aluguel,
 		"proximo_aluguel": proximo_aluguel,
 		"dividas": dividas.duplicate(true),
+		"extrato": extrato.duplicate(true),
+		"contas": contas.duplicate(true),
+		"folhas": folhas.duplicate(true),
 		"energia": energia,
 		"humor": humor,
 		"estresse": estresse,
@@ -106,11 +112,23 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.contador_ids = int(d.get("contador_ids", 0))
 	s.vagas.assign(d.get("vagas", []))
 	s.semente = int(d.get("semente", 0))
+	s.extrato.assign(d.get("extrato", []))
+	s.contas.assign(d.get("contas", []))
+	s.folhas.assign(d.get("folhas", []))
+	for lista in [s.extrato, s.contas, s.folhas]:
+		for registro in lista:
+			for campo in ["dia", "minuto", "valor", "saldo_apos", "vencimento", "divida", "paga_dia",
+				"mes", "inicio", "fim", "salario", "bruto", "inss", "ir", "liquido", "dia_saldo",
+				"dia_adiantamento", "adiantamento", "pago_adiantamento", "pago_saldo"]:
+				if registro.has(campo):
+					registro[campo] = int(registro[campo])
+	if int(dados.get("schema_version", 1)) < 7:
+		Banco.atualizar(s)
 	return s
 
 
 static func _normalizar_contrato(contrato: Dictionary) -> void:
-	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia"]:
+	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes"]:
 		if contrato.has(campo):
 			contrato[campo] = int(contrato[campo])
 	if contrato.has("dias_de_trabalho"):
@@ -167,5 +185,18 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		# v6: condições congeladas, propostas acionáveis e emprego atual.
 		Contratacao.migrar_save(d)
 		versao = 6
+	if versao < 7:
+		# v7: banco manual. Preserva saldo e contas já debitadas pelo sistema antigo.
+		d["extrato"] = [{"dia": int(d.get("dia", 1)), "minuto": int(d.get("minuto", GameClock.INICIO_DIA)),
+			"descricao": "Saldo anterior", "categoria": "abertura", "valor": int(d.get("saldo", 150000)),
+			"saldo_apos": int(d.get("saldo", 150000))}]
+		d["contas"] = []
+		d["folhas"] = []
+		var emprego: Dictionary = d.get("emprego", {})
+		if not emprego.is_empty():
+			# A folha começa após a atualização, sem criar salários retroativos fictícios.
+			emprego["banco_inicio"] = maxi(int(emprego.get("inicio_dia", 1)), int(d.get("dia", 1)) + 1)
+			emprego.erase("folha_ate_mes")
+		versao = 7
 	d["schema_version"] = versao
 	return d
