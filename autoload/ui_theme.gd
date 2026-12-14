@@ -4,13 +4,19 @@ extends Node
 ##   Janela (PanelContainer), Chip (PanelContainer), ItemMenu (Button),
 ##   Titulo (Label), Sub (Label), Terminal (Label)
 
-const FONTE_TEXTO: FontFile = preload("res://assets/fonts/VT323-Regular.ttf")
-const FONTE_TITULO: FontFile = preload("res://assets/fonts/PressStart2P-Regular.ttf")
+# load() em vez de preload(): o preload falha na primeira importação do projeto,
+# quando o autoload é criado antes das fontes serem importadas.
+const CAMINHO_FONTE_TEXTO := "res://assets/fonts/VT323-Regular.ttf"
+const CAMINHO_FONTE_TITULO := "res://assets/fonts/PressStart2P-Regular.ttf"
 
+var FONTE_TEXTO: FontFile
+var FONTE_TITULO: FontFile
 var tema: Theme
 
 
 func _ready() -> void:
+	FONTE_TEXTO = load(CAMINHO_FONTE_TEXTO)
+	FONTE_TITULO = load(CAMINHO_FONTE_TITULO)
 	for fonte in [FONTE_TEXTO, FONTE_TITULO]:
 		_pixelar(fonte)
 	tema = criar_tema()
@@ -76,6 +82,19 @@ func criar_tema() -> Theme:
 	var preenchimento := StyleBoxFlat.new()
 	preenchimento.bg_color = Paleta.VERDE
 	t.set_stylebox("fill", "ProgressBar", preenchimento)
+	# Controles deslizantes (volume)
+	var trilho := _caixa(Paleta.TINTA, Paleta.PAPEL, 2, 0)
+	trilho.border_width_bottom = 2
+	trilho.content_margin_top = 4
+	trilho.content_margin_bottom = 4
+	t.set_stylebox("slider", "HSlider", trilho)
+	var cheio := StyleBoxFlat.new()
+	cheio.bg_color = Paleta.VERDE
+	t.set_stylebox("grabber_area", "HSlider", cheio)
+	var cheio_foco := StyleBoxFlat.new()
+	cheio_foco.bg_color = Paleta.AMARELO
+	t.set_stylebox("grabber_area_highlight", "HSlider", cheio_foco)
+	t.set_stylebox("focus", "HSlider", _foco())
 	return t
 
 

@@ -3,6 +3,7 @@ extends Control
 ## "Continuar" só aparece quando existe save. "Sair" some no celular.
 
 const CENA_CASA := "res://scenes/casa/casa.tscn"
+const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 
 @onready var _continuar: Button = %Continuar
 @onready var _info_save: Label = %InfoSave
@@ -10,9 +11,6 @@ const CENA_CASA := "res://scenes/casa/casa.tscn"
 @onready var _opcoes: Button = %Opcoes
 @onready var _sair: Button = %Sair
 @onready var _painel_menu: PanelContainer = %PainelMenu
-@onready var _painel_opcoes: PanelContainer = %PainelOpcoes
-@onready var _reduzir: CheckButton = %ReduzirMovimento
-@onready var _voltar: Button = %Voltar
 @onready var _logo: TextureRect = %Logo
 @onready var _brilho: TextureRect = %Brilho
 @onready var _estrelas: Control = %Estrelas
@@ -27,11 +25,7 @@ func _ready() -> void:
 	_versao.text = "v%s · protótipo" % ProjectSettings.get_setting("application/config/version", "0.1")
 	_logo_y = _logo.position.y
 
-	var tem_save := SaveSystem.tem_save()
-	_continuar.visible = tem_save
-	_info_save.visible = tem_save
-	if tem_save:
-		_info_save.text = _resumo_do_save()
+	var tem_save := _atualizar_save()
 	_sair.visible = not OS.has_feature("mobile")
 
 	for botao: Button in [_continuar, _novo, _opcoes, _sair]:
@@ -44,21 +38,21 @@ func _ready() -> void:
 	_continuar.pressed.connect(_on_continuar)
 	_novo.pressed.connect(_on_novo_jogo)
 	_opcoes.pressed.connect(_abrir_opcoes)
-	_sair.pressed.connect(get_tree().quit)
-	_voltar.pressed.connect(_fechar_opcoes)
-	_reduzir.button_pressed = Settings.reduzir_movimento
-	_reduzir.toggled.connect(Settings.set_reduzir_movimento)
+	_sair.pressed.connect(_on_sair)
 	Settings.mudou.connect(_animar)
 
-	_painel_opcoes.hide()
 	(_continuar if tem_save else _novo).grab_focus()
 	_animar()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and _painel_opcoes.visible:
-		_fechar_opcoes()
-		get_viewport().set_input_as_handled()
+## Mostra "Continuar" só quando existe save. Devolve se existe.
+func _atualizar_save() -> bool:
+	var tem_save := SaveSystem.tem_save()
+	_continuar.visible = tem_save
+	_info_save.visible = tem_save
+	if tem_save:
+		_info_save.text = _resumo_do_save()
+	return tem_save
 
 
 func _resumo_do_save() -> String:
@@ -94,14 +88,20 @@ func _on_novo_jogo() -> void:
 
 func _abrir_opcoes() -> void:
 	_painel_menu.hide()
-	_painel_opcoes.show()
-	_reduzir.grab_focus()
+	var opcoes = CENA_OPCOES.instantiate()
+	add_child(opcoes)
+	opcoes.fechada.connect(_fechar_opcoes)
 
 
 func _fechar_opcoes() -> void:
-	_painel_opcoes.hide()
 	_painel_menu.show()
+	_atualizar_save() # o save pode ter sido apagado nas opções
 	_opcoes.grab_focus()
+
+
+func _on_sair() -> void:
+	_painel_menu.hide()
+	Game.sair_do_jogo()
 
 
 ## Animações de enfeite. Todas param com "Reduzir movimento".

@@ -42,8 +42,8 @@ autoload/    Serviços globais (Projeto > Autoload)
   settings.gd      Preferências (reduzir movimento, volumes)
   ui_theme.gd      Tema pixel art aplicado no jogo todo
   transicao.gd     Troca de cena com fade
-ui/          Peças de interface reutilizáveis (paleta, camada com parallax)
-scenes/      Telas: abertura, menu (tela inicial) e casa
+ui/          Peças reutilizáveis: paleta, camada com parallax, efeito de desligar
+scenes/      Telas: abertura, menu (tela inicial), opções e casa
 assets/      Arte e fontes (Press Start 2P e VT323, licença OFL)
 tests/       Testes do núcleo
 ```

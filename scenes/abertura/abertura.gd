@@ -59,9 +59,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var tocou := event is InputEventScreenTouch and event.pressed
-	var clicou := event is InputEventMouseButton and event.pressed
-	var teclou := event is InputEventKey and event.pressed
+	var tocou: bool = event is InputEventScreenTouch and event.pressed
+	var clicou: bool = event is InputEventMouseButton and event.pressed
+	var teclou: bool = event is InputEventKey and event.pressed
 	if tocou or clicou or teclou:
 		_ir_para_menu()
 

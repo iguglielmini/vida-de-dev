@@ -6,6 +6,7 @@ const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 const HORA_ANOITECER := 17 * 60
 const HORA_NOITE := 19 * 60
 const TEMPO_AVISO := 2.5
+const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 
 @onready var _noite: TextureRect = %QuartoNoite
 @onready var _data: Label = %Data
@@ -31,6 +32,7 @@ func _ready() -> void:
 	%Dormir.pressed.connect(_dormir)
 	_retomar.pressed.connect(_retomar_jogo)
 	%SalvarESair.pressed.connect(_salvar_e_sair)
+	%AbrirOpcoes.pressed.connect(_abrir_opcoes)
 	_dormir_agora.pressed.connect(_dormir)
 
 	_pausa.hide()
@@ -48,6 +50,8 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if has_node("Opcoes"):
+			return # a tela de opções cuida do próprio Esc
 		if _pausa.visible:
 			_retomar_jogo()
 		elif not _fim_do_dia.visible:
@@ -101,6 +105,15 @@ func _pausar() -> void:
 func _retomar_jogo() -> void:
 	get_tree().paused = false
 	_pausa.hide()
+
+
+func _abrir_opcoes() -> void:
+	_pausa.hide()
+	var opcoes = CENA_OPCOES.instantiate()
+	add_child(opcoes)
+	opcoes.fechada.connect(func() -> void:
+		_pausa.show()
+		_retomar.grab_focus())
 
 
 func _salvar_e_sair() -> void:
