@@ -1,0 +1,440 @@
+{
+ "versao": 1,
+ "perguntas": [
+  {
+   "pergunta": "Pra começar, me fala um pouco de você.",
+   "opcoes": [
+    {
+     "texto": "Conto minha trajetória em 1 minuto e o que eu busco aqui",
+     "impressao": 12,
+     "nervoso": -5,
+     "fala": "Ótimo, bem objetivo!"
+    },
+    {
+     "texto": "Começo pela infância e chego no ensino médio em 10 minutos",
+     "impressao": -6,
+     "nervoso": 5,
+     "fala": "Hm... vamos acelerar um pouquinho?"
+    },
+    {
+     "texto": "Leio meu LinkedIn em voz alta",
+     "impressao": -4,
+     "nervoso": 8,
+     "fala": "Ah, isso eu já tinha lido."
+    },
+    {
+     "texto": "Fico em silêncio esperando outra pergunta",
+     "impressao": -10,
+     "nervoso": 15,
+     "fala": "...Tudo bem aí? A câmera travou?"
+    }
+   ]
+  },
+  {
+   "pergunta": "Por que você quer trabalhar com a gente?",
+   "opcoes": [
+    {
+     "texto": "Li sobre o produto e gostei de como vocês resolvem o problema X",
+     "impressao": 12,
+     "nervoso": -4,
+     "fala": "Que bom que pesquisou sobre a empresa!"
+    },
+    {
+     "texto": "Preciso pagar o aluguel",
+     "impressao": 2,
+     "nervoso": 0,
+     "fala": "Haha, sincero. Mas além disso?"
+    },
+    {
+     "texto": "Vi que tem ping-pong no escritório",
+     "impressao": -4,
+     "nervoso": 2,
+     "fala": "Temos, sim. E trabalho também."
+    },
+    {
+     "texto": "Mandei currículo pra 300 vagas, essa respondeu",
+     "impressao": -8,
+     "nervoso": 4,
+     "fala": "Agradeço a sinceridade, eu acho."
+    }
+   ]
+  },
+  {
+   "pergunta": "Me conta de um bug difícil que você resolveu.",
+   "opcoes": [
+    {
+     "texto": "Explico o problema, como investiguei e o que aprendi",
+     "impressao": 14,
+     "nervoso": -5,
+     "fala": "Gostei do raciocínio passo a passo."
+    },
+    {
+     "texto": "Reiniciei o servidor e sumiu",
+     "impressao": -2,
+     "nervoso": 3,
+     "fala": "E descobriu a causa depois?"
+    },
+    {
+     "texto": "Nunca tive bug, meu código é perfeito",
+     "impressao": -12,
+     "nervoso": 6,
+     "fala": "Interessante... anotado."
+    },
+    {
+     "texto": "Culpo o colega que fez aquele código",
+     "impressao": -10,
+     "nervoso": 4,
+     "fala": "E como vocês resolveram juntos?"
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual o seu maior defeito?",
+   "opcoes": [
+    {
+     "texto": "Às vezes demoro a pedir ajuda, e estou trabalhando nisso",
+     "impressao": 10,
+     "nervoso": -3,
+     "fala": "Autoconhecimento conta muito."
+    },
+    {
+     "texto": "Sou perfeccionista demais",
+     "impressao": -3,
+     "nervoso": 2,
+     "fala": "Essa resposta eu ouço todo dia, viu."
+    },
+    {
+     "texto": "Não tenho defeitos",
+     "impressao": -10,
+     "nervoso": 5,
+     "fala": "Hmm. Todo mundo tem algum."
+    },
+    {
+     "texto": "Chego atrasado, mas compenso indo embora cedo",
+     "impressao": -12,
+     "nervoso": 3,
+     "fala": "...Vou fingir que não ouvi essa."
+    }
+   ]
+  },
+  {
+   "pergunta": "Como você lida com prazo apertado?",
+   "opcoes": [
+    {
+     "texto": "Priorizo com o time, aviso cedo o que não vai caber e entrego o essencial",
+     "impressao": 12,
+     "nervoso": -3,
+     "fala": "Isso é maturidade."
+    },
+    {
+     "texto": "Viro a noite tomando energético",
+     "impressao": -4,
+     "nervoso": 6,
+     "fala": "Não queremos ninguém em burnout aqui. Em tese."
+    },
+    {
+     "texto": "Corto os testes pra ganhar tempo",
+     "impressao": -8,
+     "nervoso": 3,
+     "fala": "Isso costuma sair caro depois."
+    },
+    {
+     "texto": "Peço pro prazo mudar sozinho",
+     "impressao": -6,
+     "nervoso": 4,
+     "fala": "Prazo raramente muda sozinho."
+    }
+   ]
+  },
+  {
+   "pergunta": "Você discordou de alguém do time. O que faz?",
+   "opcoes": [
+    {
+     "texto": "Converso com dados e argumentos e, se o time decidir diferente, sigo junto",
+     "impressao": 12,
+     "nervoso": -3,
+     "fala": "Discordar e seguir junto, perfeito."
+    },
+    {
+     "texto": "Faço do meu jeito escondido",
+     "impressao": -10,
+     "nervoso": 4,
+     "fala": "Isso dá conflito, né?"
+    },
+    {
+     "texto": "Fico quieto e reclamo depois no almoço",
+     "impressao": -6,
+     "nervoso": 3,
+     "fala": "Entendo... mas comunicação é importante."
+    },
+    {
+     "texto": "Mando um áudio de 7 minutos",
+     "impressao": -4,
+     "nervoso": 2,
+     "fala": "Haha, prefiro texto, mas ok."
+    }
+   ]
+  },
+  {
+   "pergunta": "Onde você se vê daqui a 5 anos?",
+   "opcoes": [
+    {
+     "texto": "Mais sênior, ajudando outras pessoas e resolvendo problemas maiores",
+     "impressao": 10,
+     "nervoso": -2,
+     "fala": "Ótima visão de crescimento."
+    },
+    {
+     "texto": "Na sua cadeira",
+     "impressao": 0,
+     "nervoso": 4,
+     "fala": "Haha, ambicioso! Gostei. Acho."
+    },
+    {
+     "texto": "Morando na praia sem trabalhar",
+     "impressao": -2,
+     "nervoso": 0,
+     "fala": "Não te culpo."
+    },
+    {
+     "texto": "Não sei nem onde me vejo amanhã",
+     "impressao": -6,
+     "nervoso": 6,
+     "fala": "Sem problema, vamos com calma."
+    }
+   ]
+  },
+  {
+   "pergunta": "Como você aprende uma tecnologia nova?",
+   "opcoes": [
+    {
+     "texto": "Documentação oficial, um projeto pequeno e pergunto pra quem sabe",
+     "impressao": 12,
+     "nervoso": -3,
+     "fala": "Bem prático, gostei."
+    },
+    {
+     "texto": "Assisto vídeo em 2x até pegar no sono",
+     "impressao": -2,
+     "nervoso": 2,
+     "fala": "Funciona pra algumas pessoas."
+    },
+    {
+     "texto": "Espero a empresa pagar um curso",
+     "impressao": -4,
+     "nervoso": 2,
+     "fala": "A gente tem verba, mas a iniciativa conta."
+    },
+    {
+     "texto": "Peço pra IA fazer tudo e não leio",
+     "impressao": -8,
+     "nervoso": 3,
+     "fala": "Hm, e quando dá errado?"
+    }
+   ]
+  },
+  {
+   "pergunta": "Você trabalha bem em equipe?",
+   "opcoes": [
+    {
+     "texto": "Sim, por exemplo: pareei com um colega e entregamos antes",
+     "impressao": 10,
+     "nervoso": -3,
+     "fala": "Exemplo concreto, ótimo."
+    },
+    {
+     "texto": "Trabalho melhor sozinho, de fone, sem falar com ninguém",
+     "impressao": -6,
+     "nervoso": 2,
+     "fala": "Aqui tem bastante colaboração..."
+    },
+    {
+     "texto": "Depende de quem for do time",
+     "impressao": -2,
+     "nervoso": 2,
+     "fala": "Justo, mas e no geral?"
+    },
+    {
+     "texto": "Só se não tiver reunião",
+     "impressao": -4,
+     "nervoso": 1,
+     "fala": "Temos algumas reuniões. Muitas, na verdade."
+    }
+   ]
+  },
+  {
+   "pergunta": "O que você faz quando não sabe uma resposta no trabalho?",
+   "opcoes": [
+    {
+     "texto": "Digo que não sei, pesquiso e volto com a resposta",
+     "impressao": 12,
+     "nervoso": -4,
+     "fala": "Honestidade é ouro."
+    },
+    {
+     "texto": "Invento alguma coisa com confiança",
+     "impressao": -10,
+     "nervoso": 5,
+     "fala": "Isso é perigoso em produção."
+    },
+    {
+     "texto": "Mudo de assunto",
+     "impressao": -6,
+     "nervoso": 4,
+     "fala": "Percebi, haha."
+    },
+    {
+     "texto": "Fico em pânico",
+     "impressao": -4,
+     "nervoso": 10,
+     "fala": "Respira. Aqui ninguém sabe tudo."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual sua pretensão salarial?",
+   "opcoes": [
+    {
+     "texto": "Digo uma faixa coerente com o mercado e com a vaga",
+     "impressao": 10,
+     "nervoso": -2,
+     "fala": "Faixa realista, dá pra conversar."
+    },
+    {
+     "texto": "O que vocês pagarem tá bom",
+     "impressao": -2,
+     "nervoso": 2,
+     "fala": "Cuidado pra não se desvalorizar."
+    },
+    {
+     "texto": "Um milhão por mês e um carro",
+     "impressao": -8,
+     "nervoso": 2,
+     "fala": "Hahaha. Não."
+    },
+    {
+     "texto": "Fico vermelho e não respondo",
+     "impressao": -4,
+     "nervoso": 8,
+     "fala": "Pode pensar e me mandar depois."
+    }
+   ]
+  },
+  {
+   "pergunta": "Já trabalhou remoto? Como se organiza?",
+   "opcoes": [
+    {
+     "texto": "Rotina com horários, tarefas visíveis no quadro e comunicação clara",
+     "impressao": 12,
+     "nervoso": -3,
+     "fala": "Organizado, ótimo."
+    },
+    {
+     "texto": "Trabalho de pijama na cama",
+     "impressao": -3,
+     "nervoso": 1,
+     "fala": "Confortável, pelo menos."
+    },
+    {
+     "texto": "Fico online no Slack e vou à praia",
+     "impressao": -10,
+     "nervoso": 3,
+     "fala": "...Anotado."
+    },
+    {
+     "texto": "Me perco, mas meu cachorro me lembra das reuniões",
+     "impressao": 2,
+     "nervoso": 1,
+     "fala": "Haha, que bom ter ajuda!"
+    }
+   ]
+  },
+  {
+   "pergunta": "Alguma pergunta para mim?",
+   "opcoes": [
+    {
+     "texto": "Como é o dia a dia do time e como medem sucesso aqui?",
+     "impressao": 12,
+     "nervoso": -4,
+     "fala": "Ótima pergunta! Deixa eu te contar..."
+    },
+    {
+     "texto": "Quando são as férias?",
+     "impressao": -4,
+     "nervoso": 2,
+     "fala": "Depois de 12 meses, como manda a lei."
+    },
+    {
+     "texto": "Não, nenhuma",
+     "impressao": -6,
+     "nervoso": 2,
+     "fala": "Ok... pena, sempre gosto de perguntas."
+    },
+    {
+     "texto": "Posso levar meu pet pro escritório?",
+     "impressao": 2,
+     "nervoso": 0,
+     "fala": "Haha, na sexta pode!"
+    }
+   ]
+  },
+  {
+   "pergunta": "Conta uma vez em que você errou feio.",
+   "opcoes": [
+    {
+     "texto": "Conto o erro, o que fiz para corrigir e o que mudei depois",
+     "impressao": 12,
+     "nervoso": -4,
+     "fala": "Assumir o erro mostra maturidade."
+    },
+    {
+     "texto": "Nunca errei",
+     "impressao": -12,
+     "nervoso": 6,
+     "fala": "Hmm, todo mundo erra."
+    },
+    {
+     "texto": "Subi direto em produção numa sexta, mas foi culpa do processo",
+     "impressao": -2,
+     "nervoso": 4,
+     "fala": "E o que você mudaria no processo?"
+    },
+    {
+     "texto": "Prefiro não falar disso",
+     "impressao": -6,
+     "nervoso": 6,
+     "fala": "Tudo bem... mas seria legal saber."
+    }
+   ]
+  },
+  {
+   "pergunta": "Por que deveríamos contratar você e não outra pessoa?",
+   "opcoes": [
+    {
+     "texto": "Mostro como minha experiência resolve o que a vaga pede",
+     "impressao": 12,
+     "nervoso": -3,
+     "fala": "Bem conectado com a vaga."
+    },
+    {
+     "texto": "Porque eu preciso mais",
+     "impressao": -4,
+     "nervoso": 4,
+     "fala": "Entendo, mas o que você traz para o time?"
+    },
+    {
+     "texto": "Sou barato",
+     "impressao": -6,
+     "nervoso": 2,
+     "fala": "Valor não é só preço..."
+    },
+    {
+     "texto": "Os outros candidatos são piores",
+     "impressao": -10,
+     "nervoso": 3,
+     "fala": "Você nem conhece eles!"
+    }
+   ]
+  }
+ ]
+}

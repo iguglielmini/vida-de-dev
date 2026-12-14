@@ -176,3 +176,35 @@ static func saldo_inicial(valor_aluguel: int) -> int:
 ## [proposta] a parcela da dívida acompanha o custo de vida da região (base: aluguel de R$ 650).
 static func parcela_na_regiao(parcela_base: int, valor_aluguel: int) -> int:
 	return roundi(parcela_base * float(valor_aluguel) / 65000.0 / 1000.0) * 1000
+
+
+# ---------- Vagas ----------
+## salario: fração do salário de pleno da região. stack: front, back, mobile, devops, dados.
+## resposta: [mínimo, máximo] em minutos de jogo até o RH mandar o teste. ghosting: chance de sumir.
+## [proposta] júnior de 45% a 60% do pleno, sênior 160%.
+const VAGAS := [
+	{"id": "technorte_jr", "resposta": [240, 480], "ghosting": 0.1, "empresa": "TechNorte", "cargo": "Júnior Java", "contrato": "CLT presencial", "nivel": "junior", "stack": "back", "salario": 0.45,
+		"escala": "Seg a sex, 9h às 18h", "requisito": "Alocação imediata no cliente. Que cliente? Surpresa."},
+	{"id": "kaboom_jr", "resposta": [60, 120], "ghosting": 0.25, "empresa": "Kaboom Labs", "cargo": "Júnior React", "contrato": "PJ remoto", "nivel": "junior", "stack": "front", "salario": 0.53,
+		"escala": "Sábado em semana de entrega", "requisito": "Ambiente jovem, ping-pong e salário em equity."},
+	{"id": "itaqua_jr", "resposta": [2880, 4320], "ghosting": 0.2, "empresa": "Banco Itaquá", "cargo": "Júnior Backend", "contrato": "CLT híbrido", "nivel": "junior", "stack": "back", "salario": 0.6,
+		"escala": "Seg a sex, plantão no domingo", "requisito": "Exige 3 anos de experiência. Para júnior."},
+	{"id": "zapfood_pl", "resposta": [120, 360], "ghosting": 0.15, "empresa": "ZapFood", "cargo": "Pleno Mobile", "contrato": "PJ remoto", "nivel": "pleno", "stack": "mobile", "salario": 1.0,
+		"escala": "Horário flexível", "requisito": "Flexível quer dizer online no Slack 24 horas."},
+	{"id": "datacaju_pl", "resposta": [1440, 1800], "ghosting": 0.1, "empresa": "DataCaju", "cargo": "Pleno Dados", "contrato": "CLT híbrido", "nivel": "pleno", "stack": "dados", "salario": 0.95,
+		"escala": "Seg a sex, 8h às 17h", "requisito": "Dashboard pronto ontem. O dado chega amanhã."},
+	{"id": "nuvem_sr", "resposta": [1440, 2880], "ghosting": 0.1, "empresa": "Nuvem Sertaneja", "cargo": "Sênior DevOps", "contrato": "CLT remoto", "nivel": "senior", "stack": "devops", "salario": 1.6,
+		"escala": "Plantão a cada 15 dias", "requisito": "Kubernetes, Terraform e ler a mente do PO."},
+]
+
+
+static func vaga(id: String) -> Dictionary:
+	for v in VAGAS:
+		if v["id"] == id:
+			return v
+	return {}
+
+
+static func salario_da_vaga(v: Dictionary, grupo: String, nome_lugar: String) -> int:
+	var pleno: int = lugar(grupo, nome_lugar)["salario_pleno"]
+	return roundi(pleno * float(v["salario"]) / 10000.0) * 10000

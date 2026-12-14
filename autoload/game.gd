@@ -7,6 +7,8 @@ signal evento(nome: String)
 
 var state: GameState
 var rodando := false   # o relógio só anda quando uma cena de jogo liga isso
+var teste_candidatura := "" # candidatura do teste técnico que vai ser feito agora
+var entrevista_candidatura := "" # candidatura da entrevista que vai acontecer agora
 
 var _minutos_acumulados := 0.0
 var _saindo := false

@@ -1,0 +1,971 @@
+{
+ "versao": 1,
+ "perguntas": [
+  {
+   "stack": "geral",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que o git commit faz?",
+   "opcoes": [
+    "Grava as mudanças preparadas no histórico local",
+    "Envia o código direto pra produção",
+    "Pede desculpas formais ao time",
+    "Apaga a branch de outra pessoa"
+   ],
+   "explicacao": "O commit grava no repositório local. Para mandar ao servidor é o push.",
+   "id": "geral_junior_00"
+  },
+  {
+   "stack": "geral",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Qual a diferença entre git pull e git fetch?",
+   "opcoes": [
+    "O fetch só baixa as mudanças; o pull baixa e junta na sua branch",
+    "Nenhuma, é sinônimo de marketing",
+    "O fetch busca café, o pull busca problemas",
+    "O pull só funciona às sextas"
+   ],
+   "explicacao": "fetch atualiza as referências remotas; pull faz fetch e depois merge ou rebase.",
+   "id": "geral_junior_01"
+  },
+  {
+   "stack": "geral",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "Primeiro dia na empresa e o projeto não roda na sua máquina. O que você faz?",
+   "opcoes": [
+    "Lê o README, tenta o passo a passo e pergunta ao time mostrando o erro",
+    "Formata o notebook",
+    "Diz na daily que roda, sim",
+    "Reescreve o projeto em outra linguagem"
+   ],
+   "explicacao": "Pedir ajuda com o erro em mãos e o que você já tentou economiza tempo de todo mundo.",
+   "id": "geral_junior_02"
+  },
+  {
+   "stack": "geral",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Numa sprint, o que é a daily?",
+   "opcoes": [
+    "Uma reunião curta para alinhar o que foi feito, o que vem e os bloqueios",
+    "Uma reunião de 2 horas sobre o fim de semana",
+    "O dia em que o deploy é proibido",
+    "Um café obrigatório com o chefe"
+   ],
+   "explicacao": "A daily deve ser curta e focada em bloqueios. Ao menos na teoria.",
+   "id": "geral_junior_03"
+  },
+  {
+   "stack": "geral",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que é um code review?",
+   "opcoes": [
+    "Outra pessoa revisa seu código antes de entrar na branch principal",
+    "Uma avaliação do seu salário",
+    "Um review do restaurante do almoço",
+    "Quando o código revisa você"
+   ],
+   "explicacao": "Revisão de código pega bugs cedo e espalha conhecimento no time.",
+   "id": "geral_junior_04"
+  },
+  {
+   "stack": "geral",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "Você achou um bug grave no código de um colega na véspera da entrega. O que faz?",
+   "opcoes": [
+    "Avisa o colega e o time com o passo a passo para reproduzir",
+    "Corrige escondido e leva o crédito",
+    "Posta no grupo da empresa com print",
+    "Ignora, a culpa não é sua"
+   ],
+   "explicacao": "Bug compartilhado cedo e sem caça às bruxas é o mais barato de corrigir.",
+   "id": "geral_pleno_05"
+  },
+  {
+   "stack": "geral",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Para que serve um merge request (pull request)?",
+   "opcoes": [
+    "Propor mudanças numa branch e discutir antes de juntar",
+    "Pedir aumento por escrito",
+    "Juntar duas empresas",
+    "Fazer merge sem ninguém ver"
+   ],
+   "explicacao": "É o lugar do review, dos testes automáticos e da conversa sobre a mudança.",
+   "id": "geral_pleno_06"
+  },
+  {
+   "stack": "geral",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "O PO pediu \"só um botãozinho\" no meio da sprint. O que você faz?",
+   "opcoes": [
+    "Estima, mostra o impacto na sprint e decide com o time e o PO",
+    "Faz no fim de semana sem contar",
+    "Aceita e corta os testes",
+    "Finge que não leu a mensagem"
+   ],
+   "explicacao": "Escopo novo tem custo. Deixar visível evita sprint estourada e hora extra escondida.",
+   "id": "geral_pleno_07"
+  },
+  {
+   "stack": "geral",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é débito técnico?",
+   "opcoes": [
+    "Atalhos no código que deixam mudanças futuras mais caras",
+    "Dívida do cartão corporativo",
+    "O valor do notebook descontado do salário",
+    "Um tipo de cartão de crédito para devs"
+   ],
+   "explicacao": "Débito técnico tem juros: quanto mais tempo, mais caro mexer.",
+   "id": "geral_pleno_08"
+  },
+  {
+   "stack": "geral",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O time vive apagando incêndio e não entrega o planejado. Como sênior, o que você propõe?",
+   "opcoes": [
+    "Medir de onde vêm os incidentes e reservar tempo da sprint para atacar as causas",
+    "Mais horas extras até melhorar",
+    "Trocar todo o framework",
+    "Proibir deploy para sempre"
+   ],
+   "explicacao": "Dado na mão (origem dos incidentes) transforma reclamação em prioridade de backlog.",
+   "id": "geral_senior_09"
+  },
+  {
+   "stack": "geral",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "Num pós-mortem de incidente, o objetivo principal é:",
+   "opcoes": [
+    "Entender as causas e evitar que se repita, sem procurar culpado",
+    "Descobrir quem errou e demitir",
+    "Escrever um texto bonito para o cliente",
+    "Provar que o front-end quebrou tudo"
+   ],
+   "explicacao": "Pós-mortem sem culpa incentiva as pessoas a contarem o que realmente aconteceu.",
+   "id": "geral_senior_10"
+  },
+  {
+   "stack": "geral",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "Um júnior está travado há dois dias e não pediu ajuda. O que você faz?",
+   "opcoes": [
+    "Chama para parear, entende o bloqueio e combina de ele pedir ajuda mais cedo",
+    "Reclama na daily",
+    "Faz a tarefa por ele em silêncio",
+    "Espera ele pedir demissão"
+   ],
+   "explicacao": "Mentorar é parte do trabalho do sênior. Parear resolve o problema e ensina o caminho.",
+   "id": "geral_senior_11"
+  },
+  {
+   "stack": "geral",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que é uma ADR (Architecture Decision Record)?",
+   "opcoes": [
+    "Um registro curto de uma decisão de arquitetura, com contexto e consequências",
+    "Um app de delivery para arquitetos",
+    "Um alarme de deploy remoto",
+    "Uma reunião anual de diretoria"
+   ],
+   "explicacao": "ADR responde \"por que fizemos assim?\" anos depois, quando ninguém lembra.",
+   "id": "geral_senior_12"
+  },
+  {
+   "stack": "geral",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O chefe quer reescrever o sistema inteiro do zero. Qual sua recomendação?",
+   "opcoes": [
+    "Migrar por partes, substituindo módulos aos poucos com o sistema no ar",
+    "Reescrever tudo em 2 semanas",
+    "Parar a empresa por 6 meses",
+    "Usar a linguagem da moda do momento"
+   ],
+   "explicacao": "Reescrita total é arriscada. Estrangular o legado aos poucos entrega valor no caminho.",
+   "id": "geral_senior_13"
+  },
+  {
+   "stack": "front",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Em HTML, qual tag é usada para um link?",
+   "opcoes": [
+    "<a>",
+    "<link>",
+    "<href>",
+    "<clique-aqui>"
+   ],
+   "explicacao": "A tag <a> com o atributo href cria links. A <link> é para CSS e afins.",
+   "id": "front_junior_14"
+  },
+  {
+   "stack": "front",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "No CSS, o que o display: flex faz?",
+   "opcoes": [
+    "Organiza os filhos em linha ou coluna com alinhamento flexível",
+    "Deixa o site mais rápido",
+    "Faz o texto piscar",
+    "Contrata um designer"
+   ],
+   "explicacao": "Flexbox distribui e alinha elementos em uma direção.",
+   "id": "front_junior_15"
+  },
+  {
+   "stack": "front",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Em JavaScript, qual a diferença entre == e ===?",
+   "opcoes": [
+    "O === compara valor e tipo; o == converte os tipos antes",
+    "Nenhuma, o terceiro igual é enfeite",
+    "O === é mais lento por ter mais caractere",
+    "O == só funciona em segunda-feira"
+   ],
+   "explicacao": "Por isso 0 == \"0\" é true e 0 === \"0\" é false.",
+   "id": "front_junior_16"
+  },
+  {
+   "stack": "front",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "O botão funciona no seu navegador mas não no do cliente. Primeiro passo?",
+   "opcoes": [
+    "Perguntar navegador e versão e reproduzir com o console aberto",
+    "Dizer que na sua máquina funciona",
+    "Pedir para o cliente trocar de computador",
+    "Remover o botão"
+   ],
+   "explicacao": "Reproduzir o ambiente do usuário e olhar o console mostra o erro real.",
+   "id": "front_junior_17"
+  },
+  {
+   "stack": "front",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "No React, o que é uma prop?",
+   "opcoes": [
+    "Um valor que o componente pai passa para o filho",
+    "Uma propina para o code review",
+    "Um tipo de CSS",
+    "Um bug que propaga"
+   ],
+   "explicacao": "Props descem do pai para o filho e são só leitura no filho.",
+   "id": "front_junior_18"
+  },
+  {
+   "stack": "front",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "No React, quando o useEffect com array de dependências vazio roda?",
+   "opcoes": [
+    "Uma vez, depois que o componente aparece na tela",
+    "A cada tecla digitada",
+    "Nunca, array vazio desliga o efeito",
+    "Só em produção"
+   ],
+   "explicacao": "Com [] ele roda após a montagem (e a limpeza na desmontagem).",
+   "id": "front_pleno_19"
+  },
+  {
+   "stack": "front",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é CORS?",
+   "opcoes": [
+    "Uma regra do navegador que controla requisições entre origens diferentes",
+    "Um framework de CSS",
+    "Um tipo de cookie",
+    "Um erro que o back-end inventa para culpar o front"
+   ],
+   "explicacao": "O servidor precisa autorizar a origem com os cabeçalhos Access-Control-Allow-*.",
+   "id": "front_pleno_20"
+  },
+  {
+   "stack": "front",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "A tela de listagem trava com 10 mil itens. O que você tenta primeiro?",
+   "opcoes": [
+    "Paginar ou virtualizar a lista para renderizar só o que aparece",
+    "Pedir um computador mais forte ao usuário",
+    "Colocar um spinner eterno",
+    "Apagar 9 mil itens"
+   ],
+   "explicacao": "Virtualização desenha só os itens visíveis e resolve a maioria dos casos.",
+   "id": "front_pleno_21"
+  },
+  {
+   "stack": "front",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Por que usar a tag <button> em vez de uma <div> clicável?",
+   "opcoes": [
+    "O botão já vem com foco, teclado e leitor de tela funcionando",
+    "A div é mais bonita",
+    "Não tem diferença",
+    "O botão gasta menos bateria"
+   ],
+   "explicacao": "Acessibilidade de graça: Tab, Enter, Espaço e o papel certo para leitores de tela.",
+   "id": "front_pleno_22"
+  },
+  {
+   "stack": "front",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que mede a métrica LCP (Largest Contentful Paint)?",
+   "opcoes": [
+    "Quanto tempo o maior elemento visível leva para aparecer",
+    "O tamanho do maior arquivo CSS",
+    "Quantas pessoas viram o site",
+    "O tempo do maior deploy"
+   ],
+   "explicacao": "LCP é uma das Core Web Vitals e mede a sensação de carregamento.",
+   "id": "front_senior_23"
+  },
+  {
+   "stack": "front",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "Três times mexem no mesmo front gigante e vivem quebrando o código uns dos outros. Proposta?",
+   "opcoes": [
+    "Definir fronteiras claras: módulos com donos, contratos e testes, ou micro-frontends se fizer sentido",
+    "Um único dev pode commitar",
+    "Congelar o front por um ano",
+    "Cada time cria seu próprio site"
+   ],
+   "explicacao": "Fronteira e dono diminuem conflito. Micro-frontend é ferramenta, não obrigação.",
+   "id": "front_senior_24"
+  },
+  {
+   "stack": "front",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "Qual a principal vantagem de renderizar no servidor (SSR)?",
+   "opcoes": [
+    "Conteúdo chega pronto no primeiro carregamento, bom para SEO e telas lentas",
+    "O servidor fica mais feliz",
+    "Dispensa JavaScript para sempre",
+    "Deixa o CSS opcional"
+   ],
+   "explicacao": "SSR melhora o primeiro conteúdo visível e a indexação, com custo no servidor.",
+   "id": "front_senior_25"
+  },
+  {
+   "stack": "back",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Qual verbo HTTP é usado para criar um recurso numa API REST?",
+   "opcoes": [
+    "POST",
+    "GET",
+    "DELETE",
+    "YEET"
+   ],
+   "explicacao": "POST cria, GET lê, PUT/PATCH atualiza e DELETE remove.",
+   "id": "back_junior_26"
+  },
+  {
+   "stack": "back",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que significa o status HTTP 404?",
+   "opcoes": [
+    "O recurso não foi encontrado",
+    "O servidor explodiu",
+    "Deu tudo certo",
+    "O dev está de férias"
+   ],
+   "explicacao": "4xx é erro de quem pediu. 5xx é erro do servidor.",
+   "id": "back_junior_27"
+  },
+  {
+   "stack": "back",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Em SQL, o que faz SELECT * FROM clientes WHERE ativo = true?",
+   "opcoes": [
+    "Busca todas as colunas dos clientes ativos",
+    "Apaga os clientes inativos",
+    "Ativa todos os clientes",
+    "Manda e-mail para os clientes"
+   ],
+   "explicacao": "SELECT lê, WHERE filtra. Ninguém foi apagado. Desta vez.",
+   "id": "back_junior_28"
+  },
+  {
+   "stack": "back",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "Você rodou um UPDATE sem WHERE em produção. O que faz primeiro?",
+   "opcoes": [
+    "Avisa o time na hora e ajuda a restaurar pelo backup",
+    "Desliga o notebook e vai almoçar",
+    "Culpa o estagiário",
+    "Pede demissão por e-mail"
+   ],
+   "explicacao": "Quanto antes o time souber, menor o estrago. Lição: transação e revisão antes de mexer em produção.",
+   "id": "back_junior_29"
+  },
+  {
+   "stack": "back",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Em Java, o que é uma NullPointerException?",
+   "opcoes": [
+    "Tentar usar um objeto que é null",
+    "Um ponteiro muito animado",
+    "Um erro de internet",
+    "Quando o Java cansa"
+   ],
+   "explicacao": "Clássico do Java. Optional e checagens ajudam a evitar.",
+   "id": "back_junior_30"
+  },
+  {
+   "stack": "back",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é um índice num banco de dados?",
+   "opcoes": [
+    "Uma estrutura que acelera buscas em uma ou mais colunas",
+    "A primeira página do banco",
+    "O sumário da documentação",
+    "Um imposto sobre consultas"
+   ],
+   "explicacao": "Índice acelera leitura e deixa escrita um pouco mais cara.",
+   "id": "back_pleno_31"
+  },
+  {
+   "stack": "back",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que significa uma operação ser idempotente?",
+   "opcoes": [
+    "Repetir a mesma chamada dá o mesmo resultado que fazer uma vez",
+    "Ela só funciona uma vez na vida",
+    "Ela é muito rápida",
+    "Ela não tem testes"
+   ],
+   "explicacao": "Essencial com filas e retentativas: cobrar duas vezes o mesmo boleto não pode acontecer.",
+   "id": "back_pleno_32"
+  },
+  {
+   "stack": "back",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "A API está lenta e a tela mostra 20 consultas ao banco por requisição. O que você suspeita?",
+   "opcoes": [
+    "Problema de N+1: uma consulta por item em vez de buscar tudo junto",
+    "O banco está de mau humor",
+    "Falta de RAM no notebook do PO",
+    "O front-end está clicando demais"
+   ],
+   "explicacao": "Buscar os relacionamentos de uma vez (join ou batch) resolve o N+1.",
+   "id": "back_pleno_33"
+  },
+  {
+   "stack": "back",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Para que serve uma fila de mensagens (SQS, RabbitMQ, Kafka)?",
+   "opcoes": [
+    "Desacoplar sistemas e processar trabalho de forma assíncrona",
+    "Organizar a fila do almoço",
+    "Guardar senhas",
+    "Substituir o banco de dados"
+   ],
+   "explicacao": "Quem produz não precisa esperar quem consome. Picos viram fila em vez de erro.",
+   "id": "back_pleno_34"
+  },
+  {
+   "stack": "back",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que é uma DLQ (dead letter queue)?",
+   "opcoes": [
+    "Uma fila para onde vão as mensagens que falharam várias vezes",
+    "A fila do RH para demissões",
+    "Uma fila que nunca é lida",
+    "Um erro de digitação de DQL"
+   ],
+   "explicacao": "Ela evita que uma mensagem com problema trave a fila e permite investigar depois.",
+   "id": "back_senior_35"
+  },
+  {
+   "stack": "back",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O pagamento chama um serviço externo que às vezes demora 30 segundos. Como proteger o sistema?",
+   "opcoes": [
+    "Timeout, retentativa com espera crescente e circuit breaker",
+    "Esperar o tempo que for preciso",
+    "Tentar de novo infinitamente na hora",
+    "Desligar o serviço externo"
+   ],
+   "explicacao": "Sem timeout, threads presas derrubam o sistema inteiro em efeito cascata.",
+   "id": "back_senior_36"
+  },
+  {
+   "stack": "back",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "No teorema CAP, durante uma partição de rede o sistema precisa escolher entre:",
+   "opcoes": [
+    "Consistência e disponibilidade",
+    "Café e pão de queijo",
+    "Java e Kotlin",
+    "Deploy e rollback"
+   ],
+   "explicacao": "Com a rede partida, ou responde (pode estar desatualizado) ou espera (fica indisponível).",
+   "id": "back_senior_37"
+  },
+  {
+   "stack": "back",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "Um job de madrugada processa o mesmo pedido duas vezes de vez em quando. Qual correção?",
+   "opcoes": [
+    "Tornar o processamento idempotente com uma chave única por pedido",
+    "Rodar o job só uma vez por ano",
+    "Pedir para o cliente não comprar à noite",
+    "Colocar um sleep de 10 segundos"
+   ],
+   "explicacao": "Chave de idempotência transforma a segunda execução em nada.",
+   "id": "back_senior_38"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "No React Native, qual componente mostra texto na tela?",
+   "opcoes": [
+    "<Text>",
+    "<p>",
+    "<span>",
+    "<Escreve>"
+   ],
+   "explicacao": "No React Native não existe HTML. Texto fica sempre dentro de <Text>.",
+   "id": "mobile_junior_39"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "O app funciona no emulador mas fecha no celular do QA. Primeiro passo?",
+   "opcoes": [
+    "Ver o log do aparelho (Logcat ou console do Xcode) na hora do erro",
+    "Pedir para o QA comprar outro celular",
+    "Publicar mesmo assim",
+    "Desinstalar o emulador"
+   ],
+   "explicacao": "O log do aparelho mostra a exceção real. Emulador não é celular de verdade.",
+   "id": "mobile_junior_40"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Por que não guardar senha em texto puro no armazenamento do app?",
+   "opcoes": [
+    "Qualquer um com acesso ao aparelho ou backup consegue ler",
+    "Ocupa muito espaço",
+    "A senha esquece",
+    "O app fica mais lento"
+   ],
+   "explicacao": "Use o armazenamento seguro do sistema (Keychain, Keystore) para dados sensíveis.",
+   "id": "mobile_junior_41"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é deep link?",
+   "opcoes": [
+    "Um link que abre uma tela específica dentro do app",
+    "Um link muito longo",
+    "Um link para a deep web",
+    "Um link que só funciona embaixo d'água"
+   ],
+   "explicacao": "Deep links levam o usuário direto ao conteúdo, como um produto ou um pedido.",
+   "id": "mobile_pleno_42"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "A lista do app fica travando ao rolar. O que você verifica primeiro?",
+   "opcoes": [
+    "Se está usando lista virtualizada (FlatList) e imagens otimizadas",
+    "Se o usuário está rolando rápido demais",
+    "Se o celular está carregando",
+    "Nada, celular é assim mesmo"
+   ],
+   "explicacao": "Renderizar tudo de uma vez e imagens gigantes são as causas mais comuns.",
+   "id": "mobile_pleno_43"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Por que apps pedem permissão (câmera, localização) na hora do uso?",
+   "opcoes": [
+    "O usuário entende o motivo e aceita mais, e as lojas exigem justificativa",
+    "Para irritar o usuário",
+    "Porque é mais barato",
+    "Para gastar menos bateria"
+   ],
+   "explicacao": "Contexto aumenta a aceitação. Pedir tudo no primeiro segundo é recusa garantida.",
+   "id": "mobile_pleno_44"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que é uma estratégia offline-first?",
+   "opcoes": [
+    "O app funciona com dados locais e sincroniza quando a internet volta",
+    "O app só funciona sem internet",
+    "Desligar o Wi-Fi para testar",
+    "Lançar primeiro na loja offline"
+   ],
+   "explicacao": "Bom para totens e lugares com sinal ruim. A parte difícil é resolver conflitos na sincronização.",
+   "id": "mobile_senior_45"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "Uma versão nova do app quebrou o login e metade dos usuários já atualizou. O que fazer?",
+   "opcoes": [
+    "Desligar o recurso por feature flag ou corrigir pelo back-end enquanto sai a versão nova",
+    "Pedir para os usuários desinstalarem",
+    "Esperar a revisão da loja sem fazer nada",
+    "Apagar o app da loja"
+   ],
+   "explicacao": "App não tem rollback instantâneo. Feature flag e controle pelo servidor são a rede de segurança.",
+   "id": "mobile_senior_46"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "Para detectar celular com root ou jailbreak, a ideia é:",
+   "opcoes": [
+    "Proteger dados sensíveis em apps críticos, como os de banco",
+    "Bloquear quem tem celular antigo",
+    "Aumentar as vendas",
+    "Deixar o app mais bonito"
+   ],
+   "explicacao": "Aparelho comprometido facilita interceptar dados. Apps financeiros costumam checar.",
+   "id": "mobile_senior_47"
+  },
+  {
+   "stack": "mobile",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O app de banco precisa de login rápido sem perder segurança. Qual combinação?",
+   "opcoes": [
+    "Biometria do sistema liberando um token guardado no armazenamento seguro",
+    "Senha 1234 para todos",
+    "Login salvo em texto no app",
+    "Pular o login às sextas"
+   ],
+   "explicacao": "A biometria não envia dado biométrico ao servidor: ela só libera a chave local.",
+   "id": "mobile_senior_48"
+  },
+  {
+   "stack": "devops",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que é um container (Docker)?",
+   "opcoes": [
+    "Um pacote com a aplicação e tudo o que ela precisa para rodar igual em qualquer lugar",
+    "Uma caixa de mudança",
+    "Uma máquina física",
+    "Um tipo de banco de dados"
+   ],
+   "explicacao": "Fim do \"na minha máquina funciona\". Em tese.",
+   "id": "devops_junior_49"
+  },
+  {
+   "stack": "devops",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que é CI (integração contínua)?",
+   "opcoes": [
+    "Cada mudança é testada e construída automaticamente ao subir o código",
+    "Café incluso no contrato",
+    "Uma reunião contínua",
+    "Deploy manual toda noite"
+   ],
+   "explicacao": "CI pega problemas cedo, a cada push.",
+   "id": "devops_junior_50"
+  },
+  {
+   "stack": "devops",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "O pipeline ficou vermelho depois do seu commit. O que faz?",
+   "opcoes": [
+    "Abre o log da etapa que falhou e corrige antes de seguir",
+    "Desliga o pipeline",
+    "Faz outro commit igual para ver se passa",
+    "Muda a cor do pipeline para verde"
+   ],
+   "explicacao": "Pipeline vermelho é aviso, não decoração. O log mostra onde quebrou.",
+   "id": "devops_junior_51"
+  },
+  {
+   "stack": "devops",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Para que serve um rollback?",
+   "opcoes": [
+    "Voltar para a versão anterior quando o deploy dá problema",
+    "Rolar a página para cima",
+    "Um tipo de pão",
+    "Apagar o histórico do git"
+   ],
+   "explicacao": "Ter rollback rápido é o que deixa fazer deploy com frequência sem medo.",
+   "id": "devops_pleno_52"
+  },
+  {
+   "stack": "devops",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é infraestrutura como código (Terraform, CDK)?",
+   "opcoes": [
+    "Descrever servidores e serviços em código versionado em vez de clicar no console",
+    "Programar dentro do servidor",
+    "Comprar servidor pela internet",
+    "Código que roda sem infraestrutura"
+   ],
+   "explicacao": "Versionar a infraestrutura permite revisar, repetir e desfazer mudanças.",
+   "id": "devops_pleno_53"
+  },
+  {
+   "stack": "devops",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "O deploy de sexta às 18h quebrou produção. O que faz primeiro?",
+   "opcoes": [
+    "Rollback para estabilizar e depois investiga com calma",
+    "Corrige direto em produção sem testar",
+    "Vai para o happy hour",
+    "Espera segunda-feira"
+   ],
+   "explicacao": "Primeiro estabiliza, depois investiga. E talvez repense o deploy de sexta às 18h.",
+   "id": "devops_pleno_54"
+  },
+  {
+   "stack": "devops",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que são SLI, SLO e SLA?",
+   "opcoes": [
+    "Indicador medido, meta interna e compromisso com o cliente",
+    "Três tipos de servidor",
+    "Siglas de cargos de diretoria",
+    "Níveis de café da copa"
+   ],
+   "explicacao": "Ex.: SLI latência, SLO 99% abaixo de 300 ms, SLA com multa se cair de 99,5%.",
+   "id": "devops_senior_55"
+  },
+  {
+   "stack": "devops",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "Alerta toca de madrugada toda noite e ninguém age. O que você muda?",
+   "opcoes": [
+    "Revisa os alertas: só alerta o que exige ação, com runbook do que fazer",
+    "Desliga o celular de plantão",
+    "Aumenta o volume do alerta",
+    "Contrata mais gente para ignorar"
+   ],
+   "explicacao": "Alerta que não exige ação vira ruído e esconde o problema de verdade.",
+   "id": "devops_senior_56"
+  },
+  {
+   "stack": "devops",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "O que é deploy canário?",
+   "opcoes": [
+    "Liberar a versão nova para uma parte pequena dos usuários antes de todos",
+    "Deploy feito ao som de passarinhos",
+    "Um deploy amarelo",
+    "Deploy só para o chefe"
+   ],
+   "explicacao": "Se der problema, só uma fatia pequena é afetada e o rollback é rápido.",
+   "id": "devops_senior_57"
+  },
+  {
+   "stack": "devops",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "A conta da nuvem dobrou de um mês para o outro. Como investiga?",
+   "opcoes": [
+    "Olha o custo por serviço e por tag para achar o que cresceu",
+    "Muda de nuvem na hora",
+    "Desliga tudo e vê o que reclama",
+    "Pede para o financeiro não olhar"
+   ],
+   "explicacao": "Tags por time e projeto mostram de onde vem o custo.",
+   "id": "devops_senior_58"
+  },
+  {
+   "stack": "dados",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "Em SQL, para que serve o GROUP BY?",
+   "opcoes": [
+    "Agrupar linhas para calcular totais por grupo",
+    "Criar grupos no WhatsApp",
+    "Ordenar por nome",
+    "Apagar duplicados"
+   ],
+   "explicacao": "Ex.: SELECT cidade, COUNT(*) FROM clientes GROUP BY cidade.",
+   "id": "dados_junior_59"
+  },
+  {
+   "stack": "dados",
+   "nivel": "junior",
+   "tipo": "conceito",
+   "enunciado": "O que é um dashboard?",
+   "opcoes": [
+    "Um painel com indicadores e gráficos para acompanhar números",
+    "O painel do carro do chefe",
+    "Um quadro de tarefas",
+    "Um tipo de planilha proibida"
+   ],
+   "explicacao": "Bom dashboard responde perguntas. Ruim, só enfeita a TV da sala.",
+   "id": "dados_junior_60"
+  },
+  {
+   "stack": "dados",
+   "nivel": "junior",
+   "tipo": "fluxo",
+   "enunciado": "O relatório de vendas mostra o dobro do esperado. Primeira suspeita?",
+   "opcoes": [
+    "Linhas duplicadas por algum JOIN mal feito",
+    "O time vendeu muito, comemora",
+    "O gráfico está otimista",
+    "O banco gosta de exagerar"
+   ],
+   "explicacao": "JOIN com relação de um para muitos multiplica linhas sem ninguém perceber.",
+   "id": "dados_junior_61"
+  },
+  {
+   "stack": "dados",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "O que é ETL?",
+   "opcoes": [
+    "Extrair dados das fontes, transformar e carregar no destino",
+    "Equipe de testes local",
+    "Um tipo de banco",
+    "Erro técnico leve"
+   ],
+   "explicacao": "É o caminho dos dados do sistema de origem até o data lake ou o dashboard.",
+   "id": "dados_pleno_62"
+  },
+  {
+   "stack": "dados",
+   "nivel": "pleno",
+   "tipo": "conceito",
+   "enunciado": "Em aprendizado de máquina, o que é overfitting?",
+   "opcoes": [
+    "O modelo decora os dados de treino e vai mal com dados novos",
+    "O modelo fica grande demais para o servidor",
+    "Treinar o modelo na academia",
+    "Usar dados demais"
+   ],
+   "explicacao": "Por isso se separa treino e validação.",
+   "id": "dados_pleno_63"
+  },
+  {
+   "stack": "dados",
+   "nivel": "pleno",
+   "tipo": "fluxo",
+   "enunciado": "O dashboard financeiro demora 40 segundos para abrir. O que você tenta?",
+   "opcoes": [
+    "Pré-calcular os agregados e colocar cache nas consultas pesadas",
+    "Pedir paciência ao diretor",
+    "Tirar os gráficos",
+    "Abrir o dashboard só de manhã"
+   ],
+   "explicacao": "Agregar antes e guardar em cache troca 40 segundos por 2.",
+   "id": "dados_pleno_64"
+  },
+  {
+   "stack": "dados",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "Num sistema com IA respondendo clientes, o que é RAG?",
+   "opcoes": [
+    "Buscar documentos relevantes e passar ao modelo para ele responder com base neles",
+    "Um pano para limpar o servidor",
+    "Treinar o modelo do zero toda noite",
+    "Resposta automática genérica"
+   ],
+   "explicacao": "RAG ancora a resposta em fontes da empresa e reduz invenção.",
+   "id": "dados_senior_65"
+  },
+  {
+   "stack": "dados",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O agente de IA do atendimento está gastando o dobro do orçamento de tokens. O que faz?",
+   "opcoes": [
+    "Mede o custo por agente e por modelo, usa modelo menor onde dá e cache do que se repete",
+    "Desliga a IA e contrata 50 pessoas",
+    "Deixa o cliente esperando para gastar menos",
+    "Pede desconto no boleto"
+   ],
+   "explicacao": "Medir por agente mostra onde está o gasto. Nem toda pergunta precisa do maior modelo.",
+   "id": "dados_senior_66"
+  },
+  {
+   "stack": "dados",
+   "nivel": "senior",
+   "tipo": "conceito",
+   "enunciado": "Por que mascarar CPF e dados pessoais antes de mandar para um modelo de IA?",
+   "opcoes": [
+    "Proteger dados sensíveis e cumprir a LGPD",
+    "O modelo não entende números",
+    "Fica mais rápido",
+    "CPF ocupa muito espaço"
+   ],
+   "explicacao": "Dado pessoal só deve ir para onde for realmente necessário.",
+   "id": "dados_senior_67"
+  },
+  {
+   "stack": "dados",
+   "nivel": "senior",
+   "tipo": "fluxo",
+   "enunciado": "O modelo de recomendação piorou do nada em produção. Primeira hipótese?",
+   "opcoes": [
+    "Os dados mudaram (drift) e o modelo ficou desatualizado",
+    "O modelo ficou triste",
+    "Foi o front-end",
+    "Alguém mudou a cor do botão"
+   ],
+   "explicacao": "Monitorar a distribuição dos dados de entrada avisa antes do estrago.",
+   "id": "dados_senior_68"
+  }
+ ]
+}

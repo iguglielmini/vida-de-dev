@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 2
+const SCHEMA_VERSION := 3
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -29,6 +29,10 @@ var stacks: Dictionary = {"front": 0, "back": 0, "mobile": 0, "devops": 0, "dado
 
 var dias_de_trabalho: Array[int] = [1, 2, 3, 4, 5] # 1 = segunda ... 7 = domingo
 
+var candidaturas: Array[Dictionary] = []  # ver ProcessoSeletivo
+var mensagens: Array[Dictionary] = []     # caixa de entrada do celular
+var contador_ids: int = 0
+
 
 func to_dict() -> Dictionary:
 	return {
@@ -51,6 +55,9 @@ func to_dict() -> Dictionary:
 		"estresse": estresse,
 		"stacks": stacks.duplicate(),
 		"dias_de_trabalho": dias_de_trabalho.duplicate(),
+		"candidaturas": candidaturas.duplicate(true),
+		"mensagens": mensagens.duplicate(true),
+		"contador_ids": contador_ids,
 	}
 
 
@@ -83,6 +90,9 @@ static func from_dict(dados: Dictionary) -> GameState:
 		s.stacks[stack] = int(d["stacks"][stack])
 	var dias: Array = d.get("dias_de_trabalho", [1, 2, 3, 4, 5])
 	s.dias_de_trabalho.assign(dias.map(func(x): return int(x)))
+	s.candidaturas.assign(d.get("candidaturas", []))
+	s.mensagens.assign(d.get("mensagens", []))
+	s.contador_ids = int(d.get("contador_ids", 0))
 	return s
 
 
@@ -97,5 +107,11 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		d["regiao_lugar"] = "Paraíba"
 		d["pet"] = {"tipo": "cachorro", "raca": "caramelo", "nome": "Caramelo"}
 		versao = 2
+	if versao < 3:
+		# v3: processo seletivo (candidaturas e mensagens do celular).
+		d["candidaturas"] = []
+		d["mensagens"] = []
+		d["contador_ids"] = 0
+		versao = 3
 	d["schema_version"] = versao
 	return d

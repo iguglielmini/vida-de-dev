@@ -1,17 +1,33 @@
 class_name Moradores
 extends Control
 ## Coloca o personagem e o pet da partida dentro de um cômodo (escala ×2 das cenas).
-## Posição dos pés na quitinete: personagem em x 444, pet a partir de x 498, chão em y 250.
+## O pet passeia pelo chão sozinho: anda, para, cheira, troca de lado. Gato anda mais
+## devagar e para mais; peixe fica no aquário. Com "Reduzir movimento", o pet fica parado.
 
+## Pés do personagem e canto inferior esquerdo do pet, em coordenadas do cômodo.
 @export var pe_personagem := Vector2(444, 250)
 @export var canto_pet := Vector2(498, 252)
+## Área do chão onde o pet pode andar (x mínimo, y mínimo, x máximo, y máximo do pé).
+@export var area_passeio := Rect2(220, 254, 480, 36)
+
+const PASSO := 0.15 # segundos entre um "passo" e outro (o pet sobe e desce 2 px)
 
 var _boneco: BonecoDev
 var _pet: TextureRect
+var _tipo_pet := ""
+var _alvo := Vector2.ZERO
+var _andando := false
+var _espera := 0.0
+var _tempo_passo := 0.0
+var _no_ar := false
+var _sorteio := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Mesmo dentro de uma cena que não pausa, o pet para quando o jogo pausa.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	_sorteio.randomize()
 	_boneco = BonecoDev.new()
 	_boneco.escala = 2
 	add_child(_boneco)
@@ -29,7 +45,55 @@ func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
 	# O desenho tem os pés na linha 60 de 64 e o centro na coluna 18.
 	_boneco.position = pe_personagem - Vector2(18, 60) * 2
 	_pet.visible = not pet.is_empty()
+	_tipo_pet = "" if pet.is_empty() else str(pet["tipo"])
 	if _pet.visible:
 		_pet.texture = Vitrine.textura_pet(pet["raca"])
-		# Os sprites de pet têm as patas na linha 30.
-		_pet.position = canto_pet - Vector2(0, 30 * 2)
+		_colocar_pet(canto_pet)
+		_andando = false
+		_espera = _sorteio.randf_range(1.0, 2.5)
+
+
+func _process(delta: float) -> void:
+	if not _pet.visible or _tipo_pet == "peixe" or Settings.reduzir_movimento:
+		return
+	if not _andando:
+		_espera -= delta
+		if _espera <= 0.0:
+			_sortear_destino()
+		return
+	var velocidade := 26.0 if _tipo_pet == "gato" else 40.0
+	var pe := _pe_do_pet()
+	var passo := pe.move_toward(_alvo, velocidade * delta)
+	_tempo_passo += delta
+	if _tempo_passo >= PASSO:
+		_tempo_passo = 0.0
+		_no_ar = not _no_ar
+	_colocar_pet(passo)
+	if passo.distance_to(_alvo) < 1.0:
+		_andando = false
+		_no_ar = false
+		_colocar_pet(_alvo)
+		# Gato fica mais tempo parado; cachorro volta a andar logo.
+		_espera = _sorteio.randf_range(2.5, 6.0) if _tipo_pet == "gato" else _sorteio.randf_range(1.0, 3.5)
+
+
+func _sortear_destino() -> void:
+	var r := area_passeio
+	_alvo = Vector2(_sorteio.randf_range(r.position.x, r.end.x), _sorteio.randf_range(r.position.y, r.end.y)).round()
+	var pe := _pe_do_pet()
+	if pe.distance_to(_alvo) < 30.0:
+		_espera = 1.0
+		return
+	# Os sprites olham para a direita; vira para o lado em que vai andar.
+	_pet.flip_h = _alvo.x < pe.x
+	_andando = true
+
+
+func _pe_do_pet() -> Vector2:
+	return _pet.position + Vector2(0, 30 * 2) + Vector2(0, 2 if _no_ar else 0)
+
+
+## Coloca o canto inferior esquerdo do pet (onde ficam as patas) no ponto dado.
+func _colocar_pet(pe: Vector2) -> void:
+	# Os sprites de pet têm as patas na linha 30.
+	_pet.position = (pe - Vector2(0, 30 * 2) - Vector2(0, 2 if _no_ar else 0)).round()

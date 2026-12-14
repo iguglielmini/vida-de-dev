@@ -1,0 +1,309 @@
+extends AppCelular
+## Caixa de entrada: lista à esquerda, mensagem aberta à direita.
+## Mensagens com teste técnico ou entrevista têm o link e o botão de ação.
+## Apagar pede um segundo toque para confirmar (apagar não desiste da vaga).
+
+const CENA_TESTE := "res://scenes/teste/teste_tecnico.tscn"
+const CENA_ENTREVISTA := "res://scenes/entrevista/entrevista.tscn"
+const SEGUNDOS_PARA_CONFIRMAR := 3.0
+
+var _lista: VBoxContainer
+var _de: Label
+var _assunto: Label
+var _texto: Label
+var _link: LinkButton
+var _situacao: Label
+var _acao: Button
+var _remarcar: Button
+var _apagar: Button
+var _confirmando := false
+var _tween_apagar: Tween
+var _aberta: Dictionary = {}
+var _botoes: Array[Button] = []
+
+
+func titulo() -> String:
+	return "MENSAGENS"
+
+
+func subtitulo() -> String:
+	var n := ProcessoSeletivo.nao_lidas(Game.state)
+	return "%d não lida%s" % [n, "" if n == 1 else "s"] if n > 0 else "Tudo lido"
+
+
+func montar() -> void:
+	var rolagem := ScrollContainer.new()
+	rolagem.size = Vector2(200, ALTURA)
+	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(rolagem)
+	_lista = VBoxContainer.new()
+	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lista.add_theme_constant_override("separation", 4)
+	rolagem.add_child(_lista)
+
+	var painel := PanelContainer.new()
+	painel.theme_type_variation = "Dica"
+	painel.position = Vector2(210, 0)
+	painel.size = Vector2(LARGURA - 210, ALTURA)
+	add_child(painel)
+	var coluna := VBoxContainer.new()
+	coluna.add_theme_constant_override("separation", 4)
+	painel.add_child(coluna)
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 6)
+	coluna.add_child(topo)
+	_de = _rotulo(topo, 15, Paleta.AZUL_FOCO)
+	_de.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_de.clip_text = true
+	_apagar = Button.new()
+	_apagar.add_theme_font_size_override("font_size", 15)
+	_apagar.tooltip_text = "Apagar esta mensagem"
+	_apagar.pressed.connect(_ao_apagar)
+	topo.add_child(_apagar)
+	_assunto = _rotulo(coluna, 19, Paleta.AMARELO)
+	_texto = _rotulo(coluna, 16, Paleta.PAPEL)
+	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_texto.custom_minimum_size = Vector2(LARGURA - 240, 0)
+	# O link do teste, como num e-mail de verdade.
+	_link = LinkButton.new()
+	_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+	_link.add_theme_font_size_override("font_size", 17)
+	_link.add_theme_color_override("font_color", Paleta.AZUL_FOCO)
+	_link.add_theme_color_override("font_hover_color", Paleta.AMARELO)
+	_link.add_theme_color_override("font_focus_color", Paleta.AMARELO)
+	_link.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
+	_link.pressed.connect(_executar_acao)
+	coluna.add_child(_link)
+	var espaco := Control.new()
+	espaco.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	coluna.add_child(espaco)
+	_situacao = _rotulo(coluna, 15, Paleta.CINZA_CLARO)
+	_situacao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_situacao.custom_minimum_size = Vector2(LARGURA - 240, 0)
+	var rodape := HBoxContainer.new()
+	rodape.alignment = BoxContainer.ALIGNMENT_END
+	rodape.add_theme_constant_override("separation", 8)
+	coluna.add_child(rodape)
+	_remarcar = Button.new()
+	_remarcar.text = "Remarcar"
+	_remarcar.tooltip_text = "Só dá para remarcar uma vez, e o RH anota"
+	_remarcar.pressed.connect(_ao_remarcar)
+	rodape.add_child(_remarcar)
+	_acao = Button.new()
+	_acao.theme_type_variation = "Primario"
+	_acao.size_flags_vertical = Control.SIZE_SHRINK_END
+	_acao.pressed.connect(_executar_acao)
+	rodape.add_child(_acao)
+
+	_montar_lista()
+	_abrir_mais_nova()
+
+
+func _abrir_mais_nova() -> void:
+	var mensagens := Game.state.mensagens
+	if mensagens.is_empty():
+		_aberta = {}
+		_de.text = ""
+		_assunto.text = "Nenhuma mensagem"
+		_texto.text = "Candidate-se em Vagas. Cada RH responde no seu tempo, e alguns nunca respondem."
+		_link.hide()
+		_situacao.text = ""
+		_acao.hide()
+		_remarcar.hide()
+		_apagar.hide()
+	else:
+		_abrir(mensagens[mensagens.size() - 1])
+
+
+func primeiro_foco() -> Control:
+	return _botoes[0] if not _botoes.is_empty() else null
+
+
+func _montar_lista() -> void:
+	for filho in _lista.get_children():
+		filho.queue_free()
+	_botoes.clear()
+	var mensagens := Game.state.mensagens
+	for i in range(mensagens.size() - 1, -1, -1): # mais nova primeiro
+		var m: Dictionary = mensagens[i]
+		var b := Button.new()
+		b.text = ("● " if not m["lida"] else "") + str(m["assunto"]) + _marca_da_lista(m)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.clip_text = true
+		b.tooltip_text = "%s: %s" % [m["de"], m["assunto"]]
+		b.custom_minimum_size = Vector2(0, 32)
+		b.add_theme_font_size_override("font_size", 16)
+		b.pressed.connect(_abrir.bind(m))
+		_lista.add_child(b)
+		_botoes.append(b)
+
+
+func _abrir(m: Dictionary) -> void:
+	_aberta = m
+	_cancelar_apagar()
+	_apagar.show()
+	var nova: bool = not m["lida"]
+	m["lida"] = true
+	_de.text = "%s · %s, dia %d às %s" % [m["de"], GameClock.nome_dia(int(m["dia"])), int(m["dia"]), GameClock.formatar_hora(int(m["minuto"]))]
+	_assunto.text = m["assunto"]
+	_texto.text = m["texto"]
+	_mostrar_acao(m)
+	if nova:
+		Game.salvar()
+		_montar_lista()
+		celular.atualizar_cabecalho()
+
+
+## Link e situação: teste (prazo, expirado, feito) ou entrevista (horário, chamada aberta, perdida).
+func _mostrar_acao(m: Dictionary) -> void:
+	var acao: Dictionary = m.get("acao", {})
+	_link.visible = false
+	_acao.visible = false
+	_remarcar.visible = false
+	_situacao.text = ""
+	match acao.get("tipo", ""):
+		"teste":
+			_mostrar_teste(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
+		"entrevista":
+			_mostrar_entrevista(ProcessoSeletivo.candidatura(Game.state, acao["candidatura"]))
+
+
+func _mostrar_teste(c: Dictionary) -> void:
+	_link.visible = true
+	_link.text = "testes.contrataja.dev/" + _slug(c)
+	match c.get("etapa", ""):
+		"teste":
+			var falta := int(c["prazo"]) - ProcessoSeletivo.agora(Game.state)
+			@warning_ignore("integer_division")
+			var horas := falta / 60
+			_situacao_com_cor("Prazo: %s. Faltam %dh%02d." % [ProcessoSeletivo.formatar_momento(int(c["prazo"])), horas, falta % 60],
+				Paleta.AMARELO if horas >= 6 else Paleta.ROSA)
+			_link.disabled = false
+			_acao.text = "Fazer o teste ▶"
+			_acao.visible = true
+		"expirada":
+			_link.disabled = true
+			_situacao_com_cor("Link expirado. Dá para se candidatar de novo em %d dias." % ProcessoSeletivo.dias_para_refazer(Game.state, c["vaga"]), Paleta.ROSA)
+		_:
+			_link.disabled = true
+			_situacao_com_cor("Teste já feito: %d acertos." % int(c.get("acertos", 0)), Paleta.CINZA_CLARO)
+
+
+func _mostrar_entrevista(c: Dictionary) -> void:
+	_link.visible = true
+	_link.text = "meet.contrataja.dev/" + _slug(c) + "-entrevista"
+	if c.get("etapa", "") != "entrevista":
+		_link.disabled = true
+		var texto := "Entrevista já aconteceu."
+		match c.get("etapa", ""):
+			"faltou":
+				texto = "Você perdeu a entrevista. Dá para tentar de novo em %d dias." % ProcessoSeletivo.dias_para_refazer(Game.state, c["vaga"])
+			"proposta":
+				texto = "Entrevista feita. Veja a proposta nas mensagens!"
+		_situacao_com_cor(texto, Paleta.CINZA_CLARO)
+		return
+	var quando := ProcessoSeletivo.formatar_momento(int(c["entrevista_em"]))
+	match ProcessoSeletivo.janela_entrevista(Game.state, c):
+		"aberta":
+			_link.disabled = false
+			_situacao_com_cor("A chamada está aberta! Marcada para %s." % quando, Paleta.VERDE)
+			_acao.text = "Entrar na chamada ▶"
+			_acao.visible = true
+		"cedo":
+			_link.disabled = true
+			_situacao_com_cor("Marcada para %s. O link abre 15 minutos antes." % quando, Paleta.AMARELO)
+			_remarcar.visible = not c.get("remarcada", false)
+		_:
+			_link.disabled = true
+			_situacao_com_cor("A chamada já fechou.", Paleta.ROSA)
+
+
+func _situacao_com_cor(texto: String, cor: Color) -> void:
+	_situacao.text = texto
+	_situacao.add_theme_color_override("font_color", cor)
+
+
+func _slug(c: Dictionary) -> String:
+	return str(c.get("empresa", "")).to_lower().replace(" ", "-")
+
+
+## Na lista, mensagens com ação mostram a situação depois do assunto.
+func _marca_da_lista(m: Dictionary) -> String:
+	var acao: Dictionary = m.get("acao", {})
+	var tipo: String = acao.get("tipo", "")
+	if tipo == "":
+		return ""
+	var c := ProcessoSeletivo.candidatura(Game.state, acao["candidatura"])
+	match [tipo, c.get("etapa", "")]:
+		["teste", "teste"]:
+			return " · aberto"
+		["teste", "expirada"]:
+			return " · expirou"
+		["entrevista", "entrevista"]:
+			return " · marcada"
+		["entrevista", "faltou"]:
+			return " · perdida"
+	return " · feito"
+
+
+func _executar_acao() -> void:
+	var acao: Dictionary = _aberta.get("acao", {})
+	if not _acao.visible:
+		return
+	match acao.get("tipo", ""):
+		"teste":
+			Game.teste_candidatura = acao["candidatura"]
+			Transicao.ir_para(CENA_TESTE)
+		"entrevista":
+			Game.entrevista_candidatura = acao["candidatura"]
+			Transicao.ir_para(CENA_ENTREVISTA)
+
+
+func _ao_remarcar() -> void:
+	var acao: Dictionary = _aberta.get("acao", {})
+	if ProcessoSeletivo.remarcar_entrevista(Game.state, acao.get("candidatura", "")).is_empty():
+		return
+	Game.salvar()
+	celular.avisar("Entrevista remarcada. O RH anotou.")
+	_montar_lista()
+	_abrir_mais_nova()   # a confirmação nova, com o horário novo
+	celular.atualizar_cabecalho()
+
+
+## Primeiro toque arma, segundo apaga. Se não confirmar em 3 segundos, desarma.
+func _ao_apagar() -> void:
+	if _aberta.is_empty():
+		return
+	if not _confirmando:
+		_confirmando = true
+		_apagar.text = "Apagar mesmo?"
+		_apagar.theme_type_variation = "Primario"
+		_tween_apagar = create_tween()
+		_tween_apagar.tween_interval(SEGUNDOS_PARA_CONFIRMAR)
+		_tween_apagar.tween_callback(_cancelar_apagar)
+		return
+	ProcessoSeletivo.excluir_mensagem(Game.state, _aberta["id"])
+	Game.salvar()
+	_cancelar_apagar()
+	_montar_lista()
+	_abrir_mais_nova()
+	celular.atualizar_cabecalho()
+	celular.avisar("Mensagem apagada.")
+	if not _botoes.is_empty():
+		_botoes[0].grab_focus()
+
+
+func _cancelar_apagar() -> void:
+	_confirmando = false
+	if _tween_apagar:
+		_tween_apagar.kill()
+	_apagar.text = "Apagar"
+	_apagar.theme_type_variation = ""
+
+
+func _rotulo(pai: Control, tamanho: int, cor: Color) -> Label:
+	var r := Label.new()
+	r.add_theme_font_size_override("font_size", tamanho)
+	r.add_theme_color_override("font_color", cor)
+	pai.add_child(r)
+	return r

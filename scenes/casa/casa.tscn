@@ -160,9 +160,8 @@ layout_mode = 2
 text = "Pausar"
 
 [node name="Celular" type="Button" parent="Palco/Botoes"]
+unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Em breve: o celular vai ser o menu central."
-disabled = true
 text = "Celular"
 
 [node name="Dormir" type="Button" parent="Palco/Botoes"]

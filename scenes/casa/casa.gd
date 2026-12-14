@@ -9,6 +9,7 @@ const TEMPO_AVISO := 2.5
 ## Cor que multiplica o quarto à noite (azulado e escuro).
 const TOM_NOITE := Color(0.42, 0.45, 0.75)
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
+const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 
 @onready var _noite: ColorRect = %Noite
 @onready var _moradores: Moradores = %Moradores
@@ -24,6 +25,7 @@ const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 @onready var _dormir_agora: Button = %DormirAgora
 
 var _tween_aviso: Tween
+var _tween_vibrar: Tween
 
 
 func _ready() -> void:
@@ -37,6 +39,7 @@ func _ready() -> void:
 	Game.evento.connect(_on_evento)
 	%Pausar.pressed.connect(_pausar)
 	%Dormir.pressed.connect(_dormir)
+	%Celular.pressed.connect(_abrir_celular)
 	_retomar.pressed.connect(_retomar_jogo)
 	%SalvarESair.pressed.connect(_salvar_e_sair)
 	%AbrirOpcoes.pressed.connect(_abrir_opcoes)
@@ -46,6 +49,10 @@ func _ready() -> void:
 	_fim_do_dia.hide()
 	_aviso_chip.hide()
 	_atualizar(Game.state)
+	var botao_celular: Button = %Celular
+	botao_celular.resized.connect(func(): botao_celular.pivot_offset = botao_celular.size / 2.0)
+	Settings.mudou.connect(_atualizar_notificacoes)
+	_atualizar_notificacoes()
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	if not Game.rodando:
 		_mostrar_fim_do_dia()
@@ -57,10 +64,10 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if has_node("Opcoes"):
-			return # a tela de opções cuida do próprio Esc
 		if _pausa.visible:
 			_retomar_jogo()
+		elif has_node("Opcoes") or has_node("Palco/Celular"):
+			return # opções e celular cuidam do próprio Esc
 		elif not _fim_do_dia.visible:
 			_pausar()
 		get_viewport().set_input_as_handled()
@@ -85,9 +92,18 @@ func _on_evento(nome: String) -> void:
 	match nome:
 		"fim_do_dia":
 			Game.rodando = false
+			_fechar_celular()
 			_mostrar_fim_do_dia()
 		"aluguel_cobrado":
 			_avisar("Contas do mês pagas: %s" % Finance.formatar_moeda(Simulation.total_contas_do_mes(Game.state), Game.state.moeda))
+		"mensagem_nova":
+			if not has_node("Palco/Celular"):
+				_avisar("Nova mensagem no celular")
+			if OS.has_feature("mobile"):
+				Input.vibrate_handheld(250) # vibra o celular de verdade
+			_atualizar_notificacoes()
+		"lembrete":
+			_avisar(" ".join(ProcessoSeletivo.lembretes(Game.state)))
 		"acordou_cansado":
 			_avisar("Você apagou ontem. Acordou com %d de energia." % Game.state.energia)
 
@@ -112,6 +128,45 @@ func _pausar() -> void:
 func _retomar_jogo() -> void:
 	get_tree().paused = false
 	_pausa.hide()
+
+
+func _abrir_celular() -> void:
+	if has_node("Palco/Celular"):
+		return
+	var celular = CENA_CELULAR.instantiate()
+	var palco := $Palco
+	palco.add_child(celular)
+	# Fica abaixo da pausa e do fim do dia, para eles aparecerem por cima.
+	palco.move_child(celular, _pausa.get_index())
+	celular.fechado.connect(%Celular.grab_focus)
+	celular.fechado.connect(_atualizar_notificacoes)
+
+
+## Com mensagem não lida, o botão do celular mostra quantas são e fica vibrando
+## (tremidinhas curtas com pausa). Com "Reduzir movimento", só o número.
+func _atualizar_notificacoes() -> void:
+	var botao: Button = %Celular
+	var n := ProcessoSeletivo.nao_lidas(Game.state)
+	botao.text = "Celular" if n == 0 else "Celular (%d)" % n
+	botao.theme_type_variation = "" if n == 0 else "Primario"
+	if _tween_vibrar:
+		_tween_vibrar.kill()
+		_tween_vibrar = null
+	botao.rotation = 0.0
+	if n == 0 or Settings.reduzir_movimento:
+		return
+	botao.pivot_offset = botao.size / 2.0
+	_tween_vibrar = create_tween().set_loops()
+	for i in 3:
+		_tween_vibrar.tween_property(botao, "rotation", 0.06, 0.05)
+		_tween_vibrar.tween_property(botao, "rotation", -0.06, 0.05)
+	_tween_vibrar.tween_property(botao, "rotation", 0.0, 0.05)
+	_tween_vibrar.tween_interval(1.4)
+
+
+func _fechar_celular() -> void:
+	if has_node("Palco/Celular"):
+		$Palco/Celular.fechar()
 
 
 func _abrir_opcoes() -> void:

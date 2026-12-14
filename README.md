@@ -36,7 +36,9 @@ core/        Regras do jogo, sem cenas. Testável e independente da engine.
   game_clock.gd    1 dia = 5 min reais, dias da semana, dias úteis
   finance.gd       INSS, salário CLT, formatação em reais
   simulation.gd    Nova partida, avançar o tempo, dormir, contas do mês
-  catalogo.gd      Dados fixos: aparência, pets, origens, regiões e aluguel
+  catalogo.gd      Dados fixos: aparência, pets, origens, regiões, aluguel e vagas
+  processo_seletivo.gd  Candidatura, mensagem com teste, nota mínima por nível, refazer em 30 dias
+  banco_perguntas.gd    Lê e sorteia as perguntas de data/perguntas.json
 autoload/    Serviços globais (Projeto > Autoload)
   game.gd          Estado em andamento, relógio, sinais para as cenas
   save_system.gd   Save local em user://save.json
@@ -44,9 +46,10 @@ autoload/    Serviços globais (Projeto > Autoload)
   ui_theme.gd      Tema pixel art aplicado no jogo todo
   transicao.gd     Troca de cena com fade
 ui/          Peças reutilizáveis: paleta, parallax, desligar, boneco do dev, vitrine, moradores
-scenes/      Telas: abertura, menu, opções, novo jogo (5 etapas), mudança e casa
+scenes/      Telas: abertura, menu, opções, novo jogo (5 etapas), mudança, casa e celular (com apps)
 assets/      Arte e fontes (Press Start 2P e VT323, licença OFL)
 tests/       Testes do núcleo
+data/        perguntas.json (gerado por tools/gerar_perguntas.py; edite o .py e rode de novo)
 ```
 
 ## Decisões

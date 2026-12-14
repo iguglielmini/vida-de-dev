@@ -43,6 +43,7 @@ static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
 	if minutos <= 0 or s.minuto >= GameClock.FIM_DIA:
 		return eventos
 	s.minuto = mini(s.minuto + minutos, GameClock.FIM_DIA)
+	eventos.append_array(ProcessoSeletivo.atualizar(s))
 	if s.minuto >= GameClock.FIM_DIA:
 		eventos.append("fim_do_dia")
 	return eventos
@@ -58,6 +59,10 @@ static func dormir(s: GameState) -> Array[String]:
 		eventos.append("acordou_cansado")
 	if s.dia >= s.proximo_aluguel:
 		eventos.append_array(cobrar_contas_do_mes(s))
+	eventos.append_array(ProcessoSeletivo.atualizar(s))
+	if not ProcessoSeletivo.lembretes(s).is_empty():
+		eventos.append("lembrete")
+	eventos.append("dia_novo")
 	return eventos
 
 
