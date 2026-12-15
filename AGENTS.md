@@ -48,7 +48,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 
 | Arquivo | O que faz |
 |---|---|
-| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 8) |
+| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 10) |
 | `game_clock.gd` | Dia começa 07:00 (`INICIO_DIA` 420) e acaba 23:00 (`FIM_DIA` 1380). 1 dia = 300 s reais. Dia 1 é segunda |
 | `simulation.gd` | `nova_partida`, `avancar_tempo`, `dormir` (energia, contas do mês, processo seletivo, vagas novas, lembretes) |
 | `finance.gd` | INSS 2026, CLT líquido, adiantamento dia 15, formatação de moeda |
@@ -152,3 +152,24 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 - Save v8 guarda `trabalho` e `veiculos`; migração conserva saldo/contrato e inicia obrigações no dia seguinte, sem faltas retroativas. Todo número da jornada volta do JSON como int.
 - Eventos: `hora_trabalho`, `trabalho_atualizado`, `motorista_cancelou`, `veiculo_comprado`, `banco_atualizado`.
 - `tests/test_trabalho.gd` cobre regras/migração; `godot --headless -s tests/verificar_trabalho.gd` percorre UI com save isolado. Com janela, `-- --capturas` gera `/tmp/trabalho-*.png`.
+
+## Daily agendada e home office (save v9)
+
+- `AgendaTrabalho`: daily 45 min após a entrada, duração de 15 min, janela de entrada de 30 min. Notifica globalmente na casa, no celular ou no expediente. **Adiar usa 5 minutos do jogo**, persiste o horário e chama novamente como convocação do chefe; não estende o limite de entrada.
+- App Agenda habilitado no dock. Mostra horário, status e próxima convocação. O quadro mantém as atividades/minigames e permite aguardar a daily. Não inicia blocos de 90 min que atravessem a reunião pendente.
+- Falta à daily: −6 confiança uma vez e justificativa obrigatória ao entrar/retomar o expediente (inclusive no dia seguinte). Atraso na entrada também abre conversa. Transparência dá +2; cancelamento comprovado +4; desculpa de cancelamento sem evidência −3; culpar colega −4. Bônus não se repete. Depois continua onboarding/reunião/tarefa pendente.
+- `ui/convite_daily.gd` é CanvasLayer instalado por Game com o tema pixelado. Respeita pausa/reduzir movimento e usa os sinais do jogo, sem relógio separado.
+- `BonecoDev.sentado` mantém a aparência e desenha pernas dobradas; ambiente tem cadeira, monitor com base, teclado, mouse e gabinete. Colega/chefe remoto aparece como retrato dentro do monitor durante chamada/conversa.
+- v9 preserva o expediente antigo e dispensa a daily do dia de migração, sem penalidade retroativa; a agenda passa a valer no próximo dia de trabalho.
+- Testes: `tests/test_agenda_trabalho.gd` e `godot --headless -s tests/verificar_daily.gd`. Capturas: `godot -s tests/verificar_daily.gd -- --capturas` → `/tmp/daily-*.png`.
+
+## Desktop e minigames por especialidade (save v10)
+
+- Ao iniciar o expediente, a tela passa ao computador: `ui/computador_trabalho.gd`, quadro Tralha e chat Zlack com notificações ascendentes. Na daily/onboarding/justificativa, a conversa usa a área disponível. Antes da entrada e no trajeto, permanece o ambiente.
+- `core/desafios_trabalho.gd`: três atividades por especialidade (front/mobile/back/devops/dados), quatro alternativas embaralhadas: uma correta, uma parcial com bug e duas erradas. Front/Mobile mostram botão/login/dashboard; Back/Dados mostram comando; DevOps monta três nós de pipeline/cloud/credenciais, acumulando os erros das etapas.
+- Ticket vai para andamento ao pegar, revisão após solução correta/parcial, concluído só depois de revisão correta. Parcial marca BUG e não conta entrega; revisão remove o bug. A variante acompanha o ticket quando ele atravessa sprints.
+- Cronômetro: 60 minutos do jogo por desafio, +30 com poder. Expira também fora da tela; pausa do jogo pausa o cronômetro. O tempo de decisão conta dentro do bloco de 90 min. Seleção, prazo, poderes, pipeline montada e bugs persistem.
+- Habilidades de 0 a 5: N1 elimina um erro; N2 dá +30 min; N3 elimina um erro e a alternativa com bug; N5 de Dados/IA libera Claudete, que responde corretamente. Cada poder é usado uma vez por desafio. Três entregas revisadas aumentam um ponto na especialidade, até 5.
+- Contratação congela também a stack. v10 recupera a especialidade da candidatura/cargo antigo e atualiza títulos pendentes; desafio legado em andamento mantém as alternativas antigas até ser respondido. Sem perda de saldo ou progresso.
+- Animação de execução, cursor e pipeline respeitam `Settings.reduzir_movimento`. Notificações não capturam cliques e desaparecem ao abrir minigame.
+- Testes: `tests/test_desafios_trabalho.gd`, `godot --headless -s tests/verificar_desktop.gd`; capturas com `godot -s tests/verificar_desktop.gd -- --capturas` em `/tmp/desktop-*.png`.

@@ -7,23 +7,12 @@ const COLEGAS := [
 	{"nome": "Lia", "fala": "Esse TODO já pode votar.", "ajuda": 3, "aparencia": {"sexo": "f", "altura": "alto", "cabelo": "longo", "cor_roupa": "8e5bd6"}},
 	{"nome": "Caio", "fala": "Abri um ticket para descobrir onde abre ticket.", "ajuda": 1, "aparencia": {"oculos": true, "corpo": "magro", "pele": "c08552", "cor_roupa": "f2c14e"}},
 ]
-const DESAFIOS := [
-	{"titulo": "Login com amnésia", "pergunta": "O token expirou. Como o cliente deve reagir?", "opcoes": ["Renovar sessão ou pedir novo login", "Repetir para sempre", "Gravar a senha no log"], "explicacao": "Sessão expirada precisa de tratamento, não de fé."},
-	{"titulo": "Carrinho generoso", "pergunta": "Dois cliques cobraram duas vezes. Como prevenir?", "opcoes": ["Usar uma chave de idempotência", "Esconder o botão depois de cobrar", "Pedir cliques mais conscientes"], "explicacao": "Repetir a requisição não deve duplicar a cobrança."},
-	{"titulo": "Relatório infinito", "pergunta": "A consulta traz um milhão de linhas para a tela.", "opcoes": ["Paginar e filtrar no servidor", "Comprar um monitor maior", "Remover o timeout"], "explicacao": "O relatório precisa de páginas, não de férias."},
-	{"titulo": "Deploy de sexta", "pergunta": "A nova versão derrubou o login. Primeiro passo?", "opcoes": ["Reverter e investigar com logs", "Apagar os logs", "Renomear o incidente como feature"], "explicacao": "Recuperar o serviço vem antes do tribunal do deploy."},
-	{"titulo": "Soma corporativa", "pergunta": "0,1 + 0,2 não fecha a conta de dinheiro. O que usar?", "opcoes": ["Inteiros em centavos", "Mais casas na tela", "Arredondar o saldo do cliente para baixo"], "explicacao": "Dinheiro usa centavos inteiros, sem surpresa de ponto flutuante."},
-	{"titulo": "Permissão criativa", "pergunta": "Um usuário alterou o ID na URL e viu dados alheios.", "opcoes": ["Validar autorização no servidor", "Ocultar o link", "Confiar no treinamento de ética"], "explicacao": "Conhecer o endereço não dá autorização."},
-	{"titulo": "Teste com autoestima", "pergunta": "Qual teste detecta uma regressão de verdade?", "opcoes": ["Verificar o resultado de um caso real", "Verificar que true é true", "Remover o teste vermelho"], "explicacao": "O teste deve proteger o comportamento esperado."},
-	{"titulo": "Cache eterno", "pergunta": "O preço mudou, mas o app exibe o antigo.", "opcoes": ["Invalidar ou expirar o cache", "Reiniciar todos os clientes por telefone", "Chamar o preço antigo de promoção"], "explicacao": "Cache precisa de uma estratégia de invalidação."},
-]
-
 static func horario(s: GameState) -> Dictionary:
 	var escala := str(s.emprego.get("escala", ""))
 	var inicio := 540
-	if escala.contains("7h"):
+	if escala.contains("7h às 16h"):
 		inicio = 420
-	elif escala.contains("8h") and not escala.contains("18h"):
+	elif escala.contains("8h às 17h") or escala.contains("daily às 8h"):
 		inicio = 480
 	return {"inicio": int(s.emprego.get("entrada_minuto", inicio)), "fim": int(s.emprego.get("saida_minuto", inicio + 540))}
 
@@ -51,9 +40,12 @@ static func preparar(s: GameState) -> void:
 		_nova_sprint(s)
 	var j: Dictionary = s.trabalho.get("jornada", {})
 	if int(j.get("dia", 0)) != s.dia:
+		s.trabalho["aviso"] = ""
 		s.trabalho["jornada"] = {"dia": s.dia, "fase": "pronto", "local": "casa", "daily": false,
 			"pausas": 0, "almoco": false, "blocos": 0, "entregas": 0, "atraso": 0,
 			"interrupcao": false, "fechada": false, "colega": posmod(s.semente + s.dia, COLEGAS.size())}
+
+	AgendaTrabalho.preparar(s)
 
 static func _nova_sprint(s: GameState) -> void:
 	var t := s.trabalho
@@ -61,8 +53,8 @@ static func _nova_sprint(s: GameState) -> void:
 	var dias := 7 + posmod(s.semente + int(t["sprint_numero"]), 9)
 	var tarefas: Array[Dictionary] = []
 	for i in dias * 2:
-		var desafio_id := posmod(i + int(t["sprint_numero"]) - 1, DESAFIOS.size())
-		tarefas.append({"id": i, "desafio": desafio_id, "titulo": DESAFIOS[desafio_id]["titulo"], "etapa": "a_fazer", "tentativas": 0})
+		var desafio_id := posmod(i + int(t["sprint_numero"]) - 1, 3)
+		tarefas.append({"id": i, "desafio": desafio_id, "variante": desafio_id, "bug": false, "titulo": DesafiosTrabalho.titulo(s, desafio_id), "etapa": "a_fazer", "tentativas": 0})
 	t["sprint"] = {"dias": dias, "decorridos": 0, "tarefas": tarefas, "entregas": 0}
 
 static func colega(s: GameState) -> Dictionary:
@@ -87,7 +79,9 @@ static func _entrar(s: GameState, chegada: int = -1) -> void:
 	if int(j["atraso"]) > 0:
 		_confianca(s, -mini(12, ceili(int(j["atraso"]) / 15.0)))
 		_nota(s, "Chegou %d min atrasado. O chefe já mandou um 'bom dia?'" % int(j["atraso"]))
-	j["fase"] = "daily" if s.trabalho.get("onboarding", false) else "onboarding"
+	j["fase"] = "quadro" if s.trabalho.get("onboarding", false) else "onboarding"
+	if int(j["atraso"]) > 0 or s.trabalho.get("daily_pendente", false):
+		AgendaTrabalho.exigir_justificativa(s, str(j["fase"]))
 
 static func atualizar(s: GameState) -> Array[String]:
 	if s.emprego.is_empty():
@@ -109,6 +103,9 @@ static func atualizar(s: GameState) -> Array[String]:
 	if j.get("fase", "") == "aguardando" and s.minuto >= int(horario(s)["inicio"]):
 		_entrar(s, int(horario(s)["inicio"]))
 		eventos.append("trabalho_atualizado")
+	eventos.append_array(AgendaTrabalho.atualizar(s))
+	if j.get("fase", "") == "desafio" and j.get("desafio", {}).has("prazo") and s.minuto >= int(j["desafio"]["prazo"]):
+		eventos.append_array(agir(s, "tempo_esgotado"))
 	if dia_util(s) and s.minuto >= int(horario(s)["fim"]) and not j.get("fechada", false) and j.get("fase", "") != "trajeto":
 		_fechar_dia(s)
 		eventos.append("trabalho_atualizado")
@@ -123,6 +120,12 @@ static func _fechar_dia(s: GameState) -> void:
 	var j: Dictionary = t["jornada"]
 	if j.get("fechada", false):
 		return
+	var agenda: Dictionary = j.get("agenda_daily", {})
+	if agenda.get("status", "") not in ["concluida", "dispensada"]:
+		s.trabalho["daily_pendente"] = true
+		s.trabalho["daily_falta_dia"] = s.dia
+		agenda["alerta"] = false
+		agenda["status"] = "faltou"
 	j["fechada"] = true
 	if not j.get("iniciou", false):
 		_confianca(s, -15)
@@ -182,6 +185,7 @@ static func viajar(s: GameState, modo: String, volta: bool = false) -> Array[Str
 	if modo == "app":
 		j[tentativas] = tentativa + 1
 		if Transporte.cancela(s, tentativa, volta):
+			j["cancelamento_comprovado"] = true
 			_nota(s, "Motorista cancelou após 20 min. Sem cobrança. Peça outro ou troque o transporte.")
 			var eventos := _gastar(s, 20, 0, 5)
 			eventos.append_array(["motorista_cancelou", "trabalho_atualizado"])
@@ -202,20 +206,14 @@ static func viajar(s: GameState, modo: String, volta: bool = false) -> Array[Str
 	return ["trabalho_atualizado", "banco_atualizado"]
 
 static func desafio(s: GameState, id: int) -> Dictionary:
-	var tarefa: Dictionary = s.trabalho["sprint"]["tarefas"][id]
-	var base: Dictionary = DESAFIOS[int(tarefa.get("desafio", posmod(id + int(s.trabalho["sprint_numero"]) - 1, DESAFIOS.size())))]
-	var deslocamento := posmod(s.semente + s.dia + id, 3)
-	var opcoes: Array[String] = []
-	for i in 3:
-		opcoes.append(base["opcoes"][(i + deslocamento) % 3])
-	return {"tarefa": id, "pergunta": base["pergunta"], "opcoes": opcoes,
-		"correta": posmod(-deslocamento, 3), "explicacao": base["explicacao"]}
+	return DesafiosTrabalho.criar(s, id, s.trabalho["sprint"]["tarefas"][id]["etapa"] == "revisao")
 
 static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 	if s.emprego.is_empty():
 		return []
 	preparar(s)
-	atualizar(s)
+	if acao != "tempo_esgotado":
+		atualizar(s)
 	var eventos: Array[String] = []
 	var t := s.trabalho
 	var j: Dictionary = t["jornada"]
@@ -227,6 +225,41 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		return eventos
 	if not dia_util(s):
 		return []
+	if acao == "adiar_daily":
+		return AgendaTrabalho.adiar(s)
+	if acao == "esperar_daily" and fase == "quadro":
+		var a: Dictionary = j["agenda_daily"]
+		if a["status"] not in ["agendada", "adiada"]:
+			return []
+		eventos.append_array(_gastar(s, maxi(0, int(a["proxima"]) - s.minuto)))
+		eventos.append("trabalho_atualizado")
+		return eventos
+	if acao == "entrar_daily" and AgendaTrabalho.pode_entrar(s):
+		if not j.get("iniciou", false):
+			_entrar(s)
+		var retorno := str(j.get("retorno_justificativa", "quadro")) if j["fase"] == "justificativa" else str(j["fase"])
+		j["retorno_daily"] = retorno
+		j["agenda_daily"]["status"] = "em_andamento"
+		j["agenda_daily"]["alerta"] = false
+		if j["fase"] == "justificativa":
+			j["retorno_justificativa"] = "daily"
+		else:
+			j["fase"] = "daily"
+		return ["trabalho_atualizado"]
+	if acao == "justificar" and fase == "justificativa" and valor in [0, 1, 2]:
+		var comprovado: bool = j.get("cancelamento_comprovado", false)
+		var bonus: int = 2 if valor == 0 else ((4 if comprovado else -3) if valor == 1 else -4)
+		_confianca(s, bonus)
+		s.estresse = clampi(s.estresse + (-3 if bonus > 0 else 4), 0, 100)
+		t["daily_pendente"] = false
+		j["justificou"] = true
+		j["fase"] = str(j.get("retorno_justificativa", "quadro"))
+		j.erase("retorno_justificativa")
+		var resposta := "Assumiu o atraso e combinou um plano. O chefe valorizou a transparência." if valor == 0 else (("Cancelamento confirmado. O chefe aceitou o imprevisto." if comprovado else "Não há corrida cancelada. A desculpa não convenceu.") if valor == 1 else "Culpar o colega não entregou o ticket nem a desculpa.")
+		_nota(s, "%s Confiança: %s%d." % [resposta, "+" if bonus > 0 else "", bonus])
+		eventos.append_array(_gastar(s, 5))
+		eventos.append("trabalho_atualizado")
+		return eventos
 	if acao == "home" and fase == "pronto" and not remoto(s) and int(t.get("pedido_dia", 0)) != s.dia and s.minuto < int(horario(s)["inicio"]):
 		t["pedido_dia"] = s.dia
 		var autorizado := posmod(s.semente + s.dia, 5) < 3
@@ -245,56 +278,87 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 	if acao == "onboarding" and fase == "onboarding" and valor in [0, 1, 2]:
 		t["onboarding"] = true
 		t["manual"] = valor == 0
-		j["fase"] = "daily"
+		j["fase"] = "quadro"
 		_confianca(s, 3 if valor == 0 else -3)
 		_nota(s, "Acesso liberado. O manual ajuda a revisar: teste antes do deploy." if valor == 0 else "Pulou o manual. Agora todo erro é uma descoberta.")
 		eventos.append_array(_gastar(s, 30 if valor != 2 else 5, 3))
 	elif acao == "daily" and fase == "daily" and valor in [0, 1, 2]:
 		j["daily"] = true
-		j["fase"] = "quadro"
+		j["agenda_daily"]["status"] = "concluida"
+		j["agenda_daily"]["alerta"] = false
+		j["fase"] = str(j.get("retorno_daily", "quadro"))
+		j.erase("retorno_daily")
 		_confianca(s, -3 if valor == 2 else 2)
 		j["ajuda"] = valor == 1
 		_nota(s, str(colega(s)["fala"]) if valor == 1 else "Daily concluída. Os cinco minutinhos custaram quinze.")
 		eventos.append_array(_gastar(s, 15, 2, 2 if valor == 2 else 0))
 	elif acao == "tarefa" and fase == "quadro":
 		var tarefas: Array = t["sprint"]["tarefas"]
-		if valor < 0 or valor >= tarefas.size() or tarefas[valor]["etapa"] == "concluida" or s.energia < 10 or s.minuto > int(horario(s)["fim"]) - 90:
+		if valor < 0 or valor >= tarefas.size() or tarefas[valor]["etapa"] == "concluida" or s.energia < 10 or AgendaTrabalho.bloqueia_bloco(s) or s.minuto > int(horario(s)["fim"]) - 90:
 			return []
 		var tarefa: Dictionary = tarefas[valor]
 		j["desafio"] = desafio(s, valor)
-		if tarefa["etapa"] == "revisao":
-			j["desafio"] = {"tarefa": valor, "pergunta": "O PR está pronto. Qual evidência permite aprovar?",
-				"opcoes": ["Teste do caso corrigido e dos casos afetados", "Só o selo verde da pipeline", "O autor disse que confia"], "correta": 0,
-				"explicacao": "Revisão verifica comportamento e evita regressões."}
-		else:
+		if tarefa["etapa"] != "revisao":
 			tarefa["etapa"] = "andamento"
 		j["fase"] = "desafio"
-	elif acao == "responder" and fase == "desafio" and valor in [0, 1, 2]:
-		if s.minuto > int(horario(s)["fim"]) - 90:
+	elif acao == "selecionar" and fase == "desafio":
+		var d: Dictionary = j["desafio"]
+		if valor < 0 or valor >= d["opcoes"].size() or d.get("eliminadas", []).has(valor):
+			return []
+		d["selecao"] = valor
+	elif acao == "poder" and fase == "desafio":
+		if not DesafiosTrabalho.poder(s, valor):
+			return []
+		if valor == 3:
+			return agir(s, "responder", int(j["desafio"]["correta"]))
+	elif acao in ["responder", "tempo_esgotado"] and fase == "desafio":
+		var atual: Dictionary = j["desafio"]
+		if acao == "tempo_esgotado":
+			if not atual.has("prazo") or s.minuto < int(atual["prazo"]):
+				return []
+			valor = -1
+		elif valor < 0 or valor >= atual["opcoes"].size() or atual.get("eliminadas", []).has(valor):
+			return []
+		if atual.has("prazo") and s.minuto >= int(atual["prazo"]):
+			valor = -1
+		if int(atual.get("inicio", s.minuto)) > int(horario(s)["fim"]) - 90:
 			j.erase("desafio")
 			j["fase"] = "quadro"
 			_nota(s, "O horário acabou para este bloco. A tarefa continua na próxima jornada.")
 			return ["trabalho_atualizado"]
 		var d: Dictionary = j["desafio"]
 		var tarefa: Dictionary = t["sprint"]["tarefas"][int(d["tarefa"])]
+		if d.get("tipo", "") == "pipeline" and valor >= 0:
+			d["fluxo"].append(str(d["opcoes"][valor]))
+			d["qualidade"] = maxi(int(d["qualidade"]), 0 if valor == int(d["correta"]) else (1 if valor == int(d["parcial"]) else 2))
+			if int(d["passo"]) < 2:
+				d["passo"] = int(d["passo"]) + 1
+				DesafiosTrabalho.preparar_pipeline(d)
+				return ["trabalho_atualizado"]
+			valor = int(d["correta"]) if int(d["qualidade"]) == 0 else (int(d["parcial"]) if int(d["qualidade"]) == 1 else posmod(int(d["correta"]) + 2, 4))
 		var acertou := valor == int(d["correta"])
+		var parcial := valor >= 0 and valor == int(d.get("parcial", -2))
 		tarefa["tentativas"] = int(tarefa["tentativas"]) + 1
-		if acertou:
-			if tarefa["etapa"] == "revisao":
+		if acertou or parcial:
+			if tarefa["etapa"] == "revisao" and acertou:
+				DesafiosTrabalho.aprender(s)
+				tarefa["bug"] = false
 				tarefa["etapa"] = "concluida"
 				j["entregas"] = int(j["entregas"]) + 1
 				t["sprint"]["entregas"] = int(t["sprint"]["entregas"]) + 1
 			else:
 				tarefa["etapa"] = "revisao"
-			_confianca(s, 1)
+			if parcial:
+				tarefa["bug"] = true
+			_confianca(s, 1 if acertou else -1)
 		else:
 			_confianca(s, -2)
 		j["blocos"] = int(j["blocos"]) + 1
 		j.erase("desafio")
 		j["fase"] = "interrupcao" if int(j["blocos"]) == 2 and not j["interrupcao"] else "quadro"
-		_nota(s, ("Boa! " if acertou else "Retrabalho. ") + str(d["explicacao"]))
+		_nota(s, ("Boa! " if acertou else ("Funciona, mas gerou bug. Corrija na revisão. " if parcial else ("Tempo esgotado. " if valor == -1 else "Retrabalho. "))) + str(d["explicacao"]))
 		var custo := 14 - (4 if t.get("manual", false) else 0) - (int(colega(s)["ajuda"]) if j.get("ajuda", false) else 0)
-		eventos.append_array(_gastar(s, mini(90, int(horario(s)["fim"]) - s.minuto), custo, 1 if acertou else 6))
+		eventos.append_array(_gastar(s, mini(maxi(0, 90 - (s.minuto - int(d.get("inicio", s.minuto)))), int(horario(s)["fim"]) - s.minuto), custo, 1 if acertou else 6))
 	elif acao == "interrupcao" and fase == "interrupcao" and valor in [0, 1, 2]:
 		j["interrupcao"] = true
 		j["fase"] = "quadro"

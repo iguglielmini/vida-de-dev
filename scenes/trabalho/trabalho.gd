@@ -1,5 +1,6 @@
 extends Control
 ## Expediente completo; interface lê o estado e envia comandos ao autoload.
+var _computador: Control
 var _conteudo: VBoxContainer
 var _scroll: ScrollContainer
 var _hud: Label
@@ -50,6 +51,12 @@ func _ready() -> void:
 	_conteudo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_conteudo.add_theme_constant_override("separation", 6)
 	_scroll.add_child(_conteudo)
+	_computador = load("res://ui/computador_trabalho.gd").new()
+	_computador.position = Vector2(12, 48)
+	_computador.size = Vector2(820, 286)
+	_computador.agir.connect(_agir)
+	$Palco.add_child(_computador)
+	$Palco.move_child(_computador, $Palco.get_children().find(_scroll))
 	var rodape := HBoxContainer.new()
 	rodape.position = Vector2(12, 342)
 	rodape.size = Vector2(820, 36)
@@ -113,6 +120,16 @@ func _mostrar() -> void:
 	var s := Game.state
 	var t := s.trabalho
 	var j: Dictionary = t.get("jornada", {})
+	var desktop: bool = j.get("iniciou", false) and not j.get("fechada", false)
+	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
+	_computador.visible = desktop and not _pausado
+	_ambiente.visible = not desktop
+	_local.visible = not desktop
+	_scroll.visible = not quadro
+	_scroll.position = Vector2(24, 86) if desktop else Vector2(264, 56)
+	_scroll.size = Vector2(796, 242) if desktop else Vector2(568, 274)
+	if desktop:
+		_computador.atualizar()
 	_ambiente.atualizar()
 	_local.text = "EM TRÂNSITO" if j.get("fase", "") == "trajeto" else ("ESCRITÓRIO" if j.get("local", "casa") == "escritorio" else ("HOME OFFICE" if Trabalho.remoto(s) else "EM CASA"))
 	_casa.disabled = not Trabalho.pode_dormir(s)
@@ -123,13 +140,15 @@ func _mostrar() -> void:
 	if s.emprego.is_empty():
 		_texto("Você ainda não tem emprego. Confira o Linkadão.")
 		return
+	if quadro:
+		return
 	var h := Trabalho.horario(s)
 	_texto("%s às %s · confiança %d/100" % [GameClock.formatar_hora(int(h["inicio"])), GameClock.formatar_hora(int(h["fim"])), int(t.get("confianca", 60))], Paleta.AZUL_FOCO)
 	if not str(t.get("aviso", "")).is_empty():
 		_texto(str(t["aviso"]), Paleta.AMARELO, 17)
 	var fase := str(j.get("fase", "pronto"))
 	if fase not in ["trajeto", "retorno", "concluido"] and not Trabalho.dia_util(s):
-		_texto("Hoje não tem expediente. O backlog vai sobreviver.", Paleta.VERDE, 24)
+		_texto(AgendaTrabalho.descricao(s), Paleta.VERDE, 24)
 		return
 	match fase:
 		"pronto":
@@ -150,6 +169,13 @@ func _mostrar() -> void:
 		"aguardando":
 			_texto("Chegou cedo. O café ainda está compilando.")
 			_acao("Esperar o expediente ▶", "esperar")
+		"justificativa":
+			_texto("Precisamos conversar", Paleta.AMARELO, 26)
+			_dialogo_chefe("Você não apareceu no horário combinado. O que aconteceu?")
+			_texto("O chefe considera a resposta e o que aconteceu no trajeto. A conversa pode recuperar confiança ou piorar a situação.", Paleta.CINZA_CLARO, 17)
+			_acao("Assumir o atraso e combinar um plano", "justificar", 0)
+			_acao("Explicar que o motorista cancelou a corrida", "justificar", 1)
+			_acao("Culpar o colega: ele não me chamou", "justificar", 2)
 		"onboarding":
 			_chefe()
 			_texto("ONBOARDING · 30 min", Paleta.AMARELO, 24)
@@ -200,6 +226,12 @@ func _quadro() -> void:
 	var j: Dictionary = t["jornada"]
 	var sprint: Dictionary = t["sprint"]
 	_texto("SPRINT %d · dia útil %d/%d · %d entregas" % [int(t["sprint_numero"]), int(sprint["decorridos"]) + 1, int(sprint["dias"]), int(sprint["entregas"])], Paleta.AMARELO, 22)
+	_texto(AgendaTrabalho.descricao(s), Paleta.AZUL_FOCO, 18)
+	if AgendaTrabalho.pode_entrar(s):
+		_acao("Entrar na daily ▶", "entrar_daily")
+	elif j.get("agenda_daily", {}).get("status", "") in ["agendada", "adiada"]:
+		_acao("Aguardar chamada da daily", "esperar_daily")
+	_texto("ATIVIDADES DO DIA · minigames de solução e revisão", Paleta.PAPEL, 18)
 	_texto("A fazer → Em andamento → Revisão → Concluído", Paleta.CINZA_CLARO, 17)
 	var barra := HBoxContainer.new()
 	_conteudo.add_child(barra)
@@ -213,13 +245,16 @@ func _quadro() -> void:
 		else:
 			_confirmar_saida = true
 			_mostrar())
+	var daily_proxima := AgendaTrabalho.bloqueia_bloco(s)
+	if daily_proxima:
+		_texto("A daily acontece antes do próximo bloco de 90 min. Atenda ou aguarde a chamada.", Paleta.AMARELO, 17)
 	var pouco_tempo := s.minuto > int(Trabalho.horario(s)["fim"]) - 90
 	if pouco_tempo or s.energia < 10:
 		_texto("Sem tempo para outro bloco de 90 min." if pouco_tempo else "Energia baixa: faça uma pausa ou almoce.", Paleta.ROSA)
 	for tarefa in sprint["tarefas"]:
 		var etapa := str(tarefa["etapa"])
 		var nomes := {"a_fazer": "A fazer", "andamento": "Em andamento", "revisao": "Revisão", "concluida": "Concluído"}
-		_acao("%s · %s" % [nomes[etapa], tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or s.energia < 10)
+		_acao("%s · %s" % [nomes[etapa], tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or daily_proxima or s.energia < 10)
 
 func _transportes(volta: bool) -> void:
 	var s := Game.state
@@ -284,3 +319,15 @@ func _abrir_celular() -> void:
 		return
 	var celular: Control = load("res://scenes/celular/celular.tscn").instantiate()
 	$Palco.add_child(celular)
+
+
+func _dialogo_chefe(fala: String) -> void:
+	var painel := PanelContainer.new()
+	painel.theme_type_variation = "Cartao"
+	_conteudo.add_child(painel)
+	var texto := Label.new()
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.add_theme_font_size_override("font_size", 22)
+	var chefe := Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))
+	texto.text = "%s: “%s”" % [chefe["nome"], fala]
+	painel.add_child(texto)

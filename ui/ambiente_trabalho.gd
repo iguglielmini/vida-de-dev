@@ -9,6 +9,7 @@ func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dev = BonecoDev.new()
+	_dev.sentado = true
 	_dev.escala = 2
 	_dev.aparencia = Game.state.personagem
 	add_child(_dev)
@@ -22,9 +23,16 @@ func atualizar() -> void:
 	var viagem: bool = j.get("fase", "") == "trajeto"
 	_dev.visible = not viagem
 	var casa: bool = j.get("local", "casa") == "casa"
-	_colega.visible = not viagem and (not casa or j.get("fase", "") in ["onboarding", "daily", "interrupcao"])
+	_colega.visible = not viagem and (not casa or j.get("fase", "") in ["daily", "justificativa"])
 	_colega.escala = 1 if casa else 2
-	_colega.aparencia = Trabalho.colega(Game.state)["aparencia"]
+	_colega.aparencia = Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))["aparencia"] if j.get("fase", "") == "justificativa" else Trabalho.colega(Game.state)["aparencia"]
+	if casa:
+		var retrato := AtlasTexture.new()
+		retrato.atlas = _colega.texture
+		retrato.region = Rect2(2, 0, 32, 42)
+		_colega.texture = retrato
+		_colega.custom_minimum_size = Vector2(48, 60)
+		_colega.size = Vector2(48, 60)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -32,9 +40,9 @@ func _process(delta: float) -> void:
 		return
 	_tempo += delta
 	var passo := 0 if Settings.reduzir_movimento else int(_tempo * 6)
-	_dev.position = Vector2(28, 102 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
+	_dev.position = Vector2(16, 100 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
 	var em_casa: bool = Game.state.trabalho.get("jornada", {}).get("local", "casa") == "casa"
-	_colega.position = Vector2(160 if em_casa else 144, (90 if em_casa else 102) + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2 + 1))))
+	_colega.position = Vector2(153 if em_casa else 144, (88 if em_casa else 102) + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2 + 1))))
 	if passo != _ultimo:
 		_ultimo = passo
 		queue_redraw()
@@ -83,13 +91,35 @@ func _draw() -> void:
 	caixa(60, 16, 4, 68, Paleta.PAPEL)
 	caixa(12, 48, 100, 4, Paleta.PAPEL)
 	caixa(0, 232, 236, 42, Paleta.DESATIVADO if casa else Paleta.LILAS)
-	caixa(110, 156, 110, 12, Paleta.AMARELO_ESCURO)
-	caixa(118, 168, 8, 64, Paleta.TINTA)
-	caixa(208, 168, 8, 64, Paleta.TINTA)
-	caixa(132, 96, 86, 59, Paleta.TINTA)
-	caixa(136, 100, 78, 50, Paleta.FUNDO_TERMINAL)
-	caixa(144, 110, 26 + posmod(_ultimo, 4) * 6, 3, Paleta.VERDE)
-	caixa(144, 119, 40, 3, Paleta.AZUL_FOCO)
-	caixa(144, 128, 30, 3, Paleta.ROSA)
-	caixa(16, 188, 86, 12, Paleta.AZUL)
-	caixa(24, 200, 8, 32, Paleta.TINTA)
+	# Cadeira com encosto, assento, coluna e rodízios.
+	caixa(24, 146, 16, 65, Paleta.TINTA)
+	caixa(28, 150, 12, 56, Paleta.AZUL)
+	caixa(32, 206, 65, 10, Paleta.TINTA)
+	caixa(36, 206, 56, 6, Paleta.AZUL)
+	caixa(57, 216, 6, 29, Paleta.TINTA)
+	caixa(36, 244, 48, 5, Paleta.TINTA)
+	caixa(34, 249, 10, 5, Paleta.TINTA)
+	caixa(78, 249, 10, 5, Paleta.TINTA)
+	# Mesa, monitor com moldura/pedestal, teclado, mouse e gabinete.
+	caixa(106, 177, 122, 10, Paleta.AMARELO_ESCURO)
+	caixa(112, 187, 7, 57, Paleta.TINTA)
+	caixa(216, 187, 7, 57, Paleta.TINTA)
+	caixa(129, 85, 94, 72, Paleta.TINTA)
+	caixa(133, 89, 86, 60, Paleta.FUNDO_TERMINAL)
+	caixa(174, 157, 8, 12, Paleta.LILAS)
+	caixa(157, 168, 42, 5, Paleta.TINTA)
+	caixa(212, 152, 3, 3, Paleta.VERDE)
+	caixa(117, 170, 35, 5, Paleta.CINZA_CLARO)
+	for i in 7:
+		caixa(119 + i * 4, 171, 2, 2, Paleta.TINTA)
+	caixa(205, 169, 8, 6, Paleta.PAPEL)
+	caixa(172, 195, 35, 49, Paleta.TINTA)
+	caixa(176, 199, 27, 41, Paleta.LILAS)
+	caixa(180, 203, 19, 3, Paleta.TINTA)
+	caixa(180, 211, 4, 4, Paleta.VERDE)
+	for i in 4:
+		caixa(180, 222 + i * 4, 19, 2, Paleta.TEXTO_DESATIVADO)
+	if j.get("fase", "") not in ["daily", "justificativa"]:
+		caixa(141, 103, 26 + posmod(_ultimo, 4) * 6, 3, Paleta.VERDE)
+		caixa(141, 115, 54, 3, Paleta.AZUL_FOCO)
+		caixa(141, 127, 36, 3, Paleta.ROSA)

@@ -10,12 +10,13 @@ const APPS := {
 	"vagas": preload("res://scenes/celular/app_vagas.gd"),
 	"mensagens": preload("res://scenes/celular/app_mensagens.gd"),
 	"empregos": preload("res://scenes/celular/app_empregos.gd"),
+	"agenda": preload("res://scenes/celular/app_agenda.gd"),
 	"trabalho": preload("res://scenes/celular/app_trabalho.gd"),
 	"transporte": preload("res://scenes/celular/app_transporte.gd"),
 	"banco": preload("res://scenes/celular/app_banco.gd"),
 }
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
-const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["", "Agenda"], ["", "Saúde"]]
+const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["", "Saúde"]]
 const TEMPO_AVISO := 2.5
 
 @onready var _mangas: TextureRect = %Mangas

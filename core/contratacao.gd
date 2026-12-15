@@ -82,7 +82,7 @@ static func aceitar(s: GameState, id: String) -> Array[String]:
 	s.emprego = c["proposta"].duplicate(true)
 	s.emprego.erase("prazo")
 	s.emprego.merge({"candidatura": id, "vaga": c["vaga"], "empresa": c["empresa"],
-		"cargo": c["cargo"], "chefe": chefe, "aceita_dia": s.dia})
+		"cargo": c["cargo"], "stack": c.get("stack", "back"), "chefe": chefe, "aceita_dia": s.dia})
 	s.dias_de_trabalho.assign(s.emprego.get("dias_de_trabalho", [1, 2, 3, 4, 5]))
 	s.emprego["pagamentos"] = proximos_pagamentos(s.emprego, s.dia)
 	c["etapa"] = "contratada"

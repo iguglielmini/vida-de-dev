@@ -107,3 +107,30 @@ godot --headless -s tests/verificar_trabalho.gd
 # Conferência visual com save isolado:
 godot -s tests/verificar_trabalho.gd -- --capturas
 ```
+
+## Daily e agenda
+
+A daily acontece 45 minutos após a entrada (às 9h45 em um expediente das 9h às 18h). O app **Agenda**, no dock, mostra o compromisso. No horário, um popup permite **Entrar** ou **Adiar por 5 minutos do jogo**. O chefe volta a chamar após o adiamento; o relógio continua andando e a janela para entrar termina 30 minutos após o início marcado.
+
+Perder a chamada gera uma conversa com o chefe ao entrar ou retomar o trabalho. As respostas afetam confiança e estresse; explicar um cancelamento de corrida só ajuda se ele realmente ocorreu. A conversa não apaga as atividades pendentes. No home office, o personagem trabalha sentado e a chamada aparece no monitor do computador.
+
+Save v9 preserva tarefas, aparência e saldo. Na migração, a daily do dia fica dispensada para não criar faltas retroativas. Para conferir notificações, adiamento e diálogos sem usar o save do jogador:
+
+```bash
+godot --headless -s tests/verificar_daily.gd
+```
+
+### Computador do expediente
+
+Ao iniciar o trabalho, o **Tralha** mostra os tickets em A fazer, Em andamento/Revisão e Concluído. Clique num ticket, escolha uma solução na prévia e execute. No **Zlack** ficam a agenda e as cobranças do time; a daily continua notificando no horário.
+
+- Front/Mobile: botão, login e dashboard com prévia visual.
+- Back: comandos de API, autorização e consulta.
+- DevOps: monte a pipeline em três etapas; também há cloud e credenciais.
+- Dados e IA: proteção de agentes, avaliação e uso de ferramentas.
+
+Há duas alternativas erradas, uma parcial que deixa bug e uma correta. Só a revisão correta conclui o ticket. Três entregas revisadas dão um ponto de habilidade, até 5. Os poderes desbloqueiam nos níveis 1 (eliminar erro), 2 (+30 minutos), 3 (eliminar erro e bug) e 5 de Dados/IA (**Claudete responde por você**). Cada poder tem um uso por desafio.
+
+O cronômetro usa tempo do jogo e persiste ao salvar. Saves antigos continuam compatíveis (v10), inclusive desafios já abertos. A opção Reduzir movimento desliga as animações sem impedir as ações.
+
+Verificação do desktop: `godot --headless -s tests/verificar_desktop.gd`.

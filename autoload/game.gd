@@ -17,6 +17,7 @@ var _saindo := false
 func _ready() -> void:
 	# Fechar a janela passa pela animação de desligar em vez de cortar na hora.
 	get_tree().set_auto_accept_quit(false)
+	_instalar_convites.call_deferred()
 
 
 ## Partida com as escolhas padrão. Serve para rodar uma cena direto no editor (F6).
@@ -129,3 +130,9 @@ func _resultado_trabalho(eventos: Array[String]) -> bool:
 	_emitir(eventos)
 	tempo_mudou.emit(state)
 	return true
+
+
+func _instalar_convites() -> void:
+	var convite: CanvasLayer = load("res://ui/convite_daily.gd").new()
+	convite.name = "ConviteDaily"
+	add_child(convite)

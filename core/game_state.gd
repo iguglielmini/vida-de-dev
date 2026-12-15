@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 8
+const SCHEMA_VERSION := 10
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -134,7 +134,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 
 
 static func _normalizar_contrato(contrato: Dictionary) -> void:
-	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes", "trabalho_inicio_dia", "entrada_minuto", "saida_minuto"]:
+	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes", "trabalho_inicio_dia", "entrada_minuto", "saida_minuto", "daily_inicio_dia"]:
 		if contrato.has(campo):
 			contrato[campo] = int(contrato[campo])
 	if contrato.has("dias_de_trabalho"):
@@ -211,6 +211,35 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		if not emprego.is_empty():
 			emprego["trabalho_inicio_dia"] = maxi(int(emprego.get("inicio_dia", 1)), int(d.get("dia", 1)) + 1)
 		versao = 8
+	if versao < 9:
+		# Preserva a jornada/tarefa em curso; a agenda nova não gera falta retroativa.
+		var emprego: Dictionary = d.get("emprego", {})
+		if not emprego.is_empty():
+			emprego["daily_inicio_dia"] = int(d.get("dia", 1)) + 1
+		var trabalho: Dictionary = d.get("trabalho", {})
+		var jornada: Dictionary = trabalho.get("jornada", {})
+		if not jornada.is_empty():
+			jornada["agenda_daily"] = {"hora": 585, "limite": 615, "proxima": 585,
+				"status": "concluida" if jornada.get("daily", false) else ("em_andamento" if jornada.get("fase", "") == "daily" else "dispensada"),
+				"alerta": false, "chamadas": 0, "adiamentos": 0}
+		versao = 9
+	if versao < 10:
+		# Desafios antigos continuam respondíveis; novos tickets recebem o novo formato.
+		var trabalho: Dictionary = d.get("trabalho", {})
+		if not trabalho.is_empty():
+			trabalho["experiencia"] = trabalho.get("experiencia", {})
+		var emprego: Dictionary = d.get("emprego", {})
+		var area := DesafiosTrabalho.area_do_emprego(emprego, d.get("candidaturas", []))
+		if not emprego.is_empty():
+			emprego["stack"] = area
+		var ativa := int(trabalho.get("jornada", {}).get("desafio", {}).get("tarefa", -1))
+		for tarefa in trabalho.get("sprint", {}).get("tarefas", []):
+			tarefa["bug"] = tarefa.get("bug", false)
+			var variante := posmod(int(tarefa["id"]) + int(trabalho.get("sprint_numero", 1)) - 1, 3)
+			tarefa["variante"] = variante
+			if tarefa.get("etapa", "") != "concluida" and int(tarefa["id"]) != ativa:
+				tarefa["titulo"] = DesafiosTrabalho.CATALOGO[area][variante][0]
+		versao = 10
 	d["schema_version"] = versao
 	return d
 

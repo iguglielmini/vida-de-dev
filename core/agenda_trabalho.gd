@@ -1,0 +1,77 @@
+class_name AgendaTrabalho
+extends RefCounted
+## Compromisso diário persistente. Minutos são do jogo, não segundos reais.
+const ADIAMENTO := 5
+const JANELA := 30
+
+static func preparar(s: GameState) -> void:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	if j.is_empty():
+		return
+	if not j.has("agenda_daily"):
+		var hora := int(Trabalho.horario(s)["inicio"]) + 45
+		j["agenda_daily"] = {"hora": hora, "limite": hora + JANELA, "proxima": hora,
+			"status": "concluida" if j.get("daily", false) else ("dispensada" if s.dia < int(s.emprego.get("daily_inicio_dia", 1)) else "agendada"), "alerta": false, "chamadas": 0, "adiamentos": 0}
+
+static func exigir_justificativa(s: GameState, retorno: String) -> void:
+	var j: Dictionary = s.trabalho["jornada"]
+	if j.get("fase", "") != "justificativa":
+		j["retorno_justificativa"] = retorno
+	j["fase"] = "justificativa"
+	j["justificou"] = false
+
+static func atualizar(s: GameState) -> Array[String]:
+	preparar(s)
+	if not Trabalho.dia_util(s):
+		return []
+	var j: Dictionary = s.trabalho["jornada"]
+	var a: Dictionary = j["agenda_daily"]
+	if a["status"] in ["concluida", "em_andamento", "dispensada", "faltou"] or j.get("fechada", false):
+		return []
+	if s.minuto >= int(a["limite"]):
+		a["status"] = "faltou"
+		a["alerta"] = false
+		s.trabalho["daily_pendente"] = true
+		s.trabalho["daily_falta_dia"] = s.dia
+		s.trabalho["confianca"] = maxi(0, int(s.trabalho.get("confianca", 60)) - 6)
+		if j.get("iniciou", false):
+			exigir_justificativa(s, str(j["fase"]))
+		return ["daily_perdida", "trabalho_atualizado"]
+	if s.minuto >= int(a["proxima"]) and not a["alerta"]:
+		a["status"] = "convocada"
+		a["alerta"] = true
+		a["chamadas"] = int(a["chamadas"]) + 1
+		return ["daily_convocada", "trabalho_atualizado"]
+	return []
+
+static func pode_entrar(s: GameState) -> bool:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	var a: Dictionary = j.get("agenda_daily", {})
+	return Trabalho.dia_util(s) and a.get("status", "") in ["convocada", "adiada"] and s.minuto >= int(a.get("hora", 0)) and s.minuto < int(a.get("limite", 0)) and not j.get("fechada", false) and (j.get("local", "casa") == "escritorio" or (Trabalho.remoto(s) and j.get("local", "casa") == "casa"))
+
+static func adiar(s: GameState) -> Array[String]:
+	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
+	if a.get("status", "") != "convocada" or not a.get("alerta", false) or s.minuto >= int(a.get("limite", 0)):
+		return []
+	a["status"] = "adiada"
+	a["alerta"] = false
+	a["proxima"] = s.minuto + ADIAMENTO
+	a["adiamentos"] = int(a["adiamentos"]) + 1
+	return ["trabalho_atualizado"]
+
+static func bloqueia_bloco(s: GameState) -> bool:
+	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
+	return a.get("status", "") in ["agendada", "convocada", "adiada"] and s.minuto + 90 >= int(a.get("hora", 0))
+
+static func descricao(s: GameState) -> String:
+	if s.emprego.is_empty():
+		return "Sem contrato: nenhuma daily agendada."
+	if not Trabalho.dia_util(s):
+		var inicio := maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1)))
+		return "Expediente liberado a partir de %s." % GameClock.formatar_data(inicio) if s.dia < inicio else "Folga hoje: nenhuma daily."
+	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
+	var nomes := {"agendada": "agendada", "convocada": "chefe chamando", "adiada": "adiada", "em_andamento": "em andamento", "concluida": "concluída", "faltou": "ausência registrada", "dispensada": "dispensada hoje (save atualizado)"}
+	var texto := "Daily · %s · %s" % [GameClock.formatar_hora(int(a.get("hora", int(Trabalho.horario(s)["inicio"]) + 45))), nomes.get(a.get("status", "agendada"), "agendada")]
+	if a.get("status", "") == "adiada":
+		texto += "\nNova chamada às %s." % GameClock.formatar_hora(int(a["proxima"]))
+	return texto

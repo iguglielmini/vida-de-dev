@@ -11,8 +11,14 @@ const CONTORNO := Color(0.102, 0.0784, 0.1373)
 @export var escala := 3:
 	set(valor):
 		escala = valor
-		custom_minimum_size = Vector2(LARGURA, ALTURA) * escala
+		custom_minimum_size = Vector2(52 if sentado else LARGURA, ALTURA) * escala
 		size = custom_minimum_size
+
+var sentado := false:
+	set(valor):
+		sentado = valor
+		escala = escala
+		atualizar()
 
 var aparencia: Dictionary = Catalogo.personagem_padrao():
 	set(valor):
@@ -29,7 +35,7 @@ func _ready() -> void:
 
 
 func atualizar() -> void:
-	texture = ImageTexture.create_from_image(gerar_imagem(aparencia))
+	texture = ImageTexture.create_from_image(gerar_sentado(aparencia) if sentado else gerar_imagem(aparencia))
 
 
 static func gerar_imagem(o: Dictionary) -> Image:
@@ -206,10 +212,10 @@ static func gerar_imagem(o: Dictionary) -> Image:
 ## Contorno de 1 pixel em volta de tudo que não é transparente.
 static func _contornar(img: Image) -> void:
 	var opaco := func(x: int, y: int) -> bool:
-		return x >= 0 and y >= 0 and x < LARGURA and y < ALTURA and img.get_pixel(x, y).a > 0.0
+		return x >= 0 and y >= 0 and x < img.get_width() and y < img.get_height() and img.get_pixel(x, y).a > 0.0
 	var borda: Array[Vector2i] = []
-	for y in ALTURA:
-		for x in LARGURA:
+	for y in img.get_height():
+		for x in img.get_width():
 			if opaco.call(x, y):
 				continue
 			if opaco.call(x - 1, y) or opaco.call(x + 1, y) or opaco.call(x, y - 1) or opaco.call(x, y + 1):
@@ -255,3 +261,26 @@ class _Pincel:
 				var dy := (j + 0.5 - cy) / ry
 				if dx * dx + dy * dy <= 1.0:
 					px(i, j, c)
+
+
+## Pose sentada: mantém cabeça/roupa escolhidas e desenha coxas horizontais,
+## joelhos dobrados e pés à frente da cadeira, sem achatar o sprite em pé.
+static func gerar_sentado(o: Dictionary) -> Image:
+	var a := Catalogo.personagem_padrao()
+	a.merge(o, true)
+	var imagem := Image.create_empty(52, ALTURA, false, Image.FORMAT_RGBA8)
+	var pernas: int = {"baixo": 6, "medio": 10, "alto": 15}[a["altura"]]
+	var quadril := 56 - pernas
+	imagem.blit_rect(gerar_imagem(a), Rect2i(0, 0, 36, quadril), Vector2i(4, 0))
+	var pincel := _Pincel.new(imagem)
+	var calca := Color(a["cor_calca"])
+	var largura: int = {"magro": 5, "medio": 7, "gordo": 9}[a["corpo"]]
+	pincel.r(17, quadril - 1, 25, largura, calca)
+	pincel.r(36, quadril + largura - 1, 7, 59 - quadril - largura, _sombra(calca, 0.75))
+	pincel.r(33, 57, 14, 4, Paleta.PAPEL)
+	pincel.r(33, 60, 14, 1, Paleta.CINZA_CLARO)
+	# Antebraço apoiado à frente, em direção ao teclado.
+	pincel.r(28, quadril - 7, 15, 4, Color(a["cor_roupa"]))
+	pincel.r(42, quadril - 7, 5, 4, Color(a["pele"]))
+	_contornar(imagem)
+	return imagem

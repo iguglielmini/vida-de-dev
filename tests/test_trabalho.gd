@@ -10,7 +10,11 @@ func partida(contrato: String = "CLT remoto", escala: String = "Seg a sex, 9h à
 func iniciar(s: GameState) -> void:
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")
+	if s.trabalho["jornada"]["fase"] == "justificativa":
+		Trabalho.agir(s, "justificar", 0)
 	Trabalho.agir(s, "onboarding", 0)
+	Trabalho.agir(s, "esperar_daily")
+	Trabalho.agir(s, "entrar_daily")
 	Trabalho.agir(s, "daily", 1)
 
 func resolver(s: GameState, id: int, certo: bool = true) -> void:
@@ -18,7 +22,7 @@ func resolver(s: GameState, id: int, certo: bool = true) -> void:
 	var d: Dictionary = s.trabalho["jornada"].get("desafio", {})
 	verdadeiro(not d.is_empty(), "abre um desafio")
 	if not d.is_empty():
-		Trabalho.agir(s, "responder", int(d["correta"]) if certo else (int(d["correta"]) + 1) % 3)
+		Trabalho.agir(s, "responder", int(d["correta"]) if certo else (int(d["correta"]) + 2) % 4)
 
 func test_home_office_do_onboarding_ao_resumo() -> void:
 	var s := partida()
@@ -43,7 +47,7 @@ func test_home_office_do_onboarding_ao_resumo() -> void:
 	Simulation.dormir(s)
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")
-	igual(s.trabalho["jornada"]["fase"], "daily", "onboarding só uma vez")
+	igual(s.trabalho["jornada"]["fase"], "quadro", "onboarding só uma vez")
 
 func test_onibus_duas_horas_ida_e_volta_com_cobranca() -> void:
 	var s := partida("CLT presencial")
@@ -172,9 +176,9 @@ func test_home_excepcional_uma_tentativa_por_dia() -> void:
 func test_falta_e_saida_antecipada_uma_vez_por_dia() -> void:
 	var s := partida()
 	Simulation.avancar_tempo(s, 700)
-	igual(s.trabalho["confianca"], 45)
+	igual(s.trabalho["confianca"], 39)
 	Simulation.dormir(s)
-	igual(s.trabalho["confianca"], 45)
+	igual(s.trabalho["confianca"], 39)
 	igual(s.trabalho["sprint"]["decorridos"], 1)
 	iniciar(s)
 	var antes := int(s.trabalho["confianca"])
