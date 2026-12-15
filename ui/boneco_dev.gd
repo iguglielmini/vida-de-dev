@@ -1,8 +1,8 @@
 class_name BonecoDev
 extends TextureRect
-## Desenha o personagem em pixel art (96×160) a partir da aparência do Novo jogo.
-## O rosto cabe íris, pupila, brilho, orelha, narina e barba rente. Os pés ficam
-## em LINHA_PE e o centro do corpo em CENTRO_X, para a casa ancorar o chão.
+## Desenho provisório do personagem (96×160) enquanto os sprites em camadas não existem.
+## Não é a arte final: a referência pede pixel art pintado, não formas geométricas.
+## Os pés ficam em LINHA_PE e o centro do corpo em CENTRO_X, para a casa ancorar o chão.
 
 const LARGURA := 96
 const ALTURA := 160

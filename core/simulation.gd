@@ -16,6 +16,7 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 	if s.nome.is_empty():
 		s.nome = "Dev"
 	s.personagem["nome"] = s.nome
+	s.personagem = Aparencia.normalizar(s.personagem)
 	s.pet = escolhas.get("pet", {}).duplicate()
 
 	s.regiao_grupo = escolhas.get("regiao_grupo", s.regiao_grupo)

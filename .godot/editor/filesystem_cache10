@@ -50,8 +50,9 @@ save_system.gd::GDScript::3920493773509782302::1797259692::0::1::::<>Node<><>0<>
 settings.gd::GDScript::5639867544821479351::1797260790::0::1::::<>Node<><>0<>0<><>::
 transicao.gd::GDScript::5885042754247400807::1797259692::0::1::::<>CanvasLayer<><>0<>0<><>::
 ui_theme.gd::GDScript::6108781927368179523::1797262907::0::1::::<>Node<><>0<>0<><>::
-::res://core/::1797345459
+::res://core/::1797350821
 agenda_trabalho.gd::GDScript::7359316205458045696::1797344075::0::1::::AgendaTrabalho<>RefCounted<><>0<>0<><>::
+aparencia.gd::GDScript::6642492085962527946::1797350833::0::1::::Aparencia<>RefCounted<><>0<>0<><>::
 banco.gd::GDScript::3607117109284752664::1797345443::0::1::::Banco<>RefCounted<><>0<>0<><>::
 banco_perguntas.gd::GDScript::7496215699561786333::1797269103::0::1::::BancoPerguntas<>RefCounted<><>0<>0<><>::
 calendario.gd::GDScript::6336767317187933220::1797344138::0::1::::Calendario<>RefCounted<><>0<>0<><>::
@@ -62,10 +63,10 @@ desafios_trabalho.gd::GDScript::7498598221726970433::1797342384::0::1::::Desafio
 feriados.gd::GDScript::5681900029908096304::1797344313::0::1::::Feriados<>RefCounted<><>0<>0<><>::
 finance.gd::GDScript::560805212820615854::1797275446::0::1::::Finance<>RefCounted<><>0<>0<><>::
 game_clock.gd::GDScript::6485524360274821388::1797343943::0::1::::GameClock<>RefCounted<><>0<>0<><>::
-game_state.gd::GDScript::5945376768122651673::1797345427::0::1::::GameState<>RefCounted<><>0<>0<><>::
+game_state.gd::GDScript::5945376768122651673::1797350804::0::1::::GameState<>RefCounted<><>0<>0<><>::
 gerador_vagas.gd::GDScript::5469582456112389598::1797273313::0::1::::GeradorVagas<>RefCounted<><>0<>0<><>::
 processo_seletivo.gd::GDScript::3526007043703847967::1797344138::0::1::::ProcessoSeletivo<>RefCounted<><>0<>0<><>::
-simulation.gd::GDScript::2656664942672238304::1797345431::0::1::::Simulation<>RefCounted<><>0<>0<><>::
+simulation.gd::GDScript::2656664942672238304::1797350805::0::1::::Simulation<>RefCounted<><>0<>0<><>::
 trabalho.gd::GDScript::7505918332162227638::1797345440::0::1::::Trabalho<>RefCounted<><>0<>0<><>::
 transporte.gd::GDScript::8256488355804254261::1797300190::0::1::::Transporte<>RefCounted<><>0<>0<><>::
 ::res://data/::1797268742
@@ -121,10 +122,11 @@ teste_tecnico.tscn::PackedScene::-1::1797291853::0::1::::<><><>0<>0<><>::res://s
 ::res://scenes/trabalho/::1797300458
 trabalho.gd::GDScript::205833176015493795::1797345559::0::1::::<>Control<><>0<>0<><>::
 trabalho.tscn::PackedScene::-1::1797300327::0::1::::<><><>0<>0<><>::res://scenes/trabalho/trabalho.gd
-::res://tests/::1797350031
+::res://tests/::1797350821
 caso_de_teste.gd::GDScript::9113451796771650677::1797259692::0::1::::<>RefCounted<><>0<>0<><>::
 rodar_testes.gd::GDScript::1250903303041872966::1797259692::0::1::::<>SceneTree<><>0<>0<><>::
 test_agenda_trabalho.gd::GDScript::8260827167380303343::1797344171::0::1::::<>RefCounted<><>0<>0<><>::
+test_aparencia.gd::GDScript::3587185552748596722::1797350796::0::1::::<>RefCounted<><>0<>0<><>::
 test_banco.gd::GDScript::6861821886741861452::1797344171::0::1::::<>RefCounted<><>0<>0<><>::
 test_banco_perguntas.gd::GDScript::67095857869072707::1797267755::0::1::::<>RefCounted<><>0<>0<><>::
 test_boneco.gd::GDScript::2696082399187865844::1797347406::0::1::::<>RefCounted<><>0<>0<><>::
@@ -149,7 +151,7 @@ verificar_regressoes.gd::GDScript::3427750761228318603::1797344171::0::1::::<>Sc
 verificar_trabalho.gd::GDScript::3927758517949052555::1797344171::0::1::::<>SceneTree<><>0<>0<><>::
 ::res://ui/::1797339972
 ambiente_trabalho.gd::GDScript::8196196952171441461::1797349845::0::1::::<>Control<><>0<>0<><>::
-boneco_dev.gd::GDScript::7951441403606521344::1797350022::0::1::::BonecoDev<>TextureRect<><>0<>0<><>::
+boneco_dev.gd::GDScript::7951441403606521344::1797350771::0::1::::BonecoDev<>TextureRect<><>0<>0<><>::
 camada_rolante.gd::GDScript::3707454050616417588::1797259692::0::1::::CamadaRolante<>Control<><>0<>0<><>::
 computador_trabalho.gd::GDScript::4075441628585617008::1797342495::0::1::::<>Control<><>0<>0<><>::
 convite_daily.gd::GDScript::7446196001610911619::1797338048::0::1::::<>CanvasLayer<><>0<>0<><>::

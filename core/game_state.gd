@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 12
+const SCHEMA_VERSION := 13
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -87,6 +87,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 	var s := GameState.new()
 	s.nome = str(d.get("nome", s.nome))
 	s.personagem.merge(d.get("personagem", {}), true)
+	s.personagem = Aparencia.normalizar(s.personagem)
 	s.pet = d.get("pet", {})
 	s.origem = str(d.get("origem", s.origem))
 	s.regiao_grupo = str(d.get("regiao_grupo", s.regiao_grupo))
@@ -280,6 +281,10 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		}
 		d["fim_de_jogo"] = {}
 		versao = 12
+	if versao < 13:
+		# v13: olhos, barba, expressão e acessórios. O desenho antigo continua válido.
+		d["personagem"] = Aparencia.normalizar(d.get("personagem", {}))
+		versao = 13
 	d["schema_version"] = versao
 	return d
 
