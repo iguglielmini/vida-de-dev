@@ -5,7 +5,7 @@ extends RefCounted
 
 # ---------- Personagem ----------
 const SEXOS := [["m", "Masculino"], ["f", "Feminino"]]
-const CORPOS := [["magro", "Magro"], ["medio", "Médio"], ["gordo", "Gordo"]]
+const CORPOS := [["magro", "Magro"], ["medio", "Médio"], ["musculoso", "Musculoso"], ["gordo", "Gordo"]]
 const ALTURAS := [["baixo", "Baixo"], ["medio", "Médio"], ["alto", "Alto"]]
 const CABELOS := [["baguncado", "Bagunçado"], ["longo", "Comprido"], ["cacheado", "Cacheado"], ["raspado", "Raspado"]]
 const CABELOS_FEMININOS := [["liso", "Liso"], ["ondas", "Ondas"], ["chanel", "Chanel"], ["rabo", "Rabo"], ["franja", "Franja"], ["cacheado", "Cacheado"]]
