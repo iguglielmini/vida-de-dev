@@ -48,7 +48,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 
 | Arquivo | O que faz |
 |---|---|
-| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 7) |
+| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 8) |
 | `game_clock.gd` | Dia começa 07:00 (`INICIO_DIA` 420) e acaba 23:00 (`FIM_DIA` 1380). 1 dia = 300 s reais. Dia 1 é segunda |
 | `simulation.gd` | `nova_partida`, `avancar_tempo`, `dormir` (energia, contas do mês, processo seletivo, vagas novas, lembretes) |
 | `finance.gd` | INSS 2026, CLT líquido, adiantamento dia 15, formatação de moeda |
@@ -112,7 +112,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 1. Novo jogo ✅
 2. Celular como menu central ✅
 3. Primeiro emprego: vagas ✅ → teste ✅ → entrevista ✅ → proposta e contratação ✅
-4. **Próximo passo: dia de trabalho** (escritório ou casa, daily, sprints de 7 a 15 dias úteis com minigames, chefe, onboarding como minigame com opção de não prestar atenção, desculpa para home office)
+4. Dia de trabalho ✅ (home office/presencial/híbrido, deslocamento, onboarding, daily, sprints, minigames, pausas e retorno)
 5. Economia e casa (salário entrando, banco, upgrades de PC/setup/casa, mudança de moradia)
 6. Freela, startup (pode contratar) e finais
 
@@ -139,3 +139,16 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 
 - `godot --headless -s tests/verificar_regressoes.gd` verifica escolha de corpo/altura, aparência após save e casa, limites do Linkadão, perguntas do teste técnico e demonstrativo PJ. Com janela, `-- --capturas` gera imagens em `/tmp/regressao-*.png`.
 - No Linkadão, textos quebram dentro da largura disponível; não somar mínimos de colunas maiores que o app. No teste técnico, título e progresso ficam em linhas separadas, perguntas/opções rolam e Próxima fica no rodapé.
+
+## Expediente e transporte implementados (save v8)
+
+- `core/trabalho.gd`: jornada persistente, onboarding (pode pular), daily, tarefas em duas etapas (solução/revisão), interrupções, pausas, almoço, encerramento e review de sprint de 7–15 dias úteis. Colegas se revezam e têm ajuda/aparência/falas diferentes.
+- `core/transporte.gd`: ônibus 120 min, carro por app 60 min, carro próprio 45 min, moto 35 min, bicicleta 90 min. App: 25% de cancelamento na primeira tentativa de cada trecho; perde 20 min sem cobrança; segunda tentativa garantida. Resultado determinístico por save/dia/trecho.
+- Garagem: bicicleta, moto e carro comprados à vista com confirmação e extrato. Combustível de ida/volta reservado na saída; bicicleta perde 25 de energia por trecho. Retorno a pé (180 min, −35 energia) resolve falta de saldo para quem veio de ônibus/app. Valores são balanceamento do jogo e variam com a região.
+- Acesso: botão Trabalhar na casa, app Expediente na grade e atalho em Empregos. Garagem na grade. Em trânsito/escritório não pode dormir nem aceitar outro emprego; deve voltar para casa. Fechar e continuar retoma o local e a etapa.
+- Escalas explícitas 7h–16h, 8h–17h e 9h–18h são respeitadas. Texto flexível/sem horas usa 9h–18h. Híbrido usa escritório seg/qua/sex e remoto ter/qui, sempre respeitando os dias contratuais. O despertar antecipa até 2h antes da entrada presencial.
+- Atrasos, faltas, saída antecipada e entregas afetam confiança. Confiança não altera salário nem dispara demissão nesta versão; Banco mantém o calendário contratado. Sprint transfere pendências dentro da capacidade da próxima.
+- Sem hora extra: expediente encerra no horário e novos blocos exigem 90 min disponíveis. Retornos tardios terminam, no máximo, às 23h (limite do relógio do jogo).
+- Save v8 guarda `trabalho` e `veiculos`; migração conserva saldo/contrato e inicia obrigações no dia seguinte, sem faltas retroativas. Todo número da jornada volta do JSON como int.
+- Eventos: `hora_trabalho`, `trabalho_atualizado`, `motorista_cancelou`, `veiculo_comprado`, `banco_atualizado`.
+- `tests/test_trabalho.gd` cobre regras/migração; `godot --headless -s tests/verificar_trabalho.gd` percorre UI com save isolado. Com janela, `-- --capturas` gera `/tmp/trabalho-*.png`.

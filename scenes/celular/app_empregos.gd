@@ -33,6 +33,11 @@ func montar() -> void:
 		_texto(_conteudo, "Seu crachá ainda está no forno.", Paleta.AMARELO, 22)
 		_texto(_conteudo, "Procure vagas no Linkadão e aceite uma proposta para entrar no time.")
 	else:
+		var trabalhar := Button.new()
+		trabalhar.text = "Expediente e transporte ▶"
+		trabalhar.pressed.connect(celular.abrir_app.bind("trabalho"))
+		_conteudo.add_child(trabalhar)
+		_primeiro = trabalhar
 		_mostrar_emprego(e)
 	_texto(_conteudo, "PROPOSTAS", Paleta.AMARELO, 18)
 	var encontrou := false

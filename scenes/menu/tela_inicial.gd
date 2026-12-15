@@ -67,7 +67,7 @@ func _atualizar_seta(botao: Button, focado: bool) -> void:
 
 func _on_continuar() -> void:
 	if Game.continuar():
-		Transicao.ir_para(CENA_CASA)
+		Transicao.ir_para(CENA_CASA if Trabalho.pode_dormir(Game.state) else "res://scenes/trabalho/trabalho.tscn")
 
 
 func _on_novo_jogo() -> void:

@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 7
+const SCHEMA_VERSION := 8
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -31,6 +31,8 @@ var estresse: int = 10
 var stacks: Dictionary = {"front": 0, "back": 0, "mobile": 0, "devops": 0, "dados": 0}
 
 var dias_de_trabalho: Array[int] = [1, 2, 3, 4, 5] # 1 = segunda ... 7 = domingo
+var trabalho: Dictionary = {}              # jornada, onboarding, sprint e histórico
+var veiculos: Array[String] = []          # bens comprados; sobrevivem à troca de emprego
 var emprego: Dictionary = {}              # vínculo atual e calendário; vazio = sem emprego
 
 var candidaturas: Array[Dictionary] = []  # ver ProcessoSeletivo
@@ -65,6 +67,8 @@ func to_dict() -> Dictionary:
 		"stacks": stacks.duplicate(),
 		"dias_de_trabalho": dias_de_trabalho.duplicate(),
 		"emprego": emprego.duplicate(true),
+		"trabalho": trabalho.duplicate(true),
+		"veiculos": veiculos.duplicate(),
 		"candidaturas": candidaturas.duplicate(true),
 		"mensagens": mensagens.duplicate(true),
 		"contador_ids": contador_ids,
@@ -103,6 +107,8 @@ static func from_dict(dados: Dictionary) -> GameState:
 	var dias: Array = d.get("dias_de_trabalho", [1, 2, 3, 4, 5])
 	s.dias_de_trabalho.assign(dias.map(func(x): return int(x)))
 	s.candidaturas.assign(d.get("candidaturas", []))
+	s.trabalho = _inteiros(d.get("trabalho", {}))
+	s.veiculos.assign(d.get("veiculos", []))
 	s.emprego = d.get("emprego", {}).duplicate(true)
 	_normalizar_contrato(s.emprego)
 	for c in s.candidaturas:
@@ -128,7 +134,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 
 
 static func _normalizar_contrato(contrato: Dictionary) -> void:
-	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes"]:
+	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes", "trabalho_inicio_dia", "entrada_minuto", "saida_minuto"]:
 		if contrato.has(campo):
 			contrato[campo] = int(contrato[campo])
 	if contrato.has("dias_de_trabalho"):
@@ -198,5 +204,27 @@ static func migrar(dados: Dictionary) -> Dictionary:
 			emprego["banco_inicio"] = maxi(int(emprego.get("inicio_dia", 1)), int(d.get("dia", 1)) + 1)
 			emprego.erase("folha_ate_mes")
 		versao = 7
+	if versao < 8:
+		d["trabalho"] = {}
+		d["veiculos"] = []
+		var emprego: Dictionary = d.get("emprego", {})
+		if not emprego.is_empty():
+			emprego["trabalho_inicio_dia"] = maxi(int(emprego.get("inicio_dia", 1)), int(d.get("dia", 1)) + 1)
+		versao = 8
 	d["schema_version"] = versao
 	return d
+
+
+## Todos os números da jornada são contadores/centavos/minutos, nunca frações.
+static func _inteiros(valor: Variant) -> Variant:
+	if valor is Dictionary:
+		var copia: Dictionary = {}
+		for chave in valor:
+			copia[chave] = _inteiros(valor[chave])
+		return copia
+	if valor is Array:
+		var copia: Array = []
+		for item in valor:
+			copia.append(_inteiros(item))
+		return copia
+	return int(valor) if valor is float else valor

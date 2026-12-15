@@ -50,6 +50,7 @@ static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
 		return eventos
 	s.minuto = mini(s.minuto + minutos, GameClock.FIM_DIA)
 	eventos.append_array(ProcessoSeletivo.atualizar(s))
+	eventos.append_array(Trabalho.atualizar(s))
 	if s.minuto >= GameClock.FIM_DIA:
 		eventos.append("fim_do_dia")
 	return eventos
@@ -57,9 +58,12 @@ static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
 
 static func dormir(s: GameState) -> Array[String]:
 	var eventos: Array[String] = []
+	if not Trabalho.pode_dormir(s):
+		return eventos
+	Trabalho.fechar_antes_de_dormir(s)
 	var apagou := s.minuto >= GameClock.FIM_DIA
 	s.dia += 1
-	s.minuto = GameClock.INICIO_DIA
+	s.minuto = Trabalho.hora_acordar(s)
 	if not s.emprego.is_empty():
 		s.emprego["pagamentos"] = Contratacao.proximos_pagamentos(s.emprego, s.dia)
 	s.energia = ENERGIA_SE_APAGOU if apagou else ENERGIA_AO_ACORDAR

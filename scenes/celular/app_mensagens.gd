@@ -428,6 +428,9 @@ func _executar_acao() -> void:
 
 
 func _responder_proposta(aceitar: bool) -> void:
+	if aceitar and not Trabalho.pode_dormir(Game.state):
+		celular.avisar("Volte para casa antes de trocar de emprego. A proposta continua disponível até o prazo.")
+		return
 	var acao: Dictionary = _aberta.get("acao", {})
 	if not Game.responder_proposta(str(acao.get("candidatura", "")), aceitar):
 		_mostrar_acao(_aberta)

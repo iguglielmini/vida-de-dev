@@ -70,8 +70,9 @@ static func recusar(s: GameState, id: String) -> Array[String]:
 
 static func aceitar(s: GameState, id: String) -> Array[String]:
 	var c := ProcessoSeletivo.candidatura(s, id)
-	if not pode_responder(s, c):
+	if not pode_responder(s, c) or not Trabalho.pode_dormir(s):
 		return []
+	Trabalho.fechar_antes_de_dormir(s)
 	var chefe := sortear_chefe(s, c)
 	Banco.encerrar_emprego(s)
 	var anterior := ProcessoSeletivo.candidatura(s, str(s.emprego.get("candidatura", "")))

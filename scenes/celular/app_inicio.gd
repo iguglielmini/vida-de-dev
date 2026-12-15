@@ -4,8 +4,8 @@ extends AppCelular
 ## [id, nome, descrição, cor do ícone, app pronto?]
 const APPS := [
 	["vagas", "Linkadão", "Vagas", "3f6fc4", true],
-	["freela", "FreelaJá", "Bicos", "2b9a68", false],
-	["loja", "Mercadão", "Loja", "e0a040", false],
+	["trabalho", "Expediente", "Trabalhar", "2b9a68", true],
+	["transporte", "Garagem", "Veículos", "e0a040", true],
 	["mochila", "Mochila", "Itens", "8e5bd6", false],
 	["imoveis", "Imóveis", "Moradia", "c0603a", false],
 	["casa", "Casa", "Decorar", "e0475a", false],

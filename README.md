@@ -76,10 +76,34 @@ Após passar na entrevista, a proposta aparece em Mensagens e no app Empregos do
 
 Aceitar cria o emprego e apresenta um chefe de um catálogo com quatro personalidades. Os outros processos continuam abertos. Aceitar outra proposta encerra o vínculo anterior imediatamente; a tela avisa sobre a troca. Recusar ou deixar expirar libera nova candidatura à mesma vaga após 30 dias. Apagar a mensagem não apaga a proposta: ela continua acessível em Empregos.
 
-O calendário usa meses de 30 dias: CLT nos dias 15 (40%) e 30; PJ e freela fixo no dia 10 ou no quinto dia de segunda a sexta do mês seguinte à prestação. Escalas especiais podem definir dias regulares; menções a plantões e entregas no fim de semana não alteram a semana regular de segunda a sexta. O crédito dos salários, proporcionalidade e acerto de saída ficam para o passo de economia.
+O calendário usa meses de 30 dias: CLT nos dias 15 (40%) e 30; PJ e freela fixo no dia 10 ou no quinto dia de segunda a sexta do mês seguinte à prestação. Escalas especiais podem definir dias regulares; menções a plantões e entregas no fim de semana não alteram a semana regular de segunda a sexta. O Banco credita o salário proporcional, preserva recebíveis na troca de emprego e mantém contas com pagamento manual.
 
 Save v6 preserva o emprego e as condições de cada candidatura. Propostas antigas ganham ação e um novo prazo ao migrar. Os termos vêm do feed salvo ou do catálogo; se o anúncio não existir mais, usam os valores padrão do nível e da região.
 
 ## Protótipo das telas
 
 O design de todas as telas está no canvas "Vida de Dev, telas do dia" no Claude.
+
+## Trabalhar e se deslocar
+
+Após aceitar uma proposta, abra **Trabalhar** na casa ou **Celular → Expediente**. O app mostra modalidade, horário e dias de trabalho. No home office, entre no horário; no presencial, escolha o transporte antes da entrada.
+
+| Transporte | Tempo por trecho | Condição |
+|---|---:|---|
+| Ônibus | 2 horas | Tarifa por trecho |
+| Carro por aplicativo | 1 hora | Pode cancelar: perde 20 min, sem cobrança; pode pedir outro ou trocar |
+| Carro próprio | 45 minutos | Comprar na Garagem; combustível reservado para ida e volta |
+| Moto própria | 35 minutos | Comprar na Garagem; combustível reservado para ida e volta |
+| Bicicleta | 90 minutos | Comprar na Garagem; consome 25 de energia por trecho |
+
+No primeiro dia há onboarding com opção de pular. Depois vêm daily, quadro da sprint, minigames de solução/revisão, interrupções, pausas e almoço. Sprints duram 7–15 dias úteis. O resumo registra entregas, atraso e confiança; pendências seguem para a próxima sprint. O horário encerra automaticamente o expediente, e também é possível sair mais cedo com perda de confiança.
+
+No presencial, escolha o retorno após o expediente. Quem veio de ônibus/app e ficou sem saldo pode voltar a pé. Dormir só é possível em casa. O app **Garagem** permite comprar veículos com confirmação; tudo aparece no extrato. Custos são valores de jogo ajustados à região.
+
+O save v8 permite continuar no meio da viagem, onboarding ou tarefa. Saves antigos mantêm dinheiro e emprego, sem faltas retroativas. Desempenho afeta confiança e estresse; salários continuam seguindo o contrato, sem descontos automáticos por falta ou demissão nesta versão.
+
+```bash
+godot --headless -s tests/verificar_trabalho.gd
+# Conferência visual com save isolado:
+godot -s tests/verificar_trabalho.gd -- --capturas
+```

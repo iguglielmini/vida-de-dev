@@ -31,7 +31,16 @@ var _tween_vibrar: Tween
 func _ready() -> void:
 	if Game.state == null:
 		Game.novo_jogo() # deixa rodar esta cena direto no editor (F6)
+	if not Trabalho.pode_dormir(Game.state):
+		Transicao.ir_para.call_deferred("res://scenes/trabalho/trabalho.tscn")
+		return
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	var trabalho := Button.new()
+	trabalho.text = "Trabalhar"
+	trabalho.visible = not Game.state.emprego.is_empty()
+	trabalho.pressed.connect(func(): Transicao.ir_para("res://scenes/trabalho/trabalho.tscn"))
+	$Palco/Botoes.add_child(trabalho)
+	trabalho.name = "Trabalhar"
 	var multiplicar := CanvasItemMaterial.new()
 	multiplicar.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
 	_noite.material = multiplicar
@@ -84,12 +93,16 @@ func _atualizar(s: GameState) -> void:
 	_hora.text = GameClock.formatar_hora(s.minuto)
 	_saldo.text = Finance.formatar_moeda(s.saldo, s.moeda)
 	_energia.value = s.energia
+	if has_node("Palco/Botoes/Trabalhar"):
+		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
 	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
 	_noite.color = Color.WHITE.lerp(TOM_NOITE, clampf(t, 0.0, 1.0))
 
 
 func _on_evento(nome: String) -> void:
 	match nome:
+		"hora_trabalho":
+			_avisar("Hora de se preparar para o trabalho. Abra o Expediente no celular.")
 		"fim_do_dia":
 			Game.rodando = false
 			_fechar_celular()

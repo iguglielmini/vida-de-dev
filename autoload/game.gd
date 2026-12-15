@@ -79,7 +79,10 @@ func _process(delta: float) -> void:
 	if minutos == 0:
 		return
 	_minutos_acumulados -= minutos
-	_emitir(Simulation.avancar_tempo(state, minutos))
+	var eventos := Simulation.avancar_tempo(state, minutos)
+	if eventos.has("trabalho_atualizado"):
+		salvar()
+	_emitir(eventos)
 	tempo_mudou.emit(state)
 
 
@@ -104,3 +107,25 @@ func _notification(what: int) -> void:
 		salvar() # o celular mandou o app para segundo plano
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		sair_do_jogo()
+
+
+func acao_trabalho(acao: String, valor: int = 0) -> bool:
+	return _resultado_trabalho(Trabalho.agir(state, acao, valor))
+
+
+func viajar(modo: String, volta: bool = false) -> bool:
+	return _resultado_trabalho(Trabalho.viajar(state, modo, volta))
+
+
+func comprar_veiculo(modo: String) -> bool:
+	return _resultado_trabalho(Transporte.comprar(state, modo))
+
+
+func _resultado_trabalho(eventos: Array[String]) -> bool:
+	if eventos.is_empty():
+		return false
+	eventos.append_array(Trabalho.atualizar(state))
+	salvar()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	return true

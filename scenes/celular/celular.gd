@@ -10,6 +10,8 @@ const APPS := {
 	"vagas": preload("res://scenes/celular/app_vagas.gd"),
 	"mensagens": preload("res://scenes/celular/app_mensagens.gd"),
 	"empregos": preload("res://scenes/celular/app_empregos.gd"),
+	"trabalho": preload("res://scenes/celular/app_trabalho.gd"),
+	"transporte": preload("res://scenes/celular/app_transporte.gd"),
 	"banco": preload("res://scenes/celular/app_banco.gd"),
 }
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
@@ -91,6 +93,9 @@ func fechar() -> void:
 
 
 func dormir() -> void:
+	if not Trabalho.pode_dormir(Game.state):
+		avisar("Volte para casa antes de dormir. Abra o expediente.")
+		return
 	Game.dormir()
 	Game.rodando = true
 	fechar()
