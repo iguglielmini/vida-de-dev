@@ -6,7 +6,7 @@ func test_altura_e_corpo_mudam_silhueta_sem_mover_os_pes() -> void:
 		for altura in ["baixo", "medio", "alto"]:
 			var area := BonecoDev.gerar_imagem({"corpo": corpo, "altura": altura}).get_used_rect()
 			verdadeiro(area.size.y > anterior, "altura cresce para " + corpo)
-			igual(area.end.y, 61, "pés ancorados no chão")
+			igual(area.end.y, BonecoDev.LINHA_PE + 2, "pés ancorados no chão")
 			anterior = area.size.y
 	var magro := BonecoDev.gerar_imagem({"corpo": "magro"}).get_used_rect()
 	var gordo := BonecoDev.gerar_imagem({"corpo": "gordo"}).get_used_rect()

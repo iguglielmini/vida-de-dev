@@ -78,7 +78,7 @@ func rodar() -> void:
 		textos += rotulo.text + "\n"
 	verificar(textos.contains("Dia 10 · mês 2"), "data PJ usa dia do mês")
 	verificar(textos.contains("R$ 2.700,00/mês"), "demonstrativo mostra salário contratado")
-	verificar(textos.contains("20/30 = R$ 1.800,00"), "demonstrativo explica proporcional")
+	verificar(textos.contains("21/31 = R$ 1.829,03"), "demonstrativo explica proporcional")
 	await captura("banco")
 	app._rolagem.scroll_vertical = 10000
 	await acomodar()

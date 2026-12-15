@@ -25,10 +25,10 @@ func test_dia_util_depende_da_empresa() -> void:
 	verdadeiro(GameClock.eh_dia_util(6, com_sabado), "empresa que trabalha sábado")
 
 
-func test_datas_no_calendario_comercial() -> void:
-	igual(GameClock.formatar_data(15), "Dia 15 · mês 1")
-	igual(GameClock.formatar_data(30), "Dia 30 · mês 1")
-	igual(GameClock.formatar_data(35), "Dia 5 · mês 2")
-	igual(GameClock.formatar_data(40), "Dia 10 · mês 2")
-	igual(GameClock.formatar_data(45), "Dia 15 · mês 2")
-	igual(GameClock.formatar_data(60), "Dia 30 · mês 2")
+func test_datas_no_calendario_civil() -> void:
+	igual(GameClock.formatar_data(15), "15 Janeiro 2024")
+	igual(GameClock.formatar_data(30), "30 Janeiro 2024")
+	igual(GameClock.formatar_data(35), "04 Fevereiro 2024")
+	igual(GameClock.formatar_data(40), "09 Fevereiro 2024")
+	igual(GameClock.formatar_data(45), "14 Fevereiro 2024")
+	igual(GameClock.formatar_data(60), "29 Fevereiro 2024")

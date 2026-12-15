@@ -57,3 +57,16 @@ func test_lado_negativo_gerado_e_estavel_e_compativel_com_save() -> void:
 	igual(tipos.size(), GeradorVagas.TIPOS.size(), "cobre todos os tipos de empresa")
 	verdadeiro(not Catalogo.lado_negativo_da_vaga({}).is_empty())
 	verdadeiro(not Catalogo.lado_negativo_da_vaga({"id": "antiga", "tipo": "desconhecido"}).is_empty())
+
+
+func test_cabelo_feminino_nao_repete_o_masculino() -> void:
+	var feminino: Array[String] = []
+	for item in Catalogo.cabelos_de("f"):
+		feminino.append(str(item[0]))
+	var masculino: Array[String] = []
+	for item in Catalogo.cabelos_de("m"):
+		masculino.append(str(item[0]))
+	verdadeiro(feminino.has("liso") and feminino.has("chanel") and feminino.has("rabo"))
+	verdadeiro(not feminino.has("raspado") and not feminino.has("baguncado"))
+	verdadeiro(masculino.has("baguncado") and masculino.has("raspado"))
+	verdadeiro(not masculino.has("chanel"))

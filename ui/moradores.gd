@@ -29,7 +29,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_sorteio.randomize()
 	_boneco = BonecoDev.new()
-	_boneco.escala = 2
+	_boneco.escala = 1
 	add_child(_boneco)
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -42,8 +42,8 @@ func _ready() -> void:
 
 func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
 	_boneco.aparencia = aparencia
-	# O desenho tem os pés na linha 60 de 64 e o centro na coluna 18.
-	_boneco.position = pe_personagem - Vector2(18, 60) * 2
+	# Os pés ficam em LINHA_PE e o corpo no CENTRO_X, na escala da casa.
+	_boneco.position = pe_personagem - Vector2(BonecoDev.CENTRO_X, BonecoDev.LINHA_PE) * _boneco.escala
 	_pet.visible = not pet.is_empty()
 	_tipo_pet = "" if pet.is_empty() else str(pet["tipo"])
 	if _pet.visible:

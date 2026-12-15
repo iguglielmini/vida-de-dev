@@ -94,7 +94,7 @@ func _mostrar() -> void:
 		_abas[i].theme_type_variation = "Primario" if _aba == i else ""
 	_acao.hide()
 	_voltar.hide()
-	_status.text = "Nada sai sozinho. Você paga."
+	_status.text = "Salário automático · contas manuais."
 	if not _conta_id.is_empty():
 		_mostrar_conta()
 		return
@@ -190,7 +190,7 @@ func _extrato() -> void:
 		var e: Dictionary = extrato[i]
 		var valor := int(e.get("valor", 0))
 		_texto("%s%s · %s" % ["+" if valor > 0 else "", _moeda(valor), e.get("descricao", "")], Paleta.VERDE if valor >= 0 else Paleta.ROSA)
-		_texto("Dia %d às %s · saldo %s" % [int(e.get("dia", 1)), GameClock.formatar_hora(int(e.get("minuto", 0))), _moeda(int(e.get("saldo_apos", 0)))], Paleta.CINZA_CLARO, 15)
+		_texto("%s às %s · saldo %s" % [GameClock.formatar_data(int(e.get("dia", 1))), GameClock.formatar_hora(int(e.get("minuto", 0))), _moeda(int(e.get("saldo_apos", 0)))], Paleta.CINZA_CLARO, 15)
 
 
 func _recebimentos() -> void:
@@ -201,16 +201,17 @@ func _recebimentos() -> void:
 		_texto("Sem depósitos agendados. O RH está alinhando internamente.")
 	for p in previstos:
 		_texto("%s · %s · %s" % [GameClock.formatar_data(int(p["dia"])), _moeda(int(p["valor"])), p["empresa"]], Paleta.VERDE)
-		_texto(str(p["tipo"]), Paleta.CINZA_CLARO, 15)
+		_texto("%s · %s" % [p["tipo"], "Hoje" if int(p["dia"]) == s.dia else "Faltam %d dias" % maxi(0, int(p["dia"]) - s.dia)], Paleta.CINZA_CLARO, 15)
 	_texto("Demonstrativos", Paleta.AMARELO, 20)
 	for i in range(s.folhas.size() - 1, -1, -1):
 		var f: Dictionary = s.folhas[i]
-		_texto("%s · mês %d%s" % [f.get("empresa", ""), int(f.get("mes", 0)) + 1, " · encerrado" if f.get("encerrada", false) else ""], Paleta.AZUL_FOCO)
+		_texto("%s · %s%s" % [f.get("empresa", ""), Calendario.mes_ano(int(f.get("mes", 0))), " · encerrado" if f.get("encerrada", false) else ""], Paleta.AZUL_FOCO)
 		_texto("Contratado: %s/mês" % _moeda(int(f.get("salario", 0))))
 		var dias := maxi(0, int(f.get("fim", 0)) - int(f.get("inicio", 1)) + 1)
-		_texto("Período: %s a %s (%d/30 dias)" % [GameClock.formatar_data(int(f.get("inicio", 1))), GameClock.formatar_data(int(f.get("fim", 1))), dias], Paleta.CINZA_CLARO, 16)
-		if dias < 30:
-			_texto("Proporcional: %s × %d/30 = %s" % [_moeda(int(f.get("salario", 0))), dias, _moeda(int(f.get("bruto", 0)))], Paleta.AMARELO, 16)
+		var base := int(f.get("dias_base", 30))
+		_texto("Período: %s a %s (%d/%d dias)" % [GameClock.formatar_data(int(f.get("inicio", 1))), GameClock.formatar_data(int(f.get("fim", 1))), dias, base], Paleta.CINZA_CLARO, 16)
+		if dias < base:
+			_texto("Proporcional: %s × %d/%d = %s" % [_moeda(int(f.get("salario", 0))), dias, base, _moeda(int(f.get("bruto", 0)))], Paleta.AMARELO, 16)
 		_texto("Bruto %s · INSS %s · IR %s" % [_moeda(int(f.get("bruto", 0))), _moeda(int(f.get("inss", 0))), _moeda(int(f.get("ir", 0)))])
 		_texto("Líquido %s · recebido %s" % [_moeda(int(f.get("liquido", 0))), _moeda(int(f.get("pago_adiantamento", 0)) + int(f.get("pago_saldo", 0)))])
 	_status.text = "PJ/fixo: sem retenção. Fora do Brasil: sem tributos locais."
@@ -225,7 +226,7 @@ func _prazo(c: Dictionary) -> String:
 	var faltam := int(c.get("vencimento", 0)) - Game.state.dia
 	if faltam < 0:
 		return "Vencida há %d dia(s). O boleto não esquece." % -faltam
-	return "Vence hoje" if faltam == 0 else "Vence no dia %d · faltam %d dias" % [int(c.get("vencimento", 0)), faltam]
+	return "Vence hoje" if faltam == 0 else "Vence em %s · faltam %d dias" % [GameClock.formatar_data(int(c.get("vencimento", 0))), faltam]
 
 
 func _moeda(valor: int) -> String:

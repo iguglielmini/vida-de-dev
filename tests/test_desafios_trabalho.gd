@@ -2,6 +2,7 @@ extends "res://tests/caso_de_teste.gd"
 
 func partida(area: String = "back") -> GameState:
 	var s := Simulation.nova_partida({"semente": 42})
+	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "teste", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")

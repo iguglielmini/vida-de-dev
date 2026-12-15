@@ -68,7 +68,7 @@ static func descricao(s: GameState) -> String:
 		return "Sem contrato: nenhuma daily agendada."
 	if not Trabalho.dia_util(s):
 		var inicio := maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1)))
-		return "Expediente liberado a partir de %s." % GameClock.formatar_data(inicio) if s.dia < inicio else "Folga hoje: nenhuma daily."
+		return "Expediente liberado a partir de %s." % GameClock.formatar_data(inicio) if s.dia < inicio else (("Feriado: %s. Sem expediente nem daily." % Feriados.nome(s.dia, Feriados.pais(s))) if not Feriados.nome(s.dia, Feriados.pais(s)).is_empty() else "Folga hoje: nenhuma daily.")
 	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
 	var nomes := {"agendada": "agendada", "convocada": "chefe chamando", "adiada": "adiada", "em_andamento": "em andamento", "concluida": "concluída", "faltou": "ausência registrada", "dispensada": "dispensada hoje (save atualizado)"}
 	var texto := "Daily · %s · %s" % [GameClock.formatar_hora(int(a.get("hora", int(Trabalho.horario(s)["inicio"]) + 45))), nomes.get(a.get("status", "agendada"), "agendada")]

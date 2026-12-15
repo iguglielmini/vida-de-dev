@@ -134,7 +134,7 @@ func test_trocar_emprego_preserva_processos_e_muda_chefe() -> void:
 	igual(b["etapa"], "contratada")
 	igual(s.candidaturas[-1], terceira)
 	verdadeiro(s.emprego["chefe"] != chefe)
-	igual(s.emprego["pagamentos"][0]["dia"], 40, "PJ paga mês seguinte")
+	igual(s.emprego["pagamentos"][0]["dia"], 41, "PJ paga mês seguinte")
 
 
 func test_chefe_deterministico_e_catalogo_variado() -> void:
@@ -156,7 +156,7 @@ func test_calendario_clt_pula_datas_anteriores_ao_inicio() -> void:
 	var e := {"inicio_dia": 18, "pagamento": "clt"}
 	var agenda := Contratacao.proximos_pagamentos(e, 12)
 	igual(agenda[0]["dia"], 30)
-	igual(agenda[1]["dia"], 45)
+	igual(agenda[1]["dia"], 46)
 	agenda = Contratacao.proximos_pagamentos(e, 61)
 	igual(agenda[0]["dia"], 75)
 	igual(agenda[1]["dia"], 90)
@@ -166,15 +166,15 @@ func test_calendario_clt_pula_datas_anteriores_ao_inicio() -> void:
 func test_calendario_pj_dia_10_e_quinto_util() -> void:
 	var e := {"inicio_dia": 4, "pagamento": "dia_10"}
 	var agenda := Contratacao.proximos_pagamentos(e, 4)
-	igual(agenda[0]["dia"], 40)
+	igual(agenda[0]["dia"], 41)
 	igual(agenda[1]["dia"], 70)
 	e["pagamento"] = "quinto_util"
 	agenda = Contratacao.proximos_pagamentos(e, 4)
-	igual(agenda[0]["dia"], 37, "mês 2 começa quarta, quinto útil terça")
+	igual(agenda[0]["dia"], 38, "fevereiro começa quinta, quinto útil quarta")
 	igual(agenda[1]["dia"], 67, "mês 3 começa sexta, quinto útil quinta")
-	e["inicio_dia"] = 31
-	igual(Contratacao.proximos_pagamentos(e, 31)[0]["dia"], 67, "nunca paga mês anterior ao início")
-	igual(Contratacao.proximos_pagamentos(e, 100)[0]["dia"], 127)
+	e["inicio_dia"] = 32
+	igual(Contratacao.proximos_pagamentos(e, 32)[0]["dia"], 67, "nunca paga mês anterior ao início")
+	igual(Contratacao.proximos_pagamentos(e, 100)[0]["dia"], 128)
 
 
 ## O calendário avança ao dormir e o Banco credita o adiantamento do dia 15 uma vez só.
@@ -186,7 +186,7 @@ func test_calendario_atualiza_ao_dormir_e_credita_uma_vez() -> void:
 	var saldo := s.saldo
 	Simulation.dormir(s)
 	igual(s.emprego["pagamentos"][0]["dia"], 30)
-	igual(s.emprego["pagamentos"][1]["dia"], 45)
+	igual(s.emprego["pagamentos"][1]["dia"], 46)
 	var adiantamento := int(s.folhas[0]["adiantamento"])
 	verdadeiro(adiantamento > 0, "começou no dia 4, tem adiantamento no dia 15")
 	igual(s.saldo, saldo + adiantamento)

@@ -10,7 +10,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dev = BonecoDev.new()
 	_dev.sentado = true
-	_dev.escala = 2
+	_dev.escala = 1
 	_dev.aparencia = Game.state.personagem
 	add_child(_dev)
 	_colega = BonecoDev.new()
@@ -24,15 +24,15 @@ func atualizar() -> void:
 	_dev.visible = not viagem
 	var casa: bool = j.get("local", "casa") == "casa"
 	_colega.visible = not viagem and (not casa or j.get("fase", "") in ["daily", "justificativa"])
-	_colega.escala = 1 if casa else 2
+	_colega.escala = 1
 	_colega.aparencia = Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))["aparencia"] if j.get("fase", "") == "justificativa" else Trabalho.colega(Game.state)["aparencia"]
 	if casa:
 		var retrato := AtlasTexture.new()
 		retrato.atlas = _colega.texture
-		retrato.region = Rect2(2, 0, 32, 42)
+		retrato.region = Rect2(BonecoDev.regiao_rosto(_colega.aparencia))
 		_colega.texture = retrato
-		_colega.custom_minimum_size = Vector2(48, 60)
-		_colega.size = Vector2(48, 60)
+		_colega.custom_minimum_size = Vector2(46, 54)
+		_colega.size = Vector2(46, 54)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -40,9 +40,9 @@ func _process(delta: float) -> void:
 		return
 	_tempo += delta
 	var passo := 0 if Settings.reduzir_movimento else int(_tempo * 6)
-	_dev.position = Vector2(16, 100 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
+	_dev.position = Vector2(6, 98 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
 	var em_casa: bool = Game.state.trabalho.get("jornada", {}).get("local", "casa") == "casa"
-	_colega.position = Vector2(153 if em_casa else 144, (88 if em_casa else 102) + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2 + 1))))
+	_colega.position = Vector2(154 if em_casa else 136, (93 if em_casa else 72) + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2 + 1))))
 	if passo != _ultimo:
 		_ultimo = passo
 		queue_redraw()

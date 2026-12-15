@@ -2,6 +2,7 @@ extends "res://tests/caso_de_teste.gd"
 
 func partida(contrato: String = "CLT remoto", escala: String = "Seg a sex, 9h às 18h") -> GameState:
 	var s := Simulation.nova_partida({"semente": 42, "origem": "autodidata"})
+	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "emprego1", "empresa": "Firma do Café", "contrato": contrato,
 		"escala": escala, "inicio_dia": 1, "salario": 270000, "pagamento": "clt", "chefe": ""}
 	Trabalho.preparar(s)
@@ -166,7 +167,7 @@ func test_hibrido_folgas_e_inicio_do_contrato() -> void:
 
 func test_home_excepcional_uma_tentativa_por_dia() -> void:
 	var s := partida("CLT presencial")
-	s.semente = 0
+	s.semente = 3
 	Trabalho.agir(s, "home")
 	verdadeiro(Trabalho.remoto(s))
 	verdadeiro(Trabalho.agir(s, "home").is_empty())

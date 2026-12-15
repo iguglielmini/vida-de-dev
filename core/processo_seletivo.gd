@@ -47,13 +47,13 @@ static func dia_de(minuto_absoluto: int) -> int:
 
 static func formatar_momento(minuto_absoluto: int) -> String:
 	var dia := dia_de(minuto_absoluto)
-	return "%s (dia %d) às %s" % [GameClock.nome_dia(dia), dia, GameClock.formatar_hora(minuto_absoluto % MINUTOS_POR_DIA)]
+	return "%s, %s às %s" % [GameClock.nome_dia(dia), GameClock.formatar_data(dia), GameClock.formatar_hora(minuto_absoluto % MINUTOS_POR_DIA)]
 
 
 ## Próximo dia de segunda a sexta depois do dia dado.
-static func proximo_dia_util(dia: int) -> int:
+static func proximo_dia_util(dia: int, pais: String = "") -> int:
 	var d := dia + 1
-	while GameClock.dia_da_semana(d) >= 6:
+	while not Feriados.dia_util(d, pais):
 		d += 1
 	return d
 
@@ -160,12 +160,12 @@ static func atualizar(s: GameState) -> Array[String]:
 				if t >= int(c.get("convite_em", 0)):
 					c["etapa"] = "entrevista"
 					c["recrutador"] = sortear_recrutador(s, c)
-					c["entrevista_em"] = proximo_dia_util(s.dia) * MINUTOS_POR_DIA + HORA_ENTREVISTA
+					c["entrevista_em"] = proximo_dia_util(s.dia, Feriados.pais(s)) * MINUTOS_POR_DIA + HORA_ENTREVISTA
 					_mensagem_convite(s, c)
 					eventos.append("mensagem_nova")
 			"entrevista":
 				if not c.has("entrevista_em"):
-					c["entrevista_em"] = proximo_dia_util(s.dia) * MINUTOS_POR_DIA + HORA_ENTREVISTA
+					c["entrevista_em"] = proximo_dia_util(s.dia, Feriados.pais(s)) * MINUTOS_POR_DIA + HORA_ENTREVISTA
 				if t > int(c["entrevista_em"]) + TOLERANCIA:
 					c["etapa"] = "faltou"
 					c["dia_resultado"] = s.dia
@@ -261,7 +261,7 @@ static func remarcar_entrevista(s: GameState, id: String) -> Array[String]:
 	if c.is_empty() or c["etapa"] != "entrevista" or c.get("remarcada", false):
 		return eventos
 	c["remarcada"] = true
-	c["entrevista_em"] = proximo_dia_util(dia_de(int(c["entrevista_em"]))) * MINUTOS_POR_DIA + HORA_ENTREVISTA
+	c["entrevista_em"] = proximo_dia_util(dia_de(int(c["entrevista_em"])), Feriados.pais(s)) * MINUTOS_POR_DIA + HORA_ENTREVISTA
 	enviar_mensagem(s, _de(c), "Entrevista remarcada",
 		"Sem problemas, remarcamos para %s. O link da chamada está nesta mensagem. (Anotado aqui: remarcou.)" % formatar_momento(int(c["entrevista_em"])),
 		{"tipo": "entrevista", "candidatura": c["id"]})

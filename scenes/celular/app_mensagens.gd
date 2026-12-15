@@ -240,7 +240,7 @@ func _abrir(m: Dictionary) -> void:
 	m["lida"] = true
 	_de.text = str(m["de"])
 	_de.tooltip_text = _de.text
-	_quando.text = "%s, dia %d às %s" % [GameClock.nome_dia(int(m["dia"])), int(m["dia"]), GameClock.formatar_hora(int(m["minuto"]))]
+	_quando.text = "%s, %s às %s" % [GameClock.nome_dia(int(m["dia"])), GameClock.formatar_data(int(m["dia"])), GameClock.formatar_hora(int(m["minuto"]))]
 	_corpo_rolagem.scroll_vertical = 0
 	_assunto.text = m["assunto"]
 	_texto.text = m["texto"]
@@ -299,9 +299,9 @@ func _mostrar_proposta(c: Dictionary) -> void:
 	if p.is_empty():
 		_situacao_com_cor("Proposta indisponível.", Paleta.CINZA_CLARO)
 		return
-	_texto.text = "%s/mês · %s\n%s\nInício: %s, dia %d.\nPagamento: %s." % [
+	_texto.text = "%s/mês · %s\n%s\nInício: %s, %s.\nPagamento: %s." % [
 		Finance.formatar_moeda(int(p.get("salario", 0)), Game.state.moeda), p.get("contrato", ""), p.get("escala", ""),
-		GameClock.nome_dia(int(p.get("inicio_dia", 1))), int(p.get("inicio_dia", 1)), _regra_pagamento(p)]
+		GameClock.nome_dia(int(p.get("inicio_dia", 1))), GameClock.formatar_data(int(p.get("inicio_dia", 1))), _regra_pagamento(p)]
 	_texto.text += "\n\n" + str(_aberta.get("texto", ""))
 	if Contratacao.pode_responder(Game.state, c):
 		_situacao_com_cor("Responda até %s." % ProcessoSeletivo.formatar_momento(int(p.get("prazo", 0))), Paleta.AMARELO)
@@ -319,7 +319,7 @@ func _mostrar_proposta(c: Dictionary) -> void:
 func _regra_pagamento(p: Dictionary) -> String:
 	match p.get("pagamento", "dia_10"):
 		"clt":
-			return "40% no dia 15; saldo no dia 30"
+			return "40% no dia 15; saldo no dia 30 (último dia em fevereiro)"
 		"quinto_util":
 			return "5º dia útil do mês seguinte"
 	return "dia 10 do mês seguinte"

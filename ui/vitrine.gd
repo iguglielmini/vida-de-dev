@@ -33,14 +33,14 @@ func _init() -> void:
 
 	_boneco = BonecoDev.new()
 	_boneco.escala = 3
-	_boneco.position = Vector2(72, 48)
+	_boneco.position = Vector2(-14, -58)
 	cena.add_child(_boneco)
 
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pet.stretch_mode = TextureRect.STRETCH_SCALE
 	_pet.size = Vector2(132, 102)
-	_pet.position = Vector2(118, 138)
+	_pet.position = Vector2(124, 140)
 	cena.add_child(_pet)
 
 	_legenda = Label.new()
@@ -52,9 +52,15 @@ func _init() -> void:
 
 ## Mostra o personagem e, se houver, o pet ao lado.
 func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
+	var com_pet := not pet.is_empty()
+	_boneco.escala = 1 if com_pet else 3
 	_boneco.aparencia = aparencia
-	_pet.visible = not pet.is_empty()
-	_boneco.position.x = 12 if _pet.visible else 72
+	_pet.visible = com_pet
+	if com_pet:
+		_boneco.position = Vector2(4, 80)
+	else:
+		var rosto := BonecoDev.regiao_rosto(aparencia)
+		_boneco.position = Vector2(-14, 10 - float(rosto.position.y) * _boneco.escala)
 	if _pet.visible:
 		_pet.texture = textura_pet(pet["raca"])
 	_legenda.text = legenda

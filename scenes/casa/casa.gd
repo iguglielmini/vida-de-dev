@@ -3,6 +3,7 @@ extends Control
 ## saldo e energia, deixa dormir para passar o dia e pausar.
 
 const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
+const CENA_FIM := "res://scenes/fim_de_jogo/fim_de_jogo.tscn"
 const HORA_ANOITECER := 17 * 60
 const HORA_NOITE := 19 * 60
 const TEMPO_AVISO := 2.5
@@ -26,15 +27,26 @@ const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 
 var _tween_aviso: Tween
 var _tween_vibrar: Tween
+var _saude_hud: Label
 
 
 func _ready() -> void:
 	if Game.state == null:
 		Game.novo_jogo() # deixa rodar esta cena direto no editor (F6)
+	if Consequencias.encerrado(Game.state):
+		Transicao.ir_para.call_deferred(CENA_FIM)
+		return
 	if not Trabalho.pode_dormir(Game.state):
 		Transicao.ir_para.call_deferred("res://scenes/trabalho/trabalho.tscn")
 		return
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	$Palco/ChipStatus.offset_bottom = 82.0
+	_saude_hud = Label.new()
+	_saude_hud.name = "SaudeHud"
+	_saude_hud.theme_type_variation = "Sub"
+	_saude_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_saude_hud.add_theme_font_size_override("font_size", 15)
+	$Palco/ChipStatus/Itens.add_child(_saude_hud)
 	var trabalho := Button.new()
 	trabalho.text = "Trabalhar"
 	trabalho.visible = not Game.state.emprego.is_empty()
@@ -89,10 +101,14 @@ func _notification(what: int) -> void:
 
 
 func _atualizar(s: GameState) -> void:
-	_data.text = "%s · Dia %d" % [GameClock.nome_dia(s.dia), s.dia]
+	_data.text = "%s · %s" % [GameClock.nome_dia(s.dia), GameClock.formatar_data_curta(s.dia)]
 	_hora.text = GameClock.formatar_hora(s.minuto)
 	_saldo.text = Finance.formatar_moeda(s.saldo, s.moeda)
 	_energia.value = s.energia
+	if _saude_hud != null:
+		_saude_hud.text = "Humor %d%% · Estresse %d%%" % [s.humor, s.estresse]
+		var cor := Paleta.ROSA if s.estresse >= Consequencias.ESTRESSE_ALERTA or s.humor <= Consequencias.HUMOR_BURNOUT else (Paleta.AMARELO if s.estresse >= 60 or s.humor <= 35 else Paleta.CINZA_CLARO)
+		_saude_hud.add_theme_color_override("font_color", cor)
 	if has_node("Palco/Botoes/Trabalhar"):
 		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
 	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
@@ -124,6 +140,18 @@ func _on_evento(nome: String) -> void:
 			_avisar(" ".join(ProcessoSeletivo.lembretes(Game.state)))
 		"acordou_cansado":
 			_avisar("Você apagou ontem. Acordou com %d de energia." % Game.state.energia)
+		"alerta_saude":
+			_avisar("Alerta de saúde! Abra o app Saúde no celular antes de colapsar.")
+		"aviso_demissao":
+			_avisar("Confiança crítica no trabalho. Veja o recado do chefe em Mensagens.")
+		"demitido":
+			_avisar("Você foi demitido. Confira Mensagens e o Linkadão.")
+		"aviso_falencia":
+			_avisar("Aviso final do BoletoBank! Regularize contas atrasadas.")
+		"fim_de_jogo":
+			Game.rodando = false
+			_fechar_celular()
+			Transicao.ir_para(CENA_FIM)
 
 
 func _mostrar_fim_do_dia() -> void:
@@ -134,7 +162,7 @@ func _mostrar_fim_do_dia() -> void:
 func _dormir() -> void:
 	_fim_do_dia.hide()
 	Game.dormir()
-	Game.rodando = true
+	Game.rodando = not Consequencias.encerrado(Game.state)
 
 
 func _pausar() -> void:

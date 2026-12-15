@@ -45,11 +45,12 @@ func _montar_aba() -> void:
 			campo_nome(_linhas, "Nome", p["nome"] if p["nome"] != "Dev" else "", "Como te chamam no Slack", _mudar_nome)
 		"rosto":
 			amostras(linha(_linhas, "Pele"), Catalogo.PELES, p["pele"], _escolher.bind("pele"))
-			botoes(linha(_linhas, "Cabelo"), Catalogo.CABELOS, p["cabelo"], _escolher.bind("cabelo"))
+			botoes(linha(_linhas, "Cabelo"), Catalogo.cabelos_de(str(p["sexo"])), str(p["cabelo"]), _escolher.bind("cabelo"), 86)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, p["cor_cabelo"], _escolher.bind("cor_cabelo"))
 			var detalhes := linha(_linhas, "Detalhes")
 			alternar(detalhes, "Óculos", p["oculos"], _escolher.bind("oculos"))
-			alternar(detalhes, "Barba", p["barba"], _escolher.bind("barba"))
+			if str(p["sexo"]) != "f":
+				alternar(detalhes, "Barba", p["barba"], _escolher.bind("barba"))
 		"roupa":
 			botoes(linha(_linhas, "Peça"), Catalogo.PECAS, p["peca"], _escolher.bind("peca"), 100)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, p["cor_roupa"], _escolher.bind("cor_roupa"))
@@ -59,6 +60,17 @@ func _montar_aba() -> void:
 ## Recebe o valor escolhido e a chave (o bind vem depois do argumento do sinal).
 func _escolher(valor, chave: String) -> void:
 	escolhas["personagem"][chave] = valor
+	if chave == "sexo":
+		var lista := Catalogo.cabelos_de(str(valor))
+		var ids: Array[String] = []
+		for item in lista:
+			ids.append(str(item[0]))
+		if str(escolhas["personagem"]["cabelo"]) not in ids:
+			escolhas["personagem"]["cabelo"] = ids[0]
+		if str(valor) == "f":
+			escolhas["personagem"]["barba"] = false
+		if _aba == "rosto":
+			_montar_aba()
 	_atualizar()
 
 

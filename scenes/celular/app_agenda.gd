@@ -35,7 +35,21 @@ func montar() -> void:
 		create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
 
 func _atualizar(s: GameState) -> void:
-	_texto.text = AgendaTrabalho.descricao(s)
+	_texto.text = "%s · %s\n%s" % [GameClock.formatar_data(s.dia), Feriados.pais(s), AgendaTrabalho.descricao(s)]
+	var recebimentos := Banco.recebimentos(s)
+	if not recebimentos.is_empty():
+		var proximo: Dictionary = recebimentos[0]
+		_texto.text += "\nPróximo crédito: %s · %s (faltam %d dias)." % [GameClock.formatar_data(int(proximo["dia"])), Finance.formatar_moeda(int(proximo["valor"]), s.moeda), maxi(0, int(proximo["dia"]) - s.dia)]
+	_texto.text += "\n\nPróximos feriados nacionais:"
+	var encontrados := 0
+	for dia in range(s.dia, s.dia + 370):
+		var feriado := Feriados.nome(dia, Feriados.pais(s))
+		if feriado.is_empty():
+			continue
+		_texto.text += "\n%s · %s" % [GameClock.formatar_data(dia), feriado]
+		encontrados += 1
+		if encontrados == 4:
+			break
 	if Trabalho.dia_util(s):
 		_texto.text += "\n15 min de reunião. Adiar chama novamente após 5 min do jogo.\nAtividades do dia: minigames no Expediente, entre as reuniões."
 	_entrar.disabled = not AgendaTrabalho.pode_entrar(s)

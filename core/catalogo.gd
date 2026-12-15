@@ -7,12 +7,17 @@ extends RefCounted
 const SEXOS := [["m", "Masculino"], ["f", "Feminino"]]
 const CORPOS := [["magro", "Magro"], ["medio", "Médio"], ["gordo", "Gordo"]]
 const ALTURAS := [["baixo", "Baixo"], ["medio", "Médio"], ["alto", "Alto"]]
-const CABELOS := [["baguncado", "Bagunçado"], ["longo", "Longo"], ["cacheado", "Cacheado"], ["raspado", "Raspado"]]
+const CABELOS := [["baguncado", "Bagunçado"], ["longo", "Comprido"], ["cacheado", "Cacheado"], ["raspado", "Raspado"]]
+const CABELOS_FEMININOS := [["liso", "Liso"], ["ondas", "Ondas"], ["chanel", "Chanel"], ["rabo", "Rabo"], ["franja", "Franja"], ["cacheado", "Cacheado"]]
 const PELES := [["f2d0b0", "Pele clara"], ["f2b48a", "Pele média clara"], ["e9a070", "Pele média"], ["c08552", "Pele morena"], ["8a5a3a", "Pele marrom"], ["5a3a24", "Pele escura"]]
 const CORES_CABELO := [["1a1423", "Preto"], ["3b2418", "Castanho escuro"], ["6b3a1e", "Castanho"], ["c0652a", "Ruivo"], ["e8c060", "Loiro"], ["a8a8bc", "Grisalho"]]
 const PECAS := [["moletom", "Moletom"], ["camisa", "Camisa"]]
 const CORES_ROUPA := [["e0475a", "Vermelho"], ["3f8fd6", "Azul"], ["3fa060", "Verde"], ["8e5bd6", "Roxo"], ["f2c14e", "Amarelo"], ["3d3d4d", "Grafite"]]
 const CORES_CALCA := [["34508a", "Jeans"], ["2a2a35", "Preta"], ["8a7a5a", "Bege"], ["5a6a4a", "Verde oliva"]]
+
+
+static func cabelos_de(sexo: String) -> Array:
+	return CABELOS_FEMININOS if sexo == "f" else CABELOS
 
 
 static func personagem_padrao() -> Dictionary:

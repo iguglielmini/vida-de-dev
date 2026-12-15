@@ -15,7 +15,7 @@ func subtitulo() -> String:
 	var e := Game.state.emprego
 	if e.is_empty():
 		return "Open to boleto"
-	return "Início no dia %d" % int(e.get("inicio_dia", 1)) if Game.state.dia < int(e.get("inicio_dia", 1)) else "Contrato ativo"
+	return "Início em %s" % GameClock.formatar_data(int(e.get("inicio_dia", 1))) if Game.state.dia < int(e.get("inicio_dia", 1)) else "Contrato ativo"
 
 
 func montar() -> void:
@@ -63,8 +63,8 @@ func montar() -> void:
 func _mostrar_emprego(e: Dictionary) -> void:
 	_texto(_conteudo, str(e.get("empresa", "")), Paleta.AMARELO, 22)
 	_texto(_conteudo, "%s · %s" % [e.get("cargo", ""), e.get("contrato", "")], Paleta.AZUL_FOCO)
-	_texto(_conteudo, "%s/mês · início no dia %d\n%s" % [Finance.formatar_moeda(int(e.get("salario", 0)), Game.state.moeda),
-		int(e.get("inicio_dia", 1)), e.get("escala", "")])
+	_texto(_conteudo, "%s/mês · início em %s\n%s" % [Finance.formatar_moeda(int(e.get("salario", 0)), Game.state.moeda),
+		GameClock.formatar_data(int(e.get("inicio_dia", 1))), e.get("escala", "")])
 	var dias: Array[String] = []
 	for dia in e.get("dias_de_trabalho", [1, 2, 3, 4, 5]):
 		dias.append(GameClock.NOMES_DIAS[int(dia) - 1])
@@ -73,11 +73,11 @@ func _mostrar_emprego(e: Dictionary) -> void:
 	linha.add_theme_constant_override("separation", 10)
 	_conteudo.add_child(linha)
 	var retrato := Control.new()
-	retrato.custom_minimum_size = Vector2(76, 132)
+	retrato.custom_minimum_size = Vector2(104, 164)
 	linha.add_child(retrato)
 	var pessoa := Catalogo.chefe(str(e.get("chefe", "")))
 	_chefe = BonecoDev.new()
-	_chefe.escala = 2
+	_chefe.escala = 1
 	_chefe.aparencia = pessoa["aparencia"].duplicate(true)
 	_chefe.position = Vector2(2, 2)
 	retrato.add_child(_chefe)
@@ -108,7 +108,7 @@ func _abrir_proposta(id: String) -> void:
 
 
 func _ao_evento(nome: String) -> void:
-	if nome in ["dia_novo", "proposta_expirada", "contratado", "proposta_recusada"] and not is_queued_for_deletion():
+	if nome in ["dia_novo", "proposta_expirada", "contratado", "proposta_recusada", "demitido"] and not is_queued_for_deletion():
 		celular.abrir_app("empregos")
 
 

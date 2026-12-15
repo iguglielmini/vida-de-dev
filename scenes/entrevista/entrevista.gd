@@ -12,11 +12,11 @@ const FUNDO := "res://assets/art/entrevista/chamada.png"
 const MINUTOS_GASTOS := 60
 const TEMPO_BARRA := 0.35
 const LETRAS_POR_SEGUNDO := 55.0
-const PX := 4                                  # 1 pixel de arte de quem entrevista na tela
+const PX := 2                                  # 1 pixel de arte de quem entrevista na tela
 
 # Regiões da arte de fundo (844×390), medidas no PNG.
 const VIDEO := Rect2(72, 24, 700, 260)        # área do vídeo, sem a barra de ferramentas
-const PESSOA := Vector2(350, 101)              # canto do boneco (36×64 ×4) atrás da mesa
+const PESSOA := Vector2(326, 101)              # canto do boneco (96×160 ×2); as pernas passam da mesa
 const PLACA := Rect2(184, 56, 72, 44)          # placa da empresa na parede
 const CAMERA := Rect2(640, 204, 116, 72)       # sua câmera, canto inferior direito
 const LEGENDA := Rect2(84, 226, 546, 56)       # legenda por cima do vídeo
@@ -120,9 +120,10 @@ func _montar() -> void:
 	camera.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(camera)
 	_voce = BonecoDev.new()
-	_voce.escala = 2
+	_voce.escala = 1
 	_voce.aparencia = Game.state.personagem
-	_voce.position = Vector2((CAMERA.size.x - BonecoDev.LARGURA * 2) / 2.0, -2)
+	var rosto := BonecoDev.regiao_rosto(Game.state.personagem)
+	_voce.position = Vector2((CAMERA.size.x - BonecoDev.LARGURA * _voce.escala) / 2.0, -float(rosto.position.y) * _voce.escala)
 	camera.add_child(_voce)
 
 	var etiqueta := PanelContainer.new()
@@ -446,7 +447,7 @@ func _y_base() -> float:
 func _process(delta: float) -> void:
 	if Settings.reduzir_movimento or _voce == null:
 		return
-	var base_x := (CAMERA.size.x - BonecoDev.LARGURA * 2) / 2.0
+	var base_x := (CAMERA.size.x - BonecoDev.LARGURA * _voce.escala) / 2.0
 	if _nervoso < 70:
 		_voce.position.x = base_x
 		return

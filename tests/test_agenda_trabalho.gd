@@ -2,6 +2,7 @@ extends "res://tests/caso_de_teste.gd"
 
 func partida() -> GameState:
 	var s := GameState.new()
+	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "a", "contrato": "CLT remoto", "inicio_dia": 1}
 	Trabalho.preparar(s)
 	return s

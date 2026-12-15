@@ -31,6 +31,7 @@ func rodar() -> void:
 	root.size = Vector2i(844, 390)
 	game = root.get_node("Game")
 	game.state = Simulation.nova_partida({"semente": 42})
+	game.state.dia = 8
 	game.state.emprego = {"candidatura": "daily", "empresa": "Codeify IT Services", "contrato": "PJ remoto", "inicio_dia": 1}
 	game.state.minuto = 540
 	cena = load("res://scenes/trabalho/trabalho.tscn").instantiate()
@@ -42,7 +43,7 @@ func rodar() -> void:
 	game.acao_trabalho("onboarding", 0)
 	await captura("home-office")
 	var imagem: Image = cena._ambiente._dev.texture.get_image()
-	verificar(imagem.get_width() == 52, "pose sentada tem pernas dobradas e largura própria")
+	verificar(imagem.get_width() == BonecoDev.LARGURA_SENTADO and imagem.get_width() > BonecoDev.LARGURA, "pose sentada tem pernas dobradas e largura própria")
 	game.acao_trabalho("esperar_daily")
 	game.rodando = true
 	var convite := game.get_node("ConviteDaily")

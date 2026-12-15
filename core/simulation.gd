@@ -41,14 +41,16 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 		s.semente = randi()
 	GeradorVagas.preencher_inicio(s)
 	Banco.atualizar(s)
+	Consequencias.preparar(s)
 	return s
 
 
 static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
 	var eventos: Array[String] = []
-	if minutos <= 0 or s.minuto >= GameClock.FIM_DIA:
+	if Consequencias.encerrado(s) or minutos <= 0 or s.minuto >= GameClock.FIM_DIA:
 		return eventos
 	s.minuto = mini(s.minuto + minutos, GameClock.FIM_DIA)
+	eventos.append_array(Banco.atualizar(s))
 	eventos.append_array(ProcessoSeletivo.atualizar(s))
 	eventos.append_array(Trabalho.atualizar(s))
 	if s.minuto >= GameClock.FIM_DIA:
@@ -58,7 +60,7 @@ static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
 
 static func dormir(s: GameState) -> Array[String]:
 	var eventos: Array[String] = []
-	if not Trabalho.pode_dormir(s):
+	if Consequencias.encerrado(s) or not Trabalho.pode_dormir(s):
 		return eventos
 	Trabalho.fechar_antes_de_dormir(s)
 	var apagou := s.minuto >= GameClock.FIM_DIA
@@ -70,6 +72,9 @@ static func dormir(s: GameState) -> Array[String]:
 	if apagou:
 		eventos.append("acordou_cansado")
 	eventos.append_array(Banco.atualizar(s))
+	eventos.append_array(Consequencias.ao_dormir(s, apagou))
+	if Consequencias.encerrado(s):
+		return eventos
 	for conta in Banco.contas_abertas(s):
 		if int(conta.get("vencimento", 0)) in [s.dia, s.dia - 1]:
 			eventos.append("conta_vencendo")

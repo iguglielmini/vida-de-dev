@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 10
+const SCHEMA_VERSION := 12
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -40,6 +40,8 @@ var mensagens: Array[Dictionary] = []     # caixa de entrada do celular
 var contador_ids: int = 0
 var vagas: Array[Dictionary] = []        # feed do Linkadão, ver GeradorVagas
 var semente: int = 0                      # sorteios da partida (vagas do dia) saem daqui
+var saude: Dictionary = {}                # autocuidado, alertas de saúde/inadimplência e contadores
+var fim_de_jogo: Dictionary = {}          # vazio enquanto jogando; preenchido ao encerrar a carreira
 
 
 func to_dict() -> Dictionary:
@@ -74,6 +76,8 @@ func to_dict() -> Dictionary:
 		"contador_ids": contador_ids,
 		"vagas": vagas.duplicate(true),
 		"semente": semente,
+		"saude": saude.duplicate(true),
+		"fim_de_jogo": fim_de_jogo.duplicate(true),
 	}
 
 
@@ -118,13 +122,15 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.contador_ids = int(d.get("contador_ids", 0))
 	s.vagas.assign(d.get("vagas", []))
 	s.semente = int(d.get("semente", 0))
+	s.saude = _inteiros(d.get("saude", {}))
+	s.fim_de_jogo = _inteiros(d.get("fim_de_jogo", {}))
 	s.extrato.assign(d.get("extrato", []))
 	s.contas.assign(d.get("contas", []))
 	s.folhas.assign(d.get("folhas", []))
 	for lista in [s.extrato, s.contas, s.folhas]:
 		for registro in lista:
 			for campo in ["dia", "minuto", "valor", "saldo_apos", "vencimento", "divida", "paga_dia",
-				"mes", "inicio", "fim", "salario", "bruto", "inss", "ir", "liquido", "dia_saldo",
+				"mes", "inicio", "fim", "dias_base", "salario", "bruto", "inss", "ir", "liquido", "dia_saldo",
 				"dia_adiantamento", "adiantamento", "pago_adiantamento", "pago_saldo"]:
 				if registro.has(campo):
 					registro[campo] = int(registro[campo])
@@ -134,7 +140,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 
 
 static func _normalizar_contrato(contrato: Dictionary) -> void:
-	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes", "trabalho_inicio_dia", "entrada_minuto", "saida_minuto", "daily_inicio_dia"]:
+	for campo in ["salario", "inicio_dia", "prazo", "aceita_dia", "banco_inicio", "folha_ate_mes", "trabalho_inicio_dia", "entrada_minuto", "saida_minuto", "daily_inicio_dia", "feriados_inicio_dia"]:
 		if contrato.has(campo):
 			contrato[campo] = int(contrato[campo])
 	if contrato.has("dias_de_trabalho"):
@@ -240,6 +246,40 @@ static func migrar(dados: Dictionary) -> Dictionary:
 			if tarefa.get("etapa", "") != "concluida" and int(tarefa["id"]) != ativa:
 				tarefa["titulo"] = DesafiosTrabalho.CATALOGO[area][variante][0]
 		versao = 10
+	if versao < 11:
+		# Mantém o contador de dias, saldo, valores adquiridos e histórico. Só as
+		# parcelas ainda futuras ganham a data civil equivalente do calendário antigo.
+		var hoje := int(d.get("dia", 1))
+		var pais := Feriados.pais_da_regiao(str(d.get("regiao_grupo", "brasil")), str(d.get("regiao_lugar", "")))
+		var emprego: Dictionary = d.get("emprego", {})
+		for c in d.get("candidaturas", []):
+			for campo in ["condicoes", "proposta"]:
+				if not c.get(campo, {}).is_empty():
+					c[campo]["pais"] = pais
+		if not emprego.is_empty():
+			emprego["pais"] = pais
+			emprego["feriados_inicio_dia"] = hoje + 1
+			emprego["pagamentos"] = Contratacao.proximos_pagamentos(emprego, hoje)
+		for f in d.get("folhas", []):
+			f["dias_base"] = 30
+			for campo in ["dia_adiantamento", "dia_saldo"]:
+				if int(f.get(campo, 0)) > hoje:
+					if campo == "dia_saldo" and f.get("pagamento", "") == "quinto_util":
+						f[campo] = Banco._dia_pj(int(f["mes"]) + 1, "quinto_util", pais)
+					else:
+						f[campo] = Calendario.do_comercial(int(f[campo]))
+		versao = 11
+	if versao < 12:
+		# v12: saúde, pets, inadimplência e fins de jogo, sem punição retroativa.
+		var hoje := int(d.get("dia", 1))
+		d["saude"] = {
+			"dias_burnout": 0, "dias_avc": 0, "dia_acoes": hoje, "acoes_dia": [],
+			"aviso_saude_dia": 0, "aviso_contas": [],
+			"inicio_dia": hoje + 1, "carencia_contas_dia": hoje,
+			"ultimo_relato": "", "entregas_totais": 0, "demissoes": 0,
+		}
+		d["fim_de_jogo"] = {}
+		versao = 12
 	d["schema_version"] = versao
 	return d
 

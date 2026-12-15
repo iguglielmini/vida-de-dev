@@ -3,6 +3,7 @@ extends "res://tests/caso_de_teste.gd"
 
 func test_relogio_para_no_fim_do_dia() -> void:
 	var s := GameState.new()
+	Banco.atualizar(s)
 	s.minuto = GameClock.FIM_DIA - 10
 	igual(Simulation.avancar_tempo(s, 5), [] as Array[String])
 	var eventos := Simulation.avancar_tempo(s, 30)

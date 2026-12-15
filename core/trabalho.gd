@@ -17,7 +17,7 @@ static func horario(s: GameState) -> Dictionary:
 	return {"inicio": int(s.emprego.get("entrada_minuto", inicio)), "fim": int(s.emprego.get("saida_minuto", inicio + 540))}
 
 static func dia_util(s: GameState) -> bool:
-	return not s.emprego.is_empty() and s.dia >= maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1))) and GameClock.eh_dia_util(s.dia, s.dias_de_trabalho)
+	return not s.emprego.is_empty() and s.dia >= maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1))) and GameClock.eh_dia_util(s.dia, s.dias_de_trabalho) and (s.dia < int(s.emprego.get("feriados_inicio_dia", 1)) or Feriados.nome(s.dia, Feriados.pais(s)).is_empty())
 
 static func remoto(s: GameState) -> bool:
 	if int(s.trabalho.get("home_dia", 0)) == s.dia:
@@ -129,6 +129,8 @@ static func _fechar_dia(s: GameState) -> void:
 	j["fechada"] = true
 	if not j.get("iniciou", false):
 		_confianca(s, -15)
+		s.estresse = clampi(s.estresse + 4, 0, 100)
+		s.humor = clampi(s.humor - 4, 0, 100)
 	elif s.minuto < int(horario(s)["fim"]):
 		_confianca(s, -5)
 	var sprint: Dictionary = t["sprint"]
@@ -139,6 +141,7 @@ static func _fechar_dia(s: GameState) -> void:
 		var entregas := int(sprint["entregas"])
 		var meta := int(sprint["dias"]) * 2
 		_confianca(s, 8 if entregas >= meta else -8)
+		Consequencias.avaliar_sprint(s, entregas >= meta)
 		t["resumo"] += "\nReview da sprint %d: %d/%d entregas. %s" % [int(t["sprint_numero"]), entregas, meta,
 			"A meta foi entregue. Vem outra." if entregas >= meta else "Pendências voltam ao backlog da próxima sprint."]
 		var pendentes: Array[Dictionary] = []
@@ -342,6 +345,7 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		if acertou or parcial:
 			if tarefa["etapa"] == "revisao" and acertou:
 				DesafiosTrabalho.aprender(s)
+				Consequencias.registrar_entrega(s)
 				tarefa["bug"] = false
 				tarefa["etapa"] = "concluida"
 				j["entregas"] = int(j["entregas"]) + 1
@@ -351,8 +355,11 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			if parcial:
 				tarefa["bug"] = true
 			_confianca(s, 1 if acertou else -1)
+			if acertou:
+				s.humor = clampi(s.humor + 3, 0, 100)
 		else:
 			_confianca(s, -2)
+			s.humor = clampi(s.humor - 3, 0, 100)
 		j["blocos"] = int(j["blocos"]) + 1
 		j.erase("desafio")
 		j["fase"] = "interrupcao" if int(j["blocos"]) == 2 and not j["interrupcao"] else "quadro"
@@ -367,10 +374,12 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		eventos.append_array(_gastar(s, [30, 5, 0][valor], 2, [0, 1, 4][valor]))
 	elif acao == "pausa" and fase == "quadro" and int(j["pausas"]) < 2:
 		j["pausas"] = int(j["pausas"]) + 1
+		s.humor = clampi(s.humor + 3, 0, 100)
 		eventos.append_array(_gastar(s, 15, -15, -5))
 		_nota(s, "Pausa feita. O café não resolve o legado, mas ajuda.")
 	elif acao == "almoco" and fase == "quadro" and not j["almoco"]:
 		j["almoco"] = true
+		s.humor = clampi(s.humor + 5, 0, 100)
 		eventos.append_array(_gastar(s, 60, -25, -8))
 		_nota(s, "Almoço concluído. Uma hora sem mastigar requisito.")
 	elif acao == "cumprir" and fase == "quadro":

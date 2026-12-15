@@ -90,11 +90,13 @@ static func pagar_conta(s: GameState, id: String) -> Array[String]:
 	var divida := int(c.get("divida", -1))
 	if divida >= 0 and divida < s.dividas.size():
 		s.dividas[divida]["restantes"] = maxi(0, int(s.dividas[divida].get("restantes", 0)) - 1)
+	s.estresse = clampi(s.estresse - 3, 0, 100)
+	s.humor = clampi(s.humor + 2, 0, 100)
 	return ["conta_paga", "banco_atualizado"]
 
 
 static func mes_de(dia: int) -> int:
-	return int((dia - 1) / float(DIAS_DO_MES))
+	return Calendario.indice_mes(dia)
 
 
 static func _garantir_folhas(s: GameState) -> void:
@@ -105,27 +107,28 @@ static func _garantir_folhas(s: GameState) -> void:
 	var primeiro := mes_de(inicio)
 	var ate := maxi(primeiro, mes_de(s.dia))
 	for mes in range(maxi(primeiro, int(e.get("folha_ate_mes", primeiro - 1)) + 1), ate + 1):
-		var base := mes * DIAS_DO_MES
+		var base := Calendario.inicio_mes(mes) - 1
 		var regra := str(e.get("pagamento", "dia_10"))
 		var f := {"candidatura": str(e.get("candidatura", "")), "empresa": str(e.get("empresa", "")),
-			"mes": mes, "inicio": maxi(inicio, base + 1), "fim": base + DIAS_DO_MES,
+			"mes": mes, "inicio": maxi(inicio, base + 1), "fim": Calendario.fim_mes(mes),
+			"dias_base": Calendario.fim_mes(mes) - base,
 			"salario": int(e.get("salario", 0)), "pagamento": regra,
 			"tributa": regra == "clt" and s.regiao_grupo == "brasil",
 			"pago_adiantamento": 0, "pago_saldo": 0, "encerrada": false}
 		_recalcular_folha(f)
-		f["dia_saldo"] = base + DIAS_DO_MES if regra == "clt" else _dia_pj(mes + 1, regra)
+		f["dia_saldo"] = Calendario.dia_no_mes(mes, 30) if regra == "clt" else _dia_pj(mes + 1, regra, Feriados.pais(s))
 		s.folhas.append(f)
 		e["folha_ate_mes"] = mes
 
 
-static func _dia_pj(mes: int, regra: String) -> int:
-	var base := mes * DIAS_DO_MES
+static func _dia_pj(mes: int, regra: String, pais: String = "") -> int:
+	var base := Calendario.inicio_mes(mes) - 1
 	if regra != "quinto_util":
 		return base + 10
 	var uteis := 0
 	while uteis < 5:
 		base += 1
-		if GameClock.dia_da_semana(base) <= 5:
+		if Feriados.dia_util(base, pais):
 			uteis += 1
 	return base
 
@@ -134,14 +137,17 @@ static func _recalcular_folha(f: Dictionary) -> void:
 	var inicio := int(f.get("inicio", 1))
 	var fim := int(f.get("fim", inicio - 1))
 	var salario := int(f.get("salario", 0))
-	var bruto := roundi(salario * maxi(0, fim - inicio + 1) / float(DIAS_DO_MES))
+	var dias_base := int(f.get("dias_base", DIAS_DO_MES))
+	var bruto := roundi(salario * maxi(0, fim - inicio + 1) / float(dias_base))
 	f["bruto"] = bruto
 	f["inss"] = Finance.inss(bruto) if f.get("tributa", false) else 0
 	f["ir"] = Finance.ir(bruto) if f.get("tributa", false) else 0
 	f["liquido"] = bruto - int(f["inss"]) - int(f["ir"])
-	var dia_15 := int(f.get("mes", 0)) * DIAS_DO_MES + 15
+	var dia_15 := int(f.get("dia_adiantamento", Calendario.dia_no_mes(int(f.get("mes", 0)), 15)))
+	if dia_15 == 0:
+		dia_15 = Calendario.dia_no_mes(int(f.get("mes", 0)), 15)
 	f["dia_adiantamento"] = dia_15 if f.get("pagamento", "") == "clt" and inicio <= dia_15 and fim >= dia_15 else 0
-	var bruto_ate_15 := roundi(salario * maxi(0, mini(fim, dia_15) - inicio + 1) / float(DIAS_DO_MES))
+	var bruto_ate_15 := roundi(salario * maxi(0, mini(fim, dia_15) - inicio + 1) / float(dias_base))
 	var disponivel := Finance.clt_liquido(bruto_ate_15) if f.get("tributa", false) else bruto_ate_15
 	# Um início perto do dia 15 nunca antecipa mais do que já foi adquirido.
 	f["adiantamento"] = mini(roundi(bruto * Finance.ADIANTAMENTO_CLT), disponivel) if int(f["dia_adiantamento"]) > 0 else 0
@@ -190,6 +196,8 @@ static func atualizar(s: GameState) -> Array[String]:
 		f[p["parcela"]] = int(f.get(p["parcela"], 0)) + valor
 		if not eventos.has("salario_recebido"):
 			eventos.append("salario_recebido")
+			s.humor = clampi(s.humor + 6, 0, 100)
+			s.estresse = clampi(s.estresse - 5, 0, 100)
 	if not eventos.is_empty():
 		eventos.append("banco_atualizado")
 	return eventos

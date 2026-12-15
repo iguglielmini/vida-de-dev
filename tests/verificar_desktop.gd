@@ -35,6 +35,7 @@ func rodar() -> void:
 	game = root.get_node("Game")
 	for area in ["front", "mobile", "back", "devops", "dados"]:
 		game.state = Simulation.nova_partida({"semente": 42})
+		game.state.dia = 8
 		game.state.emprego = {"candidatura": "desktop", "empresa": "Firma da Daily Eterna", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
 		game.state.stacks[area] = 5
 		game.state.minuto = 540

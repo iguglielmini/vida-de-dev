@@ -38,6 +38,10 @@ func continuar() -> bool:
 		return false
 	state = GameState.from_dict(dados)
 	_minutos_acumulados = 0.0
+	var eventos := Banco.atualizar(state)
+	if not eventos.is_empty():
+		salvar()
+		_emitir(eventos)
 	return true
 
 
@@ -47,9 +51,35 @@ func salvar() -> void:
 
 
 func dormir() -> void:
-	_emitir(Simulation.dormir(state))
+	var eventos := Simulation.dormir(state)
+	if Consequencias.encerrado(state):
+		rodando = false
 	salvar()
+	_emitir(eventos)
 	tempo_mudou.emit(state)
+
+
+func cuidar_saude(acao: String) -> bool:
+	var eventos := Consequencias.cuidar(state, acao)
+	if eventos.is_empty():
+		return false
+	if Consequencias.encerrado(state):
+		rodando = false
+	salvar()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	return true
+
+
+func aposentar() -> bool:
+	var eventos := Consequencias.aposentar(state)
+	if eventos.is_empty():
+		return false
+	rodando = false
+	salvar()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	return true
 
 
 func responder_proposta(id: String, aceitar: bool) -> bool:
@@ -81,7 +111,7 @@ func _process(delta: float) -> void:
 		return
 	_minutos_acumulados -= minutos
 	var eventos := Simulation.avancar_tempo(state, minutos)
-	if eventos.has("trabalho_atualizado"):
+	if eventos.has("trabalho_atualizado") or eventos.has("banco_atualizado"):
 		salvar()
 	_emitir(eventos)
 	tempo_mudou.emit(state)

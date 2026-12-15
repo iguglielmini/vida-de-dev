@@ -28,6 +28,9 @@ static func formatar_hora(minuto: int) -> String:
 	return "%02d:%02d" % [minuto / 60, minuto % 60]
 
 
-## Calendário comercial de 30 dias; o save continua contando dias absolutos.
+## O contador absoluto continua no save; a interface mostra datas civis.
 static func formatar_data(dia: int) -> String:
-	return "Dia %d · mês %d" % [posmod(dia - 1, 30) + 1, int((dia - 1) / 30.0) + 1]
+	return Calendario.formatar(dia)
+
+static func formatar_data_curta(dia: int) -> String:
+	return Calendario.formatar(dia, true)

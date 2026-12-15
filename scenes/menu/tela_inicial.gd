@@ -58,7 +58,9 @@ func _atualizar_save() -> bool:
 
 func _resumo_do_save() -> String:
 	var s := GameState.from_dict(SaveSystem.ler())
-	return "%s · Dia %d · %s" % [s.nome, s.dia, Finance.formatar_curto(s.saldo, s.moeda)]
+	if Consequencias.encerrado(s):
+		return "%s · %s · %s" % [s.nome, str(s.fim_de_jogo.get("titulo", "Fim de jogo")), GameClock.formatar_data_curta(s.dia)]
+	return "%s · %s · %s" % [s.nome, GameClock.formatar_data_curta(s.dia), Finance.formatar_curto(s.saldo, s.moeda)]
 
 
 func _atualizar_seta(botao: Button, focado: bool) -> void:
@@ -67,6 +69,9 @@ func _atualizar_seta(botao: Button, focado: bool) -> void:
 
 func _on_continuar() -> void:
 	if Game.continuar():
+		if Consequencias.encerrado(Game.state):
+			Transicao.ir_para("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
+			return
 		Transicao.ir_para(CENA_CASA if Trabalho.pode_dormir(Game.state) else "res://scenes/trabalho/trabalho.tscn")
 
 

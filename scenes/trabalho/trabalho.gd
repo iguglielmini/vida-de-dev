@@ -16,6 +16,9 @@ var _reconstruindo := false
 func _ready() -> void:
 	if Game.state == null:
 		Game.novo_jogo()
+	if Consequencias.encerrado(Game.state):
+		Transicao.ir_para.call_deferred("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
+		return
 	$Fundo.color = Paleta.FUNDO_TERMINAL
 	Trabalho.preparar(Game.state)
 	var titulo := Label.new()
@@ -30,7 +33,7 @@ func _ready() -> void:
 	_hud.position = Vector2(436, 8)
 	_hud.size = Vector2(396, 36)
 	_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_hud.add_theme_font_size_override("font_size", 18)
+	_hud.add_theme_font_size_override("font_size", 16)
 	$Palco.add_child(_hud)
 	_ambiente = load("res://ui/ambiente_trabalho.gd").new()
 	_ambiente.position = Vector2(12, 56)
@@ -91,14 +94,18 @@ func _alternar_pausa() -> void:
 	_mostrar()
 
 func _relogio(s: GameState) -> void:
-	_hud.text = "%s · %s · energia %d · estresse %d" % [GameClock.nome_dia(s.dia), GameClock.formatar_hora(s.minuto), s.energia, s.estresse]
+	_hud.text = "%s · %s · energia %d · estresse %d" % [GameClock.formatar_data_curta(s.dia), GameClock.formatar_hora(s.minuto), s.energia, s.estresse]
 	var chave := str([s.trabalho.get("jornada", {}).get("fase", ""), s.dia, s.minuto >= int(Trabalho.horario(s)["inicio"]), s.minuto <= int(Trabalho.horario(s)["fim"]) - 90])
 	if chave != _chave:
 		_chave = chave
 		_agendar()
 
 func _evento(nome: String) -> void:
-	if nome in ["trabalho_atualizado", "veiculo_comprado", "dia_novo", "contratado"]:
+	if nome == "fim_de_jogo":
+		Game.rodando = false
+		Transicao.ir_para("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
+		return
+	if nome in ["trabalho_atualizado", "veiculo_comprado", "dia_novo", "contratado", "demitido", "saude_atualizada"]:
 		_agendar()
 	if nome == "fim_do_dia":
 		Game.rodando = false

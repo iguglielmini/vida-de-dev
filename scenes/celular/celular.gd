@@ -14,9 +14,10 @@ const APPS := {
 	"trabalho": preload("res://scenes/celular/app_trabalho.gd"),
 	"transporte": preload("res://scenes/celular/app_transporte.gd"),
 	"banco": preload("res://scenes/celular/app_banco.gd"),
+	"saude": preload("res://scenes/celular/app_saude.gd"),
 }
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
-const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["", "Saúde"]]
+const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["saude", "Saúde"]]
 const TEMPO_AVISO := 2.5
 
 @onready var _mangas: TextureRect = %Mangas
@@ -98,7 +99,7 @@ func dormir() -> void:
 		avisar("Volte para casa antes de dormir. Abra o expediente.")
 		return
 	Game.dormir()
-	Game.rodando = true
+	Game.rodando = not Consequencias.encerrado(Game.state)
 	fechar()
 
 
@@ -114,13 +115,16 @@ func avisar(texto: String) -> void:
 
 func _atualizar_status(s: GameState) -> void:
 	_hora.text = GameClock.formatar_hora(s.minuto)
-	_dia.text = "%s · Dia %d" % [GameClock.nome_dia(s.dia), s.dia]
+	_dia.text = "%s · %s" % [GameClock.nome_dia(s.dia), GameClock.formatar_data_curta(s.dia)]
 	_bateria.text = "Bateria %d%%" % s.energia # a bateria do celular é a sua energia
 	if _app:
 		_subtitulo.text = _app.subtitulo()
 
 
 func _on_evento(nome: String) -> void:
+	if nome == "fim_de_jogo":
+		fechar()
+		return
 	if nome == "mensagem_nova":
 		avisar("Nova mensagem do RH. Veja em Mensagens.")
 		if _app_id == "mensagens":

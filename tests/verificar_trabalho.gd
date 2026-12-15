@@ -57,6 +57,7 @@ func rodar() -> void:
 	root.get_node("Settings").reduzir_movimento = true
 	root.size = Vector2i(844, 390)
 	game.state = Simulation.nova_partida({"semente": 42, "origem": "autodidata"})
+	game.state.dia = 8
 	game.state.emprego = {"candidatura": "a", "empresa": "Consultoria de Reuniões Intermináveis e Sistemas Corporativos", "contrato": "CLT remoto", "inicio_dia": 1, "salario": 270000, "pagamento": "clt"}
 	game.state.minuto = 540
 	await abrir()
@@ -88,6 +89,7 @@ func rodar() -> void:
 	await captura("resumo")
 	# Presencial, cancelamento e retorno são testados na mesma tela de ações.
 	game.state = Simulation.nova_partida({"semente": 42})
+	game.state.dia = 8
 	game.state.emprego = {"candidatura": "b", "empresa": "Firma Presencial", "contrato": "PJ presencial", "inicio_dia": 1}
 	game.state.minuto = 480
 	for i in 100:
