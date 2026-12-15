@@ -5,7 +5,7 @@ extends PanelContainer
 
 const PALCO := "res://assets/art/novo_jogo/palco.png"
 
-var _boneco: BonecoDev
+var _retrato: RetratoDev
 var _pet: TextureRect
 var _legenda: Label
 
@@ -31,10 +31,8 @@ func _init() -> void:
 	palco.size = Vector2(258, 300)
 	cena.add_child(palco)
 
-	_boneco = BonecoDev.new()
-	_boneco.escala = 3
-	_boneco.position = Vector2(-14, -58)
-	cena.add_child(_boneco)
+	_retrato = RetratoDev.new()
+	cena.add_child(_retrato)
 
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -45,22 +43,26 @@ func _init() -> void:
 
 	_legenda = Label.new()
 	_legenda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_legenda.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_legenda.position = Vector2(0, 248)
-	_legenda.size = Vector2(252, 26)
+	_legenda.size = Vector2(252, 24)
+	_legenda.add_theme_color_override("font_color", Paleta.PAPEL)
 	cena.add_child(_legenda)
 
 
 ## Mostra o personagem e, se houver, o pet ao lado.
 func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	var com_pet := not pet.is_empty()
-	_boneco.escala = 1 if com_pet else 3
-	_boneco.aparencia = aparencia
+	_retrato.definir(aparencia, 1)
 	_pet.visible = com_pet
+	var base_y := 244.0 - _retrato.size.y
 	if com_pet:
-		_boneco.position = Vector2(4, 80)
+		_retrato.position = Vector2(8, base_y)
+		_pet.position = Vector2(112, 148)
+		_pet.size = Vector2(124, 96)
 	else:
-		var rosto := BonecoDev.regiao_rosto(aparencia)
-		_boneco.position = Vector2(-14, 10 - float(rosto.position.y) * _boneco.escala)
+		_retrato.position = Vector2((252.0 - _retrato.size.x) / 2.0, base_y)
+		_pet.size = Vector2(132, 102)
 	if _pet.visible:
 		_pet.texture = textura_pet(pet["raca"])
 	_legenda.text = legenda
