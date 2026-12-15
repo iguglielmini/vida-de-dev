@@ -83,7 +83,7 @@ func _mostrar_emprego(e: Dictionary) -> void:
 	_texto(detalhes, "“%s”" % pessoa["saudacao"])
 	_texto(detalhes, "Calendário previsto", Paleta.AMARELO)
 	for pagamento in e.get("pagamentos", []):
-		_texto(detalhes, "Dia %d · %s" % [int(pagamento.get("dia", 1)), pagamento.get("tipo", "")])
+		_texto(detalhes, "%s · %s" % [GameClock.formatar_data(int(pagamento.get("dia", 1))), pagamento.get("tipo", "")])
 
 
 func _process(delta: float) -> void:

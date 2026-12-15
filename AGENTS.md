@@ -48,7 +48,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 
 | Arquivo | O que faz |
 |---|---|
-| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 6) |
+| `game_state.gd` | Todos os dados da partida, `to_dict`/`from_dict` e `migrar` (SCHEMA_VERSION atual: 7) |
 | `game_clock.gd` | Dia começa 07:00 (`INICIO_DIA` 420) e acaba 23:00 (`FIM_DIA` 1380). 1 dia = 300 s reais. Dia 1 é segunda |
 | `simulation.gd` | `nova_partida`, `avancar_tempo`, `dormir` (energia, contas do mês, processo seletivo, vagas novas, lembretes) |
 | `finance.gd` | INSS 2026, CLT líquido, adiantamento dia 15, formatação de moeda |
@@ -104,7 +104,7 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
   - Passou: convite às 8h do dia seguinte, entrevista no próximo dia útil às 10h. Link abre 15 min antes e fecha 1 h depois. Faltou = reprovado. Remarcar uma vez, com −10 de impressão.
   - Entrevista: impressão inicial 50 (+5 faculdade, −10 se remarcou), nervoso 25 (50 se cansado) mais o efeito do entrevistador. Nervoso ≥ 80 tira 10 no fim. Mínimo: júnior 55, pleno 65, sênior 75. Aprovado recebe mensagem de proposta (etapa `proposta`).
   - Proposta: vence às 23h do terceiro dia, contando o recebimento. Início no primeiro dia da escala após o prazo. Aceitar mantém os outros processos abertos (decisão do dono); aceitar outra encerra o emprego anterior imediatamente. Recusa ou expiração: 30 dias para tentar a mesma vaga. Chefe sorteado sem repetir o anterior, com efeito inicial no estresse.
-  - Pagamentos: calendário previsto em meses de 30 dias. CLT dias 15/30; PJ e freela fixo no dia 10 ou quinto dia de segunda a sexta do mês seguinte. Crédito no saldo, proporcionalidade e acerto de saída ficam para Economia. Plantões condicionais não mudam os dias regulares da escala.
+  - Pagamentos: calendário previsto em meses de 30 dias. CLT dias 15/30; PJ e freela fixo no dia 10 ou quinto dia de segunda a sexta do mês seguinte. Banco credita salários e preserva recebíveis na troca de emprego; primeiro mês é proporcional aos dias de vínculo. Demonstrativo mostra salário contratado, período e cálculo. Datas de pagamento aparecem como dia do mês + número do mês, sem alterar os dias absolutos do save. Plantões condicionais não mudam os dias regulares da escala.
 - Linkadão: 6 vagas no dia 1, 1 a 3 novas por dia, duram 5 a 12 dias, máximo 12 abertas, vaga com processo ativo não some. Tipos de empresa (startup, banco, consultoria, bigtech, agencia, agro) definem contrato, salário, resposta e ghosting. Selo "Contratação urgente" responde mais rápido; "Somos uma família" aumenta o ghosting.
 
 ## Plano de desenvolvimento
@@ -128,9 +128,14 @@ Eventos existentes: `fim_do_dia`, `dia_novo`, `acordou_cansado`, `aluguel_cobrad
 - Testes de feed, entrevista, migrações e contratação verificados no Godot 4.8. Rode a suíte após cada alteração.
 - Conferir no editor: altura dos entrevistadores atrás da mesa na cena da entrevista (posição calculada sem ver: `PESSOA` em `entrevista.gd`), altura dos cartões do Linkadão, opções da entrevista longas por cima da câmera.
 - `quitinete.png` e `quitinete_noite.png` em `assets/art/casa` não são mais usadas.
-- IR acima de R$ 5.000 ainda é TODO em `finance.gd`.
+- Banco: contas só são pagas manualmente, com confirmação e saldo suficiente. Save v7 preserva saldo antigo e começa a folha no dia seguinte à migração, sem crédito retroativo.
 
 ## Assets
 
 - Arte gerada por código/pixel art em `assets/art/` (abertura, casa, novo_jogo, pets, celular, entrevista). `entrevista/chamada.png` tem a placa da empresa e a câmera do jogador vazias, preenchidas em tempo de execução, e não tem pessoa desenhada (o entrevistador é um `BonecoDev` ×4).
 - Não usar imagens de terceiros nem personagens conhecidos.
+
+## Regressões de interface
+
+- `godot --headless -s tests/verificar_regressoes.gd` verifica escolha de corpo/altura, aparência após save e casa, limites do Linkadão, perguntas do teste técnico e demonstrativo PJ. Com janela, `-- --capturas` gera imagens em `/tmp/regressao-*.png`.
+- No Linkadão, textos quebram dentro da largura disponível; não somar mínimos de colunas maiores que o app. No teste técnico, título e progresso ficam em linhas separadas, perguntas/opções rolam e Próxima fica no rodapé.

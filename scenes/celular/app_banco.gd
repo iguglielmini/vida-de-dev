@@ -115,7 +115,7 @@ func _resumo() -> void:
 		_texto("%s · %s" % [abertas[0].get("nome", "Conta"), _prazo(abertas[0])])
 	var proximos := Banco.recebimentos(s)
 	if not proximos.is_empty():
-		_texto("Próxima entrada: %s no dia %d · %s" % [_moeda(int(proximos[0]["valor"])), int(proximos[0]["dia"]), proximos[0]["empresa"]], Paleta.AZUL_FOCO)
+		_texto("Próxima entrada: %s · %s · %s" % [_moeda(int(proximos[0]["valor"])), GameClock.formatar_data(int(proximos[0]["dia"])), proximos[0]["empresa"]], Paleta.AZUL_FOCO)
 	else:
 		_texto("Sem entradas previstas. O boleto segue otimista.")
 
@@ -200,12 +200,17 @@ func _recebimentos() -> void:
 	if previstos.is_empty():
 		_texto("Sem depósitos agendados. O RH está alinhando internamente.")
 	for p in previstos:
-		_texto("Dia %d · %s · %s" % [int(p["dia"]), _moeda(int(p["valor"])), p["empresa"]], Paleta.VERDE)
+		_texto("%s · %s · %s" % [GameClock.formatar_data(int(p["dia"])), _moeda(int(p["valor"])), p["empresa"]], Paleta.VERDE)
 		_texto(str(p["tipo"]), Paleta.CINZA_CLARO, 15)
 	_texto("Demonstrativos", Paleta.AMARELO, 20)
 	for i in range(s.folhas.size() - 1, -1, -1):
 		var f: Dictionary = s.folhas[i]
 		_texto("%s · mês %d%s" % [f.get("empresa", ""), int(f.get("mes", 0)) + 1, " · encerrado" if f.get("encerrada", false) else ""], Paleta.AZUL_FOCO)
+		_texto("Contratado: %s/mês" % _moeda(int(f.get("salario", 0))))
+		var dias := maxi(0, int(f.get("fim", 0)) - int(f.get("inicio", 1)) + 1)
+		_texto("Período: %s a %s (%d/30 dias)" % [GameClock.formatar_data(int(f.get("inicio", 1))), GameClock.formatar_data(int(f.get("fim", 1))), dias], Paleta.CINZA_CLARO, 16)
+		if dias < 30:
+			_texto("Proporcional: %s × %d/30 = %s" % [_moeda(int(f.get("salario", 0))), dias, _moeda(int(f.get("bruto", 0)))], Paleta.AMARELO, 16)
 		_texto("Bruto %s · INSS %s · IR %s" % [_moeda(int(f.get("bruto", 0))), _moeda(int(f.get("inss", 0))), _moeda(int(f.get("ir", 0)))])
 		_texto("Líquido %s · recebido %s" % [_moeda(int(f.get("liquido", 0))), _moeda(int(f.get("pago_adiantamento", 0)) + int(f.get("pago_saldo", 0)))])
 	_status.text = "PJ/fixo: sem retenção. Fora do Brasil: sem tributos locais."

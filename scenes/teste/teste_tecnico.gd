@@ -41,6 +41,7 @@ func _ready() -> void:
 	_proxima.pressed.connect(_avancar)
 	_url.text = "testes.contrataja.dev/%s" % str(_candidatura["empresa"]).to_lower().replace(" ", "-")
 	_vaga.text = "%s · %s" % [_candidatura["empresa"], _candidatura["cargo"]]
+	_vaga.tooltip_text = _vaga.text
 	_apresentacao()
 
 
@@ -117,7 +118,8 @@ func _mostrar_pergunta(p: Dictionary) -> void:
 		b.text = "%d. %s" % [i + 1, p["opcoes"][i]]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(370, 54)
+		b.custom_minimum_size = Vector2(0, 54)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 18)
 		if i == p["eliminada"]:
 			b.disabled = true

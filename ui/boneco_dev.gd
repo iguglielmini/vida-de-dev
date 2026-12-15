@@ -54,8 +54,8 @@ static func gerar_imagem(o: Dictionary) -> Image:
 	var gordo := corpo == "gordo"
 	var f: bool = a["sexo"] == "f"
 	var tw: int = {"magro": 12, "medio": 18, "gordo": 22}[corpo]
-	var T: int = {"baixo": 13, "medio": 16, "alto": 19}[a["altura"]]
-	var Lg: int = {"baixo": 7, "medio": 10, "alto": 13}[a["altura"]]
+	var T: int = {"baixo": 11, "medio": 16, "alto": 19}[a["altura"]]
+	var Lg: int = {"baixo": 6, "medio": 10, "alto": 15}[a["altura"]]
 	var lw: int = {"magro": 4, "medio": 6, "gordo": 7}[corpo]
 	var aw := 5 if gordo else 4
 	var cx := 18

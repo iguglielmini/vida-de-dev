@@ -57,6 +57,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Sub"
 text = "testes.contrataja.dev"
+clip_text = true
 
 [node name="Tempo" type="Label" parent="Palco/Janela/Itens/Barra"]
 unique_name_in_owner = true
@@ -65,7 +66,7 @@ theme_type_variation = &"Titulo"
 theme_override_font_sizes/font_size = 14
 text = "25s"
 
-[node name="Cabeca" type="HBoxContainer" parent="Palco/Janela/Itens"]
+[node name="Cabeca" type="VBoxContainer" parent="Palco/Janela/Itens"]
 layout_mode = 2
 
 [node name="Vaga" type="Label" parent="Palco/Janela/Itens/Cabeca"]
@@ -75,6 +76,7 @@ size_flags_horizontal = 3
 theme_type_variation = &"Titulo"
 theme_override_font_sizes/font_size = 11
 text = "Empresa · Cargo"
+clip_text = true
 
 [node name="Progresso" type="Label" parent="Palco/Janela/Itens/Cabeca"]
 unique_name_in_owner = true
@@ -92,7 +94,17 @@ max_value = 25.0
 value = 25.0
 show_percentage = false
 
-[node name="Tipo" type="Label" parent="Palco/Janela/Itens"]
+[node name="Rolagem" type="ScrollContainer" parent="Palco/Janela/Itens"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Conteudo" type="VBoxContainer" parent="Palco/Janela/Itens/Rolagem"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Tipo" type="Label" parent="Palco/Janela/Itens/Rolagem/Conteudo"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Titulo"
@@ -100,15 +112,15 @@ theme_override_colors/font_color = Color(0.4863, 0.7686, 0.9412, 1)
 theme_override_font_sizes/font_size = 9
 text = "CONCEITO"
 
-[node name="Enunciado" type="Label" parent="Palco/Janela/Itens"]
+[node name="Enunciado" type="Label" parent="Palco/Janela/Itens/Rolagem/Conteudo"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(760, 0)
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Pergunta"
 autowrap_mode = 3
 
-[node name="Opcoes" type="GridContainer" parent="Palco/Janela/Itens"]
+[node name="Opcoes" type="GridContainer" parent="Palco/Janela/Itens/Rolagem/Conteudo"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 8
@@ -117,12 +129,13 @@ columns = 2
 
 [node name="Rodape" type="HBoxContainer" parent="Palco/Janela/Itens"]
 layout_mode = 2
-size_flags_vertical = 10
+custom_minimum_size = Vector2(0, 64)
+size_flags_vertical = 0
 theme_override_constants/separation = 10
 
 [node name="Feedback" type="Label" parent="Palco/Janela/Itens/Rodape"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 17

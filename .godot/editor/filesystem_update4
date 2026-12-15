@@ -16,3 +16,8 @@ res://tests/test_contratacao.gd
 res://scenes/entrevista/entrevista.gd
 res://core/finance.gd
 res://core/banco.gd
+res://core/game_clock.gd
+res://scenes/celular/app_banco.gd
+res://scenes/celular/app_empregos.gd
+res://scenes/teste/teste_tecnico.gd
+res://ui/boneco_dev.gd

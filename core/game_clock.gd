@@ -26,3 +26,8 @@ static func eh_dia_util(dia: int, dias_de_trabalho: Array[int]) -> bool:
 @warning_ignore("integer_division")
 static func formatar_hora(minuto: int) -> String:
 	return "%02d:%02d" % [minuto / 60, minuto % 60]
+
+
+## Calendário comercial de 30 dias; o save continua contando dias absolutos.
+static func formatar_data(dia: int) -> String:
+	return "Dia %d · mês %d" % [posmod(dia - 1, 30) + 1, int((dia - 1) / 30.0) + 1]

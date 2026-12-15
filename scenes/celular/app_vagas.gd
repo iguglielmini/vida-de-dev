@@ -20,6 +20,7 @@ func subtitulo() -> String:
 
 
 func montar() -> void:
+	clip_contents = true
 	var rolagem := ScrollContainer.new()
 	rolagem.size = Vector2(LARGURA, ALTURA)
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -64,8 +65,7 @@ func _cartao(v: Dictionary) -> PanelContainer:
 	textos.add_theme_constant_override("separation", 0)
 	linha.add_child(textos)
 	var cargo := _texto(textos, v["cargo"], 18, Paleta.PAPEL)
-	cargo.clip_text = true
-	cargo.custom_minimum_size = Vector2(300, 0)
+	cargo.custom_minimum_size = Vector2(0, 0)
 	cargo.tooltip_text = v["cargo"]
 	_texto(textos, "%s · %s" % [v["empresa"], v.get("local", "")], 15, Paleta.AZUL_FOCO)
 	_texto(textos, _meta(v), 14, Paleta.VERDE if int(v["postada_dia"]) == s.dia else Paleta.CINZA_CLARO)
@@ -101,6 +101,8 @@ func _cartao(v: Dictionary) -> PanelContainer:
 	_texto(lado, "Fecha hoje" if expira <= 0 else "Fecha em %d dia%s" % [expira, "" if expira == 1 else "s"], 13, Paleta.ROSA if expira <= 1 else Paleta.CINZA_CLARO).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var b := Button.new()
 	b.add_theme_font_size_override("font_size", 16)
+	b.clip_text = true
+	b.custom_minimum_size.x = 150
 	b.pressed.connect(_ao_tocar.bind(b, v))
 	lado.add_child(b)
 	_estado_do_botao(b, v["id"])
@@ -147,7 +149,7 @@ func _logo(v: Dictionary) -> Label:
 func _paragrafo(pai: Control, texto: String, cor: Color) -> void:
 	var r := _texto(pai, texto, 15, cor)
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	r.custom_minimum_size = Vector2(300, 0)
+	r.custom_minimum_size = Vector2(0, 0)
 
 
 func _estado_do_botao(b: Button, vaga_id: String) -> void:
@@ -192,6 +194,7 @@ func _estado_do_botao(b: Button, vaga_id: String) -> void:
 func _texto(pai: Control, texto: String, tamanho: int, cor: Color) -> Label:
 	var r := Label.new()
 	r.text = texto
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	r.add_theme_font_size_override("font_size", tamanho)
 	r.add_theme_color_override("font_color", cor)
 	pai.add_child(r)
