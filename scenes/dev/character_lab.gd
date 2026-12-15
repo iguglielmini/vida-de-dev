@@ -94,7 +94,7 @@ func _montar_controles(coluna: VBoxContainer) -> void:
 	_ciclo(cores, "Cabelo", "cor_cabelo", Catalogo.CORES_CABELO)
 	_ciclo(cores, "Roupa", "cor_roupa", Catalogo.CORES_ROUPA)
 	var nota := Label.new()
-	nota.text = "A cor fica guardada. Sem mapa de sombra no PNG, o pixel não muda."
+	nota.text = "Pele e cabelo recoloram quando o mapa existe. Olho, boca e contorno ficam pintados."
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nota.custom_minimum_size = Vector2(440, 0)
 	nota.add_theme_color_override("font_color", Paleta.AMARELO)
@@ -177,6 +177,32 @@ func _botao(pai: Control, rotulo: String, chamada: Callable) -> void:
 	pai.add_child(botao)
 
 
+func definir_vista(aparencia: Dictionary, ancoras_ligadas: bool, guia_ligada: bool, escala: int) -> void:
+	for chave in aparencia:
+		_aparencia[chave] = aparencia[chave]
+	_ancoras = ancoras_ligadas
+	_guia = guia_ligada
+	_escala = maxi(1, mini(escala, 4))
+	_atualizar()
+	_sincronizar_botoes()
+
+
+func _sincronizar_botoes() -> void:
+	var rotulos: Dictionary = {"careca": "Careca", "curto": "Curto", "longo": "Longo", "cacheado": "Cacheado"}
+	var cabelo: String = str(rotulos.get(str(_aparencia.get("cabelo", "")), ""))
+	for botao in find_children("*", "BaseButton", true, false):
+		if botao is CheckButton:
+			if botao.text == "Âncoras":
+				botao.set_pressed_no_signal(_ancoras)
+			elif botao.text == "Guia":
+				botao.set_pressed_no_signal(_guia)
+		elif botao is Button and botao.toggle_mode and botao.text in ["Careca", "Curto", "Longo", "Cacheado"]:
+			botao.set_pressed_no_signal(botao.text == cabelo)
+		elif botao is Button and botao.toggle_mode and botao.text in ["M", "F"]:
+			var sexo: String = str(_aparencia.get("sexo", "m"))
+			botao.set_pressed_no_signal(botao.text == "F" and sexo == "f" or botao.text == "M" and sexo == "m")
+
+
 func _definir(chave: String, valor) -> void:
 	_aparencia[chave] = valor
 	if chave == "sexo" and str(valor) == "f":
@@ -256,8 +282,10 @@ func _atualizar() -> void:
 	var faltam := CatalogoPaper.ausentes()
 	var total := ContratoPersonagem.obrigatorios().size()
 	var usados: Array = resultado["usados"]
-	_status.text = "Prova %d/%d. Esta vista usa %d camadas. Cor sem mapa de sombra não muda o pixel." % [
+	_status.text = "Prova %d/%d. Camadas %d. Cabelo %s #%s. Pele #%s." % [
 		total - faltam.size(), total, usados.size(),
+		str(_aparencia.get("cabelo", "")), str(_aparencia.get("cor_cabelo", "")),
+		str(_aparencia.get("pele", "")),
 	]
 	_resolucao.text = "Nativo %d×%d · escala ×%d · desenho %d×%d" % [
 		ContratoPersonagem.largura(), ContratoPersonagem.altura(), _escala,

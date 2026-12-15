@@ -45,6 +45,27 @@ def validar(caminho: Path) -> list[str]:
 	return erros
 
 
+def validar_mapa(cor: Path, mapa: Path) -> list[str]:
+	erros = validar(mapa)
+	imagem = Image.open(cor)
+	mascara = Image.open(mapa)
+	if imagem.size != mascara.size:
+		erros.append(f"tamanho {mascara.size} diferente de {imagem.size}")
+		return erros
+	if mascara.mode != "RGBA":
+		return erros
+	pixels = list(zip(imagem.getdata(), mascara.getdata()))
+	if any(a[3] != b[3] for a, b in pixels):
+		erros.append("alpha diferente do PNG")
+	tons = {px[1] for _cor, px in pixels if px[3] == 255}
+	fora = sorted(tom for tom in tons if tom not in (0, 64, 96, 128, 144))
+	if fora:
+		erros.append(f"G fora do contrato {fora[:6]}")
+	if any(px[0] != 0 or px[2] != 0 for _cor, px in pixels if px[3] == 255):
+		erros.append("R ou B diferente de zero")
+	return erros
+
+
 def main() -> int:
 	largura = int(MANIFESTO["largura"])
 	altura = int(MANIFESTO["altura"])
@@ -62,6 +83,10 @@ def main() -> int:
 		vistos[chave] = relativo
 		for erro in validar(caminho):
 			ruins.append(f"{relativo}: {erro}")
+		mapa = caminho.with_name(caminho.stem + "_mapa.png")
+		if mapa.exists():
+			for erro in validar_mapa(caminho, mapa):
+				ruins.append(f"{mapa.name}: {erro}")
 	template = RAIZ / "template_medio.png"
 	if not template.exists():
 		ruins.append("template_medio.png ausente")

@@ -17,10 +17,12 @@ func test_caminhos_obrigatorios_sao_unicos() -> void:
 
 
 func test_prova_aguarda_os_pngs() -> void:
-	verdadeiro(not CatalogoPaper.prova_pronta(), "ainda sem arte")
-	igual(CatalogoPaper.ausentes().size(), 26, "nenhum obrigatório presente")
+	verdadeiro(not CatalogoPaper.prova_pronta(), "ainda incompleta")
+	igual(CatalogoPaper.ausentes().size(), 23, "falta o restante")
+	verdadeiro(CatalogoPaper.existe("cabelos/frente/m_curto.png"), "curto chegou")
 	igual(CatalogoPaper.opcoes_peca("m", "medio", "medio").size(), 0, "sem peça falsa")
 	igual(CatalogoPaper.opcoes_cabelo("f").size(), 1, "careca é ausência")
+	igual(CatalogoPaper.opcoes_cabelo("m").size(), 2, "careca e curto")
 
 
 func test_ids_nao_compartilham_arquivo() -> void:
@@ -100,6 +102,86 @@ func test_oculos_cobre_o_cabelo_e_tamanho_errado_fica_de_fora() -> void:
 	miudo.fill(Color(0, 1, 0, 1))
 	var sem := PaperDoll.compor({"roupa": miudo})
 	verdadeiro(sem.get_pixel(0, 0).a == 0.0, "não estica PNG")
+
+
+func test_recolor_do_cabelo_curto() -> void:
+	var base := {
+		"sexo": "m", "corpo": "medio", "altura": "medio", "cabelo": "curto",
+		"peca": "camiseta", "oculos": false, "barba": false, "cor_cabelo": "3b2418",
+	}
+	var escuro: Dictionary = PaperDoll.montar(base)
+	var preto: Dictionary = PaperDoll.montar(base.merged({"cor_cabelo": "1a1423"}, true))
+	var loiro: Dictionary = PaperDoll.montar(base.merged({"cor_cabelo": "e8c060"}, true))
+	var ruivo: Dictionary = PaperDoll.montar(base.merged({"cor_cabelo": "c0652a"}, true))
+	var grisalho: Dictionary = PaperDoll.montar(base.merged({"cor_cabelo": "a8a8bc"}, true))
+	verdadeiro(escuro["usados"].has("cabelos/frente/m_curto.png"), "usa o curto")
+	var imagem: Image = escuro["imagem"]
+	var opacos := 0
+	var mudou := 0
+	for y in imagem.get_height():
+		for x in imagem.get_width():
+			if imagem.get_pixel(x, y).a == 0.0:
+				continue
+			opacos += 1
+			if imagem.get_pixel(x, y) != (preto["imagem"] as Image).get_pixel(x, y):
+				mudou += 1
+	var base_px := (escuro["imagem"] as Image).get_pixel(64, 30)
+	igual(int(round(base_px.r * 255.0)), 59, "tom médio")
+	igual(int(round(base_px.g * 255.0)), 36, "tom médio")
+	igual(int(round(base_px.b * 255.0)), 24, "tom médio")
+	var preto_px := (preto["imagem"] as Image).get_pixel(64, 30)
+	igual(int(round(preto_px.r * 255.0)), 26, "preto")
+	igual(int(round(preto_px.g * 255.0)), 20, "preto")
+	igual(int(round(preto_px.b * 255.0)), 35, "preto")
+	verdadeiro(opacos > 100, "cabelo visível")
+	verdadeiro(mudou > 100, "preto muda o cabelo")
+	verdadeiro((loiro["imagem"] as Image).get_pixel(64, 30) != (ruivo["imagem"] as Image).get_pixel(64, 30), "loiro e ruivo")
+	verdadeiro((grisalho["imagem"] as Image).get_pixel(64, 30).a > 0.0, "grisalho no topo")
+	var careca: Dictionary = PaperDoll.montar(base.merged({"cabelo": "careca"}, true))
+	verdadeiro(careca["usados"].has("cabecas/m.png"), "careca mantém a cabeça")
+	verdadeiro(not careca["usados"].has("cabelos/frente/m_curto.png"), "careca tira o cabelo")
+	verdadeiro((careca["imagem"] as Image).get_pixel(57, 48).a > 0.0, "o rosto continua")
+	var mulher: Dictionary = PaperDoll.montar(base.merged({"sexo": "f"}, true))
+	verdadeiro(mulher["ausentes"].has("cabelos/frente/f_curto.png"), "feminino pede o próprio arquivo")
+	verdadeiro(not mulher["usados"].has("cabelos/frente/m_curto.png"), "feminino não usa o masculino")
+
+
+func test_contrato_v2_encaixa_as_cabecas() -> void:
+	igual(int(ContratoPersonagem.dados()["versao"]), 2, "versão")
+	var homem: Dictionary = ContratoPersonagem.ancoras("m", "medio", "medio")
+	var mulher: Dictionary = ContratoPersonagem.ancoras("f", "medio", "medio")
+	igual(homem["olho_esquerdo"], Vector2i(57, 48), "pupila esquerda")
+	igual(homem["olho_direito"], Vector2i(72, 48), "pupila direita")
+	igual(homem["olho_direito"].x - homem["olho_esquerdo"].x, 15, "distância masculina")
+	igual(mulher["olho_esquerdo"], Vector2i(57, 48), "pupila feminina esquerda")
+	igual(mulher["olho_direito"], Vector2i(71, 48), "pupila feminina direita")
+	igual(mulher["olho_direito"].x - mulher["olho_esquerdo"].x, 14, "distância feminina")
+	igual(homem["pescoco"], Vector2i(64, 77), "pescoço masculino")
+	igual(mulher["pescoco"], Vector2i(64, 74), "pescoço feminino")
+	igual(homem["pes"], Vector2i(64, 244), "pés")
+	igual(CatalogoPaper.oculos(true, "f"), "acessorios/oculos_f.png", "óculos feminino")
+	igual(CatalogoPaper.oculos(true, "m"), "acessorios/oculos.png", "óculos masculino")
+	var base := {
+		"sexo": "m", "corpo": "medio", "altura": "medio", "cabelo": "careca",
+		"peca": "camiseta", "oculos": false, "barba": false, "pele": "f2b48a",
+	}
+	var media: Dictionary = PaperDoll.montar(base)
+	var clara: Dictionary = PaperDoll.montar(base.merged({"pele": "f2d0b0"}, true))
+	var escura: Dictionary = PaperDoll.montar(base.merged({"pele": "5a3a24"}, true))
+	verdadeiro(media["usados"].has("cabecas/m.png"), "cabeça masculina")
+	var imagem: Image = media["imagem"]
+	var outra: Image = escura["imagem"]
+	var pupila := imagem.get_pixel(57, 48)
+	igual(pupila, outra.get_pixel(57, 48), "pupila não recolore")
+	verdadeiro(pupila.a > 0.0, "pupila opaca")
+	verdadeiro(imagem.get_pixel(64, 70) != outra.get_pixel(64, 70), "pescoço recolore")
+	verdadeiro((clara["imagem"] as Image).get_pixel(64, 52) != outra.get_pixel(64, 52), "testa recolore")
+	var dela: Dictionary = PaperDoll.montar(base.merged({"sexo": "f", "pele": "e9a070"}, true))
+	verdadeiro(dela["usados"].has("cabecas/f.png"), "cabeça feminina")
+	verdadeiro(not dela["usados"].has("cabecas/m.png"), "não usa a cabeça masculina")
+	var alto: Dictionary = ContratoPersonagem.ancoras("m", "medio", "alto")
+	igual(alto["olho_esquerdo"], Vector2i(57, 32), "altura sobe o olho")
+	igual(alto["pes"], Vector2i(64, 244), "altura não mexe no pé")
 
 
 func test_laboratorio_compila() -> void:

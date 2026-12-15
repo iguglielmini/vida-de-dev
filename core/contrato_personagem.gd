@@ -60,8 +60,15 @@ static func ancora_base() -> Dictionary:
 
 
 ## Pés ficam no mesmo pixel. Altura move a cabeça. Corpo afasta os ombros.
+## Olho, nariz, boca e pescoço podem variar por sexo, sem esticar o desenho.
 static func ancoras(sexo: String, corpo: String, altura_id: String) -> Dictionary:
 	var a := ancora_base()
+	var por_sexo: Dictionary = dados().get("por_sexo", {})
+	if por_sexo.has(sexo):
+		var especifico: Dictionary = por_sexo[sexo]
+		for chave in especifico:
+			var ponto_sexo: Array = especifico[chave]
+			a[chave] = Vector2i(int(ponto_sexo[0]), int(ponto_sexo[1]))
 	var ombros: Dictionary = dados()["ombro_do_corpo"]
 	var deslocamentos: Dictionary = dados()["deslocamento_altura"]
 	var centro := pes().x
@@ -73,10 +80,12 @@ static func ancoras(sexo: String, corpo: String, altura_id: String) -> Dictionar
 	a["ombro_direito"] = Vector2i(centro + ombro, y_ombro)
 	var dy := int(deslocamentos.get(altura_id, 0))
 	for chave in [
-		"cabeca", "olho_esquerdo", "olho_direito", "pescoco",
+		"cabeca", "olho_esquerdo", "olho_direito", "nariz", "boca", "pescoco",
 		"ombro_esquerdo", "ombro_direito", "quadril",
 		"mao_esquerda", "mao_direita",
 	]:
+		if not a.has(chave):
+			continue
 		var ponto: Vector2i = a[chave]
 		a[chave] = Vector2i(ponto.x, ponto.y + dy)
 	return a

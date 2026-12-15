@@ -66,9 +66,11 @@ static func calcado(sexo: String, corpo_id: String, altura_id: String) -> String
 	return "calcados/%s_%s_%s.png" % [sexo, corpo_id, altura_id]
 
 
-static func oculos(ligado: bool) -> String:
+static func oculos(ligado: bool, sexo: String = "m") -> String:
 	if not ligado:
 		return ""
+	if sexo == "f":
+		return "acessorios/oculos_f.png"
 	return "acessorios/oculos.png"
 
 
@@ -92,7 +94,7 @@ static func camadas_de(aparencia: Dictionary) -> Dictionary:
 		"roupa": roupa(peca, sexo, corpo_id, altura_id),
 		"cabelo_frente": cabelo_frente(sexo, cabelo),
 		"cabelo_tras": cabelo_tras(sexo, cabelo),
-		"oculos": oculos(bool(aparencia.get("oculos", false))),
+		"oculos": oculos(bool(aparencia.get("oculos", false)), sexo),
 		"barba": barba(sexo, bool(aparencia.get("barba", false))),
 		"olhos": "",
 		"sobrancelhas": "",

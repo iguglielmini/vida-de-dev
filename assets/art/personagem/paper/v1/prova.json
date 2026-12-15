@@ -1,0 +1,81 @@
+{
+  "largura": 128,
+  "altura": 256,
+  "pes": [64, 244],
+  "ancora_base": {
+	"cabeca": [64, 52],
+	"olho_esquerdo": [52, 48],
+	"olho_direito": [76, 48],
+	"pescoco": [64, 84],
+	"ombro_esquerdo": [42, 96],
+	"ombro_direito": [86, 96],
+	"quadril": [64, 148],
+	"mao_esquerda": [30, 156],
+	"mao_direita": [98, 156],
+	"pes": [64, 244]
+  },
+  "ombro_do_corpo": {
+	"magro": 16,
+	"medio": 22,
+	"musculoso": 26,
+	"gordo": 30
+  },
+  "deslocamento_altura": {
+	"baixo": 16,
+	"medio": 0,
+	"alto": -16
+  },
+  "ordem": [
+	"cabelo_tras",
+	"corpo",
+	"cabeca",
+	"calca",
+	"calcado",
+	"roupa",
+	"olhos",
+	"sobrancelhas",
+	"boca",
+	"barba",
+	"bigode",
+	"cabelo_frente",
+	"oculos",
+	"acessorio"
+  ],
+  "ausencias": ["careca", "sem_barba", "sem_oculos"],
+  "animacoes": ["respirar", "falar", "andar", "sentar"],
+  "quadro": "frente_0",
+  "preparados": [
+	"rostos/olhos/neutro.png",
+	"rostos/sobrancelhas/neutro.png",
+	"rostos/bocas/neutro.png",
+	"bigodes/m_curto.png"
+  ],
+  "obrigatorios": [
+	"corpos/m_medio_medio.png",
+	"corpos/f_medio_medio.png",
+	"cabecas/m.png",
+	"cabecas/f.png",
+	"cabelos/frente/m_curto.png",
+	"cabelos/frente/m_longo.png",
+	"cabelos/frente/m_cacheado.png",
+	"cabelos/frente/f_curto.png",
+	"cabelos/frente/f_longo.png",
+	"cabelos/frente/f_cacheado.png",
+	"cabelos/tras/m_longo.png",
+	"cabelos/tras/m_cacheado.png",
+	"cabelos/tras/f_longo.png",
+	"cabelos/tras/f_cacheado.png",
+	"roupas/camiseta_m_medio_medio.png",
+	"roupas/moletom_m_medio_medio.png",
+	"roupas/camisa_m_medio_medio.png",
+	"roupas/camiseta_f_medio_medio.png",
+	"roupas/moletom_f_medio_medio.png",
+	"roupas/camisa_f_medio_medio.png",
+	"calcas/m_medio_medio.png",
+	"calcas/f_medio_medio.png",
+	"calcados/m_medio_medio.png",
+	"calcados/f_medio_medio.png",
+	"barbas/m_curta.png",
+	"acessorios/oculos.png"
+  ]
+}

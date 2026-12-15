@@ -27,23 +27,23 @@ def main() -> None:
 		for x in range(w):
 			px[x, y] = GRADE
 	desenho = ImageDraw.Draw(im)
-	cabeca = MANIFESTO["ancora_base"]["cabeca"]
-	quadril = MANIFESTO["ancora_base"]["quadril"]
-	pescoco = MANIFESTO["ancora_base"]["pescoco"]
+	regioes = MANIFESTO["regioes"]
 	desenho.rectangle((0, 0, w - 1, h - 1), outline=ANCORA)
-	desenho.rectangle((cabeca[0] - 16, cabeca[1] - 22, cabeca[0] + 16, cabeca[1] + 22), outline=REGIAO)
-	desenho.rectangle((36, pescoco[1], 92, quadril[1]), outline=REGIAO)
-	desenho.rectangle((48, quadril[1], 80, MANIFESTO["pes"][1]), outline=REGIAO)
+	for nome in ("cabeca_m", "tronco_m", "pernas"):
+		caixa = regioes[nome]
+		desenho.rectangle((caixa[0], caixa[1], caixa[2], caixa[3]), outline=REGIAO)
 	legendas = {
 		"cabeca": (2, 2, "cabeca"),
 		"olho_esquerdo": (2, 12, "olho e"),
 		"olho_direito": (84, 12, "olho d"),
-		"pescoco": (2, 76, "pescoco"),
-		"ombro_esquerdo": (2, 118, "omb e"),
-		"ombro_direito": (90, 118, "omb d"),
-		"quadril": (2, 176, "quadril"),
-		"mao_esquerda": (2, 188, "mao e"),
-		"mao_direita": (70, 188, "mao d"),
+		"nariz": (2, 40, "nariz"),
+		"boca": (70, 40, "boca"),
+		"pescoco": (2, 64, "pescoco"),
+		"ombro_esquerdo": (2, 100, "omb e"),
+		"ombro_direito": (90, 100, "omb d"),
+		"quadril": (2, 168, "quadril"),
+		"mao_esquerda": (2, 180, "mao e"),
+		"mao_direita": (70, 180, "mao d"),
 		"pes": (72, 246, "pes"),
 	}
 	for nome, ponto in MANIFESTO["ancora_base"].items():
@@ -59,7 +59,11 @@ def main() -> None:
 		desenho.text((lx, ly), texto, fill=TEXTO)
 	destino = RAIZ / "template_medio.png"
 	im.save(destino)
+	ampliado = im.resize((w * 4, h * 4), Image.NEAREST)
+	destino_4x = RAIZ / "template_medio_4x.png"
+	ampliado.save(destino_4x)
 	print(destino, im.size)
+	print(destino_4x, ampliado.size)
 
 
 if __name__ == "__main__":
