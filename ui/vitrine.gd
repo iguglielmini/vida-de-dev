@@ -6,6 +6,7 @@ extends PanelContainer
 const PALCO := "res://assets/art/novo_jogo/palco.png"
 
 var _retrato: RetratoDev
+var _paper: PaperDoll
 var _pet: TextureRect
 var _legenda: Label
 
@@ -33,6 +34,9 @@ func _init() -> void:
 
 	_retrato = RetratoDev.new()
 	cena.add_child(_retrato)
+	_paper = PaperDoll.new()
+	_paper.visible = false
+	cena.add_child(_paper)
 
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -53,15 +57,24 @@ func _init() -> void:
 ## Mostra o personagem e, se houver, o pet ao lado.
 func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	var com_pet := not pet.is_empty()
-	_retrato.definir(aparencia, 1)
+	var figura: Control = _retrato
+	if CatalogoPaper.prova_pronta():
+		_retrato.visible = false
+		_paper.visible = true
+		_paper.definir(aparencia, 1)
+		figura = _paper
+	else:
+		_paper.visible = false
+		_retrato.visible = true
+		_retrato.definir(aparencia, 1)
 	_pet.visible = com_pet
-	var base_y := 244.0 - _retrato.size.y
+	var base_y := 244.0 - figura.size.y
 	if com_pet:
-		_retrato.position = Vector2(8, base_y)
+		figura.position = Vector2(8, base_y)
 		_pet.position = Vector2(112, 148)
 		_pet.size = Vector2(124, 96)
 	else:
-		_retrato.position = Vector2((252.0 - _retrato.size.x) / 2.0, base_y)
+		figura.position = Vector2((252.0 - figura.size.x) / 2.0, base_y)
 		_pet.size = Vector2(132, 102)
 	if _pet.visible:
 		_pet.texture = textura_pet(pet["raca"])

@@ -44,15 +44,19 @@ func _montar_aba() -> void:
 			botoes(linha(_linhas, "Altura"), Catalogo.ALTURAS, p["altura"], _escolher.bind("altura"))
 			campo_nome(_linhas, "Nome", p["nome"] if p["nome"] != "Dev" else "", "Como te chamam no Slack", _mudar_nome)
 		"rosto":
+			if not CatalogoPaper.prova_pronta():
+				_aviso("Corte não muda esta pintura. Aguarda os PNGs da prova.")
 			amostras(linha(_linhas, "Pele"), Catalogo.PELES, p["pele"], _escolher.bind("pele"))
-			botoes(linha(_linhas, "Cabelo"), Catalogo.cabelos_de(str(p["sexo"])), str(p["cabelo"]), _escolher.bind("cabelo"), 86)
+			botoes(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), _escolher.bind("cabelo"), 86)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, p["cor_cabelo"], _escolher.bind("cor_cabelo"))
 			var detalhes := linha(_linhas, "Detalhes")
 			alternar(detalhes, "Óculos", p["oculos"], _escolher.bind("oculos"))
 			if str(p["sexo"]) != "f":
 				alternar(detalhes, "Barba", p["barba"], _escolher.bind("barba"))
 		"roupa":
-			botoes(linha(_linhas, "Peça"), Catalogo.PECAS, p["peca"], _escolher.bind("peca"), 100)
+			if not CatalogoPaper.prova_pronta():
+				_aviso("A peça não muda esta pintura. Aguarda os PNGs da prova.")
+			botoes(linha(_linhas, "Peça"), _lista_peca(p), p["peca"], _escolher.bind("peca"), 100)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, p["cor_roupa"], _escolher.bind("cor_roupa"))
 			amostras(linha(_linhas, "Calça"), Catalogo.CORES_CALCA, p["cor_calca"], _escolher.bind("cor_calca"))
 
@@ -61,7 +65,7 @@ func _montar_aba() -> void:
 func _escolher(valor, chave: String) -> void:
 	escolhas["personagem"][chave] = valor
 	if chave == "sexo":
-		var lista := Catalogo.cabelos_de(str(valor))
+		var lista := _lista_cabelo(str(valor))
 		var ids: Array[String] = []
 		for item in lista:
 			ids.append(str(item[0]))
@@ -77,6 +81,27 @@ func _escolher(valor, chave: String) -> void:
 func _mudar_nome(texto: String) -> void:
 	escolhas["personagem"]["nome"] = texto
 	_atualizar()
+
+
+func _aviso(texto: String) -> void:
+	var aviso := Label.new()
+	aviso.text = texto
+	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aviso.add_theme_font_size_override("font_size", 16)
+	aviso.add_theme_color_override("font_color", Paleta.AMARELO)
+	_linhas.add_child(aviso)
+
+
+func _lista_cabelo(sexo: String) -> Array:
+	if CatalogoPaper.prova_pronta():
+		return CatalogoPaper.opcoes_cabelo(sexo)
+	return Catalogo.cabelos_de(sexo)
+
+
+func _lista_peca(p: Dictionary) -> Array:
+	if CatalogoPaper.prova_pronta():
+		return CatalogoPaper.opcoes_peca(str(p["sexo"]), str(p["corpo"]), str(p["altura"]))
+	return Catalogo.PECAS
 
 
 func _atualizar() -> void:
