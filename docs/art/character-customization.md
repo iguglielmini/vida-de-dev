@@ -1,0 +1,23 @@
+# Personalização
+
+Confirmado em arquivos e habilitado quando o PNG existe:
+
+| Traço | Opções integradas |
+|---|---|
+| Sexo | masculino e feminino |
+| Corpo | magro, médio, musculoso, gordo |
+| Altura | baixo, médio, alto |
+| Roupa | camiseta, moletom, camisa social |
+| Cabelo | raspado (`careca`), curto, longo, cacheado |
+| Barba | nenhuma, curta, longa |
+| Bigode | só quando o estilo é `bigode` |
+| Óculos | sim, nos dois sexos |
+| Cor | pele, cabelo, roupa, calça e calçado, por máscara |
+
+São 72 conjuntos de corpo: 2 × 4 × 3 × 3. Cabelo longo e cacheado têm duas camadas. A de trás entra antes do corpo. A da frente entra depois da barba e do bigode, antes dos óculos. Trocar um estilo remove o arquivo anterior daquela camada. Há um caminho por camada.
+
+Barba curta e longa já incluem bigode. O bigode independente não é desenhado por cima delas. `cavanhaque` não tem arquivo e continua como falta. Camisa xadrez é referência fundida, não peça modular. Polo e blazer existem na lista de ids e não têm conjunto modular.
+
+A criação só oferece o que `CatalogoPaper.prontos` confirma. Não habilite uma opção com fallback silencioso.
+
+Olho, sobrancelha e boca como camadas separadas não estão integrados. A cor dos olhos pintada na cabeça acompanha a expressão.
