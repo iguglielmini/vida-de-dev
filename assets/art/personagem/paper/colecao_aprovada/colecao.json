@@ -1,0 +1,142 @@
+{
+  "canvas": [
+    128,
+    256
+  ],
+  "pes": [
+    64,
+    244
+  ],
+  "tipo": "colecao modular por conjunto (pele visivel especifica da roupa)",
+  "ordem": [
+    "corpo",
+    "cabeca",
+    "calca",
+    "calcado",
+    "roupa",
+    "barba",
+    "bigode",
+    "cabelo_frente",
+    "oculos"
+  ],
+  "looks": [
+    {
+      "sexo": "m",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "conjuntos/m/camiseta/corpo.png",
+        "calca": "conjuntos/m/camiseta/calca.png",
+        "calcado": "conjuntos/m/camiseta/calcado.png",
+        "roupa": "conjuntos/m/camiseta/roupa.png"
+      },
+      "cabeca": "cabecas/m.png"
+    },
+    {
+      "sexo": "m",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "conjuntos/m/moletom/corpo.png",
+        "calca": "conjuntos/m/moletom/calca.png",
+        "calcado": "conjuntos/m/moletom/calcado.png",
+        "roupa": "conjuntos/m/moletom/roupa.png"
+      },
+      "cabeca": "cabecas/m.png"
+    },
+    {
+      "sexo": "m",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "conjuntos/m/social/corpo.png",
+        "calca": "conjuntos/m/social/calca.png",
+        "calcado": "conjuntos/m/social/calcado.png",
+        "roupa": "conjuntos/m/social/roupa.png"
+      },
+      "cabeca": "cabecas/m.png"
+    },
+    {
+      "sexo": "f",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "conjuntos/f/camiseta/corpo.png",
+        "calca": "conjuntos/f/camiseta/calca.png",
+        "calcado": "conjuntos/f/camiseta/calcado.png",
+        "roupa": "conjuntos/f/camiseta/roupa.png"
+      },
+      "cabeca": "cabecas/f.png"
+    },
+    {
+      "sexo": "f",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "conjuntos/f/moletom/corpo.png",
+        "calca": "conjuntos/f/moletom/calca.png",
+        "calcado": "conjuntos/f/moletom/calcado.png",
+        "roupa": "conjuntos/f/moletom/roupa.png"
+      },
+      "cabeca": "cabecas/f.png"
+    },
+    {
+      "sexo": "f",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "conjuntos/f/social/corpo.png",
+        "calca": "conjuntos/f/social/calca.png",
+        "calcado": "conjuntos/f/social/calcado.png",
+        "roupa": "conjuntos/f/social/roupa.png"
+      },
+      "cabeca": "cabecas/f.png"
+    }
+  ],
+  "recoloracao": {
+    "mascara": "arquivo irmão _mapa.png",
+    "G": [
+      0,
+      64,
+      96,
+      128,
+      144
+    ],
+    "formula": "G=0 conserva pixel original; demais: cor selecionada * G/128, saturada em 255",
+    "padrao": "sem override de cor, renderizar PNG original; máscara só para cor explicitamente alterada",
+    "observacao": "máscaras extraídas por classificação de cor, requerem revisão visual no Godot"
+  },
+  "personalizacao": {
+    "cabecas": {
+      "m": "cabecas/m.png",
+      "f": "cabecas/f.png"
+    },
+    "cabelos": {
+      "m": {
+        "careca": null,
+        "curto": "cabelos/frente/m_curto.png"
+      },
+      "f": {
+        "careca": null,
+        "curto": "cabelos/frente/f_curto.png"
+      }
+    },
+    "barbas": {
+      "sem": null,
+      "curta": "barbas/m_curta.png",
+      "longa": "barbas/m_longa.png"
+    },
+    "bigodes": {
+      "sem": null,
+      "classico": "bigodes/m_classico.png"
+    },
+    "oculos": {
+      "m": "acessorios/oculos_m.png",
+      "f": "acessorios/oculos_f.png"
+    },
+    "observacao": "barba curta e longa incluem bigode; não sobrepor bigode independente sobre essas opções."
+  },
+  "presets": [
+    "presets/f_camiseta.png",
+    "presets/f_moletom.png",
+    "presets/f_social_oculos.png",
+    "presets/m_camiseta.png",
+    "presets/m_moletom_bigode.png",
+    "presets/m_social_barba.png",
+    "presets/m_xadrez_barba_longa.png"
+  ]
+}

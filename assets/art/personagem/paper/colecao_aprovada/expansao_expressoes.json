@@ -1,0 +1,101 @@
+{
+  "canvas": [
+    128,
+    256
+  ],
+  "pes": [
+    64,
+    244
+  ],
+  "tipo": "variante de cabeça (substitui a camada cabeca; não é overlay)",
+  "deslocamento_altura": {
+    "baixo": 14,
+    "medio": 0,
+    "alto": -14
+  },
+  "expressao_padrao": "neutro",
+  "expressoes": {
+    "m": {
+      "neutro": {
+        "cabeca": "cabecas/m.png",
+        "mapa": "cabecas/m_mapa.png"
+      },
+      "feliz": {
+        "cabeca": "expressoes/m/feliz.png",
+        "mapa": "expressoes/m/feliz_mapa.png"
+      },
+      "cansado": {
+        "cabeca": "expressoes/m/cansado.png",
+        "mapa": "expressoes/m/cansado_mapa.png"
+      },
+      "irritado": {
+        "cabeca": "expressoes/m/irritado.png",
+        "mapa": "expressoes/m/irritado_mapa.png"
+      },
+      "confuso": {
+        "cabeca": "expressoes/m/confuso.png",
+        "mapa": "expressoes/m/confuso_mapa.png"
+      },
+      "entediado": {
+        "cabeca": "expressoes/m/entediado.png",
+        "mapa": "expressoes/m/entediado_mapa.png"
+      },
+      "sarcastico": {
+        "cabeca": "expressoes/m/sarcastico.png",
+        "mapa": "expressoes/m/sarcastico_mapa.png"
+      },
+      "desesperado": {
+        "cabeca": "expressoes/m/desesperado.png",
+        "mapa": "expressoes/m/desesperado_mapa.png"
+      },
+      "concentrado": {
+        "cabeca": "expressoes/m/concentrado.png",
+        "mapa": "expressoes/m/concentrado_mapa.png"
+      }
+    },
+    "f": {
+      "neutro": {
+        "cabeca": "cabecas/f.png",
+        "mapa": "cabecas/f_mapa.png"
+      },
+      "feliz": {
+        "cabeca": "expressoes/f/feliz.png",
+        "mapa": "expressoes/f/feliz_mapa.png"
+      },
+      "cansado": {
+        "cabeca": "expressoes/f/cansado.png",
+        "mapa": "expressoes/f/cansado_mapa.png"
+      },
+      "irritado": {
+        "cabeca": "expressoes/f/irritado.png",
+        "mapa": "expressoes/f/irritado_mapa.png"
+      },
+      "confuso": {
+        "cabeca": "expressoes/f/confuso.png",
+        "mapa": "expressoes/f/confuso_mapa.png"
+      },
+      "entediado": {
+        "cabeca": "expressoes/f/entediado.png",
+        "mapa": "expressoes/f/entediado_mapa.png"
+      },
+      "sarcastico": {
+        "cabeca": "expressoes/f/sarcastico.png",
+        "mapa": "expressoes/f/sarcastico_mapa.png"
+      },
+      "desesperado": {
+        "cabeca": "expressoes/f/desesperado.png",
+        "mapa": "expressoes/f/desesperado_mapa.png"
+      },
+      "concentrado": {
+        "cabeca": "expressoes/f/concentrado.png",
+        "mapa": "expressoes/f/concentrado_mapa.png"
+      }
+    }
+  },
+  "observacoes": [
+    "Não substitui os PNGs neutros existentes.",
+    "Usa a máscara de pele irmã _mapa.png. Pintada preserva o PNG.",
+    "Barbas e bigodes podem ocultar a boca; olhos e sobrancelhas continuam expressivos.",
+    "Sem alteração de cabelo, acessórios, corpo ou save de aparência."
+  ]
+}

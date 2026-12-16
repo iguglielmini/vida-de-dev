@@ -1,0 +1,39 @@
+{
+  "canvas": [
+    128,
+    256
+  ],
+  "pes": [
+    64,
+    244
+  ],
+  "base": "colecao_aprovada",
+  "ordem": "cabelo_tras antes de corpo; cabelo_frente depois de barba/bigode e antes de oculos",
+  "deslocamento_altura": {
+    "baixo": 14,
+    "medio": 0,
+    "alto": -14
+  },
+  "cabelos": {
+    "m": {
+      "longo": {
+        "cabelo_tras": "cabelos/tras/m_longo.png",
+        "cabelo_frente": "cabelos/frente/m_longo.png"
+      },
+      "cacheado": {
+        "cabelo_tras": "cabelos/tras/m_cacheado.png",
+        "cabelo_frente": "cabelos/frente/m_cacheado.png"
+      }
+    },
+    "f": {
+      "longo": {
+        "cabelo_tras": "cabelos/tras/f_longo.png",
+        "cabelo_frente": "cabelos/frente/f_longo.png"
+      },
+      "cacheado": {
+        "cabelo_tras": "cabelos/tras/f_cacheado.png",
+        "cabelo_frente": "cabelos/frente/f_cacheado.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Novos sprites: 264
+Novas máscaras: 198
+Erros nas funções validar/validar_mapa: 0
+Sola verificada para todos os calçados.
+Sem execução do Godot.

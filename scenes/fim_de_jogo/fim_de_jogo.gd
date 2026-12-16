@@ -15,7 +15,7 @@ const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 @onready var _novo: Button = %NovaCarreira
 @onready var _menu: Button = %VoltarMenu
 
-var _boneco: BonecoDev
+var _boneco: FiguraPersonagem
 var _efeitos: Control
 var _tipo := "burnout"
 var _tempo := 0.0
@@ -64,9 +64,12 @@ func _ready() -> void:
 	_efeitos.draw.connect(_desenhar_efeitos)
 	_vitrine.add_child(_efeitos)
 
-	_boneco = BonecoDev.new()
-	_boneco.escala = 2
-	_boneco.aparencia = Game.state.personagem.duplicate(true)
+	_boneco = FiguraPersonagem.new()
+	_boneco.definir(Game.state.personagem.duplicate(true), false, 2)
+	_boneco.definir_expressao(Expressoes.do_fim(_tipo))
+	if _boneco.usa_paper():
+		_base_x = 46.0
+		_base_y = 40.0
 	_boneco.position = Vector2(_base_x, _base_y)
 	_vitrine.add_child(_boneco)
 

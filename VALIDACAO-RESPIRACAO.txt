@@ -1,0 +1,1 @@
+72 conjuntos; 144 sprites e 144 máscaras; funções validar e validar_mapa do kit V2 executadas sem erro. Calça e calçado não modificados. Validação no Godot pendente.

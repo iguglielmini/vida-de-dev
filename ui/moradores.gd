@@ -12,7 +12,7 @@ extends Control
 
 const PASSO := 0.15 # segundos entre um "passo" e outro (o pet sobe e desce 2 px)
 
-var _boneco: BonecoDev
+var _figura: FiguraPersonagem
 var _pet: TextureRect
 var _tipo_pet := ""
 var _alvo := Vector2.ZERO
@@ -28,9 +28,8 @@ func _ready() -> void:
 	# Mesmo dentro de uma cena que não pausa, o pet para quando o jogo pausa.
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_sorteio.randomize()
-	_boneco = BonecoDev.new()
-	_boneco.escala = 1
-	add_child(_boneco)
+	_figura = FiguraPersonagem.new()
+	add_child(_figura)
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pet.stretch_mode = TextureRect.STRETCH_SCALE
@@ -41,9 +40,10 @@ func _ready() -> void:
 
 
 func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
-	_boneco.aparencia = aparencia
-	# Os pés ficam em LINHA_PE e o corpo no CENTRO_X, na escala da casa.
-	_boneco.position = pe_personagem - Vector2(BonecoDev.CENTRO_X, BonecoDev.LINHA_PE) * _boneco.escala
+	_figura.definir(aparencia)
+	if Game.state != null:
+		_figura.definir_base(Expressoes.do_jogador(Game.state))
+	_figura.position = pe_personagem - _figura.ancora_pes()
 	_pet.visible = not pet.is_empty()
 	_tipo_pet = "" if pet.is_empty() else str(pet["tipo"])
 	if _pet.visible:
@@ -51,6 +51,22 @@ func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
 		_colocar_pet(canto_pet)
 		_andando = false
 		_espera = _sorteio.randf_range(1.0, 2.5)
+
+
+func definir_base(id: String) -> void:
+	_figura.definir_base(id)
+
+
+func tocar_expressao(id: String, duracao: float) -> void:
+	_figura.tocar_expressao(id, duracao)
+
+
+func definir_expressao(id: String) -> void:
+	_figura.definir_expressao(id)
+
+
+func resetar_expressao() -> void:
+	_figura.resetar_expressao()
 
 
 func _process(delta: float) -> void:

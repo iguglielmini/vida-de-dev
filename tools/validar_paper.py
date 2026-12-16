@@ -102,6 +102,21 @@ def main() -> int:
 		caminho = RAIZ / item
 		estado = "presente" if caminho.exists() else "sem arquivo"
 		print(f"preparado {estado} {item}")
+	colecao = RAIZ / "colecao_aprovada"
+	vistos_colecao = 0
+	if colecao.exists():
+		for caminho in sorted(colecao.rglob("*.png")):
+			if caminho.name.endswith("_mapa.png"):
+				continue
+			vistos_colecao += 1
+			relativo = str(caminho.relative_to(RAIZ))
+			for erro in validar(caminho):
+				ruins.append(f"{relativo}: {erro}")
+			mapa = caminho.with_name(caminho.stem + "_mapa.png")
+			if mapa.exists():
+				for erro in validar_mapa(caminho, mapa):
+					ruins.append(f"{relativo} mapa: {erro}")
+		print(f"coleção aprovada: {vistos_colecao} sprites")
 	for item in ruins:
 		print(f"erro {item}")
 	return 1 if ruins else 0

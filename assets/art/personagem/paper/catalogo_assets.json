@@ -15,7 +15,7 @@
       "paleta": "pele",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "m",
@@ -113,7 +113,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "moletom_m_medio_medio",
@@ -127,7 +127,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "camisa_m_medio_medio",
@@ -141,7 +141,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "m_medio_medio",
@@ -155,7 +155,7 @@
       "paleta": "calca",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "m_medio_medio",
@@ -169,7 +169,7 @@
       "paleta": "pintado",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "f_medio_medio",
@@ -183,7 +183,7 @@
       "paleta": "pele",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "f",
@@ -211,7 +211,7 @@
       "paleta": "cabelo",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "f_longo",
@@ -281,7 +281,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "moletom_f_medio_medio",
@@ -295,7 +295,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "camisa_f_medio_medio",
@@ -309,7 +309,7 @@
       "paleta": "roupa",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "f_medio_medio",
@@ -323,7 +323,7 @@
       "paleta": "calca",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "f_medio_medio",
@@ -337,7 +337,7 @@
       "paleta": "pintado",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "m_curta",
@@ -351,7 +351,7 @@
       "paleta": "cabelo",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "oculos",
@@ -365,7 +365,7 @@
       "paleta": "pintado",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false
+      "disponivel": true
     },
     {
       "id": "oculos_f",
@@ -379,7 +379,7 @@
       "paleta": "pintado",
       "animacoes": [],
       "quadro": "frente_0",
-      "disponivel": false,
+      "disponivel": true,
       "nota": "vão próprio: pupilas a 14 px, sem deformar o óculos masculino"
     },
     {

@@ -1,0 +1,892 @@
+{
+  "canvas": [
+    128,
+    256
+  ],
+  "pes": [
+    64,
+    244
+  ],
+  "origem": "colecao_aprovada",
+  "tipo": "expansao piloto de proporcoes por remapeamento local de pixels",
+  "deslocamento_cabeca_y": {
+    "baixo": 14,
+    "medio": 0,
+    "alto": -14
+  },
+  "looks": [
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/magro/baixo/camiseta/corpo.png",
+        "calca": "variantes/m/magro/baixo/camiseta/calca.png",
+        "calcado": "variantes/m/magro/baixo/camiseta/calcado.png",
+        "roupa": "variantes/m/magro/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/magro/baixo/moletom/corpo.png",
+        "calca": "variantes/m/magro/baixo/moletom/calca.png",
+        "calcado": "variantes/m/magro/baixo/moletom/calcado.png",
+        "roupa": "variantes/m/magro/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/magro/baixo/social/corpo.png",
+        "calca": "variantes/m/magro/baixo/social/calca.png",
+        "calcado": "variantes/m/magro/baixo/social/calcado.png",
+        "roupa": "variantes/m/magro/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/magro/medio/camiseta/corpo.png",
+        "calca": "variantes/m/magro/medio/camiseta/calca.png",
+        "calcado": "variantes/m/magro/medio/camiseta/calcado.png",
+        "roupa": "variantes/m/magro/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/magro/medio/moletom/corpo.png",
+        "calca": "variantes/m/magro/medio/moletom/calca.png",
+        "calcado": "variantes/m/magro/medio/moletom/calcado.png",
+        "roupa": "variantes/m/magro/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/magro/medio/social/corpo.png",
+        "calca": "variantes/m/magro/medio/social/calca.png",
+        "calcado": "variantes/m/magro/medio/social/calcado.png",
+        "roupa": "variantes/m/magro/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/magro/alto/camiseta/corpo.png",
+        "calca": "variantes/m/magro/alto/camiseta/calca.png",
+        "calcado": "variantes/m/magro/alto/camiseta/calcado.png",
+        "roupa": "variantes/m/magro/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/magro/alto/moletom/corpo.png",
+        "calca": "variantes/m/magro/alto/moletom/calca.png",
+        "calcado": "variantes/m/magro/alto/moletom/calcado.png",
+        "roupa": "variantes/m/magro/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/magro/alto/social/corpo.png",
+        "calca": "variantes/m/magro/alto/social/calca.png",
+        "calcado": "variantes/m/magro/alto/social/calcado.png",
+        "roupa": "variantes/m/magro/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/medio/baixo/camiseta/corpo.png",
+        "calca": "variantes/m/medio/baixo/camiseta/calca.png",
+        "calcado": "variantes/m/medio/baixo/camiseta/calcado.png",
+        "roupa": "variantes/m/medio/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/medio/baixo/moletom/corpo.png",
+        "calca": "variantes/m/medio/baixo/moletom/calca.png",
+        "calcado": "variantes/m/medio/baixo/moletom/calcado.png",
+        "roupa": "variantes/m/medio/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/medio/baixo/social/corpo.png",
+        "calca": "variantes/m/medio/baixo/social/calca.png",
+        "calcado": "variantes/m/medio/baixo/social/calcado.png",
+        "roupa": "variantes/m/medio/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "conjuntos/m/camiseta/corpo.png",
+        "calca": "conjuntos/m/camiseta/calca.png",
+        "calcado": "conjuntos/m/camiseta/calcado.png",
+        "roupa": "conjuntos/m/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "conjuntos/m/moletom/corpo.png",
+        "calca": "conjuntos/m/moletom/calca.png",
+        "calcado": "conjuntos/m/moletom/calcado.png",
+        "roupa": "conjuntos/m/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "conjuntos/m/social/corpo.png",
+        "calca": "conjuntos/m/social/calca.png",
+        "calcado": "conjuntos/m/social/calcado.png",
+        "roupa": "conjuntos/m/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/medio/alto/camiseta/corpo.png",
+        "calca": "variantes/m/medio/alto/camiseta/calca.png",
+        "calcado": "variantes/m/medio/alto/camiseta/calcado.png",
+        "roupa": "variantes/m/medio/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/medio/alto/moletom/corpo.png",
+        "calca": "variantes/m/medio/alto/moletom/calca.png",
+        "calcado": "variantes/m/medio/alto/moletom/calcado.png",
+        "roupa": "variantes/m/medio/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/medio/alto/social/corpo.png",
+        "calca": "variantes/m/medio/alto/social/calca.png",
+        "calcado": "variantes/m/medio/alto/social/calcado.png",
+        "roupa": "variantes/m/medio/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/baixo/camiseta/corpo.png",
+        "calca": "variantes/m/musculoso/baixo/camiseta/calca.png",
+        "calcado": "variantes/m/musculoso/baixo/camiseta/calcado.png",
+        "roupa": "variantes/m/musculoso/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/baixo/moletom/corpo.png",
+        "calca": "variantes/m/musculoso/baixo/moletom/calca.png",
+        "calcado": "variantes/m/musculoso/baixo/moletom/calcado.png",
+        "roupa": "variantes/m/musculoso/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/baixo/social/corpo.png",
+        "calca": "variantes/m/musculoso/baixo/social/calca.png",
+        "calcado": "variantes/m/musculoso/baixo/social/calcado.png",
+        "roupa": "variantes/m/musculoso/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/medio/camiseta/corpo.png",
+        "calca": "variantes/m/musculoso/medio/camiseta/calca.png",
+        "calcado": "variantes/m/musculoso/medio/camiseta/calcado.png",
+        "roupa": "variantes/m/musculoso/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/medio/moletom/corpo.png",
+        "calca": "variantes/m/musculoso/medio/moletom/calca.png",
+        "calcado": "variantes/m/musculoso/medio/moletom/calcado.png",
+        "roupa": "variantes/m/musculoso/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/medio/social/corpo.png",
+        "calca": "variantes/m/musculoso/medio/social/calca.png",
+        "calcado": "variantes/m/musculoso/medio/social/calcado.png",
+        "roupa": "variantes/m/musculoso/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/alto/camiseta/corpo.png",
+        "calca": "variantes/m/musculoso/alto/camiseta/calca.png",
+        "calcado": "variantes/m/musculoso/alto/camiseta/calcado.png",
+        "roupa": "variantes/m/musculoso/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/alto/moletom/corpo.png",
+        "calca": "variantes/m/musculoso/alto/moletom/calca.png",
+        "calcado": "variantes/m/musculoso/alto/moletom/calcado.png",
+        "roupa": "variantes/m/musculoso/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/musculoso/alto/social/corpo.png",
+        "calca": "variantes/m/musculoso/alto/social/calca.png",
+        "calcado": "variantes/m/musculoso/alto/social/calcado.png",
+        "roupa": "variantes/m/musculoso/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/baixo/camiseta/corpo.png",
+        "calca": "variantes/m/gordo/baixo/camiseta/calca.png",
+        "calcado": "variantes/m/gordo/baixo/camiseta/calcado.png",
+        "roupa": "variantes/m/gordo/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/baixo/moletom/corpo.png",
+        "calca": "variantes/m/gordo/baixo/moletom/calca.png",
+        "calcado": "variantes/m/gordo/baixo/moletom/calcado.png",
+        "roupa": "variantes/m/gordo/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/baixo/social/corpo.png",
+        "calca": "variantes/m/gordo/baixo/social/calca.png",
+        "calcado": "variantes/m/gordo/baixo/social/calcado.png",
+        "roupa": "variantes/m/gordo/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/medio/camiseta/corpo.png",
+        "calca": "variantes/m/gordo/medio/camiseta/calca.png",
+        "calcado": "variantes/m/gordo/medio/camiseta/calcado.png",
+        "roupa": "variantes/m/gordo/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/medio/moletom/corpo.png",
+        "calca": "variantes/m/gordo/medio/moletom/calca.png",
+        "calcado": "variantes/m/gordo/medio/moletom/calcado.png",
+        "roupa": "variantes/m/gordo/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/medio/social/corpo.png",
+        "calca": "variantes/m/gordo/medio/social/calca.png",
+        "calcado": "variantes/m/gordo/medio/social/calcado.png",
+        "roupa": "variantes/m/gordo/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/alto/camiseta/corpo.png",
+        "calca": "variantes/m/gordo/alto/camiseta/calca.png",
+        "calcado": "variantes/m/gordo/alto/camiseta/calcado.png",
+        "roupa": "variantes/m/gordo/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/alto/moletom/corpo.png",
+        "calca": "variantes/m/gordo/alto/moletom/calca.png",
+        "calcado": "variantes/m/gordo/alto/moletom/calcado.png",
+        "roupa": "variantes/m/gordo/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/m/gordo/alto/social/corpo.png",
+        "calca": "variantes/m/gordo/alto/social/calca.png",
+        "calcado": "variantes/m/gordo/alto/social/calcado.png",
+        "roupa": "variantes/m/gordo/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/magro/baixo/camiseta/corpo.png",
+        "calca": "variantes/f/magro/baixo/camiseta/calca.png",
+        "calcado": "variantes/f/magro/baixo/camiseta/calcado.png",
+        "roupa": "variantes/f/magro/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/magro/baixo/moletom/corpo.png",
+        "calca": "variantes/f/magro/baixo/moletom/calca.png",
+        "calcado": "variantes/f/magro/baixo/moletom/calcado.png",
+        "roupa": "variantes/f/magro/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/magro/baixo/social/corpo.png",
+        "calca": "variantes/f/magro/baixo/social/calca.png",
+        "calcado": "variantes/f/magro/baixo/social/calcado.png",
+        "roupa": "variantes/f/magro/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/magro/medio/camiseta/corpo.png",
+        "calca": "variantes/f/magro/medio/camiseta/calca.png",
+        "calcado": "variantes/f/magro/medio/camiseta/calcado.png",
+        "roupa": "variantes/f/magro/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/magro/medio/moletom/corpo.png",
+        "calca": "variantes/f/magro/medio/moletom/calca.png",
+        "calcado": "variantes/f/magro/medio/moletom/calcado.png",
+        "roupa": "variantes/f/magro/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/magro/medio/social/corpo.png",
+        "calca": "variantes/f/magro/medio/social/calca.png",
+        "calcado": "variantes/f/magro/medio/social/calcado.png",
+        "roupa": "variantes/f/magro/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/magro/alto/camiseta/corpo.png",
+        "calca": "variantes/f/magro/alto/camiseta/calca.png",
+        "calcado": "variantes/f/magro/alto/camiseta/calcado.png",
+        "roupa": "variantes/f/magro/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/magro/alto/moletom/corpo.png",
+        "calca": "variantes/f/magro/alto/moletom/calca.png",
+        "calcado": "variantes/f/magro/alto/moletom/calcado.png",
+        "roupa": "variantes/f/magro/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "magro",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/magro/alto/social/corpo.png",
+        "calca": "variantes/f/magro/alto/social/calca.png",
+        "calcado": "variantes/f/magro/alto/social/calcado.png",
+        "roupa": "variantes/f/magro/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/medio/baixo/camiseta/corpo.png",
+        "calca": "variantes/f/medio/baixo/camiseta/calca.png",
+        "calcado": "variantes/f/medio/baixo/camiseta/calcado.png",
+        "roupa": "variantes/f/medio/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/medio/baixo/moletom/corpo.png",
+        "calca": "variantes/f/medio/baixo/moletom/calca.png",
+        "calcado": "variantes/f/medio/baixo/moletom/calcado.png",
+        "roupa": "variantes/f/medio/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/medio/baixo/social/corpo.png",
+        "calca": "variantes/f/medio/baixo/social/calca.png",
+        "calcado": "variantes/f/medio/baixo/social/calcado.png",
+        "roupa": "variantes/f/medio/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "conjuntos/f/camiseta/corpo.png",
+        "calca": "conjuntos/f/camiseta/calca.png",
+        "calcado": "conjuntos/f/camiseta/calcado.png",
+        "roupa": "conjuntos/f/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "conjuntos/f/moletom/corpo.png",
+        "calca": "conjuntos/f/moletom/calca.png",
+        "calcado": "conjuntos/f/moletom/calcado.png",
+        "roupa": "conjuntos/f/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "conjuntos/f/social/corpo.png",
+        "calca": "conjuntos/f/social/calca.png",
+        "calcado": "conjuntos/f/social/calcado.png",
+        "roupa": "conjuntos/f/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/medio/alto/camiseta/corpo.png",
+        "calca": "variantes/f/medio/alto/camiseta/calca.png",
+        "calcado": "variantes/f/medio/alto/camiseta/calcado.png",
+        "roupa": "variantes/f/medio/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/medio/alto/moletom/corpo.png",
+        "calca": "variantes/f/medio/alto/moletom/calca.png",
+        "calcado": "variantes/f/medio/alto/moletom/calcado.png",
+        "roupa": "variantes/f/medio/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/medio/alto/social/corpo.png",
+        "calca": "variantes/f/medio/alto/social/calca.png",
+        "calcado": "variantes/f/medio/alto/social/calcado.png",
+        "roupa": "variantes/f/medio/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/baixo/camiseta/corpo.png",
+        "calca": "variantes/f/musculoso/baixo/camiseta/calca.png",
+        "calcado": "variantes/f/musculoso/baixo/camiseta/calcado.png",
+        "roupa": "variantes/f/musculoso/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/baixo/moletom/corpo.png",
+        "calca": "variantes/f/musculoso/baixo/moletom/calca.png",
+        "calcado": "variantes/f/musculoso/baixo/moletom/calcado.png",
+        "roupa": "variantes/f/musculoso/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/baixo/social/corpo.png",
+        "calca": "variantes/f/musculoso/baixo/social/calca.png",
+        "calcado": "variantes/f/musculoso/baixo/social/calcado.png",
+        "roupa": "variantes/f/musculoso/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/medio/camiseta/corpo.png",
+        "calca": "variantes/f/musculoso/medio/camiseta/calca.png",
+        "calcado": "variantes/f/musculoso/medio/camiseta/calcado.png",
+        "roupa": "variantes/f/musculoso/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/medio/moletom/corpo.png",
+        "calca": "variantes/f/musculoso/medio/moletom/calca.png",
+        "calcado": "variantes/f/musculoso/medio/moletom/calcado.png",
+        "roupa": "variantes/f/musculoso/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/medio/social/corpo.png",
+        "calca": "variantes/f/musculoso/medio/social/calca.png",
+        "calcado": "variantes/f/musculoso/medio/social/calcado.png",
+        "roupa": "variantes/f/musculoso/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/alto/camiseta/corpo.png",
+        "calca": "variantes/f/musculoso/alto/camiseta/calca.png",
+        "calcado": "variantes/f/musculoso/alto/camiseta/calcado.png",
+        "roupa": "variantes/f/musculoso/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/alto/moletom/corpo.png",
+        "calca": "variantes/f/musculoso/alto/moletom/calca.png",
+        "calcado": "variantes/f/musculoso/alto/moletom/calcado.png",
+        "roupa": "variantes/f/musculoso/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "musculoso",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/musculoso/alto/social/corpo.png",
+        "calca": "variantes/f/musculoso/alto/social/calca.png",
+        "calcado": "variantes/f/musculoso/alto/social/calcado.png",
+        "roupa": "variantes/f/musculoso/alto/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/baixo/camiseta/corpo.png",
+        "calca": "variantes/f/gordo/baixo/camiseta/calca.png",
+        "calcado": "variantes/f/gordo/baixo/camiseta/calcado.png",
+        "roupa": "variantes/f/gordo/baixo/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/baixo/moletom/corpo.png",
+        "calca": "variantes/f/gordo/baixo/moletom/calca.png",
+        "calcado": "variantes/f/gordo/baixo/moletom/calcado.png",
+        "roupa": "variantes/f/gordo/baixo/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "baixo",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/baixo/social/corpo.png",
+        "calca": "variantes/f/gordo/baixo/social/calca.png",
+        "calcado": "variantes/f/gordo/baixo/social/calcado.png",
+        "roupa": "variantes/f/gordo/baixo/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/medio/camiseta/corpo.png",
+        "calca": "variantes/f/gordo/medio/camiseta/calca.png",
+        "calcado": "variantes/f/gordo/medio/camiseta/calcado.png",
+        "roupa": "variantes/f/gordo/medio/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/medio/moletom/corpo.png",
+        "calca": "variantes/f/gordo/medio/moletom/calca.png",
+        "calcado": "variantes/f/gordo/medio/moletom/calcado.png",
+        "roupa": "variantes/f/gordo/medio/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "medio",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/medio/social/corpo.png",
+        "calca": "variantes/f/gordo/medio/social/calca.png",
+        "calcado": "variantes/f/gordo/medio/social/calcado.png",
+        "roupa": "variantes/f/gordo/medio/social/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "camiseta",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/alto/camiseta/corpo.png",
+        "calca": "variantes/f/gordo/alto/camiseta/calca.png",
+        "calcado": "variantes/f/gordo/alto/camiseta/calcado.png",
+        "roupa": "variantes/f/gordo/alto/camiseta/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "moletom",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/alto/moletom/corpo.png",
+        "calca": "variantes/f/gordo/alto/moletom/calca.png",
+        "calcado": "variantes/f/gordo/alto/moletom/calcado.png",
+        "roupa": "variantes/f/gordo/alto/moletom/roupa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "corpo": "gordo",
+      "altura": "alto",
+      "roupa": "social",
+      "arquivos": {
+        "corpo": "variantes/f/gordo/alto/social/corpo.png",
+        "calca": "variantes/f/gordo/alto/social/calca.png",
+        "calcado": "variantes/f/gordo/alto/social/calcado.png",
+        "roupa": "variantes/f/gordo/alto/social/roupa.png"
+      }
+    }
+  ],
+  "camadas_deslocadas": [
+    "cabeca",
+    "cabelo_tras",
+    "cabelo_frente",
+    "barba",
+    "bigode",
+    "oculos"
+  ],
+  "nota": "Somente as camadas faciais recebem deslocamento Y inteiro em runtime; as variantes corporais ja incluem a altura. Nao aplicar scale nem deslocamento corporal novamente."
+}

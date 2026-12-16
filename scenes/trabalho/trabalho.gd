@@ -128,13 +128,14 @@ func _mostrar() -> void:
 	var t := s.trabalho
 	var j: Dictionary = t.get("jornada", {})
 	var desktop: bool = j.get("iniciou", false) and not j.get("fechada", false)
+	var conversa: bool = str(j.get("fase", "")) in ["daily", "justificativa", "onboarding", "interrupcao"]
 	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
-	_computador.visible = desktop and not _pausado
-	_ambiente.visible = not desktop
-	_local.visible = not desktop
+	_computador.visible = desktop and not _pausado and not conversa
+	_ambiente.visible = not desktop or conversa
+	_local.visible = _ambiente.visible
 	_scroll.visible = not quadro
-	_scroll.position = Vector2(24, 86) if desktop else Vector2(264, 56)
-	_scroll.size = Vector2(796, 242) if desktop else Vector2(568, 274)
+	_scroll.position = Vector2(264, 56) if not desktop or conversa else Vector2(24, 86)
+	_scroll.size = Vector2(568, 274) if not desktop or conversa else Vector2(796, 242)
 	if desktop:
 		_computador.atualizar()
 	_ambiente.atualizar()
@@ -289,6 +290,14 @@ func _agir(acao: String, valor: int = 0) -> void:
 	if _pausado:
 		return
 	Game.acao_trabalho(acao, valor)
+	var resultado := ""
+	if acao in ["responder", "tempo_esgotado"]:
+		resultado = Expressoes.resultado_do_aviso(str(Game.state.trabalho.get("aviso", "")))
+	var fala: Dictionary = Expressoes.da_fala(acao, valor, resultado)
+	if str(fala.get("jogador", "")) != "":
+		_ambiente.reagir_jogador(str(fala["jogador"]))
+	if str(fala.get("npc", "")) != "":
+		_ambiente.reagir_npc(str(fala["npc"]))
 	_scroll.scroll_vertical = 0
 	_agendar()
 

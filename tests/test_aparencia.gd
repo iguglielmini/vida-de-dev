@@ -45,6 +45,9 @@ func test_npc_e_estavel_e_o_cargo_nao_escolhe_o_sexo() -> void:
 		if pessoa["sexo"] == "m":
 			masculino = true
 	verdadeiro(feminino and masculino, "CEO pode ser homem ou mulher")
+	for n in 24:
+		var cabelo := str(Aparencia.gerar_npc(n + 3, "pleno")["cabelo"])
+		verdadeiro(cabelo in ["raspado", "curto", "longo", "cacheado"], "NPC usa cabelo do paper doll")
 
 
 func test_save_v12_ganha_olhos_sem_perder_saldo() -> void:

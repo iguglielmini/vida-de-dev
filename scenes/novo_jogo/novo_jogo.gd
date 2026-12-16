@@ -29,6 +29,12 @@ var _etapa: EtapaNovoJogo
 
 
 func _ready() -> void:
+	# A combinação média com cabelo curto e camiseta já tem PNG. O padrão antigo
+	# (bagunçado e moletom) continua no save de partidas anteriores.
+	escolhas["personagem"]["cabelo"] = "curto"
+	escolhas["personagem"]["peca"] = "camiseta"
+	escolhas["personagem"]["barba_estilo"] = "nenhuma"
+	escolhas["personagem"]["cores_personalizadas"] = []
 	_voltar.pressed.connect(_anterior)
 	_proximo.pressed.connect(_seguinte)
 	_mostrar(0)

@@ -70,6 +70,23 @@ Character Lab: `scenes/dev/character_lab.tscn`. Mostra cada camada, liga e desli
 
 `tools/template_paper.py` gera a guia. `tools/validar_paper.py` confere tamanho, alpha, duplicata e lista o que falta. `tools/acabar_cabecas.py` regrava as duas cabeças a partir da referência, sem mudar o tamanho lógico. Não recorta a pintura antiga.
 
+## Proporção do próximo conjunto
+
+A geração de corpos por código está suspensa. Os PNGs instalados continuam valendo até um conjunto externo ser aprovado. O compositor não estica arquivo: tamanho diferente de `prova.json` é recusado. Trocar o canvas no futuro exige o manifesto e todos os PNGs no mesmo tamanho, com os rostos copiados pixel a pixel.
+
+A cabeça medida nos arquivos aprovados, sem cabelo e sem pescoço:
+
+| | Crânio | Queixo | Altura |
+|---|---:|---:|---:|
+| Homem | y 26 | y 69 | 44 px |
+| Mulher | y 24 | y 66 | 43 px |
+
+Do crânio à sola y = 244 dá 5,0 cabeças no homem e 5,1 na mulher. 128×256 já cobre a faixa de 4,5 a 5,5. 128×288 e 160×320 não entram: o extra de altura vira perna, e a largura 160 não aumenta o rosto sem esticá-lo. A vitrine usa a sola do contrato, que segue em (64, 244).
+
+## Coleção aprovada
+
+Os PNGs de `colecao_aprovada/` são a arte em uso na criação, na casa e nas cenas que passam pelo `FiguraPersonagem`. O compositor continua o mesmo. A roupa escolhe o conjunto inteiro de corpo visível, roupa, calça e calçado. Cabeça, cabelo, barba, bigode e óculos ficam independentes. Barba curta e longa já trazem bigode. A camisa xadrez existe só em `presets/` e não entra como peça. Sem cor personalizada, o PNG original é desenhado. A coleção antiga permanece no diretório para comparação. O backup anterior à troca está em `backup-paper-antes-colecao.tar`.
+
 ## Migração
 
-A casa, o escritório, o expediente, a entrevista, as reuniões, o app Empregos, os NPCs e o fim de jogo continuam no `BonecoDev`. A criação mostra o `PaperDoll` somente quando a combinação escolhida tem corpo, cabeça, cabelo (se não for careca), roupa, calça e calçado. Óculos ou barba ligados também precisam do arquivo. Opção sem PNG aparece desabilitada e marcada como falta. Combinação incompleta não usa a pintura antiga como se fosse o paper doll: a prévia antiga fica identificada até o conjunto existir. Cada cena só troca de desenhista depois que o substituto for visto no jogo, com os pés no mesmo ponto.
+A criação, a casa, o escritório, o expediente, a entrevista, as reuniões, o app Empregos e o fim de jogo usam o mesmo `FiguraPersonagem`. Combinação completa desenha o `PaperDoll` na pose frontal parada. Combinação incompleta continua no `BonecoDev`. Não há quadro de sentar, andar ou respirar. O colega no monitor e os NPCs sem arquivos completos permanecem no desenho provisório. A criação mostra o `PaperDoll` somente quando a combinação escolhida tem corpo, cabeça, cabelo (se não for careca), roupa, calça e calçado. Óculos ou barba ligados também precisam do arquivo. Opção sem PNG aparece desabilitada e marcada como falta. Combinação incompleta não usa a pintura antiga como se fosse o paper doll: a prévia antiga fica identificada até o conjunto existir. Os pés do paper doll ficam na âncora do contrato.

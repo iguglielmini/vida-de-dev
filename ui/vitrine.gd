@@ -6,7 +6,7 @@ extends PanelContainer
 const PALCO := "res://assets/art/novo_jogo/palco.png"
 
 var _retrato: RetratoDev
-var _paper: PaperDoll
+var _figura: FiguraPersonagem
 var _pet: TextureRect
 var _legenda: Label
 var _aviso: Label
@@ -35,9 +35,9 @@ func _init() -> void:
 
 	_retrato = RetratoDev.new()
 	cena.add_child(_retrato)
-	_paper = PaperDoll.new()
-	_paper.visible = false
-	cena.add_child(_paper)
+	_figura = FiguraPersonagem.new()
+	_figura.visible = false
+	cena.add_child(_figura)
 
 	_pet = TextureRect.new()
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -69,17 +69,20 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	var figura: Control = _retrato
 	if CatalogoPaper.combinacao_pronta(aparencia):
 		_retrato.visible = false
-		_paper.visible = true
-		_paper.definir(aparencia, 1)
-		figura = _paper
+		_figura.visible = true
+		_figura.definir(aparencia)
+		figura = _figura
 	else:
-		_paper.visible = false
+		_figura.visible = false
 		_retrato.visible = true
 		_retrato.definir(aparencia, 1)
 		_aviso.text = "Pintura antiga. A combinação ainda não está completa."
 	_aviso.visible = not CatalogoPaper.combinacao_pronta(aparencia)
 	_pet.visible = com_pet
-	var base_y := 244.0 - figura.size.y
+	var sola := 244.0
+	if figura == _figura:
+		sola = float(ContratoPersonagem.pes().y)
+	var base_y := sola - figura.size.y
 	if com_pet:
 		figura.position = Vector2(8, base_y)
 		_pet.position = Vector2(112, 148)

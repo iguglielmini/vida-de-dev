@@ -45,23 +45,27 @@ func _montar_aba() -> void:
 			campo_nome(_linhas, "Nome", p["nome"] if p["nome"] != "Dev" else "", "Como te chamam no Slack", _mudar_nome)
 		"rosto":
 			_avisar_se_incompleta(p)
-			amostras(linha(_linhas, "Pele"), Catalogo.PELES, p["pele"], _escolher.bind("pele"))
+			_amostras_cor(linha(_linhas, "Pele"), Catalogo.PELES, "pele")
 			_escolhas_paper(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), "cabelo", 130)
-			amostras(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, p["cor_cabelo"], _escolher.bind("cor_cabelo"))
+			_amostras_cor(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, "cor_cabelo")
 			var detalhes := linha(_linhas, "Detalhes")
 			_acessorio(detalhes, "Óculos", bool(p["oculos"]), CatalogoPaper.oculos(true, str(p["sexo"])), _escolher.bind("oculos"))
 			if str(p["sexo"]) != "f":
-				_acessorio(detalhes, "Barba", bool(p["barba"]), CatalogoPaper.barba("m", true), _escolher.bind("barba"))
+				_escolhas_paper(linha(_linhas, "Barba"), CatalogoPaper.opcoes_barba(), _estilo_barba(p), "barba_estilo", 78)
 		"roupa":
 			_avisar_se_incompleta(p)
 			_escolhas_paper(linha(_linhas, "Peça"), _lista_peca(p), str(p["peca"]), "peca", 130)
-			amostras(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, p["cor_roupa"], _escolher.bind("cor_roupa"))
-			amostras(linha(_linhas, "Calça"), Catalogo.CORES_CALCA, p["cor_calca"], _escolher.bind("cor_calca"))
+			_amostras_cor(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, "cor_roupa")
+			_amostras_cor(linha(_linhas, "Calça"), Catalogo.CORES_CALCA, "cor_calca")
 
 
 ## Recebe o valor escolhido e a chave (o bind vem depois do argumento do sinal).
 func _escolher(valor, chave: String) -> void:
 	escolhas["personagem"][chave] = valor
+	if chave in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"]:
+		_marcar_cor(chave, true)
+	if chave == "barba_estilo":
+		escolhas["personagem"]["barba"] = str(valor) != "nenhuma"
 	if chave == "sexo":
 		var lista := _lista_cabelo(str(valor))
 		var ids: Array[String] = []
@@ -71,8 +75,11 @@ func _escolher(valor, chave: String) -> void:
 			escolhas["personagem"]["cabelo"] = "careca"
 		if str(valor) == "f":
 			escolhas["personagem"]["barba"] = false
+			escolhas["personagem"]["barba_estilo"] = "nenhuma"
 		if _aba == "rosto":
 			_montar_aba()
+	if chave in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"] and _aba in ["rosto", "roupa"]:
+		_montar_aba()
 	_atualizar()
 
 
@@ -88,6 +95,46 @@ func _aviso(texto: String) -> void:
 	aviso.add_theme_font_size_override("font_size", 16)
 	aviso.add_theme_color_override("font_color", Paleta.AMARELO)
 	_linhas.add_child(aviso)
+
+
+func _estilo_barba(p: Dictionary) -> String:
+	if not bool(p.get("barba", false)):
+		return "nenhuma"
+	var estilo := str(p.get("barba_estilo", ""))
+	if estilo in ["", "barba"]:
+		return "curta"
+	return estilo
+
+
+func _voltar_pintada(chave: String) -> void:
+	_marcar_cor(chave, false)
+	_montar_aba()
+	_atualizar()
+
+
+func _marcar_cor(chave: String, ligada: bool) -> void:
+	var lista: Array = escolhas["personagem"].get("cores_personalizadas", [])
+	lista = lista.duplicate()
+	if ligada and chave not in lista:
+		lista.append(chave)
+	elif not ligada:
+		lista.erase(chave)
+	escolhas["personagem"]["cores_personalizadas"] = lista
+
+
+func _amostras_cor(pai: Control, opcoes: Array, chave: String) -> void:
+	var p: Dictionary = escolhas["personagem"]
+	var lista: Array = p.get("cores_personalizadas", [])
+	var atual := str(p.get(chave, "")) if chave in lista else ""
+	var pintada := Button.new()
+	pintada.text = "Pintada"
+	pintada.toggle_mode = true
+	pintada.button_pressed = atual == ""
+	pintada.custom_minimum_size = Vector2(78, 34)
+	pintada.tooltip_text = "Cor original do desenho"
+	pintada.pressed.connect(_voltar_pintada.bind(chave))
+	pai.add_child(pintada)
+	amostras(pai, opcoes, atual, _escolher.bind(chave))
 
 
 func _lista_cabelo(sexo: String) -> Array:

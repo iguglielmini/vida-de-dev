@@ -3,7 +3,7 @@ extends AppCelular
 
 var _conteudo: VBoxContainer
 var _primeiro: Button
-var _chefe: BonecoDev
+var _chefe: FiguraPersonagem
 var _tempo := 0.0
 
 
@@ -76,9 +76,9 @@ func _mostrar_emprego(e: Dictionary) -> void:
 	retrato.custom_minimum_size = Vector2(104, 164)
 	linha.add_child(retrato)
 	var pessoa := Catalogo.chefe(str(e.get("chefe", "")))
-	_chefe = BonecoDev.new()
-	_chefe.escala = 1
-	_chefe.aparencia = pessoa["aparencia"].duplicate(true)
+	_chefe = FiguraPersonagem.new()
+	_chefe.definir(pessoa["aparencia"].duplicate(true))
+	_chefe.definir_base(Expressoes.do_cargo(str(pessoa.get("cargo", ""))))
 	_chefe.position = Vector2(2, 2)
 	retrato.add_child(_chefe)
 	var detalhes := VBoxContainer.new()

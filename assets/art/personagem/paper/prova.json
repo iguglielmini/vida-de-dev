@@ -107,5 +107,10 @@
 	"barbas/m_curta.png",
 	"acessorios/oculos.png",
 	"acessorios/oculos_f.png"
-  ]
+  ],
+	"medida_cabeca": {
+		"regra": "do topo do crânio ao contorno inferior do queixo; cabelo e pescoço ficam de fora",
+		"m": {"cranio": 26, "queixo": 69},
+		"f": {"cranio": 24, "queixo": 66}
+	}
 }

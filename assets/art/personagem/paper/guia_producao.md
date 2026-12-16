@@ -24,7 +24,9 @@ A base corporal é anatomicamente neutra, sem detalhe íntimo. Se a leitura pedi
 
 ## Direção dos corpos
 
-O corpo segue a mesma pintura das cabeças aprovadas. Anatomia adulta, cerca de cinco a seis cabeças de altura dentro do canvas de 256 px. Ombros naturais, tronco proporcional, braços e pernas equilibrados, mãos com dedos. Contorno contínuo, sombra organizada em poucos valores, pixels em bloco. Sem pixel solto.
+O corpo segue a mesma pintura das cabeças aprovadas, sem esticar o rosto. A cabeça que entra na proporção é só do topo do crânio ao contorno de baixo do queixo. O cabelo curto começa acima disso, e o pescoço desenhado na cabeça fica abaixo. Nessa medida o homem tem 44 px e a mulher 43 px. Com a sola em y = 244, o homem fecha 5,0 cabeças e a mulher 5,1. Os dois cabem em 128×256. Não alongue a canela para chegar nesse número: o espaço que sobra é o pé.
+
+Ombro na primeira linha depois do pescoço já desenhado: homem y = 78, mulher y = 75. Tronco, daí até o períneo, cerca de 1,55 cabeça. Coxa e canela, cerca de 1,0 cabeça cada. O calçado ocupa o que falta até y = 244. Ombro a ombro fica perto de duas larguras de crânio, cerca de 76 px, e cabe no canvas de 128. Não use 128×288 nem 160×320: o primeiro só alonga a figura, e o segundo deixa a cabeça de 38 px pequena no quadro ou pede um rosto esticado.
 
 Não construa o corpo com retângulos, círculos ou boneco geométrico. Não use a pintura antiga do jogo como referência de composição. A cabeça já entregue é a referência.
 
