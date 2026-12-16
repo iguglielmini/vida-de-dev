@@ -13,16 +13,44 @@ func test_caminhos_obrigatorios_sao_unicos() -> void:
 	for relativo in ContratoPersonagem.obrigatorios():
 		verdadeiro(not vistos.has(relativo), str(relativo))
 		vistos[relativo] = true
-	igual(vistos.size(), 26, "conjunto da prova")
+	igual(vistos.size(), 27, "conjunto da prova")
 
 
 func test_prova_aguarda_os_pngs() -> void:
 	verdadeiro(not CatalogoPaper.prova_pronta(), "ainda incompleta")
-	igual(CatalogoPaper.ausentes().size(), 23, "falta o restante")
+	igual(CatalogoPaper.ausentes().size(), 24, "falta o restante")
 	verdadeiro(CatalogoPaper.existe("cabelos/frente/m_curto.png"), "curto chegou")
-	igual(CatalogoPaper.opcoes_peca("m", "medio", "medio").size(), 0, "sem peça falsa")
-	igual(CatalogoPaper.opcoes_cabelo("f").size(), 1, "careca é ausência")
-	igual(CatalogoPaper.opcoes_cabelo("m").size(), 2, "careca e curto")
+	var pecas: Array = CatalogoPaper.opcoes_peca("m", "medio", "medio")
+	igual(pecas.size(), 3, "as três peças aparecem")
+	verdadeiro(not bool(pecas[0][2]), "camiseta sem arquivo não fica disponível")
+	var feminino: Array = CatalogoPaper.opcoes_cabelo("f")
+	igual(feminino.size(), 4, "os quatro cortes aparecem")
+	verdadeiro(bool(feminino[0][2]), "careca é ausência válida")
+	verdadeiro(not bool(feminino[1][2]), "curto feminino falta")
+	verdadeiro(bool(CatalogoPaper.opcoes_cabelo("m")[1][2]), "curto masculino existe")
+
+
+func test_combinacao_pede_so_o_que_falta() -> void:
+	var base := Catalogo.personagem_padrao()
+	verdadeiro(not CatalogoPaper.combinacao_pronta(base), "o padrão ainda não fecha")
+	var faltas := CatalogoPaper.faltas_da_combinacao(base)
+	verdadeiro(faltas.has("corpos/m_medio_medio.png"), "pede o corpo")
+	verdadeiro(faltas.has("roupas/moletom_m_medio_medio.png"), "pede a roupa")
+	verdadeiro(faltas.has("calcas/m_medio_medio.png"), "pede a calça")
+	verdadeiro(faltas.has("calcados/m_medio_medio.png"), "pede o calçado")
+	verdadeiro(not faltas.has("cabecas/m.png"), "a cabeça já existe")
+	verdadeiro(faltas.has("corte baguncado"), "corte antigo não vira arquivo inventado")
+	verdadeiro(not faltas.has("cabelos/frente/m_baguncado.png"), "sem caminho falso")
+	var careca := base.duplicate()
+	careca["cabelo"] = "careca"
+	verdadeiro(not CatalogoPaper.faltas_da_combinacao(careca).has("cabelos/frente/m_careca.png"), "careca não pede arquivo")
+	var curto := base.duplicate()
+	curto["cabelo"] = "curto"
+	verdadeiro(not CatalogoPaper.faltas_da_combinacao(curto).has("cabelos/frente/m_curto.png"), "curto já existe")
+	var com_oculos := curto.duplicate()
+	com_oculos["oculos"] = true
+	verdadeiro(CatalogoPaper.faltas_da_combinacao(com_oculos).has("acessorios/oculos.png"), "óculos ligado entra na conta")
+	verdadeiro(not CatalogoPaper.opcoes_corpo("m", "medio")[1][2], "médio sem corpo fica indisponível")
 
 
 func test_ids_nao_compartilham_arquivo() -> void:
@@ -144,6 +172,34 @@ func test_recolor_do_cabelo_curto() -> void:
 	var mulher: Dictionary = PaperDoll.montar(base.merged({"sexo": "f"}, true))
 	verdadeiro(mulher["ausentes"].has("cabelos/frente/f_curto.png"), "feminino pede o próprio arquivo")
 	verdadeiro(not mulher["usados"].has("cabelos/frente/m_curto.png"), "feminino não usa o masculino")
+
+
+func test_contorno_do_cabelo_nao_acompanha_a_cor() -> void:
+	var mapa := PaperDoll.carregar("cabelos/frente/m_curto_mapa.png")
+	var pintado := PaperDoll.carregar("cabelos/frente/m_curto.png")
+	var x_contorno := -1
+	var y_contorno := -1
+	for y in mapa.get_height():
+		for x in mapa.get_width():
+			if mapa.get_pixel(x, y).a == 0.0:
+				continue
+			if int(round(mapa.get_pixel(x, y).g * 255.0)) != 0:
+				continue
+			x_contorno = x
+			y_contorno = y
+			break
+		if x_contorno >= 0:
+			break
+	verdadeiro(x_contorno >= 0, "o contorno fica em G 0")
+	var loiro: Dictionary = PaperDoll.montar({
+		"sexo": "m", "corpo": "medio", "altura": "medio", "cabelo": "curto",
+		"peca": "camiseta", "oculos": false, "barba": false, "cor_cabelo": "e8c060",
+	})
+	var pixel := (loiro["imagem"] as Image).get_pixel(x_contorno, y_contorno)
+	var original := pintado.get_pixel(x_contorno, y_contorno)
+	igual(int(round(pixel.r * 255.0)), int(round(original.r * 255.0)), "vermelho do contorno")
+	igual(int(round(pixel.g * 255.0)), int(round(original.g * 255.0)), "verde do contorno")
+	igual(int(round(pixel.b * 255.0)), int(round(original.b * 255.0)), "azul do contorno")
 
 
 func test_contrato_v2_encaixa_as_cabecas() -> void:

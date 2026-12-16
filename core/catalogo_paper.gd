@@ -34,6 +34,30 @@ static func prova_pronta() -> bool:
 	return ausentes().is_empty()
 
 
+## Arquivos que a combinação escolhida pede e que ainda não existem.
+## Careca, sem barba e sem óculos não pedem PNG.
+static func faltas_da_combinacao(aparencia: Dictionary) -> Array[String]:
+	var faltas: Array[String] = []
+	var pedido := camadas_de(aparencia)
+	for nome in [
+		"corpo", "cabeca", "cabelo_tras", "cabelo_frente",
+		"calca", "calcado", "roupa", "oculos", "barba",
+	]:
+		var relativo := str(pedido.get(nome, ""))
+		if relativo != "" and not existe(relativo):
+			faltas.append(relativo)
+	var cabelo := str(aparencia.get("cabelo", ""))
+	if cabelo not in ["careca", "raspado", "curto", "longo", "cacheado"]:
+		faltas.append("corte " + cabelo)
+	return faltas
+
+
+## Corpo, cabeça, cabelo aplicável, roupa, calça e calçado.
+## Óculos e barba entram somente quando estão ligados.
+static func combinacao_pronta(aparencia: Dictionary) -> bool:
+	return faltas_da_combinacao(aparencia).is_empty()
+
+
 static func corpo(sexo: String, corpo_id: String, altura_id: String) -> String:
 	return "corpos/%s_%s_%s.png" % [sexo, corpo_id, altura_id]
 
@@ -43,13 +67,13 @@ static func cabeca(sexo: String) -> String:
 
 
 static func cabelo_frente(sexo: String, cabelo: String) -> String:
-	if cabelo == "careca" or cabelo == "raspado":
+	if cabelo not in ["curto", "longo", "cacheado"]:
 		return ""
 	return "cabelos/frente/%s_%s.png" % [sexo, cabelo]
 
 
 static func cabelo_tras(sexo: String, cabelo: String) -> String:
-	if cabelo in ["careca", "raspado", "curto"]:
+	if cabelo not in ["longo", "cacheado"]:
 		return ""
 	return "cabelos/tras/%s_%s.png" % [sexo, cabelo]
 
@@ -114,17 +138,32 @@ static func cabelo_disponivel(sexo: String, cabelo: String) -> bool:
 	return tras == "" or existe(tras)
 
 
+## [id, rótulo, o PNG existe]. Opção sem arquivo continua na lista.
 static func opcoes_cabelo(sexo: String) -> Array:
 	var saida: Array = []
 	for id in ["careca", "curto", "longo", "cacheado"]:
-		if cabelo_disponivel(sexo, id):
-			saida.append([id, _ROTULOS[id]])
+		saida.append([id, _ROTULOS[id], cabelo_disponivel(sexo, id)])
 	return saida
 
 
 static func opcoes_peca(sexo: String, corpo_id: String, altura_id: String) -> Array:
 	var saida: Array = []
 	for id in ["camiseta", "moletom", "camisa"]:
-		if existe(roupa(id, sexo, corpo_id, altura_id)):
-			saida.append([id, _ROTULOS[id]])
+		saida.append([id, _ROTULOS[id], existe(roupa(id, sexo, corpo_id, altura_id))])
+	return saida
+
+
+static func opcoes_corpo(sexo: String, altura_id: String) -> Array:
+	var saida: Array = []
+	for item in Catalogo.CORPOS:
+		var id := str(item[0])
+		saida.append([id, str(item[1]), existe(corpo(sexo, id, altura_id))])
+	return saida
+
+
+static func opcoes_altura(sexo: String, corpo_id: String) -> Array:
+	var saida: Array = []
+	for item in Catalogo.ALTURAS:
+		var id := str(item[0])
+		saida.append([id, str(item[1]), existe(corpo(sexo, corpo_id, id))])
 	return saida

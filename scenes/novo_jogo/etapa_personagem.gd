@@ -40,23 +40,21 @@ func _montar_aba() -> void:
 	match _aba:
 		"corpo":
 			botoes(linha(_linhas, "Sexo"), Catalogo.SEXOS, p["sexo"], _escolher.bind("sexo"), 110)
-			botoes(linha(_linhas, "Corpo"), Catalogo.CORPOS, p["corpo"], _escolher.bind("corpo"))
-			botoes(linha(_linhas, "Altura"), Catalogo.ALTURAS, p["altura"], _escolher.bind("altura"))
+			_escolhas_paper(linha(_linhas, "Corpo"), CatalogoPaper.opcoes_corpo(str(p["sexo"]), str(p["altura"])), str(p["corpo"]), "corpo", 148)
+			_escolhas_paper(linha(_linhas, "Altura"), CatalogoPaper.opcoes_altura(str(p["sexo"]), str(p["corpo"])), str(p["altura"]), "altura", 120)
 			campo_nome(_linhas, "Nome", p["nome"] if p["nome"] != "Dev" else "", "Como te chamam no Slack", _mudar_nome)
 		"rosto":
-			if not CatalogoPaper.prova_pronta():
-				_aviso("Corte não muda esta pintura. Aguarda os PNGs da prova.")
+			_avisar_se_incompleta(p)
 			amostras(linha(_linhas, "Pele"), Catalogo.PELES, p["pele"], _escolher.bind("pele"))
-			botoes(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), _escolher.bind("cabelo"), 86)
+			_escolhas_paper(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), "cabelo", 130)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, p["cor_cabelo"], _escolher.bind("cor_cabelo"))
 			var detalhes := linha(_linhas, "Detalhes")
-			alternar(detalhes, "Óculos", p["oculos"], _escolher.bind("oculos"))
+			_acessorio(detalhes, "Óculos", bool(p["oculos"]), CatalogoPaper.oculos(true, str(p["sexo"])), _escolher.bind("oculos"))
 			if str(p["sexo"]) != "f":
-				alternar(detalhes, "Barba", p["barba"], _escolher.bind("barba"))
+				_acessorio(detalhes, "Barba", bool(p["barba"]), CatalogoPaper.barba("m", true), _escolher.bind("barba"))
 		"roupa":
-			if not CatalogoPaper.prova_pronta():
-				_aviso("A peça não muda esta pintura. Aguarda os PNGs da prova.")
-			botoes(linha(_linhas, "Peça"), _lista_peca(p), p["peca"], _escolher.bind("peca"), 100)
+			_avisar_se_incompleta(p)
+			_escolhas_paper(linha(_linhas, "Peça"), _lista_peca(p), str(p["peca"]), "peca", 130)
 			amostras(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, p["cor_roupa"], _escolher.bind("cor_roupa"))
 			amostras(linha(_linhas, "Calça"), Catalogo.CORES_CALCA, p["cor_calca"], _escolher.bind("cor_calca"))
 
@@ -70,7 +68,7 @@ func _escolher(valor, chave: String) -> void:
 		for item in lista:
 			ids.append(str(item[0]))
 		if str(escolhas["personagem"]["cabelo"]) not in ids:
-			escolhas["personagem"]["cabelo"] = ids[0]
+			escolhas["personagem"]["cabelo"] = "careca"
 		if str(valor) == "f":
 			escolhas["personagem"]["barba"] = false
 		if _aba == "rosto":
@@ -93,15 +91,44 @@ func _aviso(texto: String) -> void:
 
 
 func _lista_cabelo(sexo: String) -> Array:
-	if CatalogoPaper.prova_pronta():
-		return CatalogoPaper.opcoes_cabelo(sexo)
-	return Catalogo.cabelos_de(sexo)
+	return CatalogoPaper.opcoes_cabelo(sexo)
 
 
 func _lista_peca(p: Dictionary) -> Array:
-	if CatalogoPaper.prova_pronta():
-		return CatalogoPaper.opcoes_peca(str(p["sexo"]), str(p["corpo"]), str(p["altura"]))
-	return Catalogo.PECAS
+	return CatalogoPaper.opcoes_peca(str(p["sexo"]), str(p["corpo"]), str(p["altura"]))
+
+
+func _avisar_se_incompleta(p: Dictionary) -> void:
+	if CatalogoPaper.combinacao_pronta(p):
+		return
+	_aviso("Prévia antiga, combinação incompleta. Falta: " + ", ".join(CatalogoPaper.faltas_da_combinacao(p)))
+
+
+## Opções sem PNG ficam visíveis, desligadas e marcadas. Não trocam o id por outro arquivo.
+func _escolhas_paper(pai: Control, opcoes: Array, atual: String, chave: String, largura: int) -> void:
+	var rotulos: Array = []
+	for item in opcoes:
+		var texto := str(item[1])
+		if not bool(item[2]):
+			texto += " · falta"
+		rotulos.append([item[0], texto])
+	var botoes_ui := botoes(pai, rotulos, atual, _escolher.bind(chave), largura)
+	for i in botoes_ui.size():
+		if bool(opcoes[i][2]):
+			continue
+		botoes_ui[i].disabled = true
+		if str(opcoes[i][0]) != atual:
+			botoes_ui[i].button_pressed = false
+		botoes_ui[i].tooltip_text = "PNG ainda não existe"
+
+
+func _acessorio(pai: Control, texto: String, ligado: bool, relativo: String, ao_mudar: Callable) -> void:
+	var botao := alternar(pai, texto, ligado, ao_mudar)
+	if CatalogoPaper.existe(relativo):
+		return
+	botao.text = texto + " · falta"
+	botao.disabled = true
+	botao.tooltip_text = "PNG ainda não existe"
 
 
 func _atualizar() -> void:

@@ -77,8 +77,7 @@
 	"rostos/sobrancelhas/f_neutro.png",
 	"rostos/bocas/m_neutro.png",
 	"rostos/bocas/f_neutro.png",
-	"bigodes/m_curto.png",
-	"acessorios/oculos_f.png"
+	"bigodes/m_curto.png"
   ],
   "obrigatorios": [
 	"corpos/m_medio_medio.png",
@@ -106,6 +105,7 @@
 	"calcados/m_medio_medio.png",
 	"calcados/f_medio_medio.png",
 	"barbas/m_curta.png",
-	"acessorios/oculos.png"
+	"acessorios/oculos.png",
+	"acessorios/oculos_f.png"
   ]
 }

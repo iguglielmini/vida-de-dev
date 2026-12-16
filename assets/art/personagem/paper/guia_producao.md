@@ -1,8 +1,32 @@
-# Guia de produção dos 26 PNGs — Paper Doll V2
+# Guia de produção — Paper Doll V2
 
-Este documento acompanha o contrato em `prova.json` (versão 2). A versão 1 está em `v1/`. O compositor cola cada PNG em (0, 0) de um canvas de 128×256. Não há offset por arquivo.
+Este documento acompanha o contrato em `prova.json` (versão 2, 27 arquivos). A versão 1 está em `v1/`. O compositor cola cada PNG em (0, 0) de um canvas de 128×256. Não há offset por arquivo.
 
-`template_medio.png` é a guia masculina em tamanho real. `template_medio_4x.png` é a mesma guia ampliada 4× com Nearest. O arquivo entregue continua 128×256. Desenhe na guia e apague a guia antes de salvar.
+`template_medio.png` é a guia masculina em tamanho real. `template_feminino.png` é a guia feminina, com a cabeça, o tronco, os olhos, o nariz, a boca, o pescoço e os ombros médios femininos. Os arquivos `*_4x.png` são as mesmas guias ampliadas 4× com Nearest. O arquivo entregue continua 128×256. Desenhe na guia e apague a guia antes de salvar.
+
+## Próxima entrega
+
+Estes nove arquivos fecham os dois primeiros personagens, no corpo médio e na altura média. O cabelo curto masculino já está no kit.
+
+| Arquivo |
+|---|
+| `corpos/m_medio_medio.png` |
+| `corpos/f_medio_medio.png` |
+| `cabelos/frente/f_curto.png` |
+| `roupas/camiseta_m_medio_medio.png` |
+| `roupas/camiseta_f_medio_medio.png` |
+| `calcas/m_medio_medio.png` |
+| `calcas/f_medio_medio.png` |
+| `calcados/m_medio_medio.png` |
+| `calcados/f_medio_medio.png` |
+
+A base corporal é anatomicamente neutra, sem detalhe íntimo. Se a leitura pedir, use uma vestimenta interna básica. O tronco começa na linha do pescoço daquele sexo, sem faixa transparente entre a cabeça e o corpo.
+
+## Direção dos corpos
+
+O corpo segue a mesma pintura das cabeças aprovadas. Anatomia adulta, cerca de cinco a seis cabeças de altura dentro do canvas de 256 px. Ombros naturais, tronco proporcional, braços e pernas equilibrados, mãos com dedos. Contorno contínuo, sombra organizada em poucos valores, pixels em bloco. Sem pixel solto.
+
+Não construa o corpo com retângulos, círculos ou boneco geométrico. Não use a pintura antiga do jogo como referência de composição. A cabeça já entregue é a referência.
 
 A referência visual das cabeças é `vida-de-dev-cabecas-previa.png`. O rosto não se estica para caber numa âncora antiga.
 
@@ -105,7 +129,7 @@ Cabelo curto não tem arquivo traseiro. Careca, sem barba e sem óculos não tê
 
 Arquivo irmão `nome_mapa.png`. Alpha igual ao do PNG. R e B em 0. G 0 copia o pixel. G 64, 96, 128 e 144 são sombra forte, sombra, cor escolhida e luz. O cálculo é cor vezes G/128, com teto em 255.
 
-Na cabeça, olho, sobrancelha, boca e contorno ficam em G 0. A pele recolore. O cabelo recolore pela cor do cabelo.
+Na cabeça, olho, sobrancelha, nariz, boca e contorno ficam em G 0. Na pele `#5a3a24` esses traços continuam os pixels pintados, e o pescoço recolore. No cabelo, o contorno (pixel opaco encostado no transparente) fica em G 0 e não acompanha a cor escolhida. O miolo do cabelo recolore.
 
 ## Fora desta prova
 

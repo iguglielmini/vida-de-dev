@@ -50,17 +50,17 @@ Ordem, de trás para a frente: cabelo traseiro, corpo, cabeça, calça, calçado
 
 A cabeça neutra da prova é crânio, orelha, pescoço e um rosto neutro. Cabelo, barba, bigode, óculos e roupa não entram nela. Olhos, sobrancelhas e bocas trocáveis têm pasta própria, um arquivo por sexo, e ainda não fazem parte da prova.
 
-A máscara irmã `{nome}_mapa.png` recolore pelo canal G: 0 copia o pixel, 64/96/128/144 são sombra e luz. `resultado = cor × (G / 128)`, com teto em 255. Na cabeça, olho, sobrancelha, boca e contorno ficam em G 0. A pele usa os outros valores.
+A máscara irmã `{nome}_mapa.png` recolore pelo canal G: 0 copia o pixel, 64/96/128/144 são sombra e luz. `resultado = cor × (G / 128)`, com teto em 255. Na cabeça, olho, sobrancelha, nariz, boca e contorno ficam em G 0, para continuar visíveis na pele escura. No cabelo, o contorno (pixel opaco com vizinho transparente) também fica em G 0. O miolo do cabelo e a pele usam os outros valores.
 
 ## Prova, produzir agora
 
-Um corpo médio e uma cabeça neutra por sexo. Três cabelos (curto, longo, cacheado) e careca, que é ausência. Curto não tem arquivo traseiro. Longo e cacheado têm frente e trás. Camiseta, moletom, social, calça e calçado por sexo, no corpo médio e altura média. Um óculos masculino. Uma barba curta masculina. Sem óculos e sem barba são ausência.
+Um corpo médio e uma cabeça neutra por sexo. Três cabelos (curto, longo, cacheado) e careca, que é ausência. Curto não tem arquivo traseiro. Longo e cacheado têm frente e trás. Camiseta, moletom, social, calça e calçado por sexo, no corpo médio e altura média. Um óculos por sexo, cada um no vão das próprias pupilas. Uma barba curta masculina. Sem óculos e sem barba são ausência.
 
-São 26 arquivos, listados em `prova.json`. As duas cabeças e o cabelo curto masculino já estão no canvas.
+São 27 arquivos, listados em `prova.json`. O vigésimo sétimo é `acessorios/oculos_f.png`: a distância entre as pupilas mudou e o óculos feminino não deforma o masculino. As duas cabeças e o cabelo curto masculino já estão no canvas. Os corpos, as roupas e os calçados ainda não.
 
 ## Não produzir ainda
 
-Outros corpos, outras alturas, mais cabelos, olhos, sobrancelhas, bocas, bigodes, o óculos feminino e os quadros de animação. A prova média precisa estar aceita antes.
+Outros corpos, outras alturas, mais cabelos, olhos, sobrancelhas, bocas, bigodes e os quadros de animação. A prova média precisa estar aceita antes.
 
 Animação prevista, sem quadro nenhum: respirar, falar, andar, sentar. O quadro da prova é um só, `frente_0`, em pé. Com reduzir movimento, o jogo usa esse quadro parado.
 
@@ -72,4 +72,4 @@ Character Lab: `scenes/dev/character_lab.tscn`. Mostra cada camada, liga e desli
 
 ## Migração
 
-A casa, o expediente, a entrevista, o app Empregos e o fim de jogo continuam no `BonecoDev`. A criação continua no `RetratoDev` até os 26 arquivos existirem. Nesse momento a vitrine passa ao `PaperDoll` e só oferece cabelo e peça cujo arquivo existe. A casa ainda precisa ser trocada no mesmo passo, preservando o ponto dos pés. Os dois desenhistas antigos permanecem até essa troca ser vista no jogo.
+A casa, o escritório, o expediente, a entrevista, as reuniões, o app Empregos, os NPCs e o fim de jogo continuam no `BonecoDev`. A criação mostra o `PaperDoll` somente quando a combinação escolhida tem corpo, cabeça, cabelo (se não for careca), roupa, calça e calçado. Óculos ou barba ligados também precisam do arquivo. Opção sem PNG aparece desabilitada e marcada como falta. Combinação incompleta não usa a pintura antiga como se fosse o paper doll: a prévia antiga fica identificada até o conjunto existir. Cada cena só troca de desenhista depois que o substituto for visto no jogo, com os pés no mesmo ponto.

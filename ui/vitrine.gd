@@ -9,6 +9,7 @@ var _retrato: RetratoDev
 var _paper: PaperDoll
 var _pet: TextureRect
 var _legenda: Label
+var _aviso: Label
 
 
 func _init() -> void:
@@ -53,12 +54,20 @@ func _init() -> void:
 	_legenda.add_theme_color_override("font_color", Paleta.PAPEL)
 	cena.add_child(_legenda)
 
+	_aviso = Label.new()
+	_aviso.position = Vector2(8, 8)
+	_aviso.size = Vector2(244, 32)
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_aviso.add_theme_font_size_override("font_size", 14)
+	_aviso.add_theme_color_override("font_color", Paleta.AMARELO)
+	cena.add_child(_aviso)
+
 
 ## Mostra o personagem e, se houver, o pet ao lado.
 func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	var com_pet := not pet.is_empty()
 	var figura: Control = _retrato
-	if CatalogoPaper.prova_pronta():
+	if CatalogoPaper.combinacao_pronta(aparencia):
 		_retrato.visible = false
 		_paper.visible = true
 		_paper.definir(aparencia, 1)
@@ -67,6 +76,8 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 		_paper.visible = false
 		_retrato.visible = true
 		_retrato.definir(aparencia, 1)
+		_aviso.text = "Pintura antiga. A combinação ainda não está completa."
+	_aviso.visible = not CatalogoPaper.combinacao_pronta(aparencia)
 	_pet.visible = com_pet
 	var base_y := 244.0 - figura.size.y
 	if com_pet:

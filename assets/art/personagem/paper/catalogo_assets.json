@@ -356,7 +356,7 @@
     {
       "id": "oculos",
       "categoria": "acessorio",
-      "sexo": "m,f",
+      "sexo": "m",
       "corpo": "medio",
       "altura": "medio",
       "caminho": "acessorios/oculos.png",
@@ -366,6 +366,21 @@
       "animacoes": [],
       "quadro": "frente_0",
       "disponivel": false
+    },
+    {
+      "id": "oculos_f",
+      "categoria": "acessorio",
+      "sexo": "f",
+      "corpo": "medio",
+      "altura": "medio",
+      "caminho": "acessorios/oculos_f.png",
+      "camada": "oculos",
+      "ancora": "olho_esquerdo",
+      "paleta": "pintado",
+      "animacoes": [],
+      "quadro": "frente_0",
+      "disponivel": false,
+      "nota": "vão próprio: pupilas a 14 px, sem deformar o óculos masculino"
     },
     {
       "id": "careca",
