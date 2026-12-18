@@ -13,9 +13,13 @@ Expressões, piscar, fala e respiração estão integrados e cobertos por `tests
 - Ids sem PNG modular: cavanhaque, polo, blazer, cabelos antigos (`baguncado`, `chanel`, `rabo` e outros).
 - Olhos, sobrancelhas e bocas listados em `prova.json` como preparados.
 
+## Piloto integrado, aceite visual em aberto
+
+Posto de trabalho V1: dois presets de costas, três quadros de digitação e seis peças de mobília. Validação de arquivo em `tools/validar_posto_v1.py` (66 PNGs). Testes em `tests/test_posto_v1.gd`. Capturas do Godot em `/tmp/posto-v1-*.png`. A revisão dessas capturas conferiu encaixe de pés, mãos, cadeira e monitor. O aceite visual formal do piloto, como decisão de produção, não está registrado. A expansão para os 72 conjuntos não está feita.
+
 ## Aguardando arte
 
-- Personagem sentado, de três quartos de costas, com monitor e código. Direção aprovada. Sem sprite.
+- A mesma pose de três quartos de costas para os outros corpos, alturas, roupas, cabelos e acessórios.
 - Mobília modular, computadores, monitores e periféricos como objetos.
 - Evolução da quitinete e dos escritórios por tipo de empresa.
 - Sprites de veículos.
@@ -32,4 +36,4 @@ Pose frontal de programar. Geração geométrica de corpo. Camisa xadrez como pe
 
 ## Em produção
 
-Não há um pacote aberto nesta auditoria. `andar` e `sentar` no manifesto são nomes reservados, sem quadro.
+O pacote aberto é a expansão do posto além dos dois presets. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé.

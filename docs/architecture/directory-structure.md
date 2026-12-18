@@ -1,19 +1,20 @@
 # Diretórios
 
 ```text
-core/           Regras puras e dados de partida
-autoload/       Settings, SaveSystem, UiTheme, Transicao, Game
-ui/             Peças de interface e o paper doll
-scenes/         Telas jogáveis e o Character Lab
-assets/         PNG, fontes OFL, manifests de personagem
-data/           perguntas.json e entrevista.json
-tools/          Geradores Python e validar_paper.py
-tests/          test_*.gd e verificar_*.gd
-docs/           Esta documentação
-referencia/     Material de apoio, fora do jogo
+core/            Regras puras e dados de partida
+autoload/        Settings, SaveSystem, UiTheme, Transicao, Game
+ui/              Peças de interface e o paper doll
+scenes/          Telas jogáveis e o Character Lab
+assets/          PNG renderizados, fontes OFL, manifests de personagem
+data/            perguntas.json e entrevista.json
+tools/           Geradores Python e validadores
+tests/           test_*.gd e verificar_*.gd
+docs/            Esta documentação, inclusive docs/art/production/
+referencia/      Prévia e prancha, fora do jogo. Tem .gdignore
+_arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 ```
 
-`tools/` tem `.gdignore` para o Godot não importar Python. `.godot/` é cache local e não entra no Git.
+`tools/`, `referencia/` e `_arquivo_local/` têm `.gdignore`. `.godot/` é cache local. ZIP novo não fica na raiz.
 
 ## core/
 
@@ -39,10 +40,11 @@ referencia/     Material de apoio, fora do jogo
 | `desafios_trabalho.gd` | Minigames por especialidade |
 | `transporte.gd` | Deslocamento e garagem |
 | `consequencias.gd` | Saúde, pet, PIP, fins de jogo |
+| `posto_v1.gd` | Resolvedor dos dois presets do posto de costas |
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
 
 ## scenes/
 

@@ -1,5 +1,18 @@
 # Registro
 
+## 2026-12-18 — organização da raiz
+
+ZIP, backup, relatório de validação e prévia saíram da raiz. Os contratos de entrega foram para `docs/art/production/`. As referências foram para `referencia/personagens/` e `referencia/posto_trabalho/v1/`. `referencia/` e `_arquivo_local/` têm `.gdignore`. Os binários que já estavam no Git foram movidos e continuam versionados. Nenhum asset de jogo foi apagado.
+
+## 2026-12-18 — piloto do posto de costas
+
+O pacote `vida-de-dev-posto-trabalho-v1.zip` entrou em `assets/art/personagem/paper/posto_v1/`, sem substituir a coleção frontal.
+
+- Arte importada: 66 PNGs, Nearest, sem mipmap, lossless, sem Fix Alpha Border. `validar_posto_v1.py` saiu 0.
+- Dois presets jogáveis: homem médio/moletom/cacheado e mulher média/camisa/curto. Aparência divergente não usa a estação.
+- Character Lab ganhou o modo optativo Posto V1. A sala do expediente mostra a estação quando a identidade coincide e a conversa não está na tela. O desktop, a daily e o save não mudaram.
+- Suíte: 198 testes, 0 falharam. As falhas antigas de `verificar_regressoes.gd` e `verificar_trabalho.gd` continuam. Capturas em `/tmp/posto-v1-*.png`. Aceite visual formal ainda não está registrado. Os outros 70 conjuntos continuam sem essa pose.
+
 Não há versões de jogo além de `0.1.0` em `project.godot`. As versões abaixo são do schema do save, confirmadas em `GameState.migrar`. Datas de cada schema não estão no código e não são inventadas aqui.
 
 ## 2026-12-17 — nova auditoria

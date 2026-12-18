@@ -132,7 +132,7 @@ func _mostrar() -> void:
 	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
 	_computador.visible = desktop and not _pausado and not conversa
 	_ambiente.visible = not desktop or conversa
-	_local.visible = _ambiente.visible
+	_local.visible = _ambiente.visible and not bool(_ambiente.get("mostra_posto"))
 	_scroll.visible = not quadro
 	_scroll.position = Vector2(264, 56) if not desktop or conversa else Vector2(24, 86)
 	_scroll.size = Vector2(568, 274) if not desktop or conversa else Vector2(796, 242)

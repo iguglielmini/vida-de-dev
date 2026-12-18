@@ -17,7 +17,7 @@ flowchart LR
 - `core/` não instancia nó, não lê autoload e não desenha.
 - `Game` guarda o `GameState` da partida, avança o relógio e republica eventos.
 - A cena decide o que mostrar. Ela não recalcula salário, nota de entrevista ou dia útil.
-- O desenho do personagem é `FiguraPersonagem`. A aparência permanente mora no dicionário `personagem`. Expressão, quadro da boca e respiração são estados visuais temporários.
+- O desenho do personagem é `FiguraPersonagem`. A aparência permanente mora no dicionário `personagem`. Expressão, quadro da boca, respiração e o quadro do posto V1 são estados visuais temporários.
 
 ## Autoloads
 

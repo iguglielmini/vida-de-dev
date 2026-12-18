@@ -1,6 +1,8 @@
 extends Control
 ## Pequeno cenário pixelado original: mesa em casa, escritório e deslocamento.
 var _dev: FiguraPersonagem
+var _posto: PostoTrabalho
+var mostra_posto := false
 var _colega: BonecoDev
 var _janela: Control
 var _npc: FiguraPersonagem
@@ -14,6 +16,10 @@ func _ready() -> void:
 	_dev = FiguraPersonagem.new()
 	add_child(_dev)
 	_dev.definir(Game.state.personagem, true)
+	_posto = PostoTrabalho.new()
+	_posto.visible = false
+	_posto.position = Vector2(0, 18)
+	add_child(_posto)
 	_colega = BonecoDev.new()
 	_colega.escala = 1
 	add_child(_colega)
@@ -31,9 +37,17 @@ func atualizar() -> void:
 	var viagem: bool = j.get("fase", "") == "trajeto"
 	_dev.definir(Game.state.personagem, true)
 	_dev.definir_base(Expressoes.do_jogador(Game.state))
-	_dev.visible = not viagem
 	var casa: bool = j.get("local", "casa") == "casa"
 	var fase := str(j.get("fase", ""))
+	var conversa_posto := fase in ["daily", "justificativa", "onboarding", "interrupcao"]
+	mostra_posto = not viagem and not conversa_posto and PostoV1.preset_de(Game.state.personagem) != ""
+	_posto.visible = mostra_posto
+	_dev.visible = not viagem and not mostra_posto
+	if mostra_posto:
+		size = Vector2(240, 274)
+		_posto.definir(Game.state.personagem, fase in ["quadro", "desafio"])
+	else:
+		size = Vector2(236, 274)
 	var gestor := fase in ["daily", "justificativa", "onboarding"]
 	var mostra_npc := not viagem and (not casa or fase in ["daily", "justificativa", "onboarding", "interrupcao"])
 	var aparencia_npc: Dictionary = Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))["aparencia"] if gestor else Trabalho.colega(Game.state)["aparencia"]
@@ -54,6 +68,11 @@ func atualizar() -> void:
 			_npc.comecar_fala()
 	elif _npc.esta_falando():
 		_npc.parar_fala()
+	if mostra_posto:
+		_janela.visible = false
+		_colega.visible = false
+		if _npc.esta_falando():
+			_npc.parar_fala()
 	if casa and _colega.visible:
 		var retrato := AtlasTexture.new()
 		retrato.atlas = _colega.texture
@@ -69,7 +88,9 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	var passo := 0 if Settings.reduzir_movimento else int(_tempo * 6)
 	# O paper doll só tem a pose em pé. Não inventa o sentar: fica parado no escritório.
-	if _dev.usa_paper():
+	if mostra_posto:
+		_posto.position = Vector2(0, 18)
+	elif _dev.usa_paper():
 		_dev.position = Vector2(20, 12)
 	else:
 		_dev.position = Vector2(6, 98 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
@@ -88,7 +109,9 @@ func _draw() -> void:
 	if Game.state == null:
 		return
 	var j: Dictionary = Game.state.trabalho.get("jornada", {})
-	caixa(0, 0, 236, 274, Paleta.AZUL_NOITE)
+	caixa(0, 0, size.x, size.y, Paleta.AZUL_NOITE)
+	if mostra_posto:
+		return
 	if j.get("fase", "") == "trajeto":
 		caixa(0, 0, 236, 125, Paleta.AZUL_FOCO)
 		for i in 5:

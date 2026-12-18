@@ -45,7 +45,7 @@ python3 tools/validar_paper.py
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
-Resultado da auditoria de 2026-12-17: 191 testes, 0 falharam. Validador: 544 sprites, canvas 128×256, saída 0, com caminhos antigos de cabelo listados como ausentes. `verificar_regressoes.gd`: 1 falha, "data PJ usa dia do mês". `verificar_trabalho.gd` falha e quebra na linha 79. `verificar_daily.gd`, `verificar_desktop.gd`, `verificar_celular.gd`, `verificar_calendario.gd` e `verificar_consequencias.gd` passaram. Não corrija essas falhas sem uma tarefa que peça isso. Não reuse o número 191 depois de criar teste.
+Resultado da suíte em 2026-12-18: 198 testes, 0 falharam. A auditoria de 2026-12-17 tinha 191. Os sete testes novos são do piloto de posto. Validador do paper doll: 544 sprites, canvas 128×256, saída 0, com caminhos antigos de cabelo listados como ausentes. `python3 tools/validar_posto_v1.py`: 66 PNGs, saída 0. `verificar_regressoes.gd`: 1 falha preexistente, "data PJ usa dia do mês". `verificar_trabalho.gd` continua falhando nos botões ausentes e na leitura de `desafio` na linha 79. `verificar_daily.gd` e `verificar_desktop.gd` passaram. Não corrija essas falhas sem uma tarefa que peça isso. Não reuse o número 198 depois de criar teste.
 
 ## Arquitetura
 
@@ -102,13 +102,24 @@ Tudo isto é visual, temporário e fora do save.
 - Respiração troca corpo e roupa no quadro `inspirar`. Calça e calçado ficam. A cabeça sobe 1 px além da altura. A raiz não se move. Não use `scale`.
 - `ControladorExpressao` lê o catálogo com `load()`, não pelo nome global, para o reload do editor não quebrar o piscar. Se o método faltar, o intervalo padrão é 2500–5500 ms.
 - `reduzir_movimento` mostra expressão atual e corpo base. Pausa e saída da árvore param o processamento.
-- Não implemente caminhada, digitação, café nem a pose sentada sem um pacote. A pose frontal de programar foi reprovada. A direção aprovada, ainda sem sprite, é sentar de três quartos de costas, com monitor e código. ADR 0009.
+- Posto V1 é um piloto separado, em `assets/art/personagem/paper/posto_v1/`. Só dois presets têm arte de costas: homem médio, moletom, cabelo cacheado; mulher média, camisa social (`camisa` no catálogo, `social` no manifesto), cabelo curto. Sem óculos, barba ou outro acessório. `PostoV1.preset_de` devolve vazio se a aparência divergir. Não substitua essa figura pelo posto e não esconda acessório. A pose de costas não recebe cabeça frontal, piscar, fala nem respiração.
+- A estação tem canvas 240×256, escala 1. Personagem 128×256 em (52, 0). Ordem: mesa, monitor, caneca, teclado, mouse, personagem, cadeira. Sprite completo ou as cinco camadas, nunca os dois. Digitação: base 180 ms, esquerda 120, base 150, direita 120. Parado e reduzir movimento ficam em base. A pausa congela o relógio. Nada disso entra no save.
+- O Character Lab tem o modo optativo Posto V1, marcado como preset de demonstração. No expediente, a sala mostra a estação só quando a aparência coincide, a sala está visível e a fase não é daily, justificativa, onboarding, interrupção nem trajeto. Quadro e desafio continuam no desktop. A coleção frontal de 72 conjuntos não ganhou pose de costas.
+- Não implemente caminhada, café nem a expansão da pose sentada para os outros conjuntos. A pose frontal de programar continua reprovada. ADR 0009.
 
 [docs/art/animations.md](docs/art/animations.md)
 
 ## Arte
 
-Produção externa, de preferência ZIP com manifesto e `LEIA-ME`. O agente importa, aponta caminho, compõe, testa e captura. Não redesenha PNG aprovado. Não substitui arte por geometria. Opção sem arquivo não é habilitada.
+Produção externa, em ZIP com manifesto e texto de integração. O agente importa, aponta caminho, compõe, testa e captura. Não redesenha PNG aprovado. Não substitui arte por geometria. Opção sem arquivo não é habilitada. Não sobrescreva arte aprovada sem autorização.
+
+Entrega nova:
+
+- ZIP entra em `_arquivo_local/pacotes/recebidos/`. Depois de integrado, vai para `_arquivo_local/pacotes/importados/`. Nenhum ZIP fica solto na raiz.
+- O texto de integração fica em `docs/art/production/`. Não duplique o que `docs/art/` já descreve como comportamento atual.
+- Prévia, prancha, GIF e comparação ficam em `referencia/`. Sprite renderizado fica em `assets/`.
+- Relatório de validação e captura temporária ficam em `_arquivo_local/`, não na raiz.
+- A mesma tarefa atualiza a documentação do que passou a valer no jogo.
 
 Importação de PNG novo: sem compressão destrutiva, sem mipmap, `fix_alpha_border=false`. O padrão do Godot vem ao contrário. Corrija os `.import` e reimporte.
 
@@ -138,7 +149,7 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não invente diálogo, app ou final.
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
 - Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa.
-- Não declare a pose sentada como integrada.
+- Não declare a pose sentada como integrada para os 72 conjuntos. O piloto V1 cobre dois presets.
 
 ## Pendências
 

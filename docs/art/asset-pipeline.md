@@ -2,7 +2,7 @@
 
 ## Produção
 
-A arte de personagem, objeto, mobília, cenário, equipamento, pet e identidade visual é produzida fora do Godot, de preferência em ZIP com manifesto JSON e um `LEIA-ME`. Os pacotes já integrados estão na raiz, com nomes `vida-de-dev-*.zip`, e os textos de integração `LEIA-ME-*.md`.
+A arte de personagem, objeto, mobília, cenário, equipamento, pet e identidade visual é produzida fora do Godot, de preferência em ZIP com manifesto JSON e um texto de integração. O ZIP novo entra em `_arquivo_local/pacotes/recebidos/`. Depois da cópia para `assets/`, o mesmo ZIP vai para `_arquivo_local/pacotes/importados/`. O texto de integração fica em [production/](production/). Referências e prévias ficam em `referencia/`. Nenhum ZIP permanece na raiz.
 
 ## Integração
 
@@ -13,7 +13,7 @@ Passos:
 1. Produção.
 2. Aprovação da referência visual.
 3. Produção dos PNG e do manifesto.
-4. `python3 tools/validar_paper.py`.
+4. `python3 tools/validar_paper.py`. O piloto de posto usa `python3 tools/validar_posto_v1.py` e não altera o validador da coleção frontal.
 5. Integração no Godot, com importação sem compressão destrutiva.
 6. Testes de `tests/test_paper_doll.gd` e da suíte.
 7. Captura real do Godot.
@@ -33,5 +33,6 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Respiração: `expansao_respiracao.json`.
 - Guia de produção: `assets/art/personagem/paper/guia_producao.md`.
 - Contrato legado: `assets/art/personagem/paper/v1/`.
+- Posto V1: `assets/art/personagem/paper/posto_v1/manifesto.json`. Namespace separado. Não substitui `prova.json`.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

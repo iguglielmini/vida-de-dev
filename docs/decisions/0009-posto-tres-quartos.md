@@ -18,8 +18,8 @@ Manter a pose frontal reprovada. Usar só o desktop e esconder o corpo durante t
 
 ## Consequências
 
-Enquanto o pacote não existir, a sala mostra a pose em pé com respiração. O desktop interativo continua separado, como no ADR 0010. Não documente esta pose como implementada.
+O pacote V1 existe para dois presets. A sala mostra a estação quando a aparência coincide e a conversa não está na tela. Aparência divergente continua em pé, com respiração. O desktop interativo continua separado, como no ADR 0010. Não documente os 72 conjuntos como se tivessem essa pose.
 
 ## Status
 
-Direção aceita. Não integrada.
+Piloto integrado para dois presets. Expansão e aceite visual formal pendentes.

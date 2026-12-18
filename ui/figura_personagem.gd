@@ -2,7 +2,8 @@ class_name FiguraPersonagem
 extends Control
 ## O mesmo desenho do personagem em qualquer cena.
 ## Combinação completa usa o PaperDoll. Sem arquivo, fica o desenho provisório.
-## A pose é a frontal em pé. A respiração só troca corpo, roupa e um pixel da cabeça.
+## A pose padrão é a frontal em pé. A respiração só troca corpo, roupa e um pixel da cabeça.
+## O posto V1 troca o desenho inteiro pela pose de costas. Sem rosto frontal em cima.
 
 var _provisorio: BonecoDev
 var _paper: PaperDoll
@@ -11,6 +12,8 @@ var _sentado := false
 var _escala_provisoria := 1
 var _quadro_mostrado := ""
 var _ar_mostrado := ""
+var _posto_quadro := ""
+var _posto_ligados: Dictionary = {}
 var aparencia: Dictionary = {}
 
 
@@ -26,6 +29,8 @@ func _init() -> void:
 
 
 func _process(delta: float) -> void:
+	if _posto_quadro != "":
+		return
 	var mudou_emocao := _rosto.avancar(delta)
 	if not _paper.visible and not CatalogoPaper.combinacao_pronta(aparencia):
 		return
@@ -46,7 +51,27 @@ func definir(dados: Dictionary, sentado := false, escala_provisoria := 1) -> voi
 	aparencia = dados
 	_sentado = sentado
 	_escala_provisoria = escala_provisoria
+	_posto_quadro = ""
+	_posto_ligados = {}
 	_aplicar()
+
+
+## Pose de costas do piloto. Recusa aparência sem preset. Não mistura cabeça frontal.
+func definir_posto(dados: Dictionary, quadro: String, ligados: Dictionary = {}) -> bool:
+	var preset := PostoV1.preset_de(dados)
+	if preset == "":
+		return false
+	aparencia = dados
+	_posto_quadro = quadro if quadro != "" else PostoV1.quadro_base()
+	_posto_ligados = ligados.duplicate()
+	_rosto.parar_animacao()
+	_rosto.parar_respiracao()
+	_aplicar_posto(preset)
+	return true
+
+
+func em_posto() -> bool:
+	return _posto_quadro != ""
 
 
 func definir_expressao(id: String) -> void:
@@ -119,6 +144,12 @@ func _movimento_reduzido() -> bool:
 
 
 func _aplicar(quadro: String = "") -> void:
+	if _posto_quadro != "":
+		var preset := PostoV1.preset_de(aparencia)
+		if preset != "":
+			_aplicar_posto(preset)
+			return
+		_posto_quadro = ""
 	if quadro == "":
 		quadro = _quadro_visivel()
 	_quadro_mostrado = quadro
@@ -141,6 +172,19 @@ func _aplicar(quadro: String = "") -> void:
 	custom_minimum_size = size
 
 
+func _aplicar_posto(preset: String) -> void:
+	var canvas := PostoV1.canvas_personagem()
+	_paper.visible = true
+	_provisorio.visible = false
+	_paper.texture = PostoTrabalho.textura_personagem(preset, _posto_quadro, aparencia, _posto_ligados)
+	_paper.custom_minimum_size = Vector2(canvas)
+	_paper.size = Vector2(canvas)
+	size = Vector2(canvas)
+	custom_minimum_size = size
+	_quadro_mostrado = _posto_quadro
+	_ar_mostrado = "base"
+
+
 func usa_paper() -> bool:
 	return _paper.visible
 
@@ -157,6 +201,8 @@ var texture: Texture2D:
 
 
 func ancora_pes() -> Vector2:
+	if _posto_quadro != "":
+		return Vector2(PostoV1.ancora_pes())
 	if _paper.visible:
 		var pe := ContratoPersonagem.pes()
 		return Vector2(pe)

@@ -2,7 +2,7 @@
 
 Canvas **128×256**. Um pixel do arquivo é um pixel lógico. Filtro Nearest. Escala só inteira, na apresentação.
 
-A V1 está em `v1/prova.json` e `v1/contrato.md`. Ela afastava os olhos a 24 px, em (52, 48) e (76, 48), e o pescoço ficava em y = 84. Essa medida não cabe na referência `vida-de-dev-cabecas-previa.png`. A V2 mede o desenho e move a âncora. O rosto não é esticado.
+A V1 está em `v1/prova.json` e `v1/contrato.md`. Ela afastava os olhos a 24 px, em (52, 48) e (76, 48), e o pescoço ficava em y = 84. Essa medida não cabe na referência `referencia/personagens/vida-de-dev-cabecas-previa.png`. A V2 mede o desenho e move a âncora. O rosto não é esticado.
 
 Pés de todas as alturas: **(64, 244)**. A altura move a cabeça, os olhos, o nariz, a boca, o pescoço, os ombros, o quadril e as mãos. Não estica o sprite.
 
@@ -85,7 +85,7 @@ Do crânio à sola y = 244 dá 5,0 cabeças no homem e 5,1 na mulher. 128×256 j
 
 ## Coleção aprovada
 
-Os PNGs de `colecao_aprovada/` são a arte em uso na criação, na casa e nas cenas que passam pelo `FiguraPersonagem`. O compositor continua o mesmo. A roupa escolhe o conjunto inteiro de corpo visível, roupa, calça e calçado. Cabeça, cabelo, barba, bigode e óculos ficam independentes. Barba curta e longa já trazem bigode. A camisa xadrez existe só em `presets/` e não entra como peça. Sem cor personalizada, o PNG original é desenhado. A coleção antiga permanece no diretório para comparação. O backup anterior à troca está em `backup-paper-antes-colecao.tar`.
+Os PNGs de `colecao_aprovada/` são a arte em uso na criação, na casa e nas cenas que passam pelo `FiguraPersonagem`. O compositor continua o mesmo. A roupa escolhe o conjunto inteiro de corpo visível, roupa, calça e calçado. Cabeça, cabelo, barba, bigode e óculos ficam independentes. Barba curta e longa já trazem bigode. A camisa xadrez existe só em `presets/` e não entra como peça. Sem cor personalizada, o PNG original é desenhado. A coleção antiga permanece no diretório para comparação. O backup anterior à troca está em `_arquivo_local/backups/backup-paper-antes-colecao.tar`.
 
 ## Migração
 

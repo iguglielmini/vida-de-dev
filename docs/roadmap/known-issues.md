@@ -9,7 +9,7 @@
 - Não há cena de cliente.
 - Não há áudio.
 - Não há preset de exportação.
-- A pose de trabalho aprovada não está integrada. A sala usa a pose em pé.
+- A pose de trabalho dos 72 conjuntos não está integrada. A sala usa o posto V1 só quando a aparência é um dos dois presets e a conversa não está na tela. No quadro e no desafio o desktop continua no lugar da sala.
 - Aprovação visual dos pilotos de expressão, piscar, fala e respiração não está registrada fora dos testes automáticos.
 - O validador lista caminhos preparados ausentes. Isso é esperado e não é a falha do demonstrativo.
 

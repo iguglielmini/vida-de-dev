@@ -10,6 +10,8 @@ Nenhuma implementação está concluída se código e documentação divergirem.
 
 Não documente plano como se estivesse pronto. Asset no disco não significa integração, teste ou aprovação visual.
 
+Pacote novo entra em `_arquivo_local/pacotes/recebidos/` e, depois de integrado, em `_arquivo_local/pacotes/importados/`. Nenhum ZIP fica na raiz. Texto de integração fica em `docs/art/production/`. Prévia fica em `referencia/`. Sprite usado pelo jogo fica em `assets/`. Relatório e temporário ficam em `_arquivo_local/`. Não sobrescreva arte aprovada sem autorização.
+
 ## Comandos
 
 ```bash
@@ -47,8 +49,8 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - Expressão, piscar, fala e respiração não entram no save.
 - Não redesenhe PNG aprovado. Não use `scale` para crescer personagem. Não mova a raiz para simular respiração.
 - Não invente diálogo, NPC fixo ou fallback que habilite opção sem arquivo.
-- Pose de programar sentado, de três quartos de costas, está aprovada como direção e ainda não está integrada.
-- Não implemente caminhada, digitação ou café sem um pacote específico.
+- O posto de costas V1 está integrado só para dois presets: homem médio/moletom/cacheado e mulher média/camisa/curto, sem acessórios. Aparência divergente continua no fluxo frontal. Daily, entrevista e o desktop não recebem essa estação no lugar da cena atual.
+- Não implemente caminhada, café nem a expansão da pose para os outros conjuntos sem um pacote específico.
 
 ## Fluxo
 

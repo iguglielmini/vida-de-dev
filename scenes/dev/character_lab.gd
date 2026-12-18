@@ -13,7 +13,7 @@ const _EXPRESSOES := [
 var _aparencia := {
 	"sexo": "m", "corpo": "medio", "altura": "medio", "cabelo": "curto",
 	"peca": "camiseta", "oculos": false, "barba": false,
-	"pele": "f2b48a", "cor_cabelo": "3b2418", "cor_roupa": "e0475a",
+	"pele": "f2b48a", "cor_cabelo": "3b2418", "cor_roupa": "e0475a", "cor_calca": "34508a",
 	"barba_estilo": "nenhuma", "expressao": "neutro", "cores_personalizadas": [],
 }
 var _comparado := {}
@@ -30,6 +30,16 @@ var _resolucao: Label
 var _faltas: Label
 var _barba: CheckButton
 var _rosto := ControladorExpressao.new()
+var _posto_modo := false
+var _posto_digitando := false
+var _posto_reduzir := false
+var _posto_preset := "m"
+var _posto_ligados := {
+	"pele": true, "cabelo": true, "roupa": true, "calca": true, "calcado": true,
+}
+var _posto: PostoTrabalho
+var _posto_nota: Label
+var _quadro_posto_mostrado := ""
 
 
 func _ready() -> void:
@@ -55,11 +65,26 @@ func _ready() -> void:
 	_folha.add_child(_slot_a)
 	_slot_b = Quadro.new()
 	_folha.add_child(_slot_b)
+	_posto = PostoTrabalho.new()
+	_posto.visible = false
+	_posto.position = Vector2(0, 24)
+	_folha.add_child(_posto)
 	_atualizar()
 
 
 func _process(delta: float) -> void:
 	if _slot_a == null:
+		return
+	if _posto_modo:
+		_slot_a.position.y = 0.0
+		if _posto != null and _status != null and _posto.quadro_atual() != _quadro_posto_mostrado:
+			_quadro_posto_mostrado = _posto.quadro_atual()
+			_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
+				_posto_preset.to_upper(),
+				_quadro_posto_mostrado,
+				"sim" if _posto_digitando else "não",
+				"sim" if _posto.reduzir_forcado else "não",
+			]
 		return
 	var configs := get_node_or_null("/root/Settings")
 	var parado := configs != null and bool(configs.get("reduzir_movimento"))
@@ -80,6 +105,7 @@ func _montar_controles(coluna: VBoxContainer) -> void:
 	titulo.text = "Character Lab"
 	titulo.theme_type_variation = "Titulo"
 	coluna.add_child(titulo)
+	_montar_posto(coluna)
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size = Vector2(440, 0)
@@ -145,6 +171,59 @@ func _montar_controles(coluna: VBoxContainer) -> void:
 	_faltas = Label.new()
 	_faltas.autowrap_mode = TextServer.AUTOWRAP_OFF
 	coluna.add_child(_faltas)
+
+
+func _montar_posto(coluna: VBoxContainer) -> void:
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 6)
+	coluna.add_child(linha)
+	var modo := CheckButton.new()
+	modo.text = "Posto V1"
+	modo.add_theme_font_size_override("font_size", 16)
+	modo.toggled.connect(_alternar_posto)
+	linha.add_child(modo)
+	_botao(linha, "Preset M", _preset_posto.bind("m"), 86)
+	_botao(linha, "Preset F", _preset_posto.bind("f"), 86)
+	_botao(linha, "Parado", _posto_parado, 72)
+	_botao(linha, "Digitando", _posto_digitando_agora, 90)
+	var cores := HBoxContainer.new()
+	cores.add_theme_constant_override("separation", 6)
+	coluna.add_child(cores)
+	_ciclo(cores, "Pele posto", "pele", Catalogo.PELES)
+	_ciclo(cores, "Cabelo posto", "cor_cabelo", Catalogo.CORES_CABELO)
+	_ciclo(cores, "Roupa posto", "cor_roupa", Catalogo.CORES_ROUPA)
+	_ciclo(cores, "Calça posto", "cor_calca", Catalogo.CORES_CALCA)
+	_botao(cores, "Pintada", _pintada_posto, 80)
+	var extras := HBoxContainer.new()
+	extras.add_theme_constant_override("separation", 6)
+	coluna.add_child(extras)
+	var reduzir := CheckButton.new()
+	reduzir.text = "Reduzir posto"
+	reduzir.add_theme_font_size_override("font_size", 16)
+	reduzir.toggled.connect(_reduzir_posto)
+	extras.add_child(reduzir)
+	var ancoras := CheckButton.new()
+	ancoras.text = "Encaixes"
+	ancoras.button_pressed = true
+	ancoras.add_theme_font_size_override("font_size", 16)
+	ancoras.toggled.connect(_encaixes_posto)
+	extras.add_child(ancoras)
+	var camadas := HFlowContainer.new()
+	camadas.add_theme_constant_override("h_separation", 6)
+	coluna.add_child(camadas)
+	for nome in PostoV1.ORDEM_CAMADAS:
+		var marca := CheckButton.new()
+		marca.text = "posto %s" % nome
+		marca.button_pressed = true
+		marca.add_theme_font_size_override("font_size", 16)
+		marca.toggled.connect(_camada_posto.bind(str(nome)))
+		camadas.add_child(marca)
+	_posto_nota = Label.new()
+	_posto_nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_posto_nota.custom_minimum_size = Vector2(440, 0)
+	_posto_nota.add_theme_color_override("font_color", Paleta.AMARELO)
+	_posto_nota.text = "Posto V1 desligado. O laboratório frontal continua igual."
+	coluna.add_child(_posto_nota)
 
 
 func _escolha(pai: Control, rotulo: String, opcoes: Array, chave: String) -> void:
@@ -237,6 +316,8 @@ func _sincronizar_botoes() -> void:
 				botao.set_pressed_no_signal(bool(_aparencia.get("oculos", false)))
 			elif botao.text == "Barba":
 				botao.set_pressed_no_signal(bool(_aparencia.get("barba", false)))
+			elif botao.text == "Posto V1":
+				botao.set_pressed_no_signal(_posto_modo)
 		elif botao is Button and botao.toggle_mode and str(botao.get_meta("chave_aparencia", "")) != "":
 			var chave := str(botao.get_meta("chave_aparencia"))
 			var valor := str(botao.get_meta("valor_aparencia"))
@@ -380,7 +461,108 @@ func _refrescar_rosto() -> void:
 	] + texto.substr(fim)
 
 
+func ativar_posto(ligado: bool) -> void:
+	_posto_modo = ligado
+	if ligado:
+		_aplicar_preset_demo(_posto_preset)
+	_sincronizar_botoes()
+	_atualizar()
+
+
+func escolher_preset_posto(preset: String) -> void:
+	_preset_posto(preset)
+
+
+func definir_digitando_posto(ligado: bool) -> void:
+	_posto_digitando = ligado
+	_atualizar()
+
+
+func recolorir_posto(chave: String, lista: Array) -> void:
+	_proxima_cor(chave, lista)
+
+
+func restaurar_pintada_posto() -> void:
+	_pintada_posto()
+
+
+func definir_reduzir_posto(ligado: bool) -> void:
+	_posto_reduzir = ligado
+	_atualizar()
+
+
+func _alternar_posto(ligado: bool) -> void:
+	ativar_posto(ligado)
+
+
+func _preset_posto(preset: String) -> void:
+	_posto_preset = preset
+	_posto_modo = true
+	_aplicar_preset_demo(preset)
+	_atualizar()
+
+
+func _aplicar_preset_demo(preset: String) -> void:
+	var demo := PostoV1.aparencia_demo(preset, _aparencia)
+	for chave in ["sexo", "corpo", "altura", "peca", "cabelo", "oculos", "barba", "barba_estilo"]:
+		_aparencia[chave] = demo[chave]
+	_sincronizar_botoes()
+
+
+func _posto_parado() -> void:
+	_posto_digitando = false
+	_atualizar()
+
+
+func _posto_digitando_agora() -> void:
+	_posto_digitando = true
+	_atualizar()
+
+
+func _pintada_posto() -> void:
+	var cores: Array = _aparencia.get("cores_personalizadas", [])
+	var limpas: Array = []
+	for chave in cores:
+		if str(chave) not in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"]:
+			limpas.append(chave)
+	_aparencia["cores_personalizadas"] = limpas
+	_atualizar()
+
+
+func _reduzir_posto(ligado: bool) -> void:
+	_posto_reduzir = ligado
+	_atualizar()
+
+
+func _encaixes_posto(ligado: bool) -> void:
+	_ancoras = ligado
+	if _posto != null:
+		_posto.definir_ancoras(ligado)
+
+
+func _camada_posto(ligado: bool, nome: String) -> void:
+	_posto_ligados[nome] = ligado
+	_atualizar()
+
+
+func _aparencia_posto() -> Dictionary:
+	var dados := PostoV1.aparencia_demo(_posto_preset, _aparencia)
+	dados["cores_personalizadas"] = _aparencia.get("cores_personalizadas", [])
+	dados["pele"] = _aparencia.get("pele", dados["pele"])
+	dados["cor_cabelo"] = _aparencia.get("cor_cabelo", dados["cor_cabelo"])
+	dados["cor_roupa"] = _aparencia.get("cor_roupa", dados["cor_roupa"])
+	dados["cor_calca"] = _aparencia.get("cor_calca", dados.get("cor_calca", "34508a"))
+	return dados
+
+
 func _atualizar() -> void:
+	if _posto_modo:
+		_atualizar_posto()
+		return
+	if _posto != null:
+		_posto.visible = false
+	_slot_a.visible = true
+	_slot_b.visible = true
 	var resultado: Dictionary = _slot_a.mostrar(_visual(), _ligados, _escala, _guia, _ancoras)
 	_slot_a.titulo.text = "Ao vivo"
 	if _comparado.is_empty():
@@ -431,6 +613,42 @@ func _atualizar() -> void:
 		var relativo := str(item)
 		var estado := "presente" if CatalogoPaper.existe(relativo) else "sem arquivo"
 		texto += "preparado %s  %s\n" % [estado, relativo]
+	_faltas.text = texto
+
+
+func _atualizar_posto() -> void:
+	_slot_a.visible = false
+	_slot_b.visible = false
+	_posto.visible = true
+	_posto.reduzir_forcado = _posto_reduzir or _parado()
+	_posto.definir_ancoras(_ancoras)
+	var dados := _aparencia_posto()
+	var ok := _posto.definir(dados, _posto_digitando, _posto_ligados, true)
+	var canvas := PostoV1.canvas_composicao()
+	_folha.custom_minimum_size = Vector2(canvas.x, canvas.y + 24)
+	_barba.disabled = str(_aparencia["sexo"]) == "f"
+	var cobre := PostoV1.preset_de(_aparencia) == _posto_preset
+	var estado := "pronto" if ok else "arte ausente"
+	_posto_nota.text = "Preset de demonstração %s. %s. Quadro %s. A aparência escolhida %s este preset. Os 72 conjuntos continuam sem pose de costas." % [
+		_posto_preset.to_upper(),
+		estado,
+		_posto.quadro_atual(),
+		"coincide com" if cobre else "não coincide com",
+	]
+	_quadro_posto_mostrado = _posto.quadro_atual()
+	_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
+		_posto_preset.to_upper(),
+		_quadro_posto_mostrado,
+		"sim" if _posto_digitando else "não",
+		"sim" if _posto.reduzir_forcado else "não",
+	]
+	_resolucao.text = "Composição %d×%d · personagem %d×%d · escala ×1" % [
+		canvas.x, canvas.y, PostoV1.canvas_personagem().x, PostoV1.canvas_personagem().y,
+	]
+	var faltas := PostoV1.ausentes(_posto_preset)
+	var texto := ""
+	for item in faltas:
+		texto += "ausente  %s\n" % item
 	_faltas.text = texto
 
 

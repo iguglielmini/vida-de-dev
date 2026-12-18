@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[1]
-REFERENCIA = RAIZ / "vida-de-dev-cabecas-previa.png"
+REFERENCIA = RAIZ / "referencia/personagens/vida-de-dev-cabecas-previa.png"
 DESTINO = RAIZ / "assets/art/personagem/paper/cabecas"
 LARGURA = 128
 ALTURA = 256

@@ -4,7 +4,7 @@ Estados usados aqui e em [art-production.md](art-production.md): implementado e 
 
 ## Implementado e validado
 
-A suíte de 2026-12-17 passou 191 testes. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
+A suíte de 2026-12-18 passou 198 testes. A de 2026-12-17 tinha 191. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
 
 - Criação: personagem, pet, origem, região, mudança e casa.
 - Celular, Linkadão, mensagens, teste, entrevista, proposta e contratação.
@@ -13,6 +13,7 @@ A suíte de 2026-12-17 passou 191 testes. Estes sistemas têm regra em `core/`, 
 - Habilidades de 0 a 5, energia, humor, estresse, confiança, PIP e demissão.
 - Saúde e fins: aposentadoria, burnout, AVC e falência.
 - Paper doll, expressões, piscar, fala e respiração. O teste gráfico e os testes de pixel passaram. A aprovação visual de cada piloto é um passo à parte, descrito na produção artística.
+- Posto V1 para dois presets, com teste de resolvedor, camadas, quadros, recoloração, ausência, pausa e reduzir movimento. A suíte de 2026-12-18 passou 198 testes.
 
 ## Implementado parcialmente
 
@@ -41,4 +42,4 @@ A suíte de 2026-12-17 passou 191 testes. Estes sistemas têm regra em `core/`, 
 
 ## Bloqueado
 
-Nada nesta lista está bloqueado por ferramenta ausente. A pose sentada espera arte, não uma decisão de código. Ela está no roadmap artístico.
+Nada nesta lista está bloqueado por ferramenta ausente. A pose sentada dos outros 70 conjuntos espera arte, não uma decisão de código. O piloto dos dois presets está no roadmap artístico.

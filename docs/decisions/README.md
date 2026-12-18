@@ -12,5 +12,5 @@ Cada arquivo registra uma decisão confirmada no código ou numa direção expl�
 | [0006](0006-arte-externa-e-mascara.md) | Arte externa e recoloração por máscara | em uso |
 | [0007](0007-animacao-e-acessibilidade.md) | Animações independentes e reduzir movimento | em uso |
 | [0008](0008-npcs-por-dados.md) | NPCs gerados por dados | em uso |
-| [0009](0009-posto-tres-quartos.md) | Posto de trabalho de três quartos de costas | direção aceita, não integrada |
+| [0009](0009-posto-tres-quartos.md) | Posto de trabalho de três quartos de costas | piloto V1 em uso para dois presets |
 | [0010](0010-sala-e-desktop.md) | Sala do personagem separada do desktop | em uso |

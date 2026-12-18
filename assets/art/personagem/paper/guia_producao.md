@@ -30,7 +30,7 @@ Ombro na primeira linha depois do pescoço já desenhado: homem y = 78, mulher y
 
 Não construa o corpo com retângulos, círculos ou boneco geométrico. Não use a pintura antiga do jogo como referência de composição. A cabeça já entregue é a referência.
 
-A referência visual das cabeças é `vida-de-dev-cabecas-previa.png`. O rosto não se estica para caber numa âncora antiga.
+A referência visual das cabeças é `referencia/personagens/vida-de-dev-cabecas-previa.png`. O rosto não se estica para caber numa âncora antiga.
 
 ## Canvas
 

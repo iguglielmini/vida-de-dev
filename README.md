@@ -75,7 +75,7 @@ Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, 
 
 ## O que ainda não está no jogo
 
-Freela jogável, startup, contratar pessoas, upgrade de casa e de setup, trilha sonora, sprites de veículo e a pose de trabalho sentada de três quartos de costas. Essa pose é a direção aprovada. A pose frontal de programar foi reprovada. Nenhuma das duas está integrada. Mochila, Imóveis, Casa e AbreFácil aparecem desligados no celular.
+Freela jogável, startup, contratar pessoas, upgrade de casa e de setup, trilha sonora e sprites de veículo. A pose frontal de programar foi reprovada. O piloto de posto de costas V1 cobre dois presets no Character Lab e na sala do expediente quando a aparência coincide. Os outros conjuntos continuam em pé. Mochila, Imóveis, Casa e AbreFácil aparecem desligados no celular.
 
 O roadmap está em [docs/roadmap/development.md](docs/roadmap/development.md) e [docs/roadmap/art-production.md](docs/roadmap/art-production.md).
 

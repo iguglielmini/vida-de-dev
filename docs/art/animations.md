@@ -20,11 +20,15 @@ Integrada para os 72 conjuntos. O quadro `inspirar` troca só corpo e roupa. Cal
 
 No inspirar, a cabeça e os acessórios da cabeça sobem 1 px além do deslocamento de altura. Alto fica em −15, médio em −1, baixo em +13. A base soma 0. A raiz do nó não se move. Não há `scale`.
 
+## Posto V1
+
+Integrado como piloto, fora do save. Dois presets, três quadros cada: `base`, `digitar_esq`, `digitar_dir`. A cadência é base 180 ms, esquerda 120 ms, base 150 ms, direita 120 ms, e só corre enquanto a estação está digitando. Parado e `reduzir_movimento` mostram `base`. A pausa congela o relógio visual. A pose de costas não pisca, não fala e não respira com os quadros frontais.
+
 ## O que não está integrado
 
-`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há quadros desses movimentos. Não há digitação, café nem caminhada.
+`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há quadros desses movimentos para a coleção. Não há café nem caminhada. A digitação do piloto não vale para os outros corpos.
 
-A pose de programar de frente foi reprovada. A direção aprovada é sentar de três quartos de costas, com monitor e código. Ela não tem sprite integrado. A sala mostra o personagem em pé.
+A pose de programar de frente foi reprovada. A direção de três quartos de costas tem sprite só nos dois presets do posto V1. As outras aparências continuam em pé na sala.
 
 ## Pausa, redução de movimento e cache
 

@@ -12,4 +12,4 @@ Não há hora extra. O expediente encerra no horário. Bloco novo precisa de 90 
 
 Colegas vêm de uma lista com aparência, fala e ajuda diferentes. Quem não tem paper doll completo, como o cabelo `baguncado`, continua no `BonecoDev`.
 
-A pose na sala é a frontal em pé do paper doll, com respiração. Não há sprite de sentar, andar, digitar ou tomar café.
+A pose padrão na sala é a frontal em pé do paper doll, com respiração. Se a aparência for um dos dois presets do posto V1, e a fase não for trajeto nem conversa, a sala mostra a estação de costas no lugar da figura em pé. Daily, justificativa, onboarding e interrupção continuam com o rosto frontal. Não há sprite de andar ou de café. A digitação existe só dentro desse piloto.
