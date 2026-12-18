@@ -20,7 +20,7 @@ const CABELOS: Array[String] = [
 	"cacheado", "liso", "ondas", "franja", "rabo", "coque", "chanel",
 ]
 const OLHOS: Array[String] = ["castanho", "mel", "verde", "azul", "cinza"]
-const BARBAS: Array[String] = ["nenhuma", "barba", "bigode", "cavanhaque"]
+const BARBAS: Array[String] = ["nenhuma", "barba", "curta", "longa", "bigode", "cavanhaque"]
 const PECAS: Array[String] = ["camiseta", "moletom", "camisa", "polo", "blazer"]
 const EXPRESSOES: Array[String] = [
 	"neutro", "feliz", "triste", "irritado", "estressado", "cansado", "sonolento",
@@ -94,6 +94,13 @@ static func normalizar(bruto: Dictionary) -> Dictionary:
 		estilo = "barba"
 	a["barba_estilo"] = estilo
 	a["barba"] = estilo != "nenhuma"
+	if bruto.has("cores_personalizadas") and bruto["cores_personalizadas"] is Array:
+		var cores: Array[String] = []
+		for item in bruto["cores_personalizadas"]:
+			var nome := str(item)
+			if nome in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"] and nome not in cores:
+				cores.append(nome)
+		a["cores_personalizadas"] = cores
 	var expressao := str(a.get("expressao", "neutro"))
 	if expressao not in EXPRESSOES:
 		expressao = "neutro"
@@ -148,11 +155,9 @@ static func gerar_npc(semente: int, papel: String) -> Dictionary:
 	return normalizar(a)
 
 
-static func _cabelos_de(sexo: String) -> Array[String]:
-	var lista: Array[String] = []
-	for item in Catalogo.cabelos_de(sexo):
-		lista.append(str(item[0]))
-	return lista
+## Cortes que o paper doll sabe desenhar. Careca vira raspado na normalização.
+static func _cabelos_de(_sexo: String) -> Array[String]:
+	return ["careca", "curto", "longo", "cacheado"]
 
 
 static func _passo(n: int) -> int:

@@ -1,32 +1,79 @@
 extends Control
 ## Pequeno cenário pixelado original: mesa em casa, escritório e deslocamento.
-var _dev: BonecoDev
+var _dev: FiguraPersonagem
+var _posto: PostoTrabalho
+var mostra_posto := false
 var _colega: BonecoDev
+var _janela: Control
+var _npc: FiguraPersonagem
+var _npc_base := Vector2.ZERO
 var _tempo := 0.0
 var _ultimo := -1
 
 func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dev = BonecoDev.new()
-	_dev.sentado = true
-	_dev.escala = 1
-	_dev.aparencia = Game.state.personagem
+	_dev = FiguraPersonagem.new()
 	add_child(_dev)
+	_dev.definir(Game.state.personagem, true)
+	_posto = PostoTrabalho.new()
+	_posto.visible = false
+	_posto.position = Vector2(0, 18)
+	add_child(_posto)
 	_colega = BonecoDev.new()
 	_colega.escala = 1
 	add_child(_colega)
+	_janela = Control.new()
+	_janela.clip_contents = true
+	_janela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_janela.visible = false
+	add_child(_janela)
+	_npc = FiguraPersonagem.new()
+	_janela.add_child(_npc)
 	atualizar()
 
 func atualizar() -> void:
 	var j: Dictionary = Game.state.trabalho.get("jornada", {})
 	var viagem: bool = j.get("fase", "") == "trajeto"
-	_dev.visible = not viagem
+	_dev.definir(Game.state.personagem, true)
+	_dev.definir_base(Expressoes.do_jogador(Game.state))
 	var casa: bool = j.get("local", "casa") == "casa"
-	_colega.visible = not viagem and (not casa or j.get("fase", "") in ["daily", "justificativa"])
+	var fase := str(j.get("fase", ""))
+	var conversa_posto := fase in ["daily", "justificativa", "onboarding", "interrupcao"]
+	mostra_posto = not viagem and not conversa_posto and PostoV1.preset_de(Game.state.personagem) != ""
+	_posto.visible = mostra_posto
+	_dev.visible = not viagem and not mostra_posto
+	if mostra_posto:
+		size = Vector2(240, 274)
+		_posto.definir(Game.state.personagem, fase in ["quadro", "desafio"])
+	else:
+		size = Vector2(236, 274)
+	var gestor := fase in ["daily", "justificativa", "onboarding"]
+	var mostra_npc := not viagem and (not casa or fase in ["daily", "justificativa", "onboarding", "interrupcao"])
+	var aparencia_npc: Dictionary = Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))["aparencia"] if gestor else Trabalho.colega(Game.state)["aparencia"]
+	var conversa := fase in ["daily", "justificativa", "onboarding", "interrupcao"]
+	var paper_npc := conversa and CatalogoPaper.combinacao_pronta(aparencia_npc)
+	_janela.visible = mostra_npc and paper_npc
+	_colega.visible = mostra_npc and not paper_npc
 	_colega.escala = 1
-	_colega.aparencia = Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))["aparencia"] if j.get("fase", "") == "justificativa" else Trabalho.colega(Game.state)["aparencia"]
-	if casa:
+	_colega.aparencia = aparencia_npc
+	if _janela.visible:
+		_npc.definir(aparencia_npc)
+		_npc.definir_base(Expressoes.do_npc(Expressoes.contexto_da_fase(fase), gestor, str(aparencia_npc.get("expressao", ""))))
+		_janela.size = Vector2(72, 84) if casa else Vector2(88, 120)
+		_npc.position = _npc.posicao_do_rosto(_janela.size)
+		_npc_base = Vector2(150, 86) if casa else Vector2(136, 64)
+	if conversa and _janela.visible and not _dev.esta_falando():
+		if not _npc.esta_falando():
+			_npc.comecar_fala()
+	elif _npc.esta_falando():
+		_npc.parar_fala()
+	if mostra_posto:
+		_janela.visible = false
+		_colega.visible = false
+		if _npc.esta_falando():
+			_npc.parar_fala()
+	if casa and _colega.visible:
 		var retrato := AtlasTexture.new()
 		retrato.atlas = _colega.texture
 		retrato.region = Rect2(BonecoDev.regiao_rosto(_colega.aparencia))
@@ -40,9 +87,17 @@ func _process(delta: float) -> void:
 		return
 	_tempo += delta
 	var passo := 0 if Settings.reduzir_movimento else int(_tempo * 6)
-	_dev.position = Vector2(6, 98 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
+	# O paper doll só tem a pose em pé. Não inventa o sentar: fica parado no escritório.
+	if mostra_posto:
+		_posto.position = Vector2(0, 18)
+	elif _dev.usa_paper():
+		_dev.position = Vector2(20, 12)
+	else:
+		_dev.position = Vector2(6, 98 + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2))))
 	var em_casa: bool = Game.state.trabalho.get("jornada", {}).get("local", "casa") == "casa"
-	_colega.position = Vector2(154 if em_casa else 136, (93 if em_casa else 72) + (0 if Settings.reduzir_movimento else roundi(sin(_tempo * 2 + 1))))
+	var balanco := 0.0 if Settings.reduzir_movimento else float(roundi(sin(_tempo * 2 + 1)))
+	_colega.position = Vector2(154 if em_casa else 136, (93 if em_casa else 72) + balanco)
+	_janela.position = _npc_base + Vector2(0, balanco)
 	if passo != _ultimo:
 		_ultimo = passo
 		queue_redraw()
@@ -54,7 +109,9 @@ func _draw() -> void:
 	if Game.state == null:
 		return
 	var j: Dictionary = Game.state.trabalho.get("jornada", {})
-	caixa(0, 0, 236, 274, Paleta.AZUL_NOITE)
+	caixa(0, 0, size.x, size.y, Paleta.AZUL_NOITE)
+	if mostra_posto:
+		return
 	if j.get("fase", "") == "trajeto":
 		caixa(0, 0, 236, 125, Paleta.AZUL_FOCO)
 		for i in 5:
@@ -119,7 +176,20 @@ func _draw() -> void:
 	caixa(180, 211, 4, 4, Paleta.VERDE)
 	for i in 4:
 		caixa(180, 222 + i * 4, 19, 2, Paleta.TEXTO_DESATIVADO)
-	if j.get("fase", "") not in ["daily", "justificativa"]:
+	if j.get("fase", "") not in ["daily", "justificativa", "onboarding", "interrupcao"]:
 		caixa(141, 103, 26 + posmod(_ultimo, 4) * 6, 3, Paleta.VERDE)
 		caixa(141, 115, 54, 3, Paleta.AZUL_FOCO)
 		caixa(141, 127, 36, 3, Paleta.ROSA)
+
+
+func reagir_jogador(id: String) -> void:
+	_dev.tocar_expressao(id, 4.0)
+	_npc.parar_fala()
+	_dev.comecar_fala(2.4)
+
+
+func reagir_npc(id: String) -> void:
+	_npc.tocar_expressao(id, 4.0)
+	if not _janela.visible:
+		return
+	_npc.position = _npc.posicao_do_rosto(_janela.size)

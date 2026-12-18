@@ -111,11 +111,17 @@ func _atualizar(s: GameState) -> void:
 		_saude_hud.add_theme_color_override("font_color", cor)
 	if has_node("Palco/Botoes/Trabalhar"):
 		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
+	_moradores.definir_base(Expressoes.do_jogador(s))
 	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
 	_noite.color = Color.WHITE.lerp(TOM_NOITE, clampf(t, 0.0, 1.0))
 
 
 func _on_evento(nome: String) -> void:
+	var reacao := Expressoes.do_evento(nome)
+	if reacao != "":
+		_moradores.tocar_expressao(reacao, 6.0)
+	else:
+		_moradores.definir_base(Expressoes.do_jogador(Game.state))
 	match nome:
 		"hora_trabalho":
 			_avisar("Hora de se preparar para o trabalho. Abra o Expediente no celular.")

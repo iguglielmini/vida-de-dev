@@ -1,0 +1,724 @@
+extends Control
+## Laboratório interno. Valida PNGs do paper doll antes de entrarem no jogo.
+
+const _CABELOS := [["careca", "Careca"], ["curto", "Curto"], ["longo", "Longo"], ["cacheado", "Cacheado"]]
+const _PECAS := [["camiseta", "Camiseta"], ["moletom", "Moletom"], ["camisa", "Social"]]
+const _BARBAS := [["nenhuma", "Sem"], ["curta", "Curta"], ["longa", "Longa"], ["bigode", "Bigode"]]
+const _EXPRESSOES := [
+	["neutro", "Neutro"], ["feliz", "Feliz"], ["cansado", "Cansado"],
+	["irritado", "Irritado"], ["confuso", "Confuso"], ["entediado", "Entediado"],
+	["sarcastico", "Irônico"], ["desesperado", "Desespero"], ["concentrado", "Foco"],
+]
+
+var _aparencia := {
+	"sexo": "m", "corpo": "medio", "altura": "medio", "cabelo": "curto",
+	"peca": "camiseta", "oculos": false, "barba": false,
+	"pele": "f2b48a", "cor_cabelo": "3b2418", "cor_roupa": "e0475a", "cor_calca": "34508a",
+	"barba_estilo": "nenhuma", "expressao": "neutro", "cores_personalizadas": [],
+}
+var _comparado := {}
+var _ligados := {}
+var _escala := 1
+var _ancoras := true
+var _guia := true
+var _fase := 0.0
+var _folha: Control
+var _slot_a: Quadro
+var _slot_b: Quadro
+var _status: Label
+var _resolucao: Label
+var _faltas: Label
+var _barba: CheckButton
+var _rosto := ControladorExpressao.new()
+var _posto_modo := false
+var _posto_digitando := false
+var _posto_reduzir := false
+var _posto_preset := "m"
+var _posto_ligados := {
+	"pele": true, "cabelo": true, "roupa": true, "calca": true, "calcado": true,
+}
+var _posto: PostoTrabalho
+var _posto_nota: Label
+var _quadro_posto_mostrado := ""
+
+
+func _ready() -> void:
+	for nome in ContratoPersonagem.ordem():
+		_ligados[str(nome)] = true
+	var palco := $Palco
+	var rolagem := ScrollContainer.new()
+	rolagem.position = Vector2(8, 8)
+	rolagem.size = Vector2(468, 374)
+	palco.add_child(rolagem)
+	var coluna := VBoxContainer.new()
+	coluna.custom_minimum_size = Vector2(448, 0)
+	coluna.add_theme_constant_override("separation", 4)
+	rolagem.add_child(coluna)
+	_montar_controles(coluna)
+	var direita := ScrollContainer.new()
+	direita.position = Vector2(484, 8)
+	direita.size = Vector2(348, 374)
+	palco.add_child(direita)
+	_folha = Control.new()
+	direita.add_child(_folha)
+	_slot_a = Quadro.new()
+	_folha.add_child(_slot_a)
+	_slot_b = Quadro.new()
+	_folha.add_child(_slot_b)
+	_posto = PostoTrabalho.new()
+	_posto.visible = false
+	_posto.position = Vector2(0, 24)
+	_folha.add_child(_posto)
+	_atualizar()
+
+
+func _process(delta: float) -> void:
+	if _slot_a == null:
+		return
+	if _posto_modo:
+		_slot_a.position.y = 0.0
+		if _posto != null and _status != null and _posto.quadro_atual() != _quadro_posto_mostrado:
+			_quadro_posto_mostrado = _posto.quadro_atual()
+			_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
+				_posto_preset.to_upper(),
+				_quadro_posto_mostrado,
+				"sim" if _posto_digitando else "não",
+				"sim" if _posto.reduzir_forcado else "não",
+			]
+		return
+	var configs := get_node_or_null("/root/Settings")
+	var parado := configs != null and bool(configs.get("reduzir_movimento"))
+	if parado:
+		_slot_a.position.y = 0.0
+	else:
+		_fase += delta
+		var passo := 0.0
+		if int(_fase * 2.0) % 2 == 0:
+			passo = 1.0
+		_slot_a.position.y = -passo
+		if _rosto.avancar_rosto(delta) or _rosto.avancar_respiracao(delta):
+			_refrescar_rosto()
+
+
+func _montar_controles(coluna: VBoxContainer) -> void:
+	var titulo := Label.new()
+	titulo.text = "Character Lab"
+	titulo.theme_type_variation = "Titulo"
+	coluna.add_child(titulo)
+	_montar_posto(coluna)
+	_status = Label.new()
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size = Vector2(440, 0)
+	coluna.add_child(_status)
+	var animacao := HBoxContainer.new()
+	animacao.add_theme_constant_override("separation", 6)
+	coluna.add_child(animacao)
+	_botao(animacao, "Piscar", _piscar_agora)
+	_botao(animacao, "Falar", _falar_agora)
+	_botao(animacao, "Parar", _parar_agora)
+	var ar := HBoxContainer.new()
+	ar.add_theme_constant_override("separation", 6)
+	coluna.add_child(ar)
+	_botao(ar, "Respirar", _respirar_agora, 86)
+	_botao(ar, "Parar ar", _parar_ar, 86)
+	_botao(ar, "Base", _ver_base, 72)
+	_botao(ar, "Inspirar", _ver_inspirar, 86)
+	_botao(ar, "Ar+rosto", _ar_com_rosto, 86)
+	_resolucao = Label.new()
+	coluna.add_child(_resolucao)
+	_escolha(coluna, "Sexo", [["m", "M"], ["f", "F"]], "sexo")
+	_escolha(coluna, "Corpo", [["magro", "Magro"], ["medio", "Médio"], ["musculoso", "Músculo"], ["gordo", "Gordo"]], "corpo")
+	_escolha(coluna, "Altura", [["baixo", "Baixo"], ["medio", "Médio"], ["alto", "Alto"]], "altura")
+	_escolha(coluna, "Cabelo", _CABELOS, "cabelo")
+	_escolha(coluna, "Barba", _BARBAS, "barba_estilo")
+	_escolha(coluna, "Rosto", _EXPRESSOES, "expressao")
+	_escolha(coluna, "Roupa", _PECAS, "peca")
+	var detalhes := HBoxContainer.new()
+	detalhes.add_theme_constant_override("separation", 8)
+	coluna.add_child(detalhes)
+	_marca(detalhes, "Óculos", "oculos")
+	_barba = _marca(detalhes, "Barba", "barba")
+	_marca(detalhes, "Âncoras", "ancoras")
+	_marca(detalhes, "Guia", "guia")
+	var cores := HBoxContainer.new()
+	cores.add_theme_constant_override("separation", 6)
+	coluna.add_child(cores)
+	_ciclo(cores, "Pele", "pele", Catalogo.PELES)
+	_ciclo(cores, "Cabelo", "cor_cabelo", Catalogo.CORES_CABELO)
+	_ciclo(cores, "Roupa", "cor_roupa", Catalogo.CORES_ROUPA)
+	var nota := Label.new()
+	nota.text = "Pele e cabelo recoloram quando o mapa existe. Olho, boca e contorno ficam pintados."
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.custom_minimum_size = Vector2(440, 0)
+	nota.add_theme_color_override("font_color", Paleta.AMARELO)
+	coluna.add_child(nota)
+	var acoes := HBoxContainer.new()
+	acoes.add_theme_constant_override("separation", 6)
+	coluna.add_child(acoes)
+	_botao(acoes, "Escala ×1/×2", _trocar_escala)
+	_botao(acoes, "Fixar comparação", _fixar)
+	_botao(acoes, "Exportar", _exportar)
+	var camadas := HFlowContainer.new()
+	camadas.add_theme_constant_override("h_separation", 6)
+	coluna.add_child(camadas)
+	for nome in ContratoPersonagem.ordem():
+		var marca := CheckButton.new()
+		marca.text = str(nome)
+		marca.button_pressed = true
+		marca.add_theme_font_size_override("font_size", 16)
+		marca.toggled.connect(_camada.bind(str(nome)))
+		camadas.add_child(marca)
+	_faltas = Label.new()
+	_faltas.autowrap_mode = TextServer.AUTOWRAP_OFF
+	coluna.add_child(_faltas)
+
+
+func _montar_posto(coluna: VBoxContainer) -> void:
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 6)
+	coluna.add_child(linha)
+	var modo := CheckButton.new()
+	modo.text = "Posto V1"
+	modo.add_theme_font_size_override("font_size", 16)
+	modo.toggled.connect(_alternar_posto)
+	linha.add_child(modo)
+	_botao(linha, "Preset M", _preset_posto.bind("m"), 86)
+	_botao(linha, "Preset F", _preset_posto.bind("f"), 86)
+	_botao(linha, "Parado", _posto_parado, 72)
+	_botao(linha, "Digitando", _posto_digitando_agora, 90)
+	var cores := HBoxContainer.new()
+	cores.add_theme_constant_override("separation", 6)
+	coluna.add_child(cores)
+	_ciclo(cores, "Pele posto", "pele", Catalogo.PELES)
+	_ciclo(cores, "Cabelo posto", "cor_cabelo", Catalogo.CORES_CABELO)
+	_ciclo(cores, "Roupa posto", "cor_roupa", Catalogo.CORES_ROUPA)
+	_ciclo(cores, "Calça posto", "cor_calca", Catalogo.CORES_CALCA)
+	_botao(cores, "Pintada", _pintada_posto, 80)
+	var extras := HBoxContainer.new()
+	extras.add_theme_constant_override("separation", 6)
+	coluna.add_child(extras)
+	var reduzir := CheckButton.new()
+	reduzir.text = "Reduzir posto"
+	reduzir.add_theme_font_size_override("font_size", 16)
+	reduzir.toggled.connect(_reduzir_posto)
+	extras.add_child(reduzir)
+	var ancoras := CheckButton.new()
+	ancoras.text = "Encaixes"
+	ancoras.button_pressed = true
+	ancoras.add_theme_font_size_override("font_size", 16)
+	ancoras.toggled.connect(_encaixes_posto)
+	extras.add_child(ancoras)
+	var camadas := HFlowContainer.new()
+	camadas.add_theme_constant_override("h_separation", 6)
+	coluna.add_child(camadas)
+	for nome in PostoV1.ORDEM_CAMADAS:
+		var marca := CheckButton.new()
+		marca.text = "posto %s" % nome
+		marca.button_pressed = true
+		marca.add_theme_font_size_override("font_size", 16)
+		marca.toggled.connect(_camada_posto.bind(str(nome)))
+		camadas.add_child(marca)
+	_posto_nota = Label.new()
+	_posto_nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_posto_nota.custom_minimum_size = Vector2(440, 0)
+	_posto_nota.add_theme_color_override("font_color", Paleta.AMARELO)
+	_posto_nota.text = "Posto V1 desligado. O laboratório frontal continua igual."
+	coluna.add_child(_posto_nota)
+
+
+func _escolha(pai: Control, rotulo: String, opcoes: Array, chave: String) -> void:
+	var linha: Control = HFlowContainer.new() if opcoes.size() > 5 else HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 4)
+	linha.add_theme_constant_override("h_separation", 4)
+	linha.add_theme_constant_override("v_separation", 4)
+	if linha is HFlowContainer:
+		linha.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		linha.custom_minimum_size.x = 430
+	pai.add_child(linha)
+	var nome := Label.new()
+	nome.text = rotulo
+	nome.custom_minimum_size = Vector2(64, 0)
+	nome.add_theme_font_size_override("font_size", 16)
+	linha.add_child(nome)
+	var grupo := ButtonGroup.new()
+	for opcao in opcoes:
+		var botao := Button.new()
+		botao.text = str(opcao[1])
+		botao.toggle_mode = true
+		botao.button_group = grupo
+		botao.button_pressed = str(opcao[0]) == str(_aparencia.get(chave, ""))
+		botao.set_meta("chave_aparencia", chave)
+		botao.set_meta("valor_aparencia", str(opcao[0]))
+		botao.custom_minimum_size = Vector2(72, 28)
+		botao.add_theme_font_size_override("font_size", 16)
+		botao.pressed.connect(_definir.bind(chave, opcao[0]))
+		linha.add_child(botao)
+
+
+func _marca(pai: Control, rotulo: String, chave: String) -> CheckButton:
+	var marca := CheckButton.new()
+	marca.text = rotulo
+	marca.add_theme_font_size_override("font_size", 16)
+	if chave == "ancoras":
+		marca.button_pressed = _ancoras
+		marca.toggled.connect(_ver_ancoras)
+	elif chave == "guia":
+		marca.button_pressed = _guia
+		marca.toggled.connect(_ver_guia)
+	else:
+		marca.button_pressed = bool(_aparencia[chave])
+		marca.toggled.connect(_ligar.bind(chave))
+	pai.add_child(marca)
+	return marca
+
+
+func _ciclo(pai: Control, rotulo: String, chave: String, lista: Array) -> void:
+	var botao := Button.new()
+	botao.text = rotulo
+	botao.custom_minimum_size = Vector2(88, 28)
+	botao.add_theme_font_size_override("font_size", 16)
+	botao.pressed.connect(_proxima_cor.bind(chave, lista))
+	pai.add_child(botao)
+
+
+func _botao(pai: Control, rotulo: String, chamada: Callable, largura := 120) -> void:
+	var botao := Button.new()
+	botao.text = rotulo
+	botao.custom_minimum_size = Vector2(largura, 28)
+	botao.add_theme_font_size_override("font_size", 16)
+	botao.pressed.connect(chamada)
+	pai.add_child(botao)
+
+
+func definir_vista(aparencia: Dictionary, ancoras_ligadas: bool, guia_ligada: bool, escala: int) -> void:
+	for chave in aparencia:
+		_aparencia[chave] = aparencia[chave]
+	var estilo := str(_aparencia.get("barba_estilo", ""))
+	if estilo == "nenhuma":
+		_aparencia["barba"] = false
+	elif estilo != "":
+		_aparencia["barba"] = true
+	_ancoras = ancoras_ligadas
+	_guia = guia_ligada
+	_escala = maxi(1, mini(escala, 4))
+	_atualizar()
+	_sincronizar_botoes()
+
+
+func _sincronizar_botoes() -> void:
+	for botao in find_children("*", "BaseButton", true, false):
+		if botao is CheckButton:
+			if botao.text == "Âncoras":
+				botao.set_pressed_no_signal(_ancoras)
+			elif botao.text == "Guia":
+				botao.set_pressed_no_signal(_guia)
+			elif botao.text == "Óculos":
+				botao.set_pressed_no_signal(bool(_aparencia.get("oculos", false)))
+			elif botao.text == "Barba":
+				botao.set_pressed_no_signal(bool(_aparencia.get("barba", false)))
+			elif botao.text == "Posto V1":
+				botao.set_pressed_no_signal(_posto_modo)
+		elif botao is Button and botao.toggle_mode and str(botao.get_meta("chave_aparencia", "")) != "":
+			var chave := str(botao.get_meta("chave_aparencia"))
+			var valor := str(botao.get_meta("valor_aparencia"))
+			botao.set_pressed_no_signal(valor == str(_aparencia.get(chave, "")))
+
+
+func _definir(chave: String, valor) -> void:
+	_aparencia[chave] = valor
+	if chave == "sexo" and str(valor) == "f":
+		_aparencia["barba"] = false
+		_aparencia["barba_estilo"] = "nenhuma"
+	if chave == "barba_estilo":
+		_aparencia["barba"] = str(valor) != "nenhuma"
+	_atualizar()
+
+
+func _ligar(ligado: bool, chave: String) -> void:
+	_aparencia[chave] = ligado
+	if chave == "barba":
+		_aparencia["barba_estilo"] = "curta" if ligado else "nenhuma"
+	_atualizar()
+
+
+func _ver_ancoras(ligado: bool) -> void:
+	_ancoras = ligado
+	_atualizar()
+
+
+func _ver_guia(ligado: bool) -> void:
+	_guia = ligado
+	_atualizar()
+
+
+func _camada(ligado: bool, nome: String) -> void:
+	_ligados[nome] = ligado
+	_atualizar()
+
+
+func _proxima_cor(chave: String, lista: Array) -> void:
+	var atual := str(_aparencia[chave])
+	var indice := 0
+	for i in lista.size():
+		if str(lista[i][0]) == atual:
+			indice = (i + 1) % lista.size()
+	_aparencia[chave] = lista[indice][0]
+	var cores: Array = _aparencia.get("cores_personalizadas", [])
+	cores = cores.duplicate()
+	if chave not in cores:
+		cores.append(chave)
+	_aparencia["cores_personalizadas"] = cores
+	_atualizar()
+
+
+func _trocar_escala() -> void:
+	_escala = 1 if _escala == 2 else 2
+	_atualizar()
+
+
+func _fixar() -> void:
+	_comparado = _aparencia.duplicate(true)
+	_atualizar()
+
+
+func _exportar() -> void:
+	var resultado: Dictionary = PaperDoll.montar(_aparencia, _ligados)
+	var img: Image = resultado["imagem"]
+	var caminho := "user://character_lab.png"
+	img.save_png(caminho)
+	_status.text = "Exportado em %s. Camadas usadas: %d." % [
+		ProjectSettings.globalize_path(caminho), resultado["usados"].size(),
+	]
+
+
+func _visual() -> Dictionary:
+	var dados := _aparencia.duplicate()
+	dados["quadro_rosto"] = _rosto.quadro_rosto()
+	dados["respiracao"] = "base" if _parado() else _rosto.quadro_respiracao()
+	return dados
+
+
+func _parado() -> bool:
+	var configs := get_node_or_null("/root/Settings")
+	return configs != null and bool(configs.get("reduzir_movimento"))
+
+
+func _respirar_agora() -> void:
+	_rosto.iniciar_respiracao()
+	_refrescar_rosto()
+
+
+func _parar_ar() -> void:
+	_rosto.parar_respiracao()
+	_refrescar_rosto()
+
+
+func _ver_base() -> void:
+	_rosto.exibir_respiracao("base")
+	_refrescar_rosto()
+
+
+func _ver_inspirar() -> void:
+	_rosto.exibir_respiracao("inspirar")
+	_refrescar_rosto()
+
+
+func _ar_com_rosto() -> void:
+	_rosto.iniciar_respiracao()
+	_rosto.comecar_fala()
+	_rosto.disparar_piscar()
+	_refrescar_rosto()
+
+
+func _piscar_agora() -> void:
+	_rosto.disparar_piscar()
+	_refrescar_rosto()
+
+
+func _falar_agora() -> void:
+	_rosto.comecar_fala()
+	_refrescar_rosto()
+
+
+func _parar_agora() -> void:
+	_rosto.parar_animacao()
+	_refrescar_rosto()
+
+
+func _refrescar_rosto() -> void:
+	if _slot_a == null:
+		return
+	_slot_a.mostrar(_visual(), _ligados, _escala, _guia, _ancoras)
+	if _status == null:
+		return
+	var texto := _status.text
+	var inicio := texto.find("Rosto ")
+	var fim := texto.find(". Cabelo")
+	if inicio < 0 or fim <= inicio:
+		return
+	_status.text = texto.substr(0, inicio) + "Rosto %s · %s. Ar %s" % [
+		str(_aparencia.get("expressao", "neutro")), _rosto.quadro_rosto(), _rosto.quadro_respiracao(),
+	] + texto.substr(fim)
+
+
+func ativar_posto(ligado: bool) -> void:
+	_posto_modo = ligado
+	if ligado:
+		_aplicar_preset_demo(_posto_preset)
+	_sincronizar_botoes()
+	_atualizar()
+
+
+func escolher_preset_posto(preset: String) -> void:
+	_preset_posto(preset)
+
+
+func definir_digitando_posto(ligado: bool) -> void:
+	_posto_digitando = ligado
+	_atualizar()
+
+
+func recolorir_posto(chave: String, lista: Array) -> void:
+	_proxima_cor(chave, lista)
+
+
+func restaurar_pintada_posto() -> void:
+	_pintada_posto()
+
+
+func definir_reduzir_posto(ligado: bool) -> void:
+	_posto_reduzir = ligado
+	_atualizar()
+
+
+func _alternar_posto(ligado: bool) -> void:
+	ativar_posto(ligado)
+
+
+func _preset_posto(preset: String) -> void:
+	_posto_preset = preset
+	_posto_modo = true
+	_aplicar_preset_demo(preset)
+	_atualizar()
+
+
+func _aplicar_preset_demo(preset: String) -> void:
+	var demo := PostoV1.aparencia_demo(preset, _aparencia)
+	for chave in ["sexo", "corpo", "altura", "peca", "cabelo", "oculos", "barba", "barba_estilo"]:
+		_aparencia[chave] = demo[chave]
+	_sincronizar_botoes()
+
+
+func _posto_parado() -> void:
+	_posto_digitando = false
+	_atualizar()
+
+
+func _posto_digitando_agora() -> void:
+	_posto_digitando = true
+	_atualizar()
+
+
+func _pintada_posto() -> void:
+	var cores: Array = _aparencia.get("cores_personalizadas", [])
+	var limpas: Array = []
+	for chave in cores:
+		if str(chave) not in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"]:
+			limpas.append(chave)
+	_aparencia["cores_personalizadas"] = limpas
+	_atualizar()
+
+
+func _reduzir_posto(ligado: bool) -> void:
+	_posto_reduzir = ligado
+	_atualizar()
+
+
+func _encaixes_posto(ligado: bool) -> void:
+	_ancoras = ligado
+	if _posto != null:
+		_posto.definir_ancoras(ligado)
+
+
+func _camada_posto(ligado: bool, nome: String) -> void:
+	_posto_ligados[nome] = ligado
+	_atualizar()
+
+
+func _aparencia_posto() -> Dictionary:
+	var dados := PostoV1.aparencia_demo(_posto_preset, _aparencia)
+	dados["cores_personalizadas"] = _aparencia.get("cores_personalizadas", [])
+	dados["pele"] = _aparencia.get("pele", dados["pele"])
+	dados["cor_cabelo"] = _aparencia.get("cor_cabelo", dados["cor_cabelo"])
+	dados["cor_roupa"] = _aparencia.get("cor_roupa", dados["cor_roupa"])
+	dados["cor_calca"] = _aparencia.get("cor_calca", dados.get("cor_calca", "34508a"))
+	return dados
+
+
+func _atualizar() -> void:
+	if _posto_modo:
+		_atualizar_posto()
+		return
+	if _posto != null:
+		_posto.visible = false
+	_slot_a.visible = true
+	_slot_b.visible = true
+	var resultado: Dictionary = _slot_a.mostrar(_visual(), _ligados, _escala, _guia, _ancoras)
+	_slot_a.titulo.text = "Ao vivo"
+	if _comparado.is_empty():
+		_slot_b.doll.visible = false
+		_slot_b.guia.visible = _guia
+		_slot_b.marcas.visivel = false
+		_slot_b.titulo.text = "Comparação"
+		_slot_b._ajustar_guia(_escala)
+	else:
+		_slot_b.doll.visible = true
+		_slot_b.mostrar(_comparado, _ligados, _escala, _guia, _ancoras)
+		_slot_b.titulo.text = "Fixado"
+	var largura := ContratoPersonagem.largura() * _escala
+	var altura := ContratoPersonagem.altura() * _escala + 28
+	_slot_b.position = Vector2(largura + 16, 0)
+	_folha.custom_minimum_size = Vector2(largura * 2 + 32, altura)
+	_barba.disabled = str(_aparencia["sexo"]) == "f"
+	_barba.set_pressed_no_signal(bool(_aparencia["barba"]))
+	var faltam := CatalogoPaper.ausentes()
+	var total := ContratoPersonagem.obrigatorios().size()
+	var usados: Array = resultado["usados"]
+	var sexo := str(_aparencia.get("sexo", "m"))
+	for botao in find_children("*", "Button", true, false):
+		if str(botao.get_meta("chave_aparencia", "")) != "expressao":
+			continue
+		var id := str(botao.get_meta("valor_aparencia", ""))
+		var ok := CatalogoPaper.expressao_disponivel(sexo, id)
+		botao.disabled = not ok
+		var rotulo := id
+		for opcao in _EXPRESSOES:
+			if str(opcao[0]) == id:
+				rotulo = str(opcao[1])
+		botao.text = rotulo if ok else "%s · falta" % rotulo
+	_status.text = "Prova %d/%d. Camadas %d. Rosto %s · %s. Ar %s. Cabelo %s #%s. Pele #%s." % [
+		total - faltam.size(), total, usados.size(),
+		str(_aparencia.get("expressao", "neutro")), _rosto.quadro_rosto(), _rosto.quadro_respiracao(),
+		str(_aparencia.get("cabelo", "")), str(_aparencia.get("cor_cabelo", "")),
+		str(_aparencia.get("pele", "")),
+	]
+	_resolucao.text = "Nativo %d×%d · escala ×%d · desenho %d×%d" % [
+		ContratoPersonagem.largura(), ContratoPersonagem.altura(), _escala,
+		ContratoPersonagem.largura() * _escala, ContratoPersonagem.altura() * _escala,
+	]
+	var texto := ""
+	for item in faltam:
+		texto += "ausente  %s\n" % item
+	for item in ContratoPersonagem.preparados():
+		var relativo := str(item)
+		var estado := "presente" if CatalogoPaper.existe(relativo) else "sem arquivo"
+		texto += "preparado %s  %s\n" % [estado, relativo]
+	_faltas.text = texto
+
+
+func _atualizar_posto() -> void:
+	_slot_a.visible = false
+	_slot_b.visible = false
+	_posto.visible = true
+	_posto.reduzir_forcado = _posto_reduzir or _parado()
+	_posto.definir_ancoras(_ancoras)
+	var dados := _aparencia_posto()
+	var ok := _posto.definir(dados, _posto_digitando, _posto_ligados, true)
+	var canvas := PostoV1.canvas_composicao()
+	_folha.custom_minimum_size = Vector2(canvas.x, canvas.y + 24)
+	_barba.disabled = str(_aparencia["sexo"]) == "f"
+	var cobre := PostoV1.preset_de(_aparencia) == _posto_preset
+	var estado := "pronto" if ok else "arte ausente"
+	_posto_nota.text = "Preset de demonstração %s. %s. Quadro %s. A aparência escolhida %s este preset. Os 72 conjuntos continuam sem pose de costas." % [
+		_posto_preset.to_upper(),
+		estado,
+		_posto.quadro_atual(),
+		"coincide com" if cobre else "não coincide com",
+	]
+	_quadro_posto_mostrado = _posto.quadro_atual()
+	_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
+		_posto_preset.to_upper(),
+		_quadro_posto_mostrado,
+		"sim" if _posto_digitando else "não",
+		"sim" if _posto.reduzir_forcado else "não",
+	]
+	_resolucao.text = "Composição %d×%d · personagem %d×%d · escala ×1" % [
+		canvas.x, canvas.y, PostoV1.canvas_personagem().x, PostoV1.canvas_personagem().y,
+	]
+	var faltas := PostoV1.ausentes(_posto_preset)
+	var texto := ""
+	for item in faltas:
+		texto += "ausente  %s\n" % item
+	_faltas.text = texto
+
+
+class Marcas extends Control:
+	var sexo := "m"
+	var corpo := "medio"
+	var altura_id := "medio"
+	var escala := 1
+	var visivel := true
+
+	func _ready() -> void:
+		mouse_filter = MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		if not visivel:
+			return
+		var mapa: Dictionary = ContratoPersonagem.ancoras(sexo, corpo, altura_id)
+		for chave in mapa:
+			var ponto: Vector2i = mapa[chave]
+			var cor := Paleta.AMARELO
+			if str(chave) == "pes":
+				cor = Paleta.VERMELHO
+			var x := float(ponto.x * escala)
+			var y := float(ponto.y * escala)
+			draw_line(Vector2(x - 4, y), Vector2(x + 4, y), cor)
+			draw_line(Vector2(x, y - 4), Vector2(x, y + 4), cor)
+
+
+class Quadro extends Control:
+	var doll: PaperDoll
+	var guia: TextureRect
+	var marcas: Marcas
+	var titulo: Label
+
+	func _init() -> void:
+		mouse_filter = MOUSE_FILTER_IGNORE
+		titulo = Label.new()
+		titulo.size = Vector2(180, 22)
+		titulo.add_theme_font_size_override("font_size", 16)
+		add_child(titulo)
+		guia = TextureRect.new()
+		guia.texture = load("res://assets/art/personagem/paper/template_medio.png")
+		guia.texture_filter = TEXTURE_FILTER_NEAREST
+		guia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		guia.stretch_mode = TextureRect.STRETCH_SCALE
+		guia.mouse_filter = MOUSE_FILTER_IGNORE
+		guia.position = Vector2(0, 24)
+		add_child(guia)
+		doll = PaperDoll.new()
+		doll.position = Vector2(0, 24)
+		add_child(doll)
+		marcas = Marcas.new()
+		marcas.position = Vector2(0, 24)
+		add_child(marcas)
+
+	func mostrar(aparencia: Dictionary, ligados: Dictionary, escala: int, guia_ligada: bool, ancoras_ligadas: bool) -> Dictionary:
+		var resultado := doll.definir(aparencia, escala, ligados)
+		_ajustar_guia(escala)
+		guia.visible = guia_ligada
+		marcas.sexo = str(aparencia.get("sexo", "m"))
+		marcas.corpo = str(aparencia.get("corpo", "medio"))
+		marcas.altura_id = str(aparencia.get("altura", "medio"))
+		marcas.escala = escala
+		marcas.visivel = ancoras_ligadas
+		marcas.queue_redraw()
+		return resultado
+
+	func _ajustar_guia(escala: int) -> void:
+		var w := ContratoPersonagem.largura() * escala
+		var h := ContratoPersonagem.altura() * escala
+		guia.size = Vector2(w, h)
+		marcas.size = Vector2(w, h)
+		custom_minimum_size = Vector2(w, h + 24)

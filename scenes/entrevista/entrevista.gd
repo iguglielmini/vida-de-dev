@@ -42,13 +42,14 @@ var _progresso: Label
 var _proxima: Button
 var _botoes: Array[Button] = []
 var _ordem: Array = []     # opções embaralhadas da pergunta atual
-var _pessoa: BonecoDev
-var _voce: BonecoDev
+var _pessoa: FiguraPersonagem
+var _voce: FiguraPersonagem
 var _ao_vivo: Label
 var _conexao: ColorRect
 var _tween_fala: Tween
 var _tween_corpo: Tween
 var _tremendo := 0.0
+var _vez := 0
 
 
 func _ready() -> void:
@@ -93,9 +94,9 @@ func _montar() -> void:
 	video.clip_contents = true
 	video.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(video)
-	_pessoa = BonecoDev.new()
-	_pessoa.escala = PX
-	_pessoa.aparencia = _recrutador["aparencia"]
+	_pessoa = FiguraPersonagem.new()
+	_pessoa.definir(_recrutador["aparencia"], false, PX)
+	_pessoa.definir_base(Expressoes.do_cargo(str(_recrutador.get("cargo", ""))))
 	_pessoa.position = PESSOA - VIDEO.position
 	video.add_child(_pessoa)
 
@@ -119,11 +120,10 @@ func _montar() -> void:
 	camera.clip_contents = true
 	camera.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(camera)
-	_voce = BonecoDev.new()
-	_voce.escala = 1
-	_voce.aparencia = Game.state.personagem
-	var rosto := BonecoDev.regiao_rosto(Game.state.personagem)
-	_voce.position = Vector2((CAMERA.size.x - BonecoDev.LARGURA * _voce.escala) / 2.0, -float(rosto.position.y) * _voce.escala)
+	_voce = FiguraPersonagem.new()
+	_voce.definir(Game.state.personagem)
+	_voce.position = _voce.posicao_do_rosto(CAMERA.size)
+	_rostos_da_chamada("pergunta")
 	camera.add_child(_voce)
 
 	var etiqueta := PanelContainer.new()
@@ -296,6 +296,7 @@ func _avancar() -> void:
 
 
 func _mostrar_pergunta(p: Dictionary) -> void:
+	_rostos_da_chamada("pergunta")
 	_falar("%s: %s" % [_recrutador["nome"], p["pergunta"]])
 	_progresso.text = "Pergunta %d de %d" % [_indice + 1, _perguntas.size()]
 	_proxima.hide()
@@ -329,6 +330,7 @@ func _responder(i: int) -> void:
 	_falar("Você: %s\n%s: %s" % [o["texto"], _recrutador["nome"], o["fala"]], 1)
 	_animar_barras()
 	_reagir(int(o["impressao"]))
+	_rostos_da_resposta(int(o["impressao"]))
 	var ultima := _indice == _perguntas.size() - 1
 	_proxima.text = "Encerrar ▶" if ultima else "Próxima ▶"
 	_proxima.show()
@@ -357,6 +359,7 @@ func _finalizar() -> void:
 	var nervoso_pesou := _nervoso >= ProcessoSeletivo.NERVOSO_LIMITE
 	var fala := "%s: %s" % [_recrutador["nome"], _recrutador["aprovado"] if aprovado else _recrutador["reprovado"]]
 	_reagir(10 if aprovado else -10)
+	_rostos_da_chamada("aprovado" if aprovado else "reprovado")
 	if nervoso_pesou:
 		fala += "\nO nervosismo pesou: menos 10 na impressão."
 	_falar(fala)
@@ -374,8 +377,12 @@ func _falar(texto: String, pular_linhas := 0) -> void:
 	_caixa_legenda.reset_size()
 	if _tween_fala:
 		_tween_fala.kill()
+	_vez += 1
+	var vez := _vez
+	_dar_a_vez(texto, pular_linhas)
 	if Settings.reduzir_movimento:
 		_legenda.visible_ratio = 1.0
+		_calar()
 		return
 	var inicio := 0
 	var partes := texto.split("\n")
@@ -386,7 +393,33 @@ func _falar(texto: String, pular_linhas := 0) -> void:
 	var duracao := (total - inicio) / LETRAS_POR_SEGUNDO
 	_tween_fala = create_tween()
 	_tween_fala.tween_property(_legenda, "visible_characters", total, duracao)
+	_tween_fala.finished.connect(func() -> void:
+		if vez == _vez:
+			_calar()
+	, CONNECT_ONE_SHOT)
 	_falando(duracao)
+
+
+func _dar_a_vez(texto: String, pular_linhas: int) -> void:
+	var partes := texto.split("\n")
+	var indice := mini(pular_linhas, maxi(0, partes.size() - 1))
+	var linha := partes[indice] if not partes.is_empty() else texto
+	if _pessoa != null:
+		_pessoa.parar_fala()
+	if _voce != null:
+		_voce.parar_fala()
+	if linha.begins_with("Você:"):
+		if _voce != null:
+			_voce.comecar_fala()
+	elif _pessoa != null:
+		_pessoa.comecar_fala()
+
+
+func _calar() -> void:
+	if _pessoa != null:
+		_pessoa.parar_fala()
+	if _voce != null:
+		_voce.parar_fala()
 
 
 # ---------- Animações (todas desligadas com Reduzir movimento) ----------
@@ -417,6 +450,31 @@ func _falando(duracao: float) -> void:
 
 
 ## Resposta boa: acena que sim. Ruim: balança a cabeça. Neutra: nada.
+func _rostos_da_chamada(momento: String) -> void:
+	_pessoa.resetar_expressao()
+	_voce.resetar_expressao()
+	if momento == "aprovado":
+		_pessoa.definir_expressao("feliz")
+		_voce.definir_expressao("feliz")
+		return
+	if momento == "reprovado":
+		_pessoa.definir_expressao("entediado")
+		_voce.definir_expressao("desesperado")
+		return
+	_pessoa.definir_expressao(Expressoes.do_cargo(str(_recrutador.get("cargo", ""))))
+	var cansado := Game.state.energia < ProcessoSeletivo.ENERGIA_CANSADO or _nervoso >= ProcessoSeletivo.NERVOSO_LIMITE
+	_voce.definir_expressao("cansado" if cansado else "concentrado")
+
+
+func _rostos_da_resposta(impressao: int) -> void:
+	if impressao > 0:
+		_pessoa.definir_expressao("feliz")
+		_voce.definir_expressao("feliz")
+	elif impressao < 0:
+		_pessoa.definir_expressao("irritado")
+		_voce.definir_expressao("confuso")
+
+
 func _reagir(delta_impressao: int) -> void:
 	if Settings.reduzir_movimento or abs(delta_impressao) < 6:
 		return
@@ -447,7 +505,7 @@ func _y_base() -> float:
 func _process(delta: float) -> void:
 	if Settings.reduzir_movimento or _voce == null:
 		return
-	var base_x := (CAMERA.size.x - BonecoDev.LARGURA * _voce.escala) / 2.0
+	var base_x := _voce.posicao_do_rosto(CAMERA.size).x
 	if _nervoso < 70:
 		_voce.position.x = base_x
 		return

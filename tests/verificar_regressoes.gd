@@ -31,24 +31,31 @@ func rodar() -> void:
 	root.get_node("SaveSystem").set_script(memoria)
 	root.get_node("Settings").reduzir_movimento = true
 	var etapa: Control = load("res://scenes/novo_jogo/etapa_personagem.gd").new()
-	etapa.escolhas = {"personagem": Catalogo.personagem_padrao()}
+	var personagem := Catalogo.personagem_padrao()
+	personagem["cabelo"] = "curto"
+	personagem["peca"] = "camiseta"
+	etapa.escolhas = {"personagem": personagem}
 	root.add_child(etapa)
 	await acomodar()
-	for texto in ["Baixo", "Magro", "Alto", "Gordo"]:
+	for texto in ["Baixo", "Magro", "Alto", "Gordo", "Médio"]:
+		var achou := false
 		for botao in etapa.find_children("*", "Button", true, false):
 			if botao.text == texto:
-				botao.button_pressed = true
-				botao.pressed.emit()
+				achou = true
+				verificar(not botao.disabled, texto + " fica disponível")
+		verificar(achou, texto + " aparece na criação")
 		await acomodar()
 
-	verificar(etapa.escolhas["personagem"]["altura"] == "alto", "botão Alto grava altura")
-	verificar(etapa.escolhas["personagem"]["corpo"] == "gordo", "botão Gordo grava corpo")
-	var imagem: Image = etapa._vitrine._boneco.texture.get_image()
-	verificar(imagem.get_data() == BonecoDev.gerar_imagem({"altura": "alto", "corpo": "gordo"}).get_data(), "prévia corresponde às escolhas")
+	verificar(etapa.escolhas["personagem"]["altura"] == "medio", "altura sem arquivo não muda")
+	verificar(etapa.escolhas["personagem"]["corpo"] == "medio", "corpo sem arquivo não muda")
+	verificar(etapa._vitrine._figura.usa_paper(), "combinação completa usa o paper doll")
+	var imagem: Image = etapa._vitrine._figura.textura().get_image()
 	game.state = GameState.from_dict(Simulation.nova_partida(etapa.escolhas).to_dict())
 	var moradores: Control = load("res://ui/moradores.gd").new()
 	root.add_child(moradores)
-	verificar(moradores._boneco.texture.get_image().get_data() == imagem.get_data(), "casa preserva corpo e altura após save")
+	verificar(moradores._figura.usa_paper(), "casa usa o paper doll")
+	verificar(moradores._figura.textura().get_image().get_data() == imagem.get_data(), "casa preserva a aparência após save")
+	verificar(moradores._figura.position == moradores.pe_personagem - moradores._figura.ancora_pes(), "pés da casa no mesmo ponto")
 	await captura("personagem")
 	moradores.queue_free()
 	etapa.queue_free()

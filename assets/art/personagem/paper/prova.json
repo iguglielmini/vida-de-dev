@@ -1,0 +1,116 @@
+{
+  "versao": 2,
+  "largura": 128,
+  "altura": 256,
+  "pes": [64, 244],
+  "ancora_base": {
+	"cabeca": [64, 52],
+	"olho_esquerdo": [57, 48],
+	"olho_direito": [72, 48],
+	"nariz": [64, 55],
+	"boca": [64, 60],
+	"pescoco": [64, 77],
+	"ombro_esquerdo": [42, 89],
+	"ombro_direito": [86, 89],
+	"quadril": [64, 141],
+	"mao_esquerda": [30, 149],
+	"mao_direita": [98, 149],
+	"pes": [64, 244]
+  },
+  "por_sexo": {
+	"m": {
+	  "olho_esquerdo": [57, 48],
+	  "olho_direito": [72, 48],
+	  "nariz": [64, 55],
+	  "boca": [64, 60],
+	  "pescoco": [64, 77]
+	},
+	"f": {
+	  "olho_esquerdo": [57, 48],
+	  "olho_direito": [71, 48],
+	  "nariz": [64, 53],
+	  "boca": [64, 58],
+	  "pescoco": [64, 74]
+	}
+  },
+  "regioes": {
+	"cabeca_m": [46, 26, 83, 77],
+	"cabeca_f": [46, 24, 83, 74],
+	"tronco_m": [36, 77, 92, 141],
+	"tronco_f": [38, 74, 90, 141],
+	"pernas": [48, 141, 80, 244]
+  },
+  "ombro_do_corpo": {
+	"magro": 16,
+	"medio": 22,
+	"musculoso": 26,
+	"gordo": 30
+  },
+  "deslocamento_altura": {
+	"baixo": 16,
+	"medio": 0,
+	"alto": -16
+  },
+  "ordem": [
+	"cabelo_tras",
+	"corpo",
+	"cabeca",
+	"calca",
+	"calcado",
+	"roupa",
+	"olhos",
+	"sobrancelhas",
+	"boca",
+	"barba",
+	"bigode",
+	"cabelo_frente",
+	"oculos",
+	"acessorio"
+  ],
+  "ausencias": ["careca", "sem_barba", "sem_oculos"],
+  "animacoes": ["respirar", "falar", "andar", "sentar"],
+  "quadro": "frente_0",
+  "preparados": [
+	"rostos/olhos/m_neutro.png",
+	"rostos/olhos/f_neutro.png",
+	"rostos/sobrancelhas/m_neutro.png",
+	"rostos/sobrancelhas/f_neutro.png",
+	"rostos/bocas/m_neutro.png",
+	"rostos/bocas/f_neutro.png",
+	"bigodes/m_curto.png"
+  ],
+  "obrigatorios": [
+	"corpos/m_medio_medio.png",
+	"corpos/f_medio_medio.png",
+	"cabecas/m.png",
+	"cabecas/f.png",
+	"cabelos/frente/m_curto.png",
+	"cabelos/frente/m_longo.png",
+	"cabelos/frente/m_cacheado.png",
+	"cabelos/frente/f_curto.png",
+	"cabelos/frente/f_longo.png",
+	"cabelos/frente/f_cacheado.png",
+	"cabelos/tras/m_longo.png",
+	"cabelos/tras/m_cacheado.png",
+	"cabelos/tras/f_longo.png",
+	"cabelos/tras/f_cacheado.png",
+	"roupas/camiseta_m_medio_medio.png",
+	"roupas/moletom_m_medio_medio.png",
+	"roupas/camisa_m_medio_medio.png",
+	"roupas/camiseta_f_medio_medio.png",
+	"roupas/moletom_f_medio_medio.png",
+	"roupas/camisa_f_medio_medio.png",
+	"calcas/m_medio_medio.png",
+	"calcas/f_medio_medio.png",
+	"calcados/m_medio_medio.png",
+	"calcados/f_medio_medio.png",
+	"barbas/m_curta.png",
+	"acessorios/oculos.png",
+	"acessorios/oculos_f.png"
+  ],
+	"medida_cabeca": {
+		"regra": "do topo do crânio ao contorno inferior do queixo; cabelo e pescoço ficam de fora",
+		"m": {"cranio": 26, "queixo": 69},
+		"f": {"cranio": 24, "queixo": 66}
+	}
+}

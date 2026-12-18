@@ -1,0 +1,3 @@
+Validação externa via funções validar() e validar_mapa() do kit V2.
+40 sprites, 25 máscaras, 0 erros.
+Não executado no Godot. Não valida qualidade artística, âncoras específicas do catálogo legado nem combinações não previstas.

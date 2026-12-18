@@ -40,12 +40,12 @@ func janela(posicao: Vector2, tamanho: Vector2, separacao := 8) -> VBoxContainer
 
 
 ## Linha com rótulo à esquerda e as opções à direita (quebrando linha se precisar).
-func linha(pai: Control, rotulo: String) -> HFlowContainer:
+func linha(pai: Control, titulo: String) -> HFlowContainer:
 	var caixa := HBoxContainer.new()
 	caixa.add_theme_constant_override("separation", 8)
 	pai.add_child(caixa)
 	var r := Label.new()
-	r.text = rotulo
+	r.text = titulo
 	r.theme_type_variation = "Sub"
 	r.add_theme_font_size_override("font_size", 18)
 	r.custom_minimum_size = Vector2(96, 0)
@@ -106,12 +106,12 @@ func alternar(pai: Control, texto: String, ligado: bool, ao_mudar: Callable) -> 
 	return b
 
 
-func campo_nome(pai: Control, rotulo: String, valor: String, exemplo: String, ao_mudar: Callable) -> LineEdit:
+func campo_nome(pai: Control, titulo: String, valor: String, exemplo: String, ao_mudar: Callable) -> LineEdit:
 	var caixa := HBoxContainer.new()
 	caixa.add_theme_constant_override("separation", 8)
 	pai.add_child(caixa)
 	var r := Label.new()
-	r.text = rotulo
+	r.text = titulo
 	r.theme_type_variation = "Sub"
 	r.add_theme_font_size_override("font_size", 18)
 	r.custom_minimum_size = Vector2(96, 0)

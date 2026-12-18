@@ -169,7 +169,21 @@ func _chat_view() -> void:
 func _minigame() -> void:
 	var s := Game.state
 	var d: Dictionary = s.trabalho["jornada"]["desafio"]
-	_label(_conteudo, str(d["pergunta"]), Rect2(10, 34, 630, 46), 19)
+	var margem := 10
+	if CatalogoPaper.combinacao_pronta(s.personagem):
+		var janela := Control.new()
+		janela.position = Vector2(8, 32)
+		janela.size = Vector2(56, 52)
+		janela.clip_contents = true
+		janela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_conteudo.add_child(janela)
+		var figura := FiguraPersonagem.new()
+		figura.definir(s.personagem)
+		figura.definir_base(Expressoes.do_jogador(s))
+		figura.position = figura.posicao_do_rosto(janela.size)
+		janela.add_child(figura)
+		margem = 70
+	_label(_conteudo, str(d["pergunta"]), Rect2(margem, 34, 640 - margem, 46), 19)
 	_tempo = _label(_conteudo, "%d min de jogo" % maxi(0, int(d.get("prazo", s.minuto)) - s.minuto), Rect2(654, 35, 158, 26), 18, Paleta.AMARELO)
 	_tick(s)
 	_preview = Control.new()
