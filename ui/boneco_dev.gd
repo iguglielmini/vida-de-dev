@@ -115,20 +115,20 @@ static func _cores(a: Dictionary) -> Dictionary:
 	}
 
 
-static func _pintar(o: Dictionary, sentado: bool) -> Image:
+static func _pintar(o: Dictionary, pose_sentada: bool) -> Image:
 	var a := _aparencia(o)
 	var m := _medidas(a)
 	var c := _cores(a)
-	var largura := LARGURA_SENTADO if sentado else LARGURA
+	var largura := LARGURA_SENTADO if pose_sentada else LARGURA
 	var img := Image.create_empty(largura, ALTURA, false, Image.FORMAT_RGBA8)
 	var p := _Pincel.new(img)
 	_cabelo_atras(p, a, m, c)
-	if sentado:
+	if pose_sentada:
 		_pernas_sentado(p, m, c)
 	else:
 		_pernas(p, m, c)
 	_tronco(p, m, c)
-	_bracos(p, m, c, sentado)
+	_bracos(p, m, c, pose_sentada)
 	_cabeca(p, m, c)
 	_cabelo_frente(p, a, m, c)
 	# Olhos, boca e óculos por cima do cabelo, para a franja não apagar o rosto.
@@ -270,7 +270,7 @@ static func _tronco(p: _Pincel, m: Dictionary, c: Dictionary) -> void:
 		p.r(x0, y + h - 4, tw, 4, c["t_sh"])
 
 
-static func _bracos(p: _Pincel, m: Dictionary, c: Dictionary, sentado: bool) -> void:
+static func _bracos(p: _Pincel, m: Dictionary, c: Dictionary, pose_sentada: bool) -> void:
 	var cx := int(m["cx"])
 	var tw := int(m["tw"])
 	var aw := int(m["aw"])
@@ -280,10 +280,10 @@ static func _bracos(p: _Pincel, m: Dictionary, c: Dictionary, sentado: bool) -> 
 	var costura := _sombra(c["top"], 0.42)
 	_braco(p, x0 - aw, y, aw, h, c, true)
 	p.r(x0, y + 2, 2, h - 4, costura)
-	if not sentado:
+	if not pose_sentada:
 		_braco(p, x0 + tw, y, aw, h, c, false)
 		p.r(x0 + tw - 2, y + 2, 2, h - 4, costura)
-	if sentado:
+	if pose_sentada:
 		var frente := y + h - 10
 		p.r(cx + 6, frente, 52, 8, c["top"])
 		p.r(cx + 6, frente, 52, 2, c["t_li"])

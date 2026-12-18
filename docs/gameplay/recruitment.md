@@ -2,7 +2,7 @@
 
 Implementado em `core/processo_seletivo.gd` e no app Linkadão (`app_vagas.gd`).
 
-O feed nasce com 6 vagas no dia 1 e recebe de 1 a 3 vagas novas por dia, no máximo 12 abertas. A vaga dura de 5 a 12 dias. Vaga com processo ativo não some. A semente do save torna o feed determinístico. Tipos de empresa: startup, banco, consultoria, bigtech, agencia, agro. Eles mudam contrato, salário, tempo de resposta e ghosting. O selo "Contratação urgente" responde mais rápido. "Somos uma família" aumenta o ghosting.
+O feed nasce com 6 vagas no dia 1. Nos dias seguintes entram de 1 a 3 vagas, e mais uma quando o lugar tem índice de vagas 70 ou mais. O teto é 12 abertas. A vaga dura de 5 a 12 dias. Vaga com processo ativo não some. A semente do save torna o feed determinístico. Tipos de empresa: startup, banco, consultoria, bigtech, agencia, agro. Eles mudam contrato, salário, tempo de resposta e ghosting. O selo "Contratação urgente" responde mais rápido. "Somos uma família" aumenta o ghosting.
 
 Candidatura congela as condições. A empresa responde num intervalo próprio. Ghosting vira "sem resposta" após 10 dias, e a vaga pode ser tentada de novo na hora.
 

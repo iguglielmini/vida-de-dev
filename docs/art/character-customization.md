@@ -18,6 +18,6 @@ São 72 conjuntos de corpo: 2 × 4 × 3 × 3. Cabelo longo e cacheado têm duas 
 
 Barba curta e longa já incluem bigode. O bigode independente não é desenhado por cima delas. `cavanhaque` não tem arquivo e continua como falta. Camisa xadrez é referência fundida, não peça modular. Polo e blazer existem na lista de ids e não têm conjunto modular.
 
-A criação só oferece o que `CatalogoPaper.prontos` confirma. Não habilite uma opção com fallback silencioso.
+A criação consulta `CatalogoPaper.opcoes_corpo`, `opcoes_altura`, `opcoes_peca`, `opcoes_cabelo` e `opcoes_barba`. Cada opção traz se o PNG existe. Opção sem arquivo continua na lista, marcada como falta, e não pode ser escolhida como se estivesse pronta. Não habilite uma opção com fallback silencioso.
 
 Olho, sobrancelha e boca como camadas separadas não estão integrados. A cor dos olhos pintada na cabeça acompanha a expressão.

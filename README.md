@@ -41,7 +41,7 @@ godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
 ```
 
-Na auditoria de 2026-12-16: 191 testes de regra, 0 falharam. O validador contou 544 sprites. `verificar_regressoes.gd` tem 1 falha conhecida no demonstrativo PJ. `verificar_trabalho.gd` também falha e está desatualizado em relação à tela do expediente. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
+Na auditoria de 2026-12-17: 191 testes de regra, 0 falharam. O validador contou 544 sprites. `verificar_regressoes.gd` tem 1 falha conhecida no demonstrativo PJ. `verificar_trabalho.gd` também falha e está desatualizado em relação à tela do expediente. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
 
 Capturas, com janela:
 

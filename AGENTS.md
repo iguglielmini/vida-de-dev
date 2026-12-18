@@ -45,7 +45,7 @@ python3 tools/validar_paper.py
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
-Resultado da auditoria de 2026-12-16: 191 testes, 0 falharam. Validador: 544 sprites, canvas 128×256. `verificar_regressoes.gd`: 1 falha, "data PJ usa dia do mês". `verificar_trabalho.gd` falha e quebra na linha 79. `verificar_daily.gd`, `verificar_desktop.gd`, `verificar_celular.gd`, `verificar_calendario.gd` e `verificar_consequencias.gd` passaram. Não corrija essas falhas sem uma tarefa que peça isso. Não reuse o número 191 depois de criar teste.
+Resultado da auditoria de 2026-12-17: 191 testes, 0 falharam. Validador: 544 sprites, canvas 128×256, saída 0, com caminhos antigos de cabelo listados como ausentes. `verificar_regressoes.gd`: 1 falha, "data PJ usa dia do mês". `verificar_trabalho.gd` falha e quebra na linha 79. `verificar_daily.gd`, `verificar_desktop.gd`, `verificar_celular.gd`, `verificar_calendario.gd` e `verificar_consequencias.gd` passaram. Não corrija essas falhas sem uma tarefa que peça isso. Não reuse o número 191 depois de criar teste.
 
 ## Arquitetura
 
@@ -100,6 +100,7 @@ Tudo isto é visual, temporário e fora do save.
 - Nove expressões com PNG. Neutro é a cabeça original. As outras trocam só `cabeca`. `core/expressoes.gd` escolhe o id a partir de energia, estresse, humor, fase e evento. Energia abaixo de 30 é cansado. Estresse ≥ 85 é desesperado. Estresse ≥ 80 é irritado.
 - Piscar e fala têm relógio próprio. Piscar ganha da fala e a fala retoma. Só quem tem a vez mexe a boca. Entrevista e as conversas do expediente usam isso. Zlack, convite da daily, narração da mudança e a saudação estática de Empregos não mexem a boca. Não existe cena de cliente.
 - Respiração troca corpo e roupa no quadro `inspirar`. Calça e calçado ficam. A cabeça sobe 1 px além da altura. A raiz não se move. Não use `scale`.
+- `ControladorExpressao` lê o catálogo com `load()`, não pelo nome global, para o reload do editor não quebrar o piscar. Se o método faltar, o intervalo padrão é 2500–5500 ms.
 - `reduzir_movimento` mostra expressão atual e corpo base. Pausa e saída da árvore param o processamento.
 - Não implemente caminhada, digitação, café nem a pose sentada sem um pacote. A pose frontal de programar foi reprovada. A direção aprovada, ainda sem sprite, é sentar de três quartos de costas, com monitor e código. ADR 0009.
 

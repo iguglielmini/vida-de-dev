@@ -2,7 +2,7 @@
 
 | Lugar | Estado |
 |---|---|
-| Quitinete | Integrada em `scenes/casa`. Arte da cena em uso. `quitinete.png` e `quitinete_noite.png` não são referenciados |
+| Quitinete | Integrada em `scenes/casa`, com `quitinete_vazia.png`. `quitinete.png` e `quitinete_noite.png` não são referenciados |
 | Mudança | Cena `scenes/mudanca`, com legenda. A narração não mexe a boca |
 | Escritório do expediente | Integrado em `ui/ambiente_trabalho.gd`, uma sala para a jornada |
 | Home office | Mesma jornada, com retrato no monitor durante conversa |

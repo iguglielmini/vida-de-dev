@@ -27,6 +27,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - Autoloads: `Settings`, `SaveSystem`, `UiTheme`, `Transicao`, `Game`.
 - Cenas leem `Game.state` e reagem a `tempo_mudou` e `evento`.
 - Personagem completo: `FiguraPersonagem` + `PaperDoll`. `BonecoDev` e `RetratoDev` só cobrem combinação incompleta.
+- `ControladorExpressao` lê `CatalogoPaper` com `load()`, não pelo nome global.
 - Save em `user://save.json`. `SCHEMA_VERSION` atual: 13. Campo novo exige `to_dict`, `from_dict` e passo em `migrar`.
 
 ## Convenções

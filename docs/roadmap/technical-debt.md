@@ -8,8 +8,10 @@
 - `BonecoDev` e `RetratoDev` continuam necessários. Removê-los agora quebra combinação incompleta.
 - Não há enum de eventos. O nome é uma string solta.
 - `class_name` não pode citar o autoload `Settings` direto. A figura procura `/root/Settings`.
+- No reload do editor, chamar `CatalogoPaper.intervalo_piscar` pelo nome global falhou com "Nonexistent function in base GDScript". O controlador passou a carregar o script. Outros scripts ainda chamam `CatalogoPaper` pelo nome global.
 - Importação padrão do Godot liga `fix_alpha_border` e compressão. Cada pacote novo precisa corrigir os `.import`.
-- O histórico de commits não descreve os pacotes de personagem. O estado jogável está na árvore de trabalho, não só nos commits antigos.
+- `validar_paper.py` imprime caminhos obrigatórios ausentes de `prova.json`, inclusive cabelos longos e cacheados no caminho antigo. Esses avisos não entram na lista de erro e o processo sai 0 se os PNG existentes passarem no contrato. A contagem que vale para a coleção é "coleção aprovada".
+- O commit `be545a4` guardou a documentação de 2026-12-16. O histórico anterior não descreve os pacotes de personagem. A correção do controlador e os renomes de parâmetro ainda estão sem commit nesta auditoria.
 - Não há medição de memória da coleção no celular.
 
 Nada disso foi refatorado na auditoria.

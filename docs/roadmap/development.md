@@ -4,7 +4,7 @@ Estados usados aqui e em [art-production.md](art-production.md): implementado e 
 
 ## Implementado e validado
 
-A suíte de 2026-12-16 passou 191 testes. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
+A suíte de 2026-12-17 passou 191 testes. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
 
 - Criação: personagem, pet, origem, região, mudança e casa.
 - Celular, Linkadão, mensagens, teste, entrevista, proposta e contratação.

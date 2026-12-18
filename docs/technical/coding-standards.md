@@ -13,4 +13,6 @@
 - App do celular: área 548×204. Texto que cresce vai para `ScrollContainer`. Botões ficam numa barra fixa.
 - Regra nova em `core/` ganha `tests/test_*.gd`.
 - Script com `class_name` não enxerga o identificador de autoload na compilação. Leia `Settings` com `get_node_or_null("/root/Settings")` e só dentro da árvore.
+- Parâmetro com o mesmo nome de uma função ou de uma variável da classe gera aviso no reload. `etapa.gd` usa `titulo`. O desenho sentado do boneco usa `pose_sentada` nos métodos estáticos.
+- `ControladorExpressao` não chama `CatalogoPaper` pelo nome global. Carrega `res://core/catalogo_paper.gd` e confere `has_method`, para o reload do editor não estourar `intervalo_piscar`.
 - Figura criada em teste precisa de `free()`, senão o Godot reporta vazamento de objeto.

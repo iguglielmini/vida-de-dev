@@ -2,7 +2,7 @@
 
 ## Implementado e validado por teste
 
-A coleção aprovada está integrada: dois sexos, quatro corpos, três alturas, camiseta, moletom e camisa social, quatro cabelos, barba curta e longa, bigode, óculos e recoloração por máscara. São 72 conjuntos. O validador de 2026-12-16 contou 544 sprites no canvas 128×256.
+A coleção aprovada está integrada: dois sexos, quatro corpos, três alturas, camiseta, moletom e camisa social, quatro cabelos, barba curta e longa, bigode, óculos e recoloração por máscara. São 72 conjuntos. O validador de 2026-12-17 contou 544 sprites no canvas 128×256. O mesmo comando listou caminhos antigos de cabelo como ausentes e saiu 0.
 
 Expressões, piscar, fala e respiração estão integrados e cobertos por `tests/test_expressoes.gd`, `tests/test_animacao_rosto.gd` e `tests/test_respiracao.gd`. A aprovação visual formal de cada piloto não está registrada como concluída no repositório. Capturas do Godot são o passo seguinte de revisão, não um carimbo automático.
 

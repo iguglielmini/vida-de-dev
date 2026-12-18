@@ -31,6 +31,16 @@ Ordem em `project.godot`:
 | Transicao | `autoload/transicao.gd` | Troca de cena com fade |
 | Game | `autoload/game.gd` | Partida, relógio, sinais, atalhos de regra |
 
+## Catálogos e dados
+
+- `Catalogo` guarda pets, origens, regiões, recrutadores e chefes.
+- `CatalogoPaper` resolve os PNG da coleção aprovada. `ContratoPersonagem` lê `prova.json`.
+- `GeradorVagas` monta o feed a partir da semente do save.
+- `BancoPerguntas` lê `data/perguntas.json` e `data/entrevista.json`. Esses JSON saem de `tools/gerar_perguntas.py` e `tools/gerar_entrevista.py`.
+- `tools/validar_paper.py` confere canvas, alfa e paleta. Não desenha personagem.
+
+A regra devolve evento. A cena escolhe o rosto com `Expressoes` e desenha com `FiguraPersonagem`. A regra não conhece o paper doll.
+
 ## O que não existe
 
 Não há servidor, banco externo, C# nem plugin de animação de esqueleto. Não há arquivos de áudio no repositório. Os barramentos `Musica` e `Efeitos` existem em `Settings`, sem trilha nem efeito sonoro associados.

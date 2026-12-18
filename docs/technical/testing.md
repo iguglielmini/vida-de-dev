@@ -1,6 +1,6 @@
 # Testes
 
-Auditoria em 2026-12-16, Godot 4.8 headless, nesta árvore de trabalho.
+Auditoria em 2026-12-17, Godot 4.8 headless, nesta árvore de trabalho.
 
 | Comando | Resultado |
 |---|---|
@@ -19,7 +19,7 @@ Auditoria em 2026-12-16, Godot 4.8 headless, nesta árvore de trabalho.
 
 `tests/verificar_*.gd` estende `SceneTree` e percorre interface com save isolado. Não contam nos 191. Com janela, `-- --capturas` grava PNG em `/tmp/`. Headless não gera essas imagens.
 
-O validador gráfico avisa caminhos preparados que ainda não têm PNG. Isso não é erro. Erro é tamanho, alfa ou cor fora do contrato.
+O validador imprime caminhos obrigatórios ausentes e caminhos preparados sem arquivo. Nesta execução: canvas 128×256, obrigatórios presentes 19/27, coleção aprovada com 544 sprites, saída 0. Os ausentes são os cabelos longos e cacheados no caminho antigo de `prova.json` e os rostos preparados. A coleção aprovada guarda esses cabelos em outro caminho, resolvido por `CatalogoPaper`. Ausência impressa não derruba o validador. Erro de verdade é tamanho, alfa, paleta ou mapa fora do contrato.
 
 Não reuse esta contagem depois de adicionar um teste. Rode de novo.
 

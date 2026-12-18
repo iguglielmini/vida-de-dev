@@ -183,8 +183,19 @@ func avancar_rosto(delta: float) -> bool:
 
 
 func _sortear_espera() -> void:
-	var faixa := CatalogoPaper.intervalo_piscar()
+	var faixa := Vector2(2500, 5500)
+	var lido: Variant = _catalogo("intervalo_piscar")
+	if lido is Vector2:
+		faixa = lido
 	_espera = _rng.randf_range(faixa.x / 1000.0, faixa.y / 1000.0)
+
+
+## O nome global some durante o reload do editor e a chamada direta vira erro.
+func _catalogo(metodo: String, argumentos: Array = []) -> Variant:
+	var script: GDScript = load("res://core/catalogo_paper.gd")
+	if script == null or not script.has_method(metodo):
+		return null
+	return script.callv(metodo, argumentos)
 
 
 func _iniciar_piscar() -> void:
@@ -196,7 +207,7 @@ func _iniciar_piscar() -> void:
 
 
 func _aplicar_piscar() -> bool:
-	var seq := CatalogoPaper.sequencia_rosto("piscar")
+	var seq := _sequencia_rosto("piscar")
 	if _indice_piscar < 0 or _indice_piscar >= seq.size():
 		return false
 	var item = seq[_indice_piscar]
@@ -213,7 +224,7 @@ func _aplicar_piscar() -> bool:
 
 
 func _aplicar_fala() -> void:
-	var seq := CatalogoPaper.sequencia_rosto("fala")
+	var seq := _sequencia_rosto("fala")
 	if seq.is_empty():
 		_quadro = "base"
 		_passo = 0.08
@@ -334,16 +345,26 @@ func avancar_respiracao(delta: float) -> bool:
 	return _ar_quadro != antes
 
 
+func _sequencia_rosto(modo: String) -> Array:
+	var lido: Variant = _catalogo("sequencia_rosto", [modo])
+	return lido if lido is Array else []
+
+
+func _sequencia_respiracao() -> Array:
+	var lido: Variant = _catalogo("sequencia_respiracao")
+	return lido if lido is Array else []
+
+
 func _ciclo_respiracao() -> float:
 	var total := 0.0
-	for item in CatalogoPaper.sequencia_respiracao():
+	for item in _sequencia_respiracao():
 		if item is Dictionary:
 			total += float(item.get("ms", 0)) / 1000.0
 	return maxf(total, 0.1)
 
 
 func _indice_do_quadro(quadro: String) -> int:
-	var seq := CatalogoPaper.sequencia_respiracao()
+	var seq := _sequencia_respiracao()
 	for i in seq.size():
 		var item = seq[i]
 		if item is Dictionary and str(item.get("frame", "")) == quadro:
@@ -352,7 +373,7 @@ func _indice_do_quadro(quadro: String) -> int:
 
 
 func _aplicar_quadro_respiracao(indice: int) -> void:
-	var seq := CatalogoPaper.sequencia_respiracao()
+	var seq := _sequencia_respiracao()
 	if seq.is_empty():
 		_ar_quadro = "base"
 		_ar_passo = 1.4

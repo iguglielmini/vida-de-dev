@@ -2,6 +2,8 @@
 
 Há três relógios em `ControladorExpressao`: emoção, quadro do rosto e respiração. `FiguraPersonagem` avança os três e só remonta quando algo visível muda. Trocar o corpo não reinicia o piscar. Parar a boca não para a respiração.
 
+O controlador lê intervalo, sequência de piscar, sequência de fala e sequência de respiração em `CatalogoPaper`. A leitura passa por `load("res://core/catalogo_paper.gd")`, porque o nome global pode sumir no reload do editor. Se o método ainda não estiver disponível, o piscar usa 2500–5500 ms e a respiração fica no quadro base. Isso não grava nada no save.
+
 ## Rosto
 
 Integrado. 72 cabeças de animação e 72 máscaras: 2 sexos × 9 expressões × 4 quadros (`piscar_meio`, `piscar_fechado`, `fala_a`, `fala_o`).

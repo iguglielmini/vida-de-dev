@@ -42,7 +42,7 @@ referencia/     Material de apoio, fora do jogo
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `Ui` de tema via autoload, `EfeitoDesligar`, `CamadaRolante`.
+`FiguraPersonagem`, `PaperDoll`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
 
 ## scenes/
 
