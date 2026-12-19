@@ -8,6 +8,6 @@ Aluguel a cada 30 dias. O valor inicial do script é 65000 centavos e a região 
 
 Contas só são pagas à mão, com confirmação e saldo suficiente. Inadimplência avisa e, depois do prazo em `Consequencias` (`DIAS_AVISO_CONTA` 7, `DIAS_FALENCIA_CONTA` 15), pode encerrar em falência.
 
-O app Banco mostra extrato, contas e demonstrativo. O demonstrativo de PJ ainda falha no teste de interface `verificar_regressoes.gd` na checagem "data PJ usa dia do mês". A regra de calendário em `core/` tem testes próprios que passam. A falha é de apresentação nessa verificação, não uma licença para mudar a folha sem uma tarefa específica.
+O app Banco mostra extrato, contas e demonstrativo. O recebimento PJ usa a data civil, por exemplo `10 Fevereiro 2024`. A regra de calendário em `core/` e a verificação de interface conferem o dia 10 do mês.
 
 Não há freela jogável. A menção a pagamento de freela no desenho antigo do calendário não cria contratos de freela.

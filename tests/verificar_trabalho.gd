@@ -41,10 +41,12 @@ func abrir() -> void:
 	if is_instance_valid(cena):
 		cena.queue_free()
 		await process_frame
+	var minuto := int(game.state.minuto)
 	cena = load("res://scenes/trabalho/trabalho.tscn").instantiate()
 	root.add_child(cena)
-	await acomodar()
 	game.rodando = false
+	await acomodar()
+	verificar(game.state.minuto == minuto, "abrir expediente não adianta o relógio")
 	limites()
 
 func rodar() -> void:
@@ -54,6 +56,7 @@ func rodar() -> void:
 	verificar(memoria.reload() == OK, "save isolado")
 	root.get_node("SaveSystem").set_script(memoria)
 	game = root.get_node("Game")
+	game.rodando = false
 	root.get_node("Settings").reduzir_movimento = true
 	root.size = Vector2i(844, 390)
 	game.state = Simulation.nova_partida({"semente": 42, "origem": "autodidata"})
@@ -75,16 +78,20 @@ func rodar() -> void:
 	var dados: Dictionary = JSON.parse_string(JSON.stringify(game.state.to_dict()))
 	game.state = GameState.from_dict(dados)
 	await abrir()
-	verificar(game.state.trabalho["jornada"]["fase"] == "desafio", "save retoma desafio")
-	var d: Dictionary = game.state.trabalho["jornada"]["desafio"]
-	await apertar(str(d["opcoes"][int(d["correta"])]))
-	await apertar("Executar")
-	await apertar("Revisão")
-	d = game.state.trabalho["jornada"]["desafio"]
-	await apertar(str(d["opcoes"][int(d["correta"])]))
-	await apertar("Executar")
-	await apertar("Combinar outro")
-	await apertar("Cumprir restante")
+	var jornada: Dictionary = game.state.trabalho.get("jornada", {})
+	verificar(str(jornada.get("fase", "")) == "desafio", "save retoma desafio")
+	var d: Dictionary = jornada.get("desafio", {})
+	verificar(d.has("opcoes") and d.has("correta"), "desafio salvo tem opções")
+	if d.has("opcoes") and d.has("correta"):
+		await apertar(str(d["opcoes"][int(d["correta"])]))
+		await apertar("Executar")
+		await apertar("Revisão")
+		d = game.state.trabalho["jornada"].get("desafio", {})
+		if d.has("opcoes") and d.has("correta"):
+			await apertar(str(d["opcoes"][int(d["correta"])]))
+			await apertar("Executar")
+			await apertar("Combinar outro")
+			await apertar("Cumprir restante")
 	verificar(game.state.trabalho["jornada"]["fase"] == "concluido", "home office encerra em casa")
 	await captura("resumo")
 	# Presencial, cancelamento e retorno são testados na mesma tela de ações.

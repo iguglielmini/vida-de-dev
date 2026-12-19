@@ -18,6 +18,10 @@ O deslocamento de altura vale só para cabeça, cabelo de trás, cabelo da frent
 
 `CatalogoPaper.conjunto` troca o conjunto inteiro de corpo, calça, calçado e roupa conforme sexo, corpo, altura e peça. Os médios aprovados ficam em `colecao_aprovada/conjuntos/`. As outras combinações ficam em `variantes/`. A cabeça não vem desse conjunto.
 
+Cabelo longo e cacheado, masculino e feminino, resolvem para `cabelos_frontais_v2/frente/` e `cabelos_frontais_v2/traseira/` quando o PNG existe. Se o arquivo novo faltar, o catálogo volta a `colecao_aprovada/cabelos/`, prefixo aplicado sobre `expansao_cabelos.json`. Curto e raspado não mudam. As duas camadas continuam no deslocamento de altura e no pixel da respiração.
+
+`prova.json` aponta os oito obrigatórios de longo e cacheado para `cabelos_frontais_v2/frente/` e `cabelos_frontais_v2/traseira/`. Os PNG de rollback em `colecao_aprovada/cabelos/` permanecem. O fallback do catálogo continua usando esse rollback se o arquivo revisado faltar.
+
 `PaperDoll` guarda cache de arquivo, de parte recolorida e deslocada, e da montagem completa. A chave inclui caminho, cor e deslocamento. Duas montagens iguais compartilham a textura. Uma cor diferente não. Não altere a imagem que saiu do cache.
 
 `posicao_do_rosto` usa a âncora média dos olhos mais o deslocamento de altura. Não inclui o pixel da respiração, para o recorte não cancelar o movimento da cabeça nem deslocar os pés.

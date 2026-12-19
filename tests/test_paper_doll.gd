@@ -17,9 +17,11 @@ func test_caminhos_obrigatorios_sao_unicos() -> void:
 
 
 func test_prova_aguarda_os_pngs() -> void:
-	verdadeiro(not CatalogoPaper.prova_pronta(), "ainda incompleta")
-	igual(CatalogoPaper.ausentes().size(), 8, "falta o restante")
+	verdadeiro(CatalogoPaper.prova_pronta(), "obrigatórios da prova fecham")
+	igual(CatalogoPaper.ausentes().size(), 0, "sem obrigatório ausente")
 	verdadeiro(CatalogoPaper.existe("cabelos/frente/m_curto.png"), "curto chegou")
+	verdadeiro(CatalogoPaper.existe("cabelos_frontais_v2/frente/m_longo.png"), "longo revisado no contrato")
+	verdadeiro(CatalogoPaper.existe("colecao_aprovada/cabelos/frente/m_longo.png"), "rollback do longo permanece")
 	var pecas: Array = CatalogoPaper.opcoes_peca("m", "medio", "medio")
 	igual(pecas.size(), 3, "as três peças aparecem")
 	verdadeiro(bool(pecas[0][2]), "camiseta tem arquivo")

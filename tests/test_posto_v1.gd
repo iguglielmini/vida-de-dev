@@ -19,26 +19,32 @@ func test_resolvedor_aceita_so_os_dois_presets() -> void:
 	igual(str(_preset_f().get("peca", "")), "camisa", "catálogo usa camisa")
 	var outro := _preset_m()
 	outro["cabelo"] = "curto"
-	igual(PostoV1.preset_de(outro), "", "cabelo divergente")
+	igual(PostoV1.preset_de(outro), "m_medio_medio_moletom", "cabelo divergente usa a geometria V2")
 	outro = _preset_m()
 	outro["peca"] = "camiseta"
-	igual(PostoV1.preset_de(outro), "", "roupa divergente")
+	igual(PostoV1.preset_de(outro), "m_medio", "camiseta média masculina é o lote V2A")
+	outro = _preset_m()
+	outro["peca"] = "camisa"
+	igual(PostoV1.preset_de(outro), "m_medio_medio_social", "roupa divergente do V1 usa V2")
 	outro = _preset_m()
 	outro["corpo"] = "magro"
-	igual(PostoV1.preset_de(outro), "", "corpo divergente")
+	igual(PostoV1.preset_de(outro), "m_magro_medio_moletom", "corpo divergente usa V2")
 	outro = _preset_m()
 	outro["altura"] = "alto"
-	igual(PostoV1.preset_de(outro), "", "altura divergente")
+	igual(PostoV1.preset_de(outro), "m_medio_alto_moletom", "altura divergente usa V2")
 	outro = _preset_f()
 	outro["peca"] = "moletom"
-	igual(PostoV1.preset_de(outro), "", "não troca social por moletom")
+	igual(PostoV1.preset_de(outro), "f_medio_medio_moletom", "não troca social por moletom")
 	outro = _preset_m()
 	outro["oculos"] = true
-	igual(PostoV1.preset_de(outro), "", "óculos bloqueia")
+	igual(PostoV1.preset_de(outro), "m_medio_medio_moletom", "óculos entram no V2 modular")
 	outro = _preset_m()
 	outro["barba"] = true
 	outro["barba_estilo"] = "curta"
-	igual(PostoV1.preset_de(outro), "", "barba bloqueia")
+	igual(PostoV1.preset_de(outro), "m_medio_medio_moletom", "barba entra no V2 modular")
+	outro = _preset_m()
+	outro["cabelo"] = "baguncado"
+	igual(PostoV1.preset_de(outro), "", "cabelo sem arte continua fora")
 	verdadeiro(PostoV1.pronto("m"), "arquivos do preset m")
 	verdadeiro(PostoV1.pronto("f"), "arquivos do preset f")
 
@@ -126,7 +132,10 @@ func test_asset_ausente_nao_cai_em_outro_preset() -> void:
 	var figura := FiguraPersonagem.new()
 	var divergente := _preset_m()
 	divergente["cabelo"] = "longo"
-	verdadeiro(not figura.definir_posto(divergente, "base"), "figura recusa aparência divergente")
+	verdadeiro(figura.definir_posto(divergente, "base"), "cabelo longo entra no V2")
+	verdadeiro(figura.em_posto(), "posto ativo no cabelo longo")
+	divergente["cabelo"] = "baguncado"
+	verdadeiro(not figura.definir_posto(divergente, "base"), "figura recusa cabelo sem arte")
 	verdadeiro(not figura.em_posto(), "continua fora do posto")
 	figura.definir(_preset_m())
 	verdadeiro(figura.definir_posto(_preset_m(), "base"), "preset m entra")

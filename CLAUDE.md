@@ -19,6 +19,8 @@ godot --headless --import
 godot --headless -s tests/rodar_testes.gd
 godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
+python3 tools/validar_menu_inicial_v2.py
+python3 tools/validar_pets_v2.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.
@@ -49,8 +51,11 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - Expressão, piscar, fala e respiração não entram no save.
 - Não redesenhe PNG aprovado. Não use `scale` para crescer personagem. Não mova a raiz para simular respiração.
 - Não invente diálogo, NPC fixo ou fallback que habilite opção sem arquivo.
-- O posto de costas V1 está integrado só para dois presets: homem médio/moletom/cacheado e mulher média/camisa/curto, sem acessórios. Aparência divergente continua no fluxo frontal. Daily, entrevista e o desktop não recebem essa estação no lugar da cena atual.
-- Não implemente caminhada, café nem a expansão da pose para os outros conjuntos sem um pacote específico.
+- O posto de costas preserva os 10 defaults do V1 e do V2A. Fora desses defaults, `PostoV1` resolve a pose V2 da mesma geometria quando cabelo e acessórios têm arquivo. Aparência sem arte continua no fluxo frontal. Não troque a figura por outro preset. Daily, entrevista e o desktop não recebem essa estação no lugar da cena atual. Mobília e compositor continuam os do V1.
+- Cabelo longo e cacheado, masculino e feminino, usam `cabelos_frontais_v2/` em toda cena frontal com `FiguraPersonagem`. Não substitua a cabeça aprovada pela prancha de referência.
+- Não implemente caminhada nem café. O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19.
+- O menu inicial V2 está integrado como candidato em `scenes/menu/tela_inicial.tscn`. Não declare aceite visual antes da revisão. A arte antiga do parallax fica em `assets/art/abertura/` para rollback.
+- Os pets V2 estão integrados como candidato. `CatalogoPets` mapeia a raça real para a arte. O id do peixe no save continua `peixe`. Os PNG antigos ficam em `assets/art/pets/` para rollback. Não declare aceite visual antes da revisão.
 
 ## Fluxo
 

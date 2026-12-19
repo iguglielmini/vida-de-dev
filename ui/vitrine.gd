@@ -4,6 +4,7 @@ extends PanelContainer
 ## Tamanho do protótipo: 260×282.
 
 const PALCO := "res://assets/art/novo_jogo/palco.png"
+const PET_X := 120.0
 
 var _retrato: RetratoDev
 var _figura: FiguraPersonagem
@@ -40,10 +41,11 @@ func _init() -> void:
 	cena.add_child(_figura)
 
 	_pet = TextureRect.new()
+	_pet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_pet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_pet.stretch_mode = TextureRect.STRETCH_SCALE
-	_pet.size = Vector2(132, 102)
-	_pet.position = Vector2(124, 140)
+	_pet.stretch_mode = TextureRect.STRETCH_KEEP
+	_pet.size = CatalogoPets.TAMANHO_SPRITE
+	_pet.position = Vector2(PET_X, 128)
 	cena.add_child(_pet)
 
 	_legenda = Label.new()
@@ -85,15 +87,27 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	var base_y := sola - figura.size.y
 	if com_pet:
 		figura.position = Vector2(8, base_y)
-		_pet.position = Vector2(112, 148)
-		_pet.size = Vector2(124, 96)
+		_posicionar_pet(str(pet.get("raca", "")), figura.position.y + sola)
 	else:
 		figura.position = Vector2((252.0 - figura.size.x) / 2.0, base_y)
-		_pet.size = Vector2(132, 102)
+		_pet.texture = null
+		_pet.size = CatalogoPets.TAMANHO_SPRITE
 	if _pet.visible:
 		_pet.texture = textura_pet(pet["raca"])
 	_legenda.text = legenda
 
 
+func _posicionar_pet(raca: String, chao_y: float) -> void:
+	_pet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if CatalogoPets.sprite_v2(raca):
+		_pet.stretch_mode = TextureRect.STRETCH_KEEP
+		_pet.size = CatalogoPets.TAMANHO_SPRITE
+		_pet.position = Vector2(PET_X, chao_y - CatalogoPets.ANCORA.y)
+		return
+	_pet.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_pet.size = CatalogoPets.TAMANHO_FALLBACK_PALCO
+	_pet.position = Vector2(112, chao_y - CatalogoPets.TAMANHO_FALLBACK_PALCO.y)
+
+
 static func textura_pet(raca: String) -> Texture2D:
-	return load("res://assets/art/pets/%s.png" % raca)
+	return CatalogoPets.sprite(raca)

@@ -1,0 +1,218 @@
+{
+  "versao": "2.0-candidato",
+  "canvas": [
+    844,
+    390
+  ],
+  "filtro": "nearest",
+  "formato": "PNG RGBA (fundo opaco)",
+  "origem": "top-left, pixels inteiros",
+  "camadas": [
+    {
+      "id": "fundo",
+      "posicao": [
+        0,
+        0
+      ],
+      "tamanho": [
+        844,
+        390
+      ],
+      "quadros": [
+        "fundo.png"
+      ],
+      "duracoes_ms": [
+        0
+      ]
+    },
+    {
+      "id": "livros",
+      "posicao": [
+        34,
+        301
+      ],
+      "tamanho": [
+        56,
+        29
+      ],
+      "quadros": [
+        "livros.png"
+      ],
+      "duracoes_ms": [
+        0
+      ]
+    },
+    {
+      "id": "caneca",
+      "posicao": [
+        76,
+        270
+      ],
+      "tamanho": [
+        37,
+        60
+      ],
+      "quadros": [
+        "cafe/caneca.png"
+      ],
+      "duracoes_ms": [
+        0
+      ]
+    },
+    {
+      "id": "dev",
+      "posicao": [
+        113,
+        146
+      ],
+      "tamanho": [
+        162,
+        184
+      ],
+      "quadros": [
+        "dev/00.png",
+        "dev/01.png",
+        "dev/02.png",
+        "dev/03.png"
+      ],
+      "duracoes_ms": [
+        180,
+        120,
+        150,
+        120
+      ]
+    },
+    {
+      "id": "gato_corpo",
+      "posicao": [
+        269,
+        238
+      ],
+      "tamanho": [
+        75,
+        92
+      ],
+      "quadros": [
+        "gato/corpo.png"
+      ],
+      "duracoes_ms": [
+        0
+      ]
+    },
+    {
+      "id": "gato_rabo",
+      "posicao": [
+        269,
+        238
+      ],
+      "tamanho": [
+        75,
+        92
+      ],
+      "quadros": [
+        "gato/rabo/00.png",
+        "gato/rabo/01.png",
+        "gato/rabo/02.png",
+        "gato/rabo/03.png",
+        "gato/rabo/04.png",
+        "gato/rabo/05.png",
+        "gato/rabo/06.png",
+        "gato/rabo/07.png"
+      ],
+      "duracoes_ms": [
+        350,
+        220,
+        180,
+        180,
+        300,
+        180,
+        180,
+        220
+      ]
+    },
+    {
+      "id": "cafe_fumaca",
+      "posicao": [
+        81,
+        232
+      ],
+      "tamanho": [
+        27,
+        40
+      ],
+      "quadros": [
+        "cafe/fumaca/00.png",
+        "cafe/fumaca/01.png",
+        "cafe/fumaca/02.png",
+        "cafe/fumaca/03.png",
+        "cafe/fumaca/04.png",
+        "cafe/fumaca/05.png",
+        "cafe/fumaca/06.png",
+        "cafe/fumaca/07.png",
+        "cafe/fumaca/08.png",
+        "cafe/fumaca/09.png",
+        "cafe/fumaca/10.png",
+        "cafe/fumaca/11.png"
+      ],
+      "duracoes_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ]
+    }
+  ],
+  "ui": {
+    "logo": {
+      "arquivo": "logo.png",
+      "posicao": [
+        222,
+        21
+      ],
+      "tamanho": [
+        400,
+        50
+      ]
+    },
+    "painel": {
+      "arquivo": "painel.png",
+      "posicao": [
+        422,
+        104
+      ],
+      "tamanho": [
+        308,
+        205
+      ]
+    },
+    "subtitulo": [
+      222,
+      72,
+      400,
+      22
+    ],
+    "linhas": [
+      120,
+      185,
+      224,
+      263
+    ],
+    "resumo_save": [
+      454,
+      157,
+      260,
+      22
+    ],
+    "rodape_y": 354
+  },
+  "reduzir_movimento": "fixar quadro 0 de cada trilha",
+  "observacao": "Dados do save e ações das opções não são desenhados nos assets."
+}

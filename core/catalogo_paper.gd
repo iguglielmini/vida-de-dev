@@ -283,7 +283,20 @@ static func _cabelo_extra(sexo: String, cabelo: String, camada: String) -> Strin
 	return _rel_colecao(relativo)
 
 
+static func _cabelo_frontal_v2(sexo: String, cabelo: String, camada: String) -> String:
+	if cabelo not in ["longo", "cacheado"]:
+		return ""
+	var pasta := "frente" if camada == "cabelo_frente" else "traseira"
+	var relativo := "cabelos_frontais_v2/%s/%s_%s.png" % [pasta, sexo, cabelo]
+	if existe(relativo):
+		return relativo
+	return ""
+
+
 static func cabelo_frente(sexo: String, cabelo: String) -> String:
+	var revisado := _cabelo_frontal_v2(sexo, cabelo, "cabelo_frente")
+	if revisado != "":
+		return revisado
 	var extra := _cabelo_extra(sexo, cabelo, "cabelo_frente")
 	if extra != "":
 		return extra
@@ -298,6 +311,9 @@ static func cabelo_frente(sexo: String, cabelo: String) -> String:
 
 
 static func cabelo_tras(sexo: String, cabelo: String) -> String:
+	var revisado := _cabelo_frontal_v2(sexo, cabelo, "cabelo_tras")
+	if revisado != "":
+		return revisado
 	var extra := _cabelo_extra(sexo, cabelo, "cabelo_tras")
 	if extra != "":
 		return extra

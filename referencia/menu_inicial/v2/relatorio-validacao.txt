@@ -1,0 +1,9 @@
+Vida de Dev | Menu inicial V2 — candidato
+Validação independente (não é o projeto real).
+- Python + Pillow: 30 PNGs, 7 camadas, 3 trilhas independentes; validação OK.
+- Godot 4.8 stable, import headless: saída 0.
+- Godot 4.8 stable, tools/verificar_menu_inicial_v2.gd: 0 falhas; instanciou demo, carregou texturas, validou independência dos relógios, fechamento de loops, reduzir movimento e estados de save.
+- O PNG e o GIF são composições dos assets; não são capturas gráficas do Godot. Ambiente sem display.
+- A prévia usa tipografia aproximada e dados fictícios. Fonte e resumo reais devem vir do projeto.
+- Jogo original não estava presente. Nenhum teste da suíte real foi executado ou alterado aqui.
+- Arte e implementação final dependem de revisão visual de Ítalo após integração.

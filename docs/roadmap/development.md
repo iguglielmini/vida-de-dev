@@ -4,7 +4,7 @@ Estados usados aqui e em [art-production.md](art-production.md): implementado e 
 
 ## Implementado e validado
 
-A suíte de 2026-12-18 passou 198 testes. A de 2026-12-17 tinha 191. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
+A suíte de 2026-12-19, depois da integração candidata dos pets V2, passou 221 testes. O baseline anterior desta árvore era 215. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
 
 - Criação: personagem, pet, origem, região, mudança e casa.
 - Celular, Linkadão, mensagens, teste, entrevista, proposta e contratação.
@@ -13,14 +13,15 @@ A suíte de 2026-12-18 passou 198 testes. A de 2026-12-17 tinha 191. Estes siste
 - Habilidades de 0 a 5, energia, humor, estresse, confiança, PIP e demissão.
 - Saúde e fins: aposentadoria, burnout, AVC e falência.
 - Paper doll, expressões, piscar, fala e respiração. O teste gráfico e os testes de pixel passaram. A aprovação visual de cada piloto é um passo à parte, descrito na produção artística.
-- Posto V1 para dois presets, com teste de resolvedor, camadas, quadros, recoloração, ausência, pausa e reduzir movimento. A suíte de 2026-12-18 passou 198 testes.
+- Posto de costas aprovado para as 72 geometrias, com os 10 defaults do V1 e do V2A preservados. Cabelos frontais longo e cacheado revisados e aprovados. Testes de resolvedor, camadas, quadros, recoloração, ausência, pausa e reduzir movimento.
+- Menu inicial V2 integrado como candidato: terraço, três loops, save real e as quatro ações antigas. O aceite visual ainda não está registrado.
+- Pets V2 integrados como candidato: sprite frontal e ícone das nove raças existentes. IDs e save intactos. O aceite visual ainda não está registrado.
 
 ## Implementado parcialmente
 
 - Confiança altera a jornada e pode demitir. Não altera salário.
 - Cliente existe como papel de aparência, sem cena.
 - Zlack e o convite da daily são texto, sem boca.
-- Demonstrativo PJ: a regra de data tem teste de `core/` passando. A verificação de interface ainda falha em "data PJ usa dia do mês".
 - Apps Mochila, Imóveis, Casa e AbreFácil estão desenhados e desligados.
 - Barramentos de áudio existem. Não há som.
 
@@ -42,4 +43,4 @@ A suíte de 2026-12-18 passou 198 testes. A de 2026-12-17 tinha 191. Estes siste
 
 ## Bloqueado
 
-Nada nesta lista está bloqueado por ferramenta ausente. A pose sentada dos outros 70 conjuntos espera arte, não uma decisão de código. O piloto dos dois presets está no roadmap artístico.
+Nada nesta lista está bloqueado por ferramenta ausente. O V2 e os cabelos frontais foram aprovados em 2026-12-19. Caminhada e café continuam sem pacote.

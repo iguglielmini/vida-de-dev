@@ -1,5 +1,57 @@
 # Registro
 
+## 2026-12-19 — pets V2 candidato
+
+O pacote `vida-de-dev-pets-v2.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2/` e depois arquivado em `_arquivo_local/pacotes/importados/`. IDs, nomes, regras e schema 13 permaneceram. O peixe continua `peixe` no save e usa a arte `peixinho`.
+
+- Arte em `assets/art/pets/v2/`: 18 PNGs e manifesto. Referências em `referencia/pets/v2/`. Os PNG antigos 44×34 ficam em `assets/art/pets/` para rollback.
+- `CatalogoPets` é o resolvedor único. Sprite 128×112 na vitrine, confirmação, mudança e casa. Ícone 80×80 no cartão. Âncora (64, 104) no chão. Sem pet continua sem textura.
+- Baseline antes da edição: 215 testes, 0 falharam. Depois: 221 testes, 0 falharam. `validar_pets_v2.py` conferiu 18 PNGs. Capturas em `/tmp/pets-v2-*.png` e cópias em `_arquivo_local/relatorios_validacao/pets_v2/`.
+- O aceite visual do proprietário não está registrado. Os pets V2 permanecem candidato.
+
+## 2026-12-19 — menu inicial V2 candidato
+
+O pacote `vida-de-dev-menu-inicial-v2.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/menu_inicial_v2/` e depois arquivado em `_arquivo_local/pacotes/importados/`. A cena real continua `scenes/menu/tela_inicial.tscn`. O `project.godot` e o demo do pacote não substituíram o projeto.
+
+- Arte em `assets/art/menu/inicial_v2/`: 30 PNGs e manifesto. Referências em `referencia/menu_inicial/v2/`.
+- `MenuInicialArte` compõe sete camadas e três relógios. Continuar, Novo jogo, Opções e Sair seguem o controlador antigo.
+- Sem save, Continuar permanece oculto e Novo jogo recebe o foco. Com save, o resumo usa nome, data e saldo reais.
+- Baseline antes da edição: 209 testes, 0 falharam. Depois: 215 testes, 0 falharam. `validar_menu_inicial_v2.py` conferiu 30 PNGs. Capturas em `/tmp/menu-inicial-v2-*.png` e cópias em `_arquivo_local/relatorios_validacao/menu_inicial_v2/`.
+- O aceite visual do proprietário não está registrado. O menu V2 permanece candidato.
+
+## 2026-12-19 — aceite visual do V2 e dos cabelos frontais
+
+O proprietário aprovou o Posto de Trabalho V2 e os novos cabelos frontais depois da revisão visual.
+
+- O V2 deixa de ser candidato. A arquitetura, os assets e o comportamento do resolvedor e do compositor permanecem.
+- `prova.json` passa a exigir os oito cortes longo e cacheado em `cabelos_frontais_v2/`. Os PNG de rollback em `colecao_aprovada/cabelos/` não foram apagados.
+- Character Lab e o resolvedor deixam o rótulo de candidato. Os 10 defaults do V1 e do V2A continuam nos sprites originais.
+- Suíte reexecutada: 209 testes, 0 falharam. `validar_paper.py`: obrigatórios 27/27, 544 sprites, saída 0. Validadores V1, V2A, V2 e cabelos frontais saíram 0. As suítes de regressão e de posto passaram.
+
+## 2026-12-19 — posto V2 candidato e cabelos frontais
+
+O pacote `vida-de-dev-posto-trabalho-v2-completo-rev-cabelos.zip` entrou em `assets/art/personagem/paper/posto_v2/` e `assets/art/personagem/paper/cabelos_frontais_v2/`. Os arquivos do V1, do V2A e os cabelos antigos da coleção não foram sobrescritos. A mobília continua no V1.
+
+- Arte importada: 2328 PNGs do posto e 16 PNGs de cabelo, Nearest, sem mipmap, lossless, sem Fix Alpha Border.
+- Os 10 defaults do V1 e do V2A continuam nos ids e sprites aprovados. Fora deles, `PostoV1` resolve a pose V2 da mesma geometria. Cabelo ou acessório fora do default usa composição modular no mesmo `PostoTrabalho`.
+- Longo e cacheado frontais, masculino e feminino, passam a `cabelos_frontais_v2/` em toda cena com `FiguraPersonagem`. Cabeça, expressão, piscar, fala e respiração não mudaram.
+- Character Lab monta a aparência atual no modo Posto. Sem pose válida, não troca por outro preset.
+- Suíte: 209 testes, 0 falharam. Validadores V1, V2A, V2, paper e cabelos frontais saíram 0. Capturas em `/tmp/posto-v2-*.png` e em `_arquivo_local/relatorios_validacao/`. O pacote de revisão é `_arquivo_local/vida-de-dev-aceite-visual-v2.zip`. Os oito caminhos antigos de `prova.json` foram investigados: o aviso é de contrato desatualizado, não de PNG perdido. Rollback e arte nova permanecem. Naquele momento o aceite visual do dono ainda não estava registrado. O aceite posterior está na entrada acima.
+
+## 2026-12-19 — falhas antigas de interface
+
+`verificar_regressoes.gd` passou a procurar a data civil do recebimento PJ, `10 Fevereiro 2024`. A folha continua no dia 10. `verificar_trabalho.gd` congela o relógio ao abrir o expediente. Sem isso, o carregamento da cena podia avançar um minuto, a entrada no horário virava atraso e os botões de onboarding não apareciam. A suíte continua 203 testes, 0 falharam. `verificar_regressoes.gd`, `verificar_trabalho.gd`, `verificar_daily.gd` e `verificar_desktop.gd` passaram.
+
+## 2026-12-19 — lote A do posto de costas
+
+O pacote `vida-de-dev-posto-trabalho-v2a.zip` entrou em `assets/art/personagem/paper/posto_v2a/`. A coleção frontal e os arquivos do V1 não foram alterados. A mobília continua no V1.
+
+- Arte importada: 240 PNGs, Nearest, sem mipmap, lossless, sem Fix Alpha Border. `validar_posto_v2a.py` saiu 0 e conferiu os hashes da mobília V1.
+- Oito presets novos de camiseta, altura média, quatro físicos, homem cacheado e mulher de cabelo curto. Com o V1, são 10 presets traseiros. Aparência divergente não usa a estação.
+- O resolvedor `PostoV1` passou a consultar as duas coleções. O compositor e o relógio continuam únicos.
+- Character Lab mostra os dois presets V1 e os oito V2A como demonstração. A sala do expediente segue a mesma regra de identidade e de fase.
+- Suíte: 203 testes, 0 falharam. As falhas antigas de `verificar_regressoes.gd` e `verificar_trabalho.gd` continuam. Capturas em `/tmp/posto-v2a-prancha.png`, `/tmp/posto-v2a-prancha-cores.png` e `/tmp/posto-v2a-digitando.gif`. A prancha artística foi aprovada em 18/12/2026. O aceite visual da composição no Godot não está registrado. O V2 não está completo.
+
 ## 2026-12-18 — organização da raiz
 
 ZIP, backup, relatório de validação e prévia saíram da raiz. Os contratos de entrega foram para `docs/art/production/`. As referências foram para `referencia/personagens/` e `referencia/posto_trabalho/v1/`. `referencia/` e `_arquivo_local/` têm `.gdignore`. Os binários que já estavam no Git foram movidos e continuam versionados. Nenhum asset de jogo foi apagado.

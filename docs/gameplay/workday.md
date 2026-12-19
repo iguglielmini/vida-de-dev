@@ -12,4 +12,4 @@ Não há hora extra. O expediente encerra no horário. Bloco novo precisa de 90 
 
 Colegas vêm de uma lista com aparência, fala e ajuda diferentes. Quem não tem paper doll completo, como o cabelo `baguncado`, continua no `BonecoDev`.
 
-A pose padrão na sala é a frontal em pé do paper doll, com respiração. Se a aparência for um dos dois presets do posto V1, e a fase não for trajeto nem conversa, a sala mostra a estação de costas no lugar da figura em pé. Daily, justificativa, onboarding e interrupção continuam com o rosto frontal. Não há sprite de andar ou de café. A digitação existe só dentro desse piloto.
+A pose padrão na sala é a frontal em pé do paper doll, com respiração. Se `PostoV1.preset_de` reconhecer a aparência, e a fase não for trajeto nem conversa, a sala mostra a estação no lugar da figura em pé. Isso inclui os 10 defaults legados e as geometrias V2 com cabelo e acessórios que têm arquivo. O proprietário aprovou o Posto de Trabalho V2 em 2026-12-19. Daily, justificativa, onboarding e interrupção continuam com o rosto frontal. Não há sprite de andar ou de café. A digitação existe só na estação.

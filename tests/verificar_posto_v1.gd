@@ -90,7 +90,11 @@ func _sala() -> void:
 	game.state.personagem["cabelo"] = "longo"
 	cena._mostrar()
 	await acomodar()
-	verificar(not cena._ambiente.mostra_posto, "aparência divergente volta à sala frontal")
+	verificar(cena._ambiente.mostra_posto, "cabelo longo usa a pose V2 na sala")
+	game.state.personagem["cabelo"] = "baguncado"
+	cena._mostrar()
+	await acomodar()
+	verificar(not cena._ambiente.mostra_posto, "cabelo sem arte volta à sala frontal")
 	await captura("sala-divergente")
 	game.state.personagem = PostoV1.aparencia_demo("m")
 	Trabalho.agir(game.state, "iniciar")

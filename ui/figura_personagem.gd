@@ -3,7 +3,7 @@ extends Control
 ## O mesmo desenho do personagem em qualquer cena.
 ## Combinação completa usa o PaperDoll. Sem arquivo, fica o desenho provisório.
 ## A pose padrão é a frontal em pé. A respiração só troca corpo, roupa e um pixel da cabeça.
-## O posto V1 troca o desenho inteiro pela pose de costas. Sem rosto frontal em cima.
+## O posto troca o desenho inteiro pela pose de costas. Sem rosto frontal em cima.
 
 var _provisorio: BonecoDev
 var _paper: PaperDoll
@@ -60,6 +60,8 @@ func definir(dados: Dictionary, sentado := false, escala_provisoria := 1) -> voi
 func definir_posto(dados: Dictionary, quadro: String, ligados: Dictionary = {}) -> bool:
 	var preset := PostoV1.preset_de(dados)
 	if preset == "":
+		_posto_quadro = ""
+		_posto_ligados = {}
 		return false
 	aparencia = dados
 	_posto_quadro = quadro if quadro != "" else PostoV1.quadro_base()
