@@ -20,15 +20,17 @@ Integrada para os 72 conjuntos. O quadro `inspirar` troca só corpo e roupa. Cal
 
 No inspirar, a cabeça e os acessórios da cabeça sobem 1 px além do deslocamento de altura. Alto fica em −15, médio em −1, baixo em +13. A base soma 0. A raiz do nó não se move. Não há `scale`.
 
-## Posto V1
+## Posto de costas
 
-Integrado como piloto, fora do save. Dois presets, três quadros cada: `base`, `digitar_esq`, `digitar_dir`. A cadência é base 180 ms, esquerda 120 ms, base 150 ms, direita 120 ms, e só corre enquanto a estação está digitando. Parado e `reduzir_movimento` mostram `base`. A pausa congela o relógio visual. A pose de costas não pisca, não fala e não respira com os quadros frontais.
+Integrado fora do save. V1 tem dois presets. V2A acrescenta oito. V2 cobre as 72 geometrias quando a aparência tem arte. Cada pose tem três quadros: `base`, `digitar_esq`, `digitar_dir`. A cadência é base 180 ms, esquerda 120 ms, base 150 ms, direita 120 ms, e só corre enquanto a estação está digitando. Parado e `reduzir_movimento` mostram `base`. A pausa congela o relógio visual. A pose de costas não pisca, não fala e não respira com os quadros frontais. O relógio e o compositor são os mesmos para as três coleções. A respiração frontal continua valendo para longo e cacheado novos: as duas camadas sobem com a cabeça.
 
 ## O que não está integrado
 
-`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há quadros desses movimentos para a coleção. Não há café nem caminhada. A digitação do piloto não vale para os outros corpos.
+`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há quadros desses movimentos para a coleção. Não há café nem caminhada no personagem jogável. A digitação de costas vale para as aparências que `PostoV1.preset_de` reconhece.
 
-A pose de programar de frente foi reprovada. A direção de três quartos de costas tem sprite só nos dois presets do posto V1. As outras aparências continuam em pé na sala.
+O menu inicial candidato anima só a arte decorativa do terraço: mãos do dev, rabo do gato e fumaça do café. Esses loops não entram no save e param com reduzir movimento.
+
+A pose de programar de frente foi reprovada. A direção de três quartos de costas está aprovada para as 72 geometrias. O proprietário aprovou o V2 e os cabelos frontais em 2026-12-19. `baguncado`, `cavanhaque` e barba feminina continuam em pé na sala.
 
 ## Pausa, redução de movimento e cache
 

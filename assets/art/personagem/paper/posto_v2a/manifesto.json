@@ -1,0 +1,713 @@
+{
+  "id": "posto_v2a_fisicos_camiseta",
+  "versao": 2,
+  "lote": "A",
+  "estado": "arte_aprovada_aguarda_integracao",
+  "data": "2026-12-18",
+  "raiz": "res://assets/art/personagem/paper/posto_v2a/",
+  "canvas_personagem": [
+    128,
+    256
+  ],
+  "ancora_pes": [
+    64,
+    244
+  ],
+  "canvas_composicao": [
+    240,
+    256
+  ],
+  "ancora_posto": [
+    116,
+    244
+  ],
+  "filtro": "nearest",
+  "escala_runtime": 1,
+  "alpha": "0_255",
+  "mascara": {
+    "canal": "G",
+    "valores": [
+      0,
+      64,
+      96,
+      128,
+      144
+    ],
+    "formula": "RGB = clamp(cor_escolhida * G/128, 0, 255); G=0 mantem PNG; Pintada mantem PNG",
+    "camadas_recoloriveis": [
+      "pele",
+      "cabelo",
+      "roupa",
+      "calca"
+    ]
+  },
+  "poses": {
+    "m_magro": {
+      "sexo": "m",
+      "fisico": "magro",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "cacheado",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/m/magro/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/magro/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/m/magro/medio/camiseta/base/roupa.png",
+            "calca": "personagens/m/magro/medio/camiseta/base/calca.png",
+            "calcado": "personagens/m/magro/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/magro/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/m/magro/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/m/magro/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/m/magro/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/magro/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/m/magro/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/m/magro/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/m/magro/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/magro/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/m/magro/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/m/magro/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/m/magro/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/magro/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/m/magro/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/m/magro/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/m/magro/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/magro/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/m/magro/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/m/magro/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/m/magro/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "m_medio": {
+      "sexo": "m",
+      "fisico": "medio",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "cacheado",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/m/medio/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/medio/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/m/medio/medio/camiseta/base/roupa.png",
+            "calca": "personagens/m/medio/medio/camiseta/base/calca.png",
+            "calcado": "personagens/m/medio/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/medio/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/m/medio/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/m/medio/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/m/medio/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/medio/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/m/medio/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/m/medio/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/m/medio/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/medio/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/m/medio/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/m/medio/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/m/medio/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/medio/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/m/medio/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/m/medio/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/m/medio/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/medio/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/m/medio/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/m/medio/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/m/medio/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "m_musculoso": {
+      "sexo": "m",
+      "fisico": "musculoso",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "cacheado",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/m/musculoso/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/musculoso/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/base/roupa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/base/calca.png",
+            "calcado": "personagens/m/musculoso/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/musculoso/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/m/musculoso/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/musculoso/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/m/musculoso/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/musculoso/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/m/musculoso/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/musculoso/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/m/musculoso/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/musculoso/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/m/musculoso/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/m/musculoso/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/m/musculoso/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "m_gordo": {
+      "sexo": "m",
+      "fisico": "gordo",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "cacheado",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/m/gordo/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/gordo/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/base/roupa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/base/calca.png",
+            "calcado": "personagens/m/gordo/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/gordo/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/m/gordo/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/gordo/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/m/gordo/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/gordo/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/m/gordo/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/m/gordo/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/m/gordo/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/m/gordo/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/m/gordo/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/m/gordo/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/m/gordo/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "f_magro": {
+      "sexo": "f",
+      "fisico": "magro",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "curto",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/f/magro/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/magro/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/f/magro/medio/camiseta/base/roupa.png",
+            "calca": "personagens/f/magro/medio/camiseta/base/calca.png",
+            "calcado": "personagens/f/magro/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/magro/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/f/magro/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/f/magro/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/f/magro/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/magro/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/f/magro/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/f/magro/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/f/magro/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/magro/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/f/magro/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/f/magro/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/f/magro/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/magro/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/f/magro/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/f/magro/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/f/magro/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/magro/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/f/magro/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/f/magro/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/f/magro/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "f_medio": {
+      "sexo": "f",
+      "fisico": "medio",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "curto",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/f/medio/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/medio/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/f/medio/medio/camiseta/base/roupa.png",
+            "calca": "personagens/f/medio/medio/camiseta/base/calca.png",
+            "calcado": "personagens/f/medio/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/medio/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/f/medio/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/f/medio/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/f/medio/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/medio/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/f/medio/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/f/medio/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/f/medio/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/medio/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/f/medio/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/f/medio/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/f/medio/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/medio/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/f/medio/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/f/medio/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/f/medio/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/medio/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/f/medio/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/f/medio/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/f/medio/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "f_musculoso": {
+      "sexo": "f",
+      "fisico": "musculoso",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "curto",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/f/musculoso/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/musculoso/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/base/roupa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/base/calca.png",
+            "calcado": "personagens/f/musculoso/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/musculoso/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/f/musculoso/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/musculoso/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/f/musculoso/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/musculoso/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/f/musculoso/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/musculoso/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/f/musculoso/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/musculoso/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/f/musculoso/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/f/musculoso/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/f/musculoso/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    },
+    "f_gordo": {
+      "sexo": "f",
+      "fisico": "gordo",
+      "altura": "medio",
+      "roupa": "camiseta",
+      "cabelo": "curto",
+      "barba": "sem",
+      "bigode": "sem",
+      "oculos": false,
+      "frames": {
+        "base": {
+          "sprite": "personagens/f/gordo/medio/camiseta/base/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/gordo/medio/camiseta/base/pele.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/base/cabelo.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/base/roupa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/base/calca.png",
+            "calcado": "personagens/f/gordo/medio/camiseta/base/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/gordo/medio/camiseta/base/pele_mapa.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/base/cabelo_mapa.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/base/roupa_mapa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/base/calca_mapa.png"
+          }
+        },
+        "digitar_esq": {
+          "sprite": "personagens/f/gordo/medio/camiseta/digitar_esq/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/gordo/medio/camiseta/digitar_esq/pele.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/digitar_esq/cabelo.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/digitar_esq/roupa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/digitar_esq/calca.png",
+            "calcado": "personagens/f/gordo/medio/camiseta/digitar_esq/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/gordo/medio/camiseta/digitar_esq/pele_mapa.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/digitar_esq/cabelo_mapa.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/digitar_esq/roupa_mapa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/digitar_esq/calca_mapa.png"
+          }
+        },
+        "digitar_dir": {
+          "sprite": "personagens/f/gordo/medio/camiseta/digitar_dir/personagem.png",
+          "camadas": {
+            "pele": "personagens/f/gordo/medio/camiseta/digitar_dir/pele.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/digitar_dir/cabelo.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/digitar_dir/roupa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/digitar_dir/calca.png",
+            "calcado": "personagens/f/gordo/medio/camiseta/digitar_dir/calcado.png"
+          },
+          "mascaras": {
+            "pele": "personagens/f/gordo/medio/camiseta/digitar_dir/pele_mapa.png",
+            "cabelo": "personagens/f/gordo/medio/camiseta/digitar_dir/cabelo_mapa.png",
+            "roupa": "personagens/f/gordo/medio/camiseta/digitar_dir/roupa_mapa.png",
+            "calca": "personagens/f/gordo/medio/camiseta/digitar_dir/calca_mapa.png"
+          }
+        }
+      },
+      "posicao_top_left": [
+        52,
+        0
+      ],
+      "ancora_pes": [
+        64,
+        244
+      ]
+    }
+  },
+  "mobilia_raiz": "res://assets/art/personagem/paper/posto_v1/",
+  "mobilia_manifesto": "res://assets/art/personagem/paper/posto_v1/manifesto.json",
+  "mobilia": {
+    "mesa": {
+      "arquivo": "mobilia/mesa.png",
+      "tamanho": [
+        177,
+        108
+      ],
+      "posicao_top_left": [
+        35,
+        137
+      ],
+      "ordem": 0,
+      "sha256": "482e5b60dd91d568e8b75e6ca1758a4b470c408dab493a493c8ed70e6a25df67"
+    },
+    "monitor": {
+      "arquivo": "mobilia/monitor.png",
+      "tamanho": [
+        94,
+        79
+      ],
+      "posicao_top_left": [
+        108,
+        66
+      ],
+      "ordem": 1,
+      "sha256": "1e574c6f1c2229f9dc75bc5c603c467ed34b90a9f9f417291b94f6cba38d39dd"
+    },
+    "caneca": {
+      "arquivo": "mobilia/caneca.png",
+      "tamanho": [
+        20,
+        20
+      ],
+      "posicao_top_left": [
+        190,
+        125
+      ],
+      "ordem": 2,
+      "sha256": "4e20e4ae15b0a48ae405e05960b3f753131a813e9eb528c9c6c3e6d608f526e1"
+    },
+    "teclado": {
+      "arquivo": "mobilia/teclado.png",
+      "tamanho": [
+        56,
+        20
+      ],
+      "posicao_top_left": [
+        109,
+        143
+      ],
+      "ordem": 3,
+      "sha256": "977cedb662cfc3bebb19616064a34b1a3d58444e28a733fe956b567ff5008c63"
+    },
+    "mouse": {
+      "arquivo": "mobilia/mouse.png",
+      "tamanho": [
+        32,
+        17
+      ],
+      "posicao_top_left": [
+        167,
+        144
+      ],
+      "ordem": 4,
+      "sha256": "0eb8c7c38c6c936674410c285929890482e614e0292d7dc018c80bfadc9b160e"
+    },
+    "cadeira": {
+      "arquivo": "mobilia/cadeira.png",
+      "tamanho": [
+        80,
+        112
+      ],
+      "posicao_top_left": [
+        38,
+        133
+      ],
+      "ordem": 6,
+      "sha256": "ec118ca92b44a83c64b87cbd17ac252adc4f7a2af87aeb004745065185a29481"
+    }
+  },
+  "ordem_composicao": [
+    "mesa",
+    "monitor",
+    "caneca",
+    "teclado",
+    "mouse",
+    "personagem",
+    "cadeira"
+  ],
+  "animacao": {
+    "parado": "base",
+    "digitando": [
+      {
+        "frame": "base",
+        "ms": 180
+      },
+      {
+        "frame": "digitar_esq",
+        "ms": 120
+      },
+      {
+        "frame": "base",
+        "ms": 150
+      },
+      {
+        "frame": "digitar_dir",
+        "ms": 120
+      }
+    ],
+    "repetir": true,
+    "reduzir_movimento": "base",
+    "pausa": "congelar_ou_base",
+    "nota": "Flexao de ponta dos dedos em 1 pixel, derivada da pose aprovada. Nao inclui andar, sentar/levantar ou animacao independente de cabeca."
+  },
+  "restricoes": [
+    "Oito presets novos apenas: 2 sexos × 4 fisicos × altura media × camiseta.",
+    "Cabelo cacheado M, curto F. Sem barba, bigode ou oculos.",
+    "Preservar dois presets e todos os arquivos V1; cobertura acumulada sera 10 presets se integrado.",
+    "Camadas de pixels visiveis para recoloracao, nao partes de anatomia intercambiaveis.",
+    "Outras alturas, cabelos, moletom/social dos novos fisicos e acessorios ainda requerem arte."
+  ]
+}

@@ -18,8 +18,8 @@ Manter a pose frontal reprovada. Usar só o desktop e esconder o corpo durante t
 
 ## Consequências
 
-O pacote V1 existe para dois presets. A sala mostra a estação quando a aparência coincide e a conversa não está na tela. Aparência divergente continua em pé, com respiração. O desktop interativo continua separado, como no ADR 0010. Não documente os 72 conjuntos como se tivessem essa pose.
+O V1 existe para dois presets. O V2A acrescenta oito presets de camiseta e reusa a mobília e o compositor do V1. O V2 acrescenta as 72 geometrias, cabelos e acessórios com arquivo, no mesmo resolvedor e no mesmo compositor. Os 10 defaults legados continuam nos sprites aprovados. A sala mostra a estação quando a aparência tem pose e a conversa não está na tela. Aparência sem arte continua em pé, com respiração. O desktop interativo continua separado, como no ADR 0010.
 
 ## Status
 
-Piloto integrado para dois presets. Expansão e aceite visual formal pendentes.
+Aprovado pelo proprietário em 2026-12-19 para as 72 geometrias. Os 10 defaults do V1 e do V2A permanecem.

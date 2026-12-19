@@ -27,6 +27,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `finance.gd` | INSS, CLT, formatação |
 | `banco.gd` | Extrato, contas, folhas |
 | `catalogo.gd` | Pets, origens, regiões, vagas antigas, chefes, recrutadores |
+| `catalogo_pets.gd` | Arte dos pets: id real, chave V2, cache e fallback antigo |
 | `aparencia.gd` | Ids de aparência e normalização do save |
 | `catalogo_paper.gd` | Caminhos da coleção aprovada |
 | `contrato_personagem.gd` | Lê `prova.json` |
@@ -40,11 +41,11 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `desafios_trabalho.gd` | Minigames por especialidade |
 | `transporte.gd` | Deslocamento e garagem |
 | `consequencias.gd` | Saúde, pet, PIP, fins de jogo |
-| `posto_v1.gd` | Resolvedor dos dois presets do posto de costas |
+| `posto_v1.gd` | Resolvedor do posto de costas: defaults V1 e V2A, e pose V2 modular |
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
 
 ## scenes/
 

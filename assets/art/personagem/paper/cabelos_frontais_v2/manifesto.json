@@ -1,0 +1,145 @@
+{
+  "id": "cabelos_frontais_v2",
+  "estado": "aprovado",
+  "canvas": [
+    128,
+    256
+  ],
+  "ancora_pes": [
+    64,
+    244
+  ],
+  "ordem": [
+    "cabelo_traseira",
+    "corpo",
+    "cabeca",
+    "calca",
+    "calcado",
+    "roupa",
+    "barba",
+    "bigode",
+    "cabelo_frente",
+    "oculos"
+  ],
+  "mascara": {
+    "canal": "G",
+    "valores": [
+      0,
+      64,
+      96,
+      128,
+      144
+    ],
+    "pintada": "PNG original",
+    "formula": "G=0 preserva original; senão clamp(cor*G/128)"
+  },
+  "entradas": [
+    {
+      "sexo": "m",
+      "cabelo": "longo",
+      "pupilas": [
+        [
+          57,
+          48
+        ],
+        [
+          72,
+          48
+        ]
+      ],
+      "bbox": [
+        38,
+        17,
+        88,
+        75
+      ],
+      "camadas": {
+        "traseira": "traseira/m_longo.png",
+        "traseira_mapa": "traseira/m_longo_mapa.png",
+        "frente": "frente/m_longo.png",
+        "frente_mapa": "frente/m_longo_mapa.png"
+      }
+    },
+    {
+      "sexo": "m",
+      "cabelo": "cacheado",
+      "pupilas": [
+        [
+          57,
+          48
+        ],
+        [
+          72,
+          48
+        ]
+      ],
+      "bbox": [
+        38,
+        15,
+        90,
+        63
+      ],
+      "camadas": {
+        "traseira": "traseira/m_cacheado.png",
+        "traseira_mapa": "traseira/m_cacheado_mapa.png",
+        "frente": "frente/m_cacheado.png",
+        "frente_mapa": "frente/m_cacheado_mapa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "cabelo": "longo",
+      "pupilas": [
+        [
+          57,
+          48
+        ],
+        [
+          71,
+          48
+        ]
+      ],
+      "bbox": [
+        39,
+        22,
+        87,
+        73
+      ],
+      "camadas": {
+        "traseira": "traseira/f_longo.png",
+        "traseira_mapa": "traseira/f_longo_mapa.png",
+        "frente": "frente/f_longo.png",
+        "frente_mapa": "frente/f_longo_mapa.png"
+      }
+    },
+    {
+      "sexo": "f",
+      "cabelo": "cacheado",
+      "pupilas": [
+        [
+          57,
+          48
+        ],
+        [
+          71,
+          48
+        ]
+      ],
+      "bbox": [
+        42,
+        21,
+        86,
+        72
+      ],
+      "camadas": {
+        "traseira": "traseira/f_cacheado.png",
+        "traseira_mapa": "traseira/f_cacheado_mapa.png",
+        "frente": "frente/f_cacheado.png",
+        "frente_mapa": "frente/f_cacheado_mapa.png"
+      }
+    }
+  ],
+  "altura": "mesmo deslocamento de cabeça já aplicado pelo compositor frontal; sem escala e sem novo offset fixo",
+  "respiracao": "ambas as camadas acompanham a cabeça no quadro inspirar, sem modificar o relógio existente",
+  "nota": "Apenas 4 cortes revisados. Sem alterar cabeças, outros cortes, corpos, poses de costas ou save."
+}

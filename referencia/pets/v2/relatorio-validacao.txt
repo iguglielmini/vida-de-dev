@@ -1,0 +1,8 @@
+Vida de Dev | Pets V2 — arte candidata
+Validação independente:
+- Python/Pillow: 9 pets, 18 PNGs, dimensões, alpha, âncoras e hashes válidos (saída 0).
+- Godot 4.8 stable, importação headless em projeto separado (saída 0).
+- Godot tools/verificar_assets_pets_v2.gd: 18 PNGs importados; 0 falhas.
+- As prévias foram compostas diretamente dos PNGs finais, com personagem já aprovado para comparação de escala. Não são capturas do jogo real.
+- Esta entrega é estática (sem animações); os sprites antigos e o projeto real não foram modificados.
+- Integração, testes de comportamento e aceite visual no runtime real ainda pendentes.

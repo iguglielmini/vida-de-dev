@@ -14,7 +14,7 @@ Confirmado em arquivos e habilitado quando o PNG existe:
 | Óculos | sim, nos dois sexos |
 | Cor | pele, cabelo, roupa, calça e calçado, por máscara |
 
-São 72 conjuntos de corpo: 2 × 4 × 3 × 3. Cabelo longo e cacheado têm duas camadas. A de trás entra antes do corpo. A da frente entra depois da barba e do bigode, antes dos óculos. Trocar um estilo remove o arquivo anterior daquela camada. Há um caminho por camada.
+São 72 conjuntos de corpo: 2 × 4 × 3 × 3. Cabelo longo e cacheado têm duas camadas. A de trás entra antes do corpo. A da frente entra depois da barba e do bigode, antes dos óculos. Os quatro cortes longo e cacheado usam `cabelos_frontais_v2/`, aprovados pelo proprietário em 2026-12-19. Trocar um estilo remove o arquivo anterior daquela camada. Há um caminho por camada. A mesma aparência, quando tem arte de costas, aparece no posto sem troca de preset.
 
 Barba curta e longa já incluem bigode. O bigode independente não é desenhado por cima delas. `cavanhaque` não tem arquivo e continua como falta. Camisa xadrez é referência fundida, não peça modular. Polo e blazer existem na lista de ids e não têm conjunto modular.
 

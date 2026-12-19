@@ -67,10 +67,12 @@ func _montar_racas() -> void:
 	for r in Catalogo.RACAS[tipo]:
 		var b := Button.new()
 		b.text = r["nome"]
-		b.icon = Vitrine.textura_pet(r["id"])
+		b.icon = CatalogoPets.icone(str(r["id"]))
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		b.add_theme_constant_override("icon_max_width", 80)
 		b.custom_minimum_size = Vector2(122, 96)
 		b.toggle_mode = true
 		b.button_group = grupo

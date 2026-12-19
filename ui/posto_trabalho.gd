@@ -1,6 +1,6 @@
 class_name PostoTrabalho
 extends Control
-## Organiza a mobília do piloto e a FiguraPersonagem de costas.
+## Organiza a mobília V1 e a FiguraPersonagem de costas. V1, V2A e V2 usam o mesmo compositor.
 ## Escala 1. Não estica. Não grava quadro no save.
 
 static var _texturas: Dictionary = {}
@@ -217,6 +217,9 @@ static func montar_personagem(preset: String, quadro: String, aparencia: Diction
 	var imagem := Image.create_empty(canvas.x, canvas.y, false, Image.FORMAT_RGBA8)
 	if not PostoV1.pronto(preset) or PostoV1.quadro_de(preset, quadro).is_empty():
 		ausentes.append(preset if preset != "" else "preset")
+	elif PostoV1.usa_modular(preset, aparencia):
+		usou_camadas = true
+		_montar_modular(imagem, preset, quadro, aparencia, ligados, canvas, ausentes)
 	elif _precisa_camadas(aparencia, ligados):
 		usou_camadas = true
 		for nome in PostoV1.ORDEM_CAMADAS:
@@ -280,9 +283,68 @@ static func _textura(relativo: String) -> Texture2D:
 	return tex
 
 
+static func _montar_modular(imagem: Image, preset: String, quadro: String, aparencia: Dictionary, ligados: Dictionary, canvas: Vector2i, ausentes: Array[String]) -> void:
+	if _camada_ligada(ligados, "pele"):
+		_colar(imagem, PostoV1.caminho_pele_sem_cabeca(preset, quadro), PostoV1.caminho_pele_sem_cabeca_mapa(preset, quadro), _cor_da_camada("pele", aparencia), Vector2i.ZERO, canvas, ausentes)
+	for nome in ["roupa", "calca", "calcado"]:
+		if not _camada_ligada(ligados, nome):
+			continue
+		_colar(imagem, PostoV1.caminho_camada(preset, quadro, nome), PostoV1.caminho_mascara(preset, quadro, nome), _cor_da_camada(nome, aparencia), Vector2i.ZERO, canvas, ausentes)
+	var origem := PostoV1.ancora_cabeca(preset)
+	var sexo := str(aparencia.get("sexo", "m"))
+	var cabelo := PostoV1.cabelo_do_catalogo(str(aparencia.get("cabelo", "")))
+	var cabeca := PostoV1.cabeca_v2(sexo, cabelo)
+	if _camada_ligada(ligados, "pele"):
+		_colar(imagem, PostoV1.relativo_v2(str(cabeca.get("pele", ""))), PostoV1.relativo_v2(str(cabeca.get("pele_mapa", ""))), _cor_da_camada("pele", aparencia), origem, Vector2i(64, 64), ausentes)
+	if _camada_ligada(ligados, "cabelo") and cabeca.get("cabelo", null) != null:
+		_colar(imagem, PostoV1.relativo_v2(str(cabeca.get("cabelo", ""))), PostoV1.relativo_v2(str(cabeca.get("cabelo_mapa", ""))), _cor_da_camada("cabelo", aparencia), origem, Vector2i(64, 64), ausentes)
+	var estilo := PostoV1.estilo_barba(aparencia)
+	if estilo == "curta":
+		_colar_acessorio(imagem, "m_barba_curta", cabelo, aparencia, origem, ausentes)
+	elif estilo == "longa":
+		_colar_acessorio(imagem, "m_barba_longa", cabelo, aparencia, origem, ausentes)
+	elif estilo == "bigode":
+		_colar_acessorio(imagem, "m_bigode_bigode", cabelo, aparencia, origem, ausentes)
+	if bool(aparencia.get("oculos", false)):
+		_colar_acessorio(imagem, "%s_oculos_oculos" % sexo, cabelo, aparencia, origem, ausentes)
+
+
+static func _camada_ligada(ligados: Dictionary, nome: String) -> bool:
+	return not ligados.has(nome) or bool(ligados[nome])
+
+
+static func _colar_acessorio(imagem: Image, chave: String, cabelo: String, aparencia: Dictionary, origem: Vector2i, ausentes: Array[String]) -> void:
+	var item := PostoV1.acessorio_v2(chave)
+	var desloc: Array = item.get("deslocamento_por_cabelo", {}).get(cabelo, [0, 0])
+	var pos := origem + Vector2i(int(desloc[0]), int(desloc[1]))
+	var mapa := PostoV1.relativo_v2(str(item.get("mapa", ""))) if item.has("mapa") else ""
+	var cor := Color(0, 0, 0, 0)
+	if str(item.get("tipo", "")) != "oculos":
+		cor = _cor_da_camada("cabelo", aparencia)
+	_colar(imagem, PostoV1.relativo_v2(str(item.get("sprite", ""))), mapa, cor, pos, Vector2i(64, 64), ausentes)
+
+
+static func _colar(imagem: Image, relativo: String, mascara: String, cor: Color, pos: Vector2i, tamanho: Vector2i, ausentes: Array[String]) -> void:
+	var parte := PaperDoll.carregar(relativo)
+	if parte.get_width() != tamanho.x or parte.get_height() != tamanho.y:
+		ausentes.append(relativo)
+		return
+	if cor.a > 0.0 and mascara != "":
+		var mapa := PaperDoll.carregar(mascara)
+		if mapa.get_width() == tamanho.x and mapa.get_height() == tamanho.y:
+			parte = PaperDoll.recolorir(parte, mapa, cor)
+		else:
+			ausentes.append(mascara)
+	imagem.blend_rect(parte, Rect2i(0, 0, tamanho.x, tamanho.y), pos)
+
+
 static func _chave_montagem(preset: String, quadro: String, aparencia: Dictionary, ligados: Dictionary) -> String:
 	var partes: PackedStringArray = PackedStringArray()
 	partes.append("%s/%s" % [preset, quadro])
+	partes.append(str(aparencia.get("sexo", "")))
+	partes.append(PostoV1.cabelo_do_catalogo(str(aparencia.get("cabelo", ""))))
+	partes.append(PostoV1.estilo_barba(aparencia))
+	partes.append("1" if bool(aparencia.get("oculos", false)) else "0")
 	for nome in PostoV1.ORDEM_CAMADAS:
 		var ligado := not ligados.has(nome) or bool(ligados[nome])
 		var cor := _cor_da_camada(nome, aparencia)

@@ -17,7 +17,7 @@ flowchart LR
 - `core/` não instancia nó, não lê autoload e não desenha.
 - `Game` guarda o `GameState` da partida, avança o relógio e republica eventos.
 - A cena decide o que mostrar. Ela não recalcula salário, nota de entrevista ou dia útil.
-- O desenho do personagem é `FiguraPersonagem`. A aparência permanente mora no dicionário `personagem`. Expressão, quadro da boca, respiração e o quadro do posto V1 são estados visuais temporários.
+- O desenho do personagem é `FiguraPersonagem`. A aparência permanente mora no dicionário `personagem`. Expressão, quadro da boca, respiração e o quadro do posto de costas são estados visuais temporários.
 
 ## Autoloads
 
@@ -33,7 +33,7 @@ Ordem em `project.godot`:
 
 ## Catálogos e dados
 
-- `Catalogo` guarda pets, origens, regiões, recrutadores e chefes.
+- `Catalogo` guarda pets, origens, regiões, recrutadores e chefes. `CatalogoPets` resolve a textura da raça.
 - `CatalogoPaper` resolve os PNG da coleção aprovada. `ContratoPersonagem` lê `prova.json`.
 - `GeradorVagas` monta o feed a partir da semente do save.
 - `BancoPerguntas` lê `data/perguntas.json` e `data/entrevista.json`. Esses JSON saem de `tools/gerar_perguntas.py` e `tools/gerar_entrevista.py`.

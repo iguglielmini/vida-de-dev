@@ -1,0 +1,236 @@
+{
+  "versao": "2.0-candidato",
+  "canvas_sprite": [
+    128,
+    112
+  ],
+  "canvas_icone": [
+    80,
+    80
+  ],
+  "ancora_sprite": [
+    64,
+    104
+  ],
+  "filtro": "nearest",
+  "sem_pet": null,
+  "orientacao": "frontal 3/4 estática",
+  "pets": {
+    "caramelo": {
+      "nome": "Caramelo",
+      "especie": "cachorro",
+      "sprite": {
+        "arquivo": "sprites/caramelo.png",
+        "bbox": [
+          28,
+          22,
+          99,
+          104
+        ],
+        "sha256": "ce748e36541a9f9f99dbad9d808f71eadb2802b4231bd9fece17074f33868de7"
+      },
+      "icone": {
+        "arquivo": "icones/caramelo.png",
+        "bbox": [
+          12,
+          8,
+          67,
+          72
+        ],
+        "sha256": "6ffd230b5dddeedef44ed870f509ab5ed8b62c623d5a0325f0cd7a17a3c15507"
+      }
+    },
+    "pug": {
+      "nome": "Pug",
+      "especie": "cachorro",
+      "sprite": {
+        "arquivo": "sprites/pug.png",
+        "bbox": [
+          35,
+          51,
+          93,
+          104
+        ],
+        "sha256": "b5d12b0a335da8fe92269cb4209ad459f8428320c3842c3281b2874d902d61fe"
+      },
+      "icone": {
+        "arquivo": "icones/pug.png",
+        "bbox": [
+          8,
+          11,
+          72,
+          69
+        ],
+        "sha256": "e11a2a17d73411f33dce7d9750f605b3c0410377bcae1589ede4bf71638985e5"
+      }
+    },
+    "golden": {
+      "nome": "Golden",
+      "especie": "cachorro",
+      "sprite": {
+        "arquivo": "sprites/golden.png",
+        "bbox": [
+          14,
+          9,
+          113,
+          104
+        ],
+        "sha256": "aaef051c54f86a5debaad895f673d4acb0c9a19dcd4158c141d4c9ad0cfd2e86"
+      },
+      "icone": {
+        "arquivo": "icones/golden.png",
+        "bbox": [
+          8,
+          9,
+          72,
+          70
+        ],
+        "sha256": "38fb1de4da65f47a1fc7a925b4276cea6da4820cea71b54de95e6e84ebba3f0d"
+      }
+    },
+    "salsicha": {
+      "nome": "Salsicha",
+      "especie": "cachorro",
+      "sprite": {
+        "arquivo": "sprites/salsicha.png",
+        "bbox": [
+          33,
+          57,
+          94,
+          104
+        ],
+        "sha256": "91a601f88a6f3a6174bb82a0bd280d13f29b571cf250e494a0a3084a408623bf"
+      },
+      "icone": {
+        "arquivo": "icones/salsicha.png",
+        "bbox": [
+          8,
+          15,
+          72,
+          64
+        ],
+        "sha256": "5d6799d26aa4962dd8e300e606b445d551f6d0f9cbbd77b4a3bba9fd87e5543b"
+      }
+    },
+    "laranja": {
+      "nome": "Laranja",
+      "especie": "gato",
+      "sprite": {
+        "arquivo": "sprites/laranja.png",
+        "bbox": [
+          38,
+          39,
+          89,
+          104
+        ],
+        "sha256": "cd9d8b2330af460b120804106facd7ec7bbcbc0eeb64277bfb751064aa2fcc56"
+      },
+      "icone": {
+        "arquivo": "icones/laranja.png",
+        "bbox": [
+          15,
+          8,
+          65,
+          72
+        ],
+        "sha256": "6c92d0534fa9dd54d70e04bb1109d03960c8190f0d4e966636777ac878f409d6"
+      }
+    },
+    "frajola": {
+      "nome": "Frajola",
+      "especie": "gato",
+      "sprite": {
+        "arquivo": "sprites/frajola.png",
+        "bbox": [
+          39,
+          39,
+          89,
+          104
+        ],
+        "sha256": "8d10c4b8bc9a09b60cc02c8406433de5c7ef62b46c5e5a41b02749c4b4ac7672"
+      },
+      "icone": {
+        "arquivo": "icones/frajola.png",
+        "bbox": [
+          15,
+          8,
+          64,
+          72
+        ],
+        "sha256": "67cf46d20c04e195e2f83b6b5f00fc45c3fc8a2acb66d400bbd99a5d09cdef1a"
+      }
+    },
+    "siames": {
+      "nome": "Siamês",
+      "especie": "gato",
+      "sprite": {
+        "arquivo": "sprites/siames.png",
+        "bbox": [
+          41,
+          39,
+          86,
+          104
+        ],
+        "sha256": "b9e1a5e704f3aa54b8cb4a3f6d3b428b8ca2a030a3ab996221eb15c55ed11610"
+      },
+      "icone": {
+        "arquivo": "icones/siames.png",
+        "bbox": [
+          18,
+          8,
+          62,
+          72
+        ],
+        "sha256": "daa61c5765cc8616689e973b10ee7cb13f51aa8d6b5a8a00b1447f0903aad445"
+      }
+    },
+    "persa": {
+      "nome": "Persa",
+      "especie": "gato",
+      "sprite": {
+        "arquivo": "sprites/persa.png",
+        "bbox": [
+          33,
+          38,
+          94,
+          104
+        ],
+        "sha256": "f7756416322d5bc9619e4cb540bbaba03c92e7b3dd24f3932fb80d7651f920f8"
+      },
+      "icone": {
+        "arquivo": "icones/persa.png",
+        "bbox": [
+          10,
+          8,
+          69,
+          72
+        ],
+        "sha256": "727895e7bbb5c3b86c4725f2541dbcac88982032ed1762d31680140b84d4c946"
+      }
+    },
+    "peixinho": {
+      "nome": "Peixinho",
+      "especie": "peixe",
+      "sprite": {
+        "arquivo": "sprites/peixinho.png",
+        "bbox": [
+          32,
+          45,
+          95,
+          104
+        ],
+        "sha256": "0f87ef33921c36ef1be2f59bae5c15c5cacecf4ce03744648e7d3d49b6e4981d"
+      },
+      "icone": {
+        "arquivo": "icones/peixinho.png",
+        "bbox": [
+          8,
+          10,
+          72,
+          70
+        ],
+        "sha256": "e6385d0d9afc8936ab528ce8c1c41d519fffd02d8149b32726d2cb0f7eaf9299"
+      }
+    }
+  }
+}

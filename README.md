@@ -41,7 +41,7 @@ godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
 ```
 
-Na auditoria de 2026-12-17: 191 testes de regra, 0 falharam. O validador contou 544 sprites. `verificar_regressoes.gd` tem 1 falha conhecida no demonstrativo PJ. `verificar_trabalho.gd` também falha e está desatualizado em relação à tela do expediente. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
+Em 2026-12-19, depois da integração candidata dos pets V2: 221 testes de regra, 0 falharam. O baseline anterior desta árvore era 215. `validar_pets_v2.py` conferiu 18 PNGs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
 
 Capturas, com janela:
 
@@ -71,11 +71,11 @@ O mapa completo está em [docs/architecture/directory-structure.md](docs/archite
 
 Criação de personagem, pet, origem, região e mudança. Casa com relógio. Celular com Linkadão, mensagens, empregos, banco, agenda, saúde, expediente e garagem. Teste técnico, entrevista, proposta e contratação CLT ou PJ. Expediente com deslocamento, onboarding, daily, sprint e minigames por especialidade. Saúde, PIP, demissão e quatro fins: aposentadoria, burnout, AVC e falência.
 
-Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, três roupas, quatro cabelos, barbas, bigode, óculos, nove expressões, piscar, fala e respiração. Combinação sem arquivo continua no desenho antigo.
+Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, três roupas, quatro cabelos, barbas, bigode, óculos, nove expressões, piscar, fala e respiração. Longo e cacheado usam a revisão `cabelos_frontais_v2`, aprovada pelo proprietário em 2026-12-19. Combinação sem arquivo continua no desenho antigo. O posto de costas V2 também foi aprovado nessa data. O menu inicial V2 está na tela inicial como candidato visual, ainda sem aceite do proprietário. Os pets V2 estão na criação, na confirmação e na casa como candidato visual, ainda sem aceite do proprietário.
 
 ## O que ainda não está no jogo
 
-Freela jogável, startup, contratar pessoas, upgrade de casa e de setup, trilha sonora e sprites de veículo. A pose frontal de programar foi reprovada. O piloto de posto de costas V1 cobre dois presets no Character Lab e na sala do expediente quando a aparência coincide. Os outros conjuntos continuam em pé. Mochila, Imóveis, Casa e AbreFácil aparecem desligados no celular.
+Freela jogável, startup, contratar pessoas, upgrade de casa e de setup, trilha sonora e sprites de veículo. A pose frontal de programar foi reprovada. O posto de costas aprovado cobre as 72 geometrias quando cabelo e acessórios têm arte. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Cabelo `baguncado`, `cavanhaque` e barba feminina continuam em pé. Mochila, Imóveis, Casa e AbreFácil aparecem desligados no celular.
 
 O roadmap está em [docs/roadmap/development.md](docs/roadmap/development.md) e [docs/roadmap/art-production.md](docs/roadmap/art-production.md).
 

@@ -1,30 +1,33 @@
 extends Control
-## Tela inicial: cidade em parallax, logo e menu (Continuar, Novo jogo, Opções, Sair).
+## Tela inicial: terraço em pixel art, logo e menu (Continuar, Novo jogo, Opções, Sair).
 ## "Continuar" só aparece quando existe save. "Sair" some no celular.
 
 const CENA_CASA := "res://scenes/casa/casa.tscn"
 const CENA_NOVO_JOGO := "res://scenes/novo_jogo/novo_jogo.tscn"
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
+const CAMINHO_MANIFESTO := "res://assets/art/menu/inicial_v2/manifesto.json"
 
 @onready var _continuar: Button = %Continuar
 @onready var _info_save: Label = %InfoSave
 @onready var _novo: Button = %NovoJogo
 @onready var _opcoes: Button = %Opcoes
 @onready var _sair: Button = %Sair
-@onready var _painel_menu: PanelContainer = %PainelMenu
+@onready var _painel_menu: Control = %PainelMenu
 @onready var _logo: TextureRect = %Logo
-@onready var _brilho: TextureRect = %Brilho
-@onready var _estrelas: Control = %Estrelas
 @onready var _versao: Label = %Versao
+@onready var _arte: MenuInicialArte = %Arte
+@onready var _palco: Control = %Palco
 
 var _confirmando_novo := false
-var _animacoes: Array[Tween] = []
-var _logo_y := 0.0
+var _estilo_ativo: StyleBoxFlat
+var _estilo_normal: StyleBoxFlat
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_versao.text = "v%s · protótipo" % ProjectSettings.get_setting("application/config/version", "0.1")
-	_logo_y = _logo.position.y
+	_preparar_estilos()
+	_aplicar_ui_do_manifesto()
 
 	var tem_save := _atualizar_save()
 	_sair.visible = not OS.has_feature("mobile")
@@ -40,10 +43,60 @@ func _ready() -> void:
 	_novo.pressed.connect(_on_novo_jogo)
 	_opcoes.pressed.connect(_abrir_opcoes)
 	_sair.pressed.connect(_on_sair)
-	Settings.mudou.connect(_animar)
+	Settings.mudou.connect(_ao_mudar_settings)
+	get_viewport().size_changed.connect(_ajustar_area_segura)
 
 	(_continuar if tem_save else _novo).grab_focus()
-	_animar()
+	_ao_mudar_settings()
+	_ajustar_area_segura()
+
+
+func _preparar_estilos() -> void:
+	_estilo_ativo = StyleBoxFlat.new()
+	_estilo_ativo.bg_color = Paleta.AMARELO
+	_estilo_ativo.content_margin_left = 13.0
+	_estilo_ativo.content_margin_right = 6.0
+	_estilo_normal = StyleBoxFlat.new()
+	_estilo_normal.bg_color = Color(0, 0, 0, 0)
+	_estilo_normal.content_margin_left = 13.0
+	_estilo_normal.content_margin_right = 6.0
+
+
+func _aplicar_ui_do_manifesto() -> void:
+	var bruto: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMINHO_MANIFESTO))
+	if typeof(bruto) != TYPE_DICTIONARY:
+		return
+	var ui: Dictionary = (bruto as Dictionary).get("ui", {})
+	var logo: Dictionary = ui.get("logo", {})
+	_posicionar(_logo, logo.get("posicao", [222, 21]), logo.get("tamanho", [400, 50]))
+	_posicionar(%Subtitulo, ui.get("subtitulo", [222, 72, 400, 22]))
+	var painel: Dictionary = ui.get("painel", {})
+	_posicionar(%PainelArte, painel.get("posicao", [422, 104]), painel.get("tamanho", [308, 205]))
+	_posicionar(_painel_menu, painel.get("posicao", [422, 104]), painel.get("tamanho", [308, 205]))
+	_posicionar(_info_save, ui.get("resumo_save", [454, 157, 260, 22]))
+	var linhas: Array = ui.get("linhas", [120, 185, 224, 263])
+	var botoes: Array[Button] = [_continuar, _novo, _opcoes, _sair]
+	for i in botoes.size():
+		var y := int(linhas[i]) if i < linhas.size() else 120 + i * 39
+		botoes[i].position = Vector2(436, y)
+		botoes[i].size = Vector2(280, 35)
+	var rodape_y := int(ui.get("rodape_y", 354))
+	_versao.position = Vector2(72, rodape_y)
+	_versao.size = Vector2(286, 24)
+	%Dica.position = Vector2(573, rodape_y)
+	%Dica.size = Vector2(232, 24)
+
+
+func _posicionar(no: Control, origem: Variant, tamanho: Variant = null) -> void:
+	if tamanho == null and typeof(origem) == TYPE_ARRAY and (origem as Array).size() >= 4:
+		var caixa: Array = origem
+		no.position = Vector2(int(caixa[0]), int(caixa[1]))
+		no.size = Vector2(int(caixa[2]), int(caixa[3]))
+		return
+	var pos: Array = origem
+	var tam: Array = tamanho
+	no.position = Vector2(int(pos[0]), int(pos[1]))
+	no.size = Vector2(int(tam[0]), int(tam[1]))
 
 
 ## Mostra "Continuar" só quando existe save. Devolve se existe.
@@ -65,6 +118,15 @@ func _resumo_do_save() -> String:
 
 func _atualizar_seta(botao: Button, focado: bool) -> void:
 	botao.text = ("▶ " if focado else "   ") + str(botao.get_meta("rotulo"))
+	var ativo := focado and botao.visible and not botao.disabled
+	var estilo := _estilo_ativo if ativo else _estilo_normal
+	for estado in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		botao.add_theme_stylebox_override(estado, estilo)
+	var cor := Paleta.TINTA if ativo else Paleta.PAPEL
+	for chave in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		botao.add_theme_color_override(chave, cor)
+	botao.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
+	botao.add_theme_font_size_override("font_size", 26)
 
 
 func _on_continuar() -> void:
@@ -93,6 +155,7 @@ func _on_novo_jogo() -> void:
 
 func _abrir_opcoes() -> void:
 	_painel_menu.hide()
+	%PainelArte.hide()
 	var opcoes = CENA_OPCOES.instantiate()
 	add_child(opcoes)
 	opcoes.fechada.connect(_fechar_opcoes)
@@ -100,6 +163,7 @@ func _abrir_opcoes() -> void:
 
 func _fechar_opcoes() -> void:
 	_painel_menu.show()
+	%PainelArte.show()
 	_atualizar_save() # o save pode ter sido apagado nas opções
 	_opcoes.grab_focus()
 
@@ -109,34 +173,39 @@ func _on_sair() -> void:
 	Game.sair_do_jogo()
 
 
-## Animações de enfeite. Todas param com "Reduzir movimento".
-func _animar() -> void:
-	for t in _animacoes:
-		t.kill()
-	_animacoes.clear()
-	_logo.position.y = _logo_y
-	_brilho.modulate.a = 1.0
-	for estrela: Control in _estrelas.get_children():
-		estrela.modulate.a = 1.0
-	if Settings.reduzir_movimento:
+func _ao_mudar_settings() -> void:
+	if _arte != null:
+		_arte.reduzir_forcado = false
+		_arte.atualizar_movimento()
+
+
+func _ajustar_area_segura() -> void:
+	_palco.set_anchors_preset(Control.PRESET_CENTER)
+	_palco.offset_left = -422.0
+	_palco.offset_top = -195.0
+	_palco.offset_right = 422.0
+	_palco.offset_bottom = 195.0
+	var janela := DisplayServer.window_get_size()
+	if janela.x <= 0 or janela.y <= 0:
 		return
-
-	var logo := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	logo.tween_property(_logo, "position:y", _logo_y - 6, 1.5)
-	logo.tween_property(_logo, "position:y", _logo_y, 1.5)
-	_animacoes.append(logo)
-
-	var brilho := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	brilho.tween_property(_brilho, "modulate:a", 0.5, 1.2)
-	brilho.tween_property(_brilho, "modulate:a", 1.0, 1.2)
-	_animacoes.append(brilho)
-
-	var atraso := 0.0
-	for estrela: Control in _estrelas.get_children():
-		var t := create_tween().set_loops()
-		t.tween_interval(0.8 + atraso)
-		t.tween_property(estrela, "modulate:a", 0.2, 0.0)
-		t.tween_interval(0.8)
-		t.tween_property(estrela, "modulate:a", 1.0, 0.0)
-		_animacoes.append(t)
-		atraso += 0.3
+	var segura := DisplayServer.get_display_safe_area()
+	# Só aplica recorte se a área segura couber na janela. Valores de tela inteira
+	# deslocariam o Palco para fora do canvas.
+	if segura.size.x <= 0 or segura.size.y <= 0:
+		return
+	if segura.position.x < 0 or segura.position.y < 0:
+		return
+	if segura.position.x + segura.size.x > janela.x or segura.position.y + segura.size.y > janela.y:
+		return
+	if segura.position == Vector2i.ZERO and segura.size == janela:
+		return
+	var vp := get_viewport_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
+	var escala := Vector2(vp.x / float(janela.x), vp.y / float(janela.y))
+	var area := Rect2(Vector2(segura.position) * escala, Vector2(segura.size) * escala)
+	var centro := area.get_center()
+	_palco.offset_left = centro.x - 422.0 - vp.x * 0.5
+	_palco.offset_top = centro.y - 195.0 - vp.y * 0.5
+	_palco.offset_right = centro.x + 422.0 - vp.x * 0.5
+	_palco.offset_bottom = centro.y + 195.0 - vp.y * 0.5

@@ -4,6 +4,8 @@ A cena principal é `scenes/abertura/abertura.tscn`.
 
 ```text
 abertura → tela inicial → novo jogo → mudança → casa
+
+A tela inicial candidata V2 desenha o terraço com `MenuInicialArte`. Continuar, Novo jogo, Opções e Sair continuam no controlador `tela_inicial.gd`.
                        → continuar → casa
                        → opções
 casa → celular, expediente, fim de jogo

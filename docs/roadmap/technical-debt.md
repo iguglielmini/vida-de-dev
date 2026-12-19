@@ -10,8 +10,9 @@
 - `class_name` não pode citar o autoload `Settings` direto. A figura procura `/root/Settings`.
 - No reload do editor, chamar `CatalogoPaper.intervalo_piscar` pelo nome global falhou com "Nonexistent function in base GDScript". O controlador passou a carregar o script. Outros scripts ainda chamam `CatalogoPaper` pelo nome global.
 - Importação padrão do Godot liga `fix_alpha_border` e compressão. Cada pacote novo precisa corrigir os `.import`.
-- `validar_paper.py` imprime caminhos obrigatórios ausentes de `prova.json`, inclusive cabelos longos e cacheados no caminho antigo. Esses avisos não entram na lista de erro e o processo sai 0 se os PNG existentes passarem no contrato. A contagem que vale para a coleção é "coleção aprovada".
+- `paper/v1/prova.json` e `catalogo_assets.json` ainda citam os caminhos antigos `cabelos/frente/` e `cabelos/tras/` para longo e cacheado. O contrato vivo é `prova.json`, que aponta para `cabelos_frontais_v2/`. O rollback continua em `colecao_aprovada/cabelos/`.
 - O commit `be545a4` guardou a documentação de 2026-12-16. O histórico anterior não descreve os pacotes de personagem. A correção do controlador e os renomes de parâmetro ainda estão sem commit nesta auditoria.
 - Não há medição de memória da coleção no celular.
+- A arte antiga do menu, em `assets/art/abertura/`, e `CamadaRolante` ficaram no disco para rollback. A tela inicial candidata não as usa.
 
 Nada disso foi refatorado na auditoria.

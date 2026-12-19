@@ -83,7 +83,7 @@ func rodar() -> void:
 	var textos := ""
 	for rotulo in app._conteudo.get_children():
 		textos += rotulo.text + "\n"
-	verificar(textos.contains("Dia 10 · mês 2"), "data PJ usa dia do mês")
+	verificar(textos.contains("10 Fevereiro 2024"), "data PJ usa dia do mês")
 	verificar(textos.contains("R$ 2.700,00/mês"), "demonstrativo mostra salário contratado")
 	verificar(textos.contains("21/31 = R$ 1.829,03"), "demonstrativo explica proporcional")
 	await captura("banco")

@@ -2,7 +2,7 @@
 
 ## Implementado e validado por teste
 
-A coleção aprovada está integrada: dois sexos, quatro corpos, três alturas, camiseta, moletom e camisa social, quatro cabelos, barba curta e longa, bigode, óculos e recoloração por máscara. São 72 conjuntos. O validador de 2026-12-17 contou 544 sprites no canvas 128×256. O mesmo comando listou caminhos antigos de cabelo como ausentes e saiu 0.
+A coleção aprovada está integrada: dois sexos, quatro corpos, três alturas, camiseta, moletom e camisa social, quatro cabelos, barba curta e longa, bigode, óculos e recoloração por máscara. São 72 conjuntos. Longo e cacheado em uso saem de `cabelos_frontais_v2/`, aprovados pelo proprietário em 2026-12-19. O rollback fica em `colecao_aprovada/cabelos/`.
 
 Expressões, piscar, fala e respiração estão integrados e cobertos por `tests/test_expressoes.gd`, `tests/test_animacao_rosto.gd` e `tests/test_respiracao.gd`. A aprovação visual formal de cada piloto não está registrada como concluída no repositório. Capturas do Godot são o passo seguinte de revisão, não um carimbo automático.
 
@@ -13,13 +13,19 @@ Expressões, piscar, fala e respiração estão integrados e cobertos por `tests
 - Ids sem PNG modular: cavanhaque, polo, blazer, cabelos antigos (`baguncado`, `chanel`, `rabo` e outros).
 - Olhos, sobrancelhas e bocas listados em `prova.json` como preparados.
 
-## Piloto integrado, aceite visual em aberto
+## Posto e cabelos aprovados
 
-Posto de trabalho V1: dois presets de costas, três quadros de digitação e seis peças de mobília. Validação de arquivo em `tools/validar_posto_v1.py` (66 PNGs). Testes em `tests/test_posto_v1.gd`. Capturas do Godot em `/tmp/posto-v1-*.png`. A revisão dessas capturas conferiu encaixe de pés, mãos, cadeira e monitor. O aceite visual formal do piloto, como decisão de produção, não está registrado. A expansão para os 72 conjuntos não está feita.
+Posto de trabalho V1: dois presets de costas, três quadros de digitação e seis peças de mobília. Validação de arquivo em `tools/validar_posto_v1.py` (66 PNGs). Testes em `tests/test_posto_v1.gd`. Capturas do Godot em `/tmp/posto-v1-*.png`.
+
+Posto de trabalho V2A: oito presets novos de camiseta, altura média, quatro físicos. 240 PNGs em `posto_v2a/`. Mobília reusada do V1. Validação em `tools/validar_posto_v2a.py`. Testes em `tests/test_posto_v2a.gd`. Capturas em `/tmp/posto-v2a-prancha.png`, `/tmp/posto-v2a-prancha-cores.png` e `/tmp/posto-v2a-digitando.gif`. A prancha artística foi aprovada em 18/12/2026. Os oito defaults continuam nos sprites aprovados.
+
+Posto de trabalho V2: 2328 PNGs em `posto_v2/`, 72 geometrias, cabelos e acessórios modulares. Validação em `tools/validar_posto_v2.py`. Testes em `tests/test_posto_v2.gd`. Capturas em `/tmp/posto-v2-*.png`, GIF `/tmp/posto-v2-digitando.gif` e cópias em `_arquivo_local/relatorios_validacao/`. Pacote de revisão: `_arquivo_local/vida-de-dev-aceite-visual-v2.zip`. O proprietário aprovou o V2 em 2026-12-19.
+
+Cabelos frontais V2: 16 PNGs em `cabelos_frontais_v2/`. Longo e cacheado, masculino e feminino. Cabeças originais preservadas. Validação em `tools/validar_cabelos_frontais_v2.py`. Testes em `tests/test_cabelos_frontais_v2.gd`. O proprietário aprovou esses cortes em 2026-12-19. `prova.json` aponta os oito obrigatórios para esse diretório.
 
 ## Aguardando arte
 
-- A mesma pose de três quartos de costas para os outros corpos, alturas, roupas, cabelos e acessórios.
+- Pose de costas para `baguncado`, `cavanhaque` e barba feminina.
 - Mobília modular, computadores, monitores e periféricos como objetos.
 - Evolução da quitinete e dos escritórios por tipo de empresa.
 - Sprites de veículos.
@@ -34,6 +40,12 @@ Pets novos, interface de startup e freela, e os cenários de banco, consultoria 
 
 Pose frontal de programar. Geração geométrica de corpo. Camisa xadrez como peça modular: permanece referência fundida, não um slot.
 
+## Candidato visual
+
+Menu inicial V2: 30 PNGs em `assets/art/menu/inicial_v2/`. Integrado em `scenes/menu/tela_inicial.tscn` com `MenuInicialArte`. Validação em `tools/validar_menu_inicial_v2.py`. Testes em `tests/test_menu_inicial_v2.gd` e `tests/verificar_menu_inicial_v2.gd`. Capturas em `/tmp/menu-inicial-v2-*.png`. O aceite visual do proprietário ainda não está registrado.
+
+Pets V2: 18 PNGs em `assets/art/pets/v2/`. Sprite 128×112 e ícone 80×80. Resolvedor em `core/catalogo_pets.gd`. Validação em `tools/validar_pets_v2.py`. Testes em `tests/test_pets_v2.gd` e `tests/verificar_pets_v2.gd`. Capturas em `/tmp/pets-v2-*.png`. Os PNG antigos ficam em `assets/art/pets/` para rollback. O aceite visual do proprietário ainda não está registrado.
+
 ## Em produção
 
-O pacote aberto é a expansão do posto além dos dois presets. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé.
+O V2 e os cabelos frontais foram aprovados. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé. O menu inicial V2 e os pets V2 aguardam revisão visual.

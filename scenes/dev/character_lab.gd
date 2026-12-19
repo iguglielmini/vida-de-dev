@@ -33,6 +33,7 @@ var _rosto := ControladorExpressao.new()
 var _posto_modo := false
 var _posto_digitando := false
 var _posto_reduzir := false
+var _posto_pausado := false
 var _posto_preset := "m"
 var _posto_ligados := {
 	"pele": true, "cabelo": true, "roupa": true, "calca": true, "calcado": true,
@@ -79,11 +80,12 @@ func _process(delta: float) -> void:
 		_slot_a.position.y = 0.0
 		if _posto != null and _status != null and _posto.quadro_atual() != _quadro_posto_mostrado:
 			_quadro_posto_mostrado = _posto.quadro_atual()
-			_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
-				_posto_preset.to_upper(),
+			_status.text = "Posto · demonstração %s · %s · digitando %s · reduzir %s · pausa %s" % [
+				PostoV1.rotulo_preset(_posto_preset),
 				_quadro_posto_mostrado,
 				"sim" if _posto_digitando else "não",
 				"sim" if _posto.reduzir_forcado else "não",
+				"sim" if _posto_pausado else "não",
 			]
 		return
 	var configs := get_node_or_null("/root/Settings")
@@ -178,14 +180,20 @@ func _montar_posto(coluna: VBoxContainer) -> void:
 	linha.add_theme_constant_override("separation", 6)
 	coluna.add_child(linha)
 	var modo := CheckButton.new()
-	modo.text = "Posto V1"
+	modo.text = "Posto"
 	modo.add_theme_font_size_override("font_size", 16)
 	modo.toggled.connect(_alternar_posto)
 	linha.add_child(modo)
-	_botao(linha, "Preset M", _preset_posto.bind("m"), 86)
-	_botao(linha, "Preset F", _preset_posto.bind("f"), 86)
+	_botao(linha, "V1 M", _preset_posto.bind("m"), 64)
+	_botao(linha, "V1 F", _preset_posto.bind("f"), 64)
 	_botao(linha, "Parado", _posto_parado, 72)
 	_botao(linha, "Digitando", _posto_digitando_agora, 90)
+	var fisicos := HFlowContainer.new()
+	fisicos.add_theme_constant_override("h_separation", 6)
+	fisicos.add_theme_constant_override("v_separation", 4)
+	coluna.add_child(fisicos)
+	for preset in ["m_magro", "m_medio", "m_musculoso", "m_gordo", "f_magro", "f_medio", "f_musculoso", "f_gordo"]:
+		_botao(fisicos, "V2A %s" % PostoV1.rotulo_preset(preset), _preset_posto.bind(preset), 92)
 	var cores := HBoxContainer.new()
 	cores.add_theme_constant_override("separation", 6)
 	coluna.add_child(cores)
@@ -202,6 +210,11 @@ func _montar_posto(coluna: VBoxContainer) -> void:
 	reduzir.add_theme_font_size_override("font_size", 16)
 	reduzir.toggled.connect(_reduzir_posto)
 	extras.add_child(reduzir)
+	var pausa := CheckButton.new()
+	pausa.text = "Pausar posto"
+	pausa.add_theme_font_size_override("font_size", 16)
+	pausa.toggled.connect(_pausar_posto)
+	extras.add_child(pausa)
 	var ancoras := CheckButton.new()
 	ancoras.text = "Encaixes"
 	ancoras.button_pressed = true
@@ -222,7 +235,7 @@ func _montar_posto(coluna: VBoxContainer) -> void:
 	_posto_nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_posto_nota.custom_minimum_size = Vector2(440, 0)
 	_posto_nota.add_theme_color_override("font_color", Paleta.AMARELO)
-	_posto_nota.text = "Posto V1 desligado. O laboratório frontal continua igual."
+	_posto_nota.text = "Posto desligado. O laboratório frontal continua igual. No posto, a seleção atual de sexo, físico, altura, roupa, cabelo e acessório é a aparência da pose de costas."
 	coluna.add_child(_posto_nota)
 
 
@@ -463,8 +476,6 @@ func _refrescar_rosto() -> void:
 
 func ativar_posto(ligado: bool) -> void:
 	_posto_modo = ligado
-	if ligado:
-		_aplicar_preset_demo(_posto_preset)
 	_sincronizar_botoes()
 	_atualizar()
 
@@ -489,6 +500,10 @@ func restaurar_pintada_posto() -> void:
 func definir_reduzir_posto(ligado: bool) -> void:
 	_posto_reduzir = ligado
 	_atualizar()
+
+
+func definir_pausa_posto(ligado: bool) -> void:
+	_pausar_posto(ligado)
 
 
 func _alternar_posto(ligado: bool) -> void:
@@ -534,6 +549,13 @@ func _reduzir_posto(ligado: bool) -> void:
 	_atualizar()
 
 
+func _pausar_posto(ligado: bool) -> void:
+	_posto_pausado = ligado
+	if _posto != null:
+		_posto.notification(Node.NOTIFICATION_PAUSED if ligado else Node.NOTIFICATION_UNPAUSED)
+	_atualizar()
+
+
 func _encaixes_posto(ligado: bool) -> void:
 	_ancoras = ligado
 	if _posto != null:
@@ -546,13 +568,7 @@ func _camada_posto(ligado: bool, nome: String) -> void:
 
 
 func _aparencia_posto() -> Dictionary:
-	var dados := PostoV1.aparencia_demo(_posto_preset, _aparencia)
-	dados["cores_personalizadas"] = _aparencia.get("cores_personalizadas", [])
-	dados["pele"] = _aparencia.get("pele", dados["pele"])
-	dados["cor_cabelo"] = _aparencia.get("cor_cabelo", dados["cor_cabelo"])
-	dados["cor_roupa"] = _aparencia.get("cor_roupa", dados["cor_roupa"])
-	dados["cor_calca"] = _aparencia.get("cor_calca", dados.get("cor_calca", "34508a"))
-	return dados
+	return _aparencia.duplicate(true)
 
 
 func _atualizar() -> void:
@@ -623,29 +639,33 @@ func _atualizar_posto() -> void:
 	_posto.reduzir_forcado = _posto_reduzir or _parado()
 	_posto.definir_ancoras(_ancoras)
 	var dados := _aparencia_posto()
-	var ok := _posto.definir(dados, _posto_digitando, _posto_ligados, true)
+	var preset := PostoV1.preset_de(dados)
+	var ok := _posto.definir(dados, _posto_digitando, _posto_ligados, preset != "" and PostoV1.colecao_de(preset) != "v2")
+	_posto.notification(Node.NOTIFICATION_PAUSED if _posto_pausado else Node.NOTIFICATION_UNPAUSED)
 	var canvas := PostoV1.canvas_composicao()
 	_folha.custom_minimum_size = Vector2(canvas.x, canvas.y + 24)
 	_barba.disabled = str(_aparencia["sexo"]) == "f"
-	var cobre := PostoV1.preset_de(_aparencia) == _posto_preset
-	var estado := "pronto" if ok else "arte ausente"
-	_posto_nota.text = "Preset de demonstração %s. %s. Quadro %s. A aparência escolhida %s este preset. Os 72 conjuntos continuam sem pose de costas." % [
-		_posto_preset.to_upper(),
+	var estado := "pronto" if ok else "sem pose de costas para esta aparência"
+	var colecao := PostoV1.rotulo_colecao(preset) if preset != "" else "fallback frontal"
+	_posto_nota.text = "Aparência atual · %s. %s. Quadro %s. Os 10 defaults legados continuam no V1 e no V2A. O V2 cobre as 72 geometrias quando o arquivo fecha. Sem pose válida, o laboratório não troca por outro preset." % [
+		colecao,
 		estado,
-		_posto.quadro_atual(),
-		"coincide com" if cobre else "não coincide com",
+		_posto.quadro_atual() if ok else "—",
 	]
 	_quadro_posto_mostrado = _posto.quadro_atual()
-	_status.text = "Posto V1 · demonstração %s · %s · digitando %s · reduzir %s" % [
-		_posto_preset.to_upper(),
+	_status.text = "Posto · %s · %s · digitando %s · reduzir %s · pausa %s" % [
+		preset if preset != "" else "sem preset",
 		_quadro_posto_mostrado,
 		"sim" if _posto_digitando else "não",
 		"sim" if _posto.reduzir_forcado else "não",
+		"sim" if _posto_pausado else "não",
 	]
 	_resolucao.text = "Composição %d×%d · personagem %d×%d · escala ×1" % [
 		canvas.x, canvas.y, PostoV1.canvas_personagem().x, PostoV1.canvas_personagem().y,
 	]
-	var faltas := PostoV1.ausentes(_posto_preset)
+	var faltas: Array[String] = []
+	if preset != "":
+		faltas = PostoV1.ausentes(preset)
 	var texto := ""
 	for item in faltas:
 		texto += "ausente  %s\n" % item

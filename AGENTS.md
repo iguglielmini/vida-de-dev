@@ -41,11 +41,13 @@ godot --headless --import
 godot --headless -s tests/rodar_testes.gd
 godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
+python3 tools/validar_menu_inicial_v2.py
+python3 tools/validar_pets_v2.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
-Resultado da suíte em 2026-12-18: 198 testes, 0 falharam. A auditoria de 2026-12-17 tinha 191. Os sete testes novos são do piloto de posto. Validador do paper doll: 544 sprites, canvas 128×256, saída 0, com caminhos antigos de cabelo listados como ausentes. `python3 tools/validar_posto_v1.py`: 66 PNGs, saída 0. `verificar_regressoes.gd`: 1 falha preexistente, "data PJ usa dia do mês". `verificar_trabalho.gd` continua falhando nos botões ausentes e na leitura de `desafio` na linha 79. `verificar_daily.gd` e `verificar_desktop.gd` passaram. Não corrija essas falhas sem uma tarefa que peça isso. Não reuse o número 198 depois de criar teste.
+Resultado da suíte em 2026-12-19, depois da integração candidata dos pets V2: 221 testes, 0 falharam. O baseline imediatamente anterior, nesta árvore, era 215 testes e 0 falhas. Os seis testes novos estão em `test_pets_v2.gd`. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `verificar_assets_pets_v2.gd` e `verificar_pets_v2.gd` passaram. `verificar_regressoes.gd` passou. Não reuse o número 221 depois de criar teste. O menu inicial V2 e os pets V2 estão integrados como candidato. O aceite visual ainda não foi registrado.
 
 ## Arquitetura
 
@@ -83,7 +85,7 @@ Contrato vivo: `assets/art/personagem/paper/prova.json`. Canvas 128×256. Pés (
 
 Altura desloca só cabeça, cabelos, barba, bigode e óculos: baixo +14, médio 0, alto −14. Corpo, roupa, calça e calçado não se movem.
 
-Coleção integrada: dois sexos, corpos magro, médio, musculoso e gordo, alturas baixa, média e alta, roupas camiseta, moletom e camisa social. São 72 conjuntos. Cabelos raspado, curto, longo e cacheado. Longo e cacheado têm trás e frente. Barba curta e longa já incluem bigode. Bigode independente só no estilo `bigode`. `cavanhaque` não tem arquivo. Óculos nos dois sexos. Camisa xadrez não é peça modular. Polo e blazer não têm conjunto.
+Coleção integrada: dois sexos, corpos magro, médio, musculoso e gordo, alturas baixa, média e alta, roupas camiseta, moletom e camisa social. São 72 conjuntos. Cabelos raspado, curto, longo e cacheado. Longo e cacheado têm trás e frente. Os quatro cortes longo e cacheado, masculino e feminino, saem de `cabelos_frontais_v2/`. Os PNG antigos em `colecao_aprovada/cabelos/` ficam no disco para rollback. Cabeça, expressão, piscar, fala e respiração continuam os da coleção aprovada. Barba curta e longa já incluem bigode. Bigode independente só no estilo `bigode`. `cavanhaque` não tem arquivo. Óculos nos dois sexos. Camisa xadrez não é peça modular. Polo e blazer não têm conjunto.
 
 Recoloração: `{arquivo}_mapa.png`, verde 0 copia o pixel, outros verdes são sombra. Sem cor escolhida, fica o PNG original. "Pintada" limpa a chave.
 
@@ -102,10 +104,12 @@ Tudo isto é visual, temporário e fora do save.
 - Respiração troca corpo e roupa no quadro `inspirar`. Calça e calçado ficam. A cabeça sobe 1 px além da altura. A raiz não se move. Não use `scale`.
 - `ControladorExpressao` lê o catálogo com `load()`, não pelo nome global, para o reload do editor não quebrar o piscar. Se o método faltar, o intervalo padrão é 2500–5500 ms.
 - `reduzir_movimento` mostra expressão atual e corpo base. Pausa e saída da árvore param o processamento.
-- Posto V1 é um piloto separado, em `assets/art/personagem/paper/posto_v1/`. Só dois presets têm arte de costas: homem médio, moletom, cabelo cacheado; mulher média, camisa social (`camisa` no catálogo, `social` no manifesto), cabelo curto. Sem óculos, barba ou outro acessório. `PostoV1.preset_de` devolve vazio se a aparência divergir. Não substitua essa figura pelo posto e não esconda acessório. A pose de costas não recebe cabeça frontal, piscar, fala nem respiração.
-- A estação tem canvas 240×256, escala 1. Personagem 128×256 em (52, 0). Ordem: mesa, monitor, caneca, teclado, mouse, personagem, cadeira. Sprite completo ou as cinco camadas, nunca os dois. Digitação: base 180 ms, esquerda 120, base 150, direita 120. Parado e reduzir movimento ficam em base. A pausa congela o relógio. Nada disso entra no save.
-- O Character Lab tem o modo optativo Posto V1, marcado como preset de demonstração. No expediente, a sala mostra a estação só quando a aparência coincide, a sala está visível e a fase não é daily, justificativa, onboarding, interrupção nem trajeto. Quadro e desafio continuam no desktop. A coleção frontal de 72 conjuntos não ganhou pose de costas.
-- Não implemente caminhada, café nem a expansão da pose sentada para os outros conjuntos. A pose frontal de programar continua reprovada. ADR 0009.
+- O posto de costas consulta três coleções no mesmo resolvedor `PostoV1`. V1 fica em `assets/art/personagem/paper/posto_v1/`: homem médio, moletom, cabelo cacheado; mulher média, camisa social (`camisa` no catálogo, `social` no manifesto), cabelo curto. V2A fica em `assets/art/personagem/paper/posto_v2a/`: oito presets de camiseta, altura média, M/F × magro, médio, musculoso e gordo, cabelo cacheado no homem e curto na mulher. Sem óculos, barba, bigode ou outro acessório. Esses 10 defaults continuam nos ids antigos e nos sprites aprovados. V2 fica em `assets/art/personagem/paper/posto_v2/`: 72 geometrias, M/F × magro, médio, musculoso e gordo × baixo, médio e alto × camiseta, moletom e camisa. Cabelos careca, curto, longo e cacheado. `raspado` vira `careca`. Homem aceita barba curta, longa, bigode e óculos. Mulher aceita óculos. Barba feminina, `cavanhaque` e `baguncado` devolvem vazio. `PostoV1.preset_de` tenta o default legado exato e, se a aparência divergir, a pose V2 da mesma geometria. Não substitua a figura por outro preset e não esconda acessório. A pose de costas não recebe cabeça frontal, piscar, fala nem respiração. Sprite e camada do V2A saem da raiz V2A. Default V2 novo sai de `posto_v2`. Cabelo ou acessório fora do default usa composição modular: `pele_sem_cabeca` sempre em `posto_v2`, roupa no quadro da geometria, cabeça modular, depois barba, bigode e óculos. Mobília sai sempre do V1. Não procure móvel em `posto_v2a` nem em `posto_v2`.
+- A estação tem canvas 240×256, escala 1. Personagem 128×256 em (52, 0). Ordem: mesa, monitor, caneca, teclado, mouse, personagem, cadeira. Sprite completo ou camadas, nunca os dois. Digitação: base 180 ms, esquerda 120, base 150, direita 120. Parado e reduzir movimento ficam em base. A pausa congela o relógio. Nada disso entra no save. Não há segundo compositor nem segundo relógio. A altura sentada desloca o tronco em ±7 px, não os ±14 da pose frontal.
+- O Character Lab tem o modo optativo Posto. Os botões V1 e V2A continuam como demonstração. Fora desses botões, o laboratório monta a aparência atual. Sem pose válida, mostra o fallback e não troca por outro preset. No expediente, a sala mostra a estação quando `PostoV1.preset_de` reconhece a aparência, a sala está visível e a fase não é daily, justificativa, onboarding, interrupção nem trajeto. Quadro e desafio continuam no desktop. A cobertura aprovada é 72 geometrias.
+- Não implemente caminhada nem café. O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19. A pose frontal de programar continua reprovada. ADR 0009.
+- O menu inicial V2 é candidato visual. Não o trate como aprovado. A figura do terraço não substitui `FiguraPersonagem`.
+- Os pets V2 são candidato visual. `CatalogoPets` resolve a raça. O save continua com `peixe`, não `peixinho`. Sem pet não tem textura. Os PNG antigos em `assets/art/pets/` ficam para rollback. Não declare aceite visual antes da revisão.
 
 [docs/art/animations.md](docs/art/animations.md)
 
@@ -149,7 +153,7 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não invente diálogo, app ou final.
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
 - Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa.
-- Não declare a pose sentada como integrada para os 72 conjuntos. O piloto V1 cobre dois presets.
+- O V2 e os cabelos frontais estão aprovados. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Não apague o rollback em `colecao_aprovada/cabelos/`.
 
 ## Pendências
 
