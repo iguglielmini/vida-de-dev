@@ -1,5 +1,32 @@
 # Registro
 
+## 2026-12-19 — ADR 0011 proposto e prioridade visual
+
+O sistema de cuidados, recursos e comportamentos autônomos dos Pets V2 foi registrado em `docs/decisions/0011-cuidados-pets-v2.md` com status PROPOSTO. Nenhuma funcionalidade nova de pet foi implementada. Código, assets, cenas, saves e regras permaneceram.
+
+- O candidato atual continua: nove variantes, schema 14, `NecessidadesPet`, `CompositorPet` e motor autônomo. Aceite visual e de gameplay seguem pendentes. Alimentação e hidratação autônomas continuam dependentes da regra de recursos.
+- Compra, estoque, potes, passeio, aquário, cama, brinquedo, indicadores e humor gradual ficam como proposta.
+- A prioridade do projeto passou a ser a evolução visual. A implementação das novas funcionalidades dos pets ficou adiada.
+
+## 2026-12-19 — comportamentos dos pets V2 candidato
+
+O pacote `vida-de-dev-pets-v2-completo.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2_completo/` e depois arquivado em `_arquivo_local/pacotes/importados/`. O laboratório do pacote ficou isolado em `_arquivo_local/temporarios/pets_v2_completo_lab/`. IDs, nomes e o peixe `peixe` permaneceram. O schema subiu para 14 para gravar os déficits.
+
+- Sono novo: 16 PNGs e estado `dormir` nos oito pets terrestres. Os 167 PNGs anteriores e os 18 estáticos V2 foram preservados por hash.
+- `NecessidadesPet` é a fonte única dos déficits. O motor de cena só espelha o save. A casa não autoriza comida nem água enquanto não houver regra de estoque.
+- Baseline antes da edição: 233 testes, 0 falharam. Depois: 243 testes, 0 falharam. Capturas e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`.
+- O aceite visual e de gameplay do proprietário não está registrado. Os comportamentos permanecem candidato.
+
+## 2026-12-19 — animações de pets V2 candidato
+
+O pacote `vida-de-dev-pets-v2-animado.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2_anim/` e depois arquivado em `_arquivo_local/pacotes/importados/`. IDs, nomes, regras e schema 13 permaneceram. O peixe continua `peixe` no save e usa a arte `peixinho`. Os PNG estáticos V2 não foram substituídos.
+
+- Arte em `assets/art/pets/v2_anim/`: 167 PNGs, 9 `SpriteFrames` e manifesto. Referências em `referencia/pets/v2_anim/`.
+- `CompositorPet` anima a casa e a mudança. A prévia de Novo Jogo continua estática. Sem pet não instancia compositor. A quitinete usa comer e beber com pote incorporado.
+- Cuidar do pet dispara carinho; observar o aquário dispara observar. Latir, miar, comer e beber ficam na API visual, sem ação nova de gameplay.
+- Baseline antes da edição: 221 testes, 0 falharam. Depois: 233 testes, 0 falharam. `validar_pets_v2_anim.py` conferiu 167 PNGs. Capturas em `/tmp/pets-v2-anim-*.png` e cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`.
+- O aceite visual do proprietário não está registrado. As animações permanecem candidato.
+
 ## 2026-12-19 — pets V2 candidato
 
 O pacote `vida-de-dev-pets-v2.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2/` e depois arquivado em `_arquivo_local/pacotes/importados/`. IDs, nomes, regras e schema 13 permaneceram. O peixe continua `peixe` no save e usa a arte `peixinho`.

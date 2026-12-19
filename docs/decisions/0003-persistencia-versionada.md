@@ -18,7 +18,7 @@ Descartar save antigo foi rejeitado depois de uma candidatura sem `convite_em` q
 
 ## Consequências
 
-A versão atual é 13. Animação não entra no save, então não tem migração. Campo novo sem passo de migração é defeito.
+A versão atual é 14. Animação, rota e ação transitória do pet não entram no save. Os déficits do pet entram e têm passo de migração. Campo novo sem passo de migração é defeito.
 
 ## Status
 

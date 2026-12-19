@@ -30,6 +30,12 @@ Integrado fora do save. V1 tem dois presets. V2A acrescenta oito. V2 cobre as 72
 
 O menu inicial candidato anima só a arte decorativa do terraço: mãos do dev, rabo do gato e fumaça do café. Esses loops não entram no save e param com reduzir movimento.
 
+## Pets
+
+Candidato. `CompositorPet` monta um `AnimatedSprite2D` por pet, com `SpriteFrames` em cache. Canvas 128×112, âncora (64, 104), filtro Nearest. Andar é ciclo no sprite; o deslocamento vem de `Moradores`. Cães nascem desenhados à esquerda e gatos à direita. O espelho não desloca o retângulo. Peixe não espelha. `parado` usa o PNG V2. Sem pet não há compositor. Reduzir movimento congela um quadro significativo da ação e impede o passeio. A pausa congela o avanço. Sair da cena encerra o compositor. A prévia de Novo Jogo permanece estática.
+
+Os oito pets terrestres têm `dormir`: dois quadros alternados a 1050 ms. Cães e gatos passeiam na faixa da casa. O peixe nada no aquário. A casa dispara carinho ou observar quando o cuidado existente do app Saúde termina. Comer e beber autônomos esperam regra de estoque. Não há áudio novo. Cuidados novos, potes, cama e brinquedo não estão implementados. O ADR 0011 permanece PROPOSTO. A prioridade atual é visual.
+
 A pose de programar de frente foi reprovada. A direção de três quartos de costas está aprovada para as 72 geometrias. O proprietário aprovou o V2 e os cabelos frontais em 2026-12-19. `baguncado`, `cavanhaque` e barba feminina continuam em pé na sala.
 
 ## Pausa, redução de movimento e cache

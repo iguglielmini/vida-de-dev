@@ -1,5 +1,11 @@
 # Roadmap artístico
 
+## Prioridade atual
+
+A prioridade do projeto, em 2026-12-19, é a evolução da direção artística, das interfaces, dos cenários e da experiência visual. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 permanece PROPOSTO.
+
+O trabalho visual atual cobre identidade, interfaces, cenários, mobília, objetos interativos, padronização de pixel art, consistência entre personagens, pets e ambientes, animações, transições e a leitura em Android e iOS.
+
 ## Implementado e validado por teste
 
 A coleção aprovada está integrada: dois sexos, quatro corpos, três alturas, camiseta, moletom e camisa social, quatro cabelos, barba curta e longa, bigode, óculos e recoloração por máscara. São 72 conjuntos. Longo e cacheado em uso saem de `cabelos_frontais_v2/`, aprovados pelo proprietário em 2026-12-19. O rollback fica em `colecao_aprovada/cabelos/`.
@@ -46,6 +52,8 @@ Menu inicial V2: 30 PNGs em `assets/art/menu/inicial_v2/`. Integrado em `scenes/
 
 Pets V2: 18 PNGs em `assets/art/pets/v2/`. Sprite 128×112 e ícone 80×80. Resolvedor em `core/catalogo_pets.gd`. Validação em `tools/validar_pets_v2.py`. Testes em `tests/test_pets_v2.gd` e `tests/verificar_pets_v2.gd`. Capturas em `/tmp/pets-v2-*.png`. Os PNG antigos ficam em `assets/art/pets/` para rollback. O aceite visual do proprietário ainda não está registrado.
 
+Animações de pets V2: 183 PNGs em `assets/art/pets/v2_anim/`, inclusive sono. Compositor em `ui/compositor_pet.gd`. Validação em `tools/validar_pets_v2_completo.py`. Testes em `tests/test_pets_v2_completo.gd` e `tests/verificar_pets_v2_completo.gd`. Capturas em `/tmp/pets-v2-completo-*.png`. O V2 estático permanece para rollback e para a prévia de Novo Jogo. O aceite visual do proprietário ainda não está registrado.
+
 ## Em produção
 
-O V2 e os cabelos frontais foram aprovados. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé. O menu inicial V2 e os pets V2 aguardam revisão visual.
+O V2 e os cabelos frontais foram aprovados. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé. O menu inicial V2, os pets V2, as animações e os comportamentos autônomos aguardam revisão visual e de gameplay. A revisão visual desses candidatos entra na prioridade atual. A implementação de cuidados novos dos pets não entra.

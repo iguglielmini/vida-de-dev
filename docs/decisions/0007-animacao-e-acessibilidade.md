@@ -18,7 +18,7 @@ Tween de `scale` para simular respiração foi rejeitado. Gravar o quadro no sav
 
 ## Consequências
 
-Caminhada e café não existem. A digitação e a pose sentada existem no posto de costas, para as aparências que o resolvedor reconhece. O manifesto frontal ainda lista `andar` e `sentar` como nomes previstos da coleção em pé.
+Caminhada e café do personagem não existem. A digitação e a pose sentada existem no posto de costas, para as aparências que o resolvedor reconhece. O manifesto frontal ainda lista `andar` e `sentar` como nomes previstos da coleção em pé. Os pets da casa e da mudança usam `CompositorPet`. Reduzir movimento congela um quadro significativo da ação do pet e impede o passeio.
 
 ## Status
 

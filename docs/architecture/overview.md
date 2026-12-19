@@ -33,7 +33,7 @@ Ordem em `project.godot`:
 
 ## Catálogos e dados
 
-- `Catalogo` guarda pets, origens, regiões, recrutadores e chefes. `CatalogoPets` resolve a textura da raça.
+- `Catalogo` guarda pets, origens, regiões, recrutadores e chefes. `CatalogoPets` resolve a textura, o `SpriteFrames` e as ações visuais da raça. `NecessidadesPet` guarda os déficits no save. A cena decide com `ComportamentoPetV2` e desenha com `CompositorPet`.
 - `CatalogoPaper` resolve os PNG da coleção aprovada. `ContratoPersonagem` lê `prova.json`.
 - `GeradorVagas` monta o feed a partir da semente do save.
 - `BancoPerguntas` lê `data/perguntas.json` e `data/entrevista.json`. Esses JSON saem de `tools/gerar_perguntas.py` e `tools/gerar_entrevista.py`.

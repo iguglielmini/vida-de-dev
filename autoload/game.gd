@@ -7,6 +7,7 @@ signal evento(nome: String)
 
 var state: GameState
 var rodando := false   # o relógio só anda quando uma cena de jogo liga isso
+var pet_dormindo := false # estado visual da casa; não entra no save
 var teste_candidatura := "" # candidatura do teste técnico que vai ser feito agora
 var entrevista_candidatura := "" # candidatura da entrevista que vai acontecer agora
 
@@ -110,7 +111,7 @@ func _process(delta: float) -> void:
 	if minutos == 0:
 		return
 	_minutos_acumulados -= minutos
-	var eventos := Simulation.avancar_tempo(state, minutos)
+	var eventos := Simulation.avancar_tempo(state, minutos, pet_dormindo)
 	if eventos.has("trabalho_atualizado") or eventos.has("banco_atualizado"):
 		salvar()
 	_emitir(eventos)

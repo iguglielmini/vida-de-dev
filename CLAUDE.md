@@ -21,6 +21,8 @@ godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
 python3 tools/validar_menu_inicial_v2.py
 python3 tools/validar_pets_v2.py
+python3 tools/validar_pets_v2_anim.py
+python3 tools/validar_pets_v2_completo.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.
@@ -32,7 +34,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - Cenas leem `Game.state` e reagem a `tempo_mudou` e `evento`.
 - Personagem completo: `FiguraPersonagem` + `PaperDoll`. `BonecoDev` e `RetratoDev` só cobrem combinação incompleta.
 - `ControladorExpressao` lê `CatalogoPaper` com `load()`, não pelo nome global.
-- Save em `user://save.json`. `SCHEMA_VERSION` atual: 13. Campo novo exige `to_dict`, `from_dict` e passo em `migrar`.
+- Save em `user://save.json`. `SCHEMA_VERSION` atual: 14. Campo novo exige `to_dict`, `from_dict` e passo em `migrar`.
 
 ## Convenções
 
@@ -56,6 +58,9 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - Não implemente caminhada nem café. O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19.
 - O menu inicial V2 está integrado como candidato em `scenes/menu/tela_inicial.tscn`. Não declare aceite visual antes da revisão. A arte antiga do parallax fica em `assets/art/abertura/` para rollback.
 - Os pets V2 estão integrados como candidato. `CatalogoPets` mapeia a raça real para a arte. O id do peixe no save continua `peixe`. Os PNG antigos ficam em `assets/art/pets/` para rollback. Não declare aceite visual antes da revisão.
+- As animações de pets V2 estão integradas como candidato em `assets/art/pets/v2_anim/`. `CompositorPet` anima a casa e a mudança. A prévia de Novo Jogo continua estática. O rollback estático V2 permanece em `assets/art/pets/v2/`. Não declare aceite visual antes da revisão.
+- Os comportamentos autônomos dos pets V2 estão integrados como candidato. `NecessidadesPet` grava os déficits no schema 14. A casa não autoriza comida nem água enquanto não houver regra de estoque. Não declare aceite de gameplay antes da revisão.
+- O ADR 0011 está PROPOSTO. Não implemente funcionalidade nova de pet nesta prioridade. Não crie segunda fonte de verdade nem duplique economia, inventário, relógio, save ou `CompositorPet`. A prioridade atual é a evolução visual do jogo.
 
 ## Fluxo
 

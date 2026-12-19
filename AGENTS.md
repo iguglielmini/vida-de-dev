@@ -43,11 +43,13 @@ godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
 python3 tools/validar_menu_inicial_v2.py
 python3 tools/validar_pets_v2.py
+python3 tools/validar_pets_v2_anim.py
+python3 tools/validar_pets_v2_completo.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
-Resultado da suíte em 2026-12-19, depois da integração candidata dos pets V2: 221 testes, 0 falharam. O baseline imediatamente anterior, nesta árvore, era 215 testes e 0 falhas. Os seis testes novos estão em `test_pets_v2.gd`. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `verificar_assets_pets_v2.gd` e `verificar_pets_v2.gd` passaram. `verificar_regressoes.gd` passou. Não reuse o número 221 depois de criar teste. O menu inicial V2 e os pets V2 estão integrados como candidato. O aceite visual ainda não foi registrado.
+Resultado da suíte em 2026-12-19, depois da integração candidata dos comportamentos dos pets V2: 243 testes, 0 falharam. O baseline imediatamente anterior, nesta árvore, era 233 testes e 0 falhas. Os dez testes novos estão em `test_pets_v2_completo.gd`. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd` e `verificar_regressoes.gd` passaram. Não reuse o número 243 depois de criar teste. O menu inicial V2, os pets V2 estáticos, as animações e os comportamentos autônomos estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
 
 ## Arquitetura
 
@@ -66,7 +68,7 @@ flowchart LR
 - Sinais: `tempo_mudou(state)` e `evento(nome)`.
 - Dinheiro em centavos. Formatação só na interface, com `Finance`.
 - JSON devolve float. Use `int()`.
-- Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 13.
+- Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 14.
 - Cores só pela `Paleta`. Estilo pelo tema.
 - Cena nova: raiz em tela cheia, `Fundo`, `Palco` 844×390 com offsets −422, −195, 422, 195.
 - App do celular: no máximo 548×204.
@@ -110,6 +112,9 @@ Tudo isto é visual, temporário e fora do save.
 - Não implemente caminhada nem café. O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19. A pose frontal de programar continua reprovada. ADR 0009.
 - O menu inicial V2 é candidato visual. Não o trate como aprovado. A figura do terraço não substitui `FiguraPersonagem`.
 - Os pets V2 são candidato visual. `CatalogoPets` resolve a raça. O save continua com `peixe`, não `peixinho`. Sem pet não tem textura. Os PNG antigos em `assets/art/pets/` ficam para rollback. Não declare aceite visual antes da revisão.
+- As animações de pets V2 são candidato visual em `assets/art/pets/v2_anim/`. `CompositorPet` usa um `AnimatedSprite2D` por instância e o cache de `SpriteFrames`. Canvas 128×112, âncora (64, 104), Nearest. Cães são desenhados à esquerda e gatos à direita; o compositor espelha sem deslocar o retângulo. Peixe não espelha. `parado` é o PNG V2. A prévia de Novo Jogo continua estática. A casa e a mudança usam o compositor. Sem pet não instancia compositor nem motor. A quitinete não tem pote separado, então comer e beber usam o pote incorporado. Cães e gatos têm `dormir` com dois quadros a 1050 ms. Cuidar do pet dispara carinho; observar o aquário dispara observar. Reduzir movimento congela um quadro significativo e impede o passeio. Não declare aceite visual antes da revisão.
+- Os comportamentos autônomos são candidato. `NecessidadesPet` é a fonte única dos déficits em `s.pet.necessidades`. O relógio do jogo cresce os déficits; o quadro da cena só decide e desloca. `ComportamentoPetV2` avalia beber, comer, latir ou miar, dormir, passear e descansar. Cães e gatos andam na faixa `area_passeio`. O peixe nada no aquário. A casa ainda não tem estoque de comida nem de água: o consumo autônomo fica bloqueado até o proprietário definir a regra. Não invente inventário paralelo. Não declare aceite de gameplay antes da revisão.
+- O ADR 0011 está PROPOSTO. Não implemente cuidado, recurso ou comportamento novo de pet sem tarefa explícita. Não crie segunda fonte de verdade, segundo compositor, nem economia, inventário, relógio ou save paralelos. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
 
 [docs/art/animations.md](docs/art/animations.md)
 
@@ -154,6 +159,7 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
 - Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa.
 - O V2 e os cabelos frontais estão aprovados. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Não apague o rollback em `colecao_aprovada/cabelos/`.
+- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada.
 
 ## Pendências
 

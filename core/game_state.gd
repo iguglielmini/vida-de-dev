@@ -3,12 +3,12 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 13
+const SCHEMA_VERSION := 14
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
 var personagem: Dictionary = Catalogo.personagem_padrao()
-var pet: Dictionary = {}                  # {tipo, raca, nome}. Vazio = sem pet
+var pet: Dictionary = {}                  # {tipo, raca, nome, necessidades}. Vazio = sem pet
 var origem: String = "bootcamp"
 var regiao_grupo: String = "brasil"
 var regiao_lugar: String = "Paraíba"
@@ -88,7 +88,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.nome = str(d.get("nome", s.nome))
 	s.personagem.merge(d.get("personagem", {}), true)
 	s.personagem = Aparencia.normalizar(s.personagem)
-	s.pet = d.get("pet", {})
+	s.pet = NecessidadesPet.normalizar(d.get("pet", {}))
 	s.origem = str(d.get("origem", s.origem))
 	s.regiao_grupo = str(d.get("regiao_grupo", s.regiao_grupo))
 	s.regiao_lugar = str(d.get("regiao_lugar", s.regiao_lugar))
@@ -285,6 +285,10 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		# v13: olhos, barba, expressão e acessórios. O desenho antigo continua válido.
 		d["personagem"] = Aparencia.normalizar(d.get("personagem", {}))
 		versao = 13
+	if versao < 14:
+		# v14: déficits do pet. Save antigo recebe os valores iniciais, sem punição.
+		d["pet"] = NecessidadesPet.normalizar(d.get("pet", {}))
+		versao = 14
 	d["schema_version"] = versao
 	return d
 

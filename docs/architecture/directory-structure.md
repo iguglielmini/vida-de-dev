@@ -20,14 +20,17 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `game_state.gd` | Dados da partida, schema 13, `migrar` |
+| `game_state.gd` | Dados da partida, schema 14, `migrar` |
 | `game_clock.gd` | 07:00–23:00, 300 s reais por dia |
 | `calendario.gd` / `feriados.gd` | Data civil e feriados |
 | `simulation.gd` | Nova partida, avançar tempo, dormir |
 | `finance.gd` | INSS, CLT, formatação |
 | `banco.gd` | Extrato, contas, folhas |
 | `catalogo.gd` | Pets, origens, regiões, vagas antigas, chefes, recrutadores |
-| `catalogo_pets.gd` | Arte dos pets: id real, chave V2, cache e fallback antigo |
+| `catalogo_pets.gd` | Arte dos pets: id real, chave V2, SpriteFrames, cache e fallback |
+| `pets_v2/necessidades_pet.gd` | Déficits do pet no save e contexto da casa |
+| `pets_v2/comportamento_pet_v2.gd` | Máquina de estados do pet, sem cena e sem save |
+| `pets_v2/motor_rota_pet_v2.gd` | Interpolação entre pontos já validados |
 | `aparencia.gd` | Ids de aparência e normalização do save |
 | `catalogo_paper.gd` | Caminhos da coleção aprovada |
 | `contrato_personagem.gd` | Lê `prova.json` |
@@ -45,7 +48,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
 
 ## scenes/
 

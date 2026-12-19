@@ -8,4 +8,4 @@ A vitrine da criação usa `FiguraPersonagem` quando a combinação tem PNG. Cas
 
 Origens em `Catalogo.ORIGENS`: faculdade, bootcamp, autodidata. Regiões em grupos brasil, latam, eua e europa. Aluguel, salário de referência, custo e moeda vêm da região. A Paraíba é o lugar inicial do script de estado; a partida nova usa a escolha do jogador.
 
-Pets: nenhum, peixe, gato, cachorro, com raças em `Catalogo.RACAS`. Pet vazio significa sem pet. A prévia e os cartões usam `CatalogoPets`. O peixe continua com id `peixe`.
+Pets: nenhum, peixe, gato, cachorro, com raças em `Catalogo.RACAS`. Pet vazio significa sem pet. A prévia e os cartões usam `CatalogoPets` e continuam estáticos. O peixe continua com id `peixe`. A partida nova inicializa os déficits do pet.

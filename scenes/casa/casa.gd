@@ -122,6 +122,10 @@ func _on_evento(nome: String) -> void:
 		_moradores.tocar_expressao(reacao, 6.0)
 	else:
 		_moradores.definir_base(Expressoes.do_jogador(Game.state))
+	if nome == "saude_atualizada":
+		var efeito := Consequencias.efeito_pet(Game.state)
+		if not efeito.is_empty() and str(Game.state.saude.get("ultimo_relato", "")) == str(efeito.get("relato", "")):
+			_moradores.reagir_cuidado()
 	match nome:
 		"hora_trabalho":
 			_avisar("Hora de se preparar para o trabalho. Abra o Expediente no celular.")

@@ -16,3 +16,14 @@ res://scenes/novo_jogo/etapa_pet.gd
 res://ui/moradores.gd
 res://ui/vitrine.gd
 res://tests/verificar_pets_v2.gd
+res://core/catalogo_pets.gd
+res://scenes/casa/casa.gd
+res://autoload/game.gd
+res://core/game_state.gd
+res://core/simulation.gd
+res://tests/test_pets_v2.gd
+res://tests/test_pets_v2_anim.gd
+res://tests/verificar_pets_v2_anim.gd
+res://ui/compositor_pet.gd
+res://tests/test_pets_v2_completo.gd
+res://tests/verificar_pets_v2_completo.gd
