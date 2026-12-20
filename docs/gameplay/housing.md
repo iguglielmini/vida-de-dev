@@ -1,6 +1,6 @@
 # Casa
 
-Depois da mudança, `scenes/casa/casa.tscn` é o hub. `Moradores` coloca o jogador e o pet. O pet anda pela quitinete, exceto peixe e quando reduzir movimento está ligado.
+Depois da mudança, `scenes/casa/casa.tscn` é o hub. `Moradores` coloca o jogador e o pet. O pet anda pela quitinete, exceto peixe e quando reduzir movimento está ligado. Balão de pensamento e painel de decisão não existem nesta cena. Estão só no ADR 0011, PROPOSTO.
 
 O rosto segue `Expressoes.do_jogador`. Eventos mapeados em `Expressoes.EVENTOS` tocam uma expressão por alguns segundos e depois voltam à base do estado. O relógio não remonta o paper doll se a base não mudou.
 

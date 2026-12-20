@@ -5,27 +5,66 @@ var _aba := "corpo"
 var _linhas: VBoxContainer
 var _vitrine: Vitrine
 var _abas: Array[Button] = []
+var _campo: LineEdit
+var _erro: Label
 
 
 func montar() -> void:
-	var coluna := janela(Vector2.ZERO, Vector2(548, ALTURA), 10)
+	_vitrine = Vitrine.new()
+	_vitrine.position = Vector2.ZERO
+	add_child(_vitrine)
+	_campo = _vitrine.montar_campo_nome("Nome do dev *", _nome_visivel(), "Como te chamam no Slack", _mudar_nome)
+	_erro = Label.new()
+	_erro.position = Vector2(8, 36)
+	_erro.size = Vector2(284, 28)
+	_erro.add_theme_font_size_override("font_size", 14)
+	_erro.add_theme_color_override("font_color", Paleta.ROSA)
+	_erro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_erro.visible = false
+	_vitrine.add_child(_erro)
+
+	var coluna := janela(Vector2(312, 0), Vector2(508, ALTURA), 8)
 	var topo := HBoxContainer.new()
 	topo.add_theme_constant_override("separation", 4)
 	coluna.add_child(topo)
-	_abas = botoes(topo, [["corpo", "Corpo"], ["rosto", "Rosto"], ["roupa", "Roupa"]], _aba, _trocar_aba, 96)
+	_abas = botoes(topo, [["corpo", "Corpo"], ["rosto", "Rosto"], ["roupa", "Roupa"]], _aba, _trocar_aba, 150)
 	_linhas = VBoxContainer.new()
-	_linhas.add_theme_constant_override("separation", 8)
+	_linhas.add_theme_constant_override("separation", 6)
 	coluna.add_child(_linhas)
-
-	_vitrine = Vitrine.new()
-	_vitrine.position = Vector2(560, 0)
-	add_child(_vitrine)
 	_montar_aba()
 	_atualizar()
 
 
+func encerrar() -> void:
+	if _vitrine:
+		_vitrine.cancelar_animacao()
+
+
 func primeiro_foco() -> Control:
-	return _abas[0]
+	return _campo if _campo else _abas[0]
+
+
+func campo_invalido() -> Control:
+	return _campo
+
+
+func mostrar_erros(erros: Array) -> void:
+	var falhou := false
+	for erro in erros:
+		if str(erro.get("campo", "")) == "nome_dev":
+			falhou = true
+			_erro.text = str(erro.get("mensagem", ValidacaoNovoJogo.MSG_NOME_DEV))
+	_erro.visible = falhou
+	TemaNovoJogoV2.marcar_erro(_campo, falhou)
+	if falhou:
+		_campo.grab_focus()
+
+
+func _nome_visivel() -> String:
+	var nome := str(escolhas["personagem"].get("nome", ""))
+	if nome == "Dev":
+		return ""
+	return nome
 
 
 func _trocar_aba(aba: String) -> void:
@@ -40,26 +79,24 @@ func _montar_aba() -> void:
 	match _aba:
 		"corpo":
 			botoes(linha(_linhas, "Sexo"), Catalogo.SEXOS, p["sexo"], _escolher.bind("sexo"), 110)
-			_escolhas_paper(linha(_linhas, "Corpo"), CatalogoPaper.opcoes_corpo(str(p["sexo"]), str(p["altura"])), str(p["corpo"]), "corpo", 148)
-			_escolhas_paper(linha(_linhas, "Altura"), CatalogoPaper.opcoes_altura(str(p["sexo"]), str(p["corpo"])), str(p["altura"]), "altura", 120)
-			campo_nome(_linhas, "Nome", p["nome"] if p["nome"] != "Dev" else "", "Como te chamam no Slack", _mudar_nome)
+			_escolhas_paper(linha(_linhas, "Físico"), CatalogoPaper.opcoes_corpo(str(p["sexo"]), str(p["altura"])), str(p["corpo"]), "corpo", 88)
+			_escolhas_paper(linha(_linhas, "Altura"), CatalogoPaper.opcoes_altura(str(p["sexo"]), str(p["corpo"])), str(p["altura"]), "altura", 88)
 		"rosto":
 			_avisar_se_incompleta(p)
 			_amostras_cor(linha(_linhas, "Pele"), Catalogo.PELES, "pele")
-			_escolhas_paper(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), "cabelo", 130)
+			_escolhas_paper(linha(_linhas, "Cabelo"), _lista_cabelo(str(p["sexo"])), str(p["cabelo"]), "cabelo", 100)
 			_amostras_cor(linha(_linhas, "Cor"), Catalogo.CORES_CABELO, "cor_cabelo")
 			var detalhes := linha(_linhas, "Detalhes")
 			_acessorio(detalhes, "Óculos", bool(p["oculos"]), CatalogoPaper.oculos(true, str(p["sexo"])), _escolher.bind("oculos"))
 			if str(p["sexo"]) != "f":
-				_escolhas_paper(linha(_linhas, "Barba"), CatalogoPaper.opcoes_barba(), _estilo_barba(p), "barba_estilo", 78)
+				_escolhas_paper(linha(_linhas, "Barba"), CatalogoPaper.opcoes_barba(), _estilo_barba(p), "barba_estilo", 72)
 		"roupa":
 			_avisar_se_incompleta(p)
-			_escolhas_paper(linha(_linhas, "Peça"), _lista_peca(p), str(p["peca"]), "peca", 130)
+			_escolhas_paper(linha(_linhas, "Peça"), _lista_peca(p), str(p["peca"]), "peca", 110)
 			_amostras_cor(linha(_linhas, "Cor"), Catalogo.CORES_ROUPA, "cor_roupa")
 			_amostras_cor(linha(_linhas, "Calça"), Catalogo.CORES_CALCA, "cor_calca")
 
 
-## Recebe o valor escolhido e a chave (o bind vem depois do argumento do sinal).
 func _escolher(valor, chave: String) -> void:
 	escolhas["personagem"][chave] = valor
 	if chave in ["pele", "cor_cabelo", "cor_roupa", "cor_calca"]:
@@ -85,6 +122,9 @@ func _escolher(valor, chave: String) -> void:
 
 func _mudar_nome(texto: String) -> void:
 	escolhas["personagem"]["nome"] = texto
+	if ValidacaoNovoJogo.nome_dev_valido(texto):
+		_erro.visible = false
+		TemaNovoJogoV2.marcar_erro(_campo, false)
 	_atualizar()
 
 
@@ -132,6 +172,7 @@ func _amostras_cor(pai: Control, opcoes: Array, chave: String) -> void:
 	pintada.button_pressed = atual == ""
 	pintada.custom_minimum_size = Vector2(78, 34)
 	pintada.tooltip_text = "Cor original do desenho"
+	pintada.theme_type_variation = "Aba"
 	pintada.pressed.connect(_voltar_pintada.bind(chave))
 	pai.add_child(pintada)
 	amostras(pai, opcoes, atual, _escolher.bind(chave))
@@ -151,7 +192,6 @@ func _avisar_se_incompleta(p: Dictionary) -> void:
 	_aviso("Prévia antiga, combinação incompleta. Falta: " + ", ".join(CatalogoPaper.faltas_da_combinacao(p)))
 
 
-## Opções sem PNG ficam visíveis, desligadas e marcadas. Não trocam o id por outro arquivo.
 func _escolhas_paper(pai: Control, opcoes: Array, atual: String, chave: String, largura: int) -> void:
 	var rotulos: Array = []
 	for item in opcoes:

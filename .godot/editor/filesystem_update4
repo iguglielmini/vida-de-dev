@@ -27,3 +27,9 @@ res://tests/verificar_pets_v2_anim.gd
 res://ui/compositor_pet.gd
 res://tests/test_pets_v2_completo.gd
 res://tests/verificar_pets_v2_completo.gd
+res://scenes/novo_jogo/etapa.gd
+res://scenes/novo_jogo/etapa_confirmar.gd
+res://scenes/novo_jogo/etapa_origem.gd
+res://scenes/novo_jogo/etapa_personagem.gd
+res://scenes/novo_jogo/etapa_regiao.gd
+res://scenes/novo_jogo/novo_jogo.gd

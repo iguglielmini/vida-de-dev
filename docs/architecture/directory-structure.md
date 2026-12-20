@@ -28,6 +28,8 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `banco.gd` | Extrato, contas, folhas |
 | `catalogo.gd` | Pets, origens, regiões, vagas antigas, chefes, recrutadores |
 | `catalogo_pets.gd` | Arte dos pets: id real, chave V2, SpriteFrames, cache e fallback |
+| `catalogo_novo_jogo_v2.gd` | Arte, propostas visuais e resolvedor de pose do Novo Jogo V2 |
+| `validacao_novo_jogo.gd` | Nome obrigatório do dev e do pet na criação |
 | `pets_v2/necessidades_pet.gd` | Déficits do pet no save e contexto da casa |
 | `pets_v2/comportamento_pet_v2.gd` | Máquina de estados do pet, sem cena e sem save |
 | `pets_v2/motor_rota_pet_v2.gd` | Interpolação entre pontos já validados |

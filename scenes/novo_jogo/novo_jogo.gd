@@ -16,6 +16,7 @@ const ETAPAS := [
 @onready var _conteudo: Control = %Conteudo
 @onready var _voltar: Button = %Voltar
 @onready var _proximo: Button = %Proximo
+@onready var _fundo: TextureRect = %FundoArte
 
 var escolhas := {
 	"personagem": Catalogo.personagem_padrao(),
@@ -26,15 +27,17 @@ var escolhas := {
 }
 var _indice := 0
 var _etapa: EtapaNovoJogo
+var _chips: Array[Button] = []
 
 
 func _ready() -> void:
-	# A combinação média com cabelo curto e camiseta já tem PNG. O padrão antigo
-	# (bagunçado e moletom) continua no save de partidas anteriores.
+	TemaNovoJogoV2.aplicar(self)
+	_fundo.texture = CatalogoNovoJogoV2.fundo()
 	escolhas["personagem"]["cabelo"] = "curto"
 	escolhas["personagem"]["peca"] = "camiseta"
 	escolhas["personagem"]["barba_estilo"] = "nenhuma"
 	escolhas["personagem"]["cores_personalizadas"] = []
+	escolhas["personagem"]["nome"] = ""
 	_voltar.pressed.connect(_anterior)
 	_proximo.pressed.connect(_seguinte)
 	_mostrar(0)
@@ -44,11 +47,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_anterior()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept") and _indice == ETAPAS.size() - 1:
+		_seguinte()
+		get_viewport().set_input_as_handled()
 
 
 func _mostrar(indice: int) -> void:
 	_indice = indice
 	if _etapa:
+		if _etapa.has_method("encerrar"):
+			_etapa.encerrar()
 		_etapa.queue_free()
 	_etapa = ETAPAS[indice][1].new()
 	_etapa.escolhas = escolhas
@@ -59,32 +67,43 @@ func _mostrar(indice: int) -> void:
 	(foco if foco else _proximo).grab_focus()
 
 
-## Faixa do topo: etapas feitas em verde, a atual em amarelo, as próximas em azul.
 func _montar_passos() -> void:
 	for filho in _passos.get_children():
 		if filho.name != "Titulo":
 			filho.queue_free()
+	_chips.clear()
 	for i in ETAPAS.size():
-		var chip := Label.new()
-		var fundo := StyleBoxFlat.new()
-		fundo.border_color = Paleta.TINTA
-		fundo.set_border_width_all(2)
-		fundo.content_margin_left = 10
-		fundo.content_margin_right = 10
-		if i < _indice:
-			fundo.bg_color = Color("2b9a68")
-			chip.text = "✓ " + ETAPAS[i][0]
+		var chip := Button.new()
+		chip.toggle_mode = false
+		if i < _indice and ValidacaoNovoJogo.pode_avancar(escolhas, i):
+			chip.theme_type_variation = "EtapaFeita"
+			chip.text = "✓ %d %s" % [i + 1, ETAPAS[i][0]]
 		elif i == _indice:
-			fundo.bg_color = Paleta.AMARELO
+			chip.theme_type_variation = "EtapaAtual"
 			chip.text = "%d %s" % [i + 1, ETAPAS[i][0]]
-			chip.add_theme_color_override("font_color", Paleta.TINTA)
 		else:
-			fundo.bg_color = Color("2b3c80")
+			chip.theme_type_variation = "EtapaPendente"
 			chip.text = "%d %s" % [i + 1, ETAPAS[i][0]]
-			chip.add_theme_color_override("font_color", Paleta.CINZA_CLARO)
-		chip.add_theme_stylebox_override("normal", fundo)
-		chip.add_theme_font_size_override("font_size", 19)
+		chip.custom_minimum_size = Vector2(118, 28)
+		chip.pressed.connect(_ir_para_etapa.bind(i))
 		_passos.add_child(chip)
+		_chips.append(chip)
+
+
+func _ir_para_etapa(indice: int) -> void:
+	if indice == _indice:
+		return
+	if indice > _indice and not _validar_ate(_indice):
+		return
+	if indice > 0 and not ValidacaoNovoJogo.nome_dev_valido(str(escolhas["personagem"].get("nome", ""))):
+		_mostrar(0)
+		_etapa.mostrar_erros(ValidacaoNovoJogo.erros(escolhas))
+		return
+	if indice > 1 and not ValidacaoNovoJogo.nome_pet_valido(escolhas.get("pet", {})):
+		_mostrar(1)
+		_etapa.mostrar_erros(ValidacaoNovoJogo.erros(escolhas))
+		return
+	_mostrar(indice)
 
 
 func _anterior() -> void:
@@ -95,8 +114,39 @@ func _anterior() -> void:
 
 
 func _seguinte() -> void:
+	if not _validar_ate(_indice):
+		return
 	if _indice < ETAPAS.size() - 1:
 		_mostrar(_indice + 1)
 		return
+	if not ValidacaoNovoJogo.pode_comecar(escolhas):
+		_ir_para_erro_nome()
+		return
 	Game.comecar_partida(escolhas)
 	Transicao.ir_para(CENA_MUDANCA)
+
+
+func _validar_ate(etapa: int) -> bool:
+	var erros := ValidacaoNovoJogo.erros(escolhas)
+	var bloqueia := false
+	for erro in erros:
+		if int(erro["etapa"]) <= etapa:
+			bloqueia = true
+	if not bloqueia:
+		return true
+	_etapa.mostrar_erros(erros)
+	var campo := _etapa.campo_invalido()
+	if campo:
+		campo.grab_focus()
+	return false
+
+
+func _ir_para_erro_nome() -> void:
+	var erros := ValidacaoNovoJogo.erros(escolhas)
+	if erros.is_empty():
+		return
+	_mostrar(int(erros[0]["etapa"]))
+	_etapa.mostrar_erros(erros)
+	var campo := _etapa.campo_invalido()
+	if campo:
+		campo.grab_focus()

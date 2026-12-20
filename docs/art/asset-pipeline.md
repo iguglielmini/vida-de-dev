@@ -39,5 +39,6 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Menu inicial V2: `assets/art/menu/inicial_v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_menu_inicial_v2.py`.
 - Pets V2: `assets/art/pets/v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_pets_v2.py`. Rollback: `assets/art/pets/*.png`.
 - Animações de pets V2: `assets/art/pets/v2_anim/manifesto.json`. Candidato visual. Validadores: `python3 tools/validar_pets_v2_anim.py` e `python3 tools/validar_pets_v2_completo.py`. Rollback estático: `assets/art/pets/v2/`.
+- Novo Jogo V2: `assets/art/ui/novo_jogo_v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_novo_jogo_v2.py`.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

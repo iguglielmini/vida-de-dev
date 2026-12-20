@@ -1,5 +1,23 @@
 # Registro
 
+## 2026-12-19 — Novo Jogo V2 candidato
+
+O fluxo de criação foi redesenhado com os assets de `assets/art/ui/novo_jogo_v2/`. Continua candidato: o aceite visual não foi registrado.
+
+- Cinco etapas, tema local, palco com estúdio, `FiguraPersonagem` e `CompositorPet`.
+- Nome do dev obrigatório. Nome do pet obrigatório quando há animal.
+- Bônus e ônus aparecem só como proposta do ADR 0011.
+- Poses de contato importadas e ainda desligadas no palco, por falta de alinhamento aprovado.
+- Sem bônus real, sem estoque, sem balão e sem mudança de save.
+
+## 2026-12-19 — ADR 0011 ampliado para o sistema RPG de pets
+
+O ADR 0011 foi atualizado, sem criar um segundo documento. O título passou a ser Sistema RPG de Pets: Atributos, Responsabilidades, Necessidades e Interações Contextuais. O status continua PROPOSTO. Nenhuma regra nova foi implementada. Código, assets, cenas, saves e regras permaneceram.
+
+- Os bônus +2 propostos não existem no catálogo real. As habilidades jogáveis continuam as cinco stacks.
+- Balões, painel de decisão, necessidades novas, poses do dev com o pet e redesign da etapa Pet ficam como proposta.
+- A prioridade visual permanece. As fases 3 a 7 do ADR esperam aprovação específica.
+
 ## 2026-12-19 — ADR 0011 proposto e prioridade visual
 
 O sistema de cuidados, recursos e comportamentos autônomos dos Pets V2 foi registrado em `docs/decisions/0011-cuidados-pets-v2.md` com status PROPOSTO. Nenhuma funcionalidade nova de pet foi implementada. Código, assets, cenas, saves e regras permaneceram.

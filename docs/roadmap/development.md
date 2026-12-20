@@ -4,7 +4,7 @@ Estados usados aqui e em [art-production.md](art-production.md): implementado e 
 
 ## Prioridade atual
 
-Em 2026-12-19 a prioridade do projeto passou a ser a evolução visual. A implementação das novas funcionalidades dos pets fica temporariamente adiada. O candidato já integrado permanece. O ADR [0011](../decisions/0011-cuidados-pets-v2.md) registra o sistema de cuidados como PROPOSTO, sem aprovar regra nova.
+Em 2026-12-19 a prioridade do projeto passou a ser a evolução visual. A implementação das novas funcionalidades dos pets fica temporariamente adiada. O candidato já integrado permanece. O ADR [0011](../decisions/0011-cuidados-pets-v2.md) registra o sistema RPG de pets como PROPOSTO, sem aprovar regra nova.
 
 A prioridade atual é:
 
@@ -19,7 +19,7 @@ A prioridade atual é:
 
 ## Implementado e validado
 
-A suíte de 2026-12-19, depois da integração candidata dos comportamentos dos pets V2, passou 243 testes. O baseline anterior desta árvore era 233. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
+A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou 249 testes. O baseline imediatamente anterior era 243. Estes sistemas têm regra em `core/`, cena ou app, e teste automático:
 
 - Criação: personagem, pet, origem, região, mudança e casa.
 - Celular, Linkadão, mensagens, teste, entrevista, proposta e contratação.
@@ -31,8 +31,8 @@ A suíte de 2026-12-19, depois da integração candidata dos comportamentos dos 
 - Posto de costas aprovado para as 72 geometrias, com os 10 defaults do V1 e do V2A preservados. Cabelos frontais longo e cacheado revisados e aprovados. Testes de resolvedor, camadas, quadros, recoloração, ausência, pausa e reduzir movimento.
 - Menu inicial V2 integrado como candidato: terraço, três loops, save real e as quatro ações antigas. O aceite visual ainda não está registrado.
 - Pets V2 integrados como candidato: sprite frontal e ícone das nove raças existentes. IDs e save intactos. O aceite visual ainda não está registrado.
-- Animações de pets V2 integradas como candidato na casa e na mudança. A prévia de Novo Jogo continua estática. O aceite visual ainda não está registrado.
-- Comportamentos autônomos dos pets V2 integrados como candidato. Déficits no schema 14. A casa ainda não autoriza comida nem água. O aceite de gameplay ainda não está registrado. Novas funcionalidades de cuidado, recurso e comportamento ficam adiadas. Ver ADR 0011, PROPOSTO.
+- Animações de pets V2 integradas como candidato na casa, na mudança e na prévia do Novo Jogo V2. O aceite visual ainda não está registrado.
+- Comportamentos autônomos dos pets V2 integrados como candidato. Déficits no schema 14. A casa ainda não autoriza comida nem água. O aceite de gameplay ainda não está registrado. Novas funcionalidades de cuidado, recurso, bônus e interação ficam adiadas. Ver ADR 0011, PROPOSTO.
 
 ## Implementado parcialmente
 
@@ -50,11 +50,26 @@ A suíte de 2026-12-19, depois da integração candidata dos comportamentos dos 
 - Finais além dos quatro atuais, se o projeto quiser outros.
 - Exportação Android e iOS, com medição no aparelho. A experiência visual nesses aparelhos entra na prioridade atual.
 - Negociação de proposta.
-- Sistema de cuidados, recursos e comportamentos dos pets, depois da prioridade visual e da revisão do ADR 0011. Continua proposta, não regra aprovada.
+- Sistema RPG de pets, depois da prioridade visual e da revisão do ADR 0011. Continua proposta, não regra aprovada.
+- Novo Jogo V2 integrado como candidato. Falta a revisão visual do proprietário. As poses de contato ainda não estão no palco.
+
+## Fases propostas dos pets
+
+A implementação das novas regras espera aprovação específica.
+
+1. Refinamento visual das interfaces.
+2. Produção dos assets e animações.
+3. Balões de pensamento interativos.
+4. Decisões contextuais.
+5. Recursos e cuidados.
+6. Bônus de RPG, depois de validar o catálogo real de habilidades.
+7. Balanceamento e testes de gameplay.
+
+As fases 1 e 2 cabem na prioridade visual. As fases 3 a 7 não começam sem aprovação.
 
 ## Adiado
 
-- Novas funcionalidades dos pets: compra de ração, estoque, potes, alimentação e hidratação autônomas, passeio com cão, carinho além do cuidado atual, limpeza do aquário, cama, brinquedo, indicadores, integração nova com Saúde e economia, humor gradual e persistência de recursos. O candidato atual não é removido.
+- Novas funcionalidades dos pets: compra de ração, estoque, potes, alimentação e hidratação autônomas, passeio com cão, carinho além do cuidado atual, limpeza do aquário, cama, brinquedo, indicadores, balões, painel de decisão, bônus de RPG, integração nova com Saúde e economia, humor gradual e persistência de recursos. O candidato atual não é removido.
 
 ## Reprovado ou substituído
 

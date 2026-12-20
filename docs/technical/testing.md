@@ -4,12 +4,16 @@ Execução em 2026-12-19, Godot 4.8, nesta árvore de trabalho, depois da integr
 
 A tarefa seguinte só registrou o ADR 0011 e a prioridade visual. Não alterou código, asset, cena, save nem regra. A suíte foi reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
 
+A ampliação do ADR 0011 para o sistema RPG de pets também foi só documentação. A suíte reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
+
+A integração candidata do Novo Jogo V2 acrescentou `test_novo_jogo_v2.gd`. A suíte passou a 249 testes, 0 falharam. `verificar_novo_jogo_v2.gd`, `verificar_pets_v2.gd` e `verificar_regressoes.gd`: 0 falhas.
+
 Baseline imediatamente anterior, na mesma árvore, antes de editar os comportamentos: 233 testes, 0 falharam.
 
 | Comando | Resultado |
 |---|---|
 | `godot --headless --import` | saiu 0 |
-| `godot --headless -s tests/rodar_testes.gd` | 243 testes, 0 falharam |
+| `godot --headless -s tests/rodar_testes.gd` | 249 testes, 0 falharam |
 | `godot --headless -s tests/verificar_pets_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_anim.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_completo.gd` | 0 falhas |

@@ -1,6 +1,5 @@
 extends EtapaNovoJogo
-## Etapa 4: região (Brasil, América Latina, EUA, Europa) e o estado ou país.
-## O aluguel e o saldo inicial saem daqui.
+## Etapa 4: região e lugar. Os números vêm do catálogo. A arte não altera economia.
 
 var _grupos: Array[Button] = []
 var _lugares: GridContainer
@@ -12,6 +11,7 @@ var _custo: ProgressBar
 var _vagas: ProgressBar
 var _remoto: ProgressBar
 var _piada: Label
+var _arte: TextureRect
 
 
 func montar() -> void:
@@ -22,7 +22,7 @@ func montar() -> void:
 	var lista := []
 	for g in Catalogo.ORDEM_REGIOES:
 		lista.append([g, "Am. Latina" if g == "latam" else Catalogo.REGIOES[g]["nome"]])
-	_grupos = botoes(topo, lista, escolhas["regiao_grupo"], _escolher_grupo, 70)
+	_grupos = botoes(topo, lista, escolhas["regiao_grupo"], _escolher_grupo, 88)
 
 	var rolagem := ScrollContainer.new()
 	rolagem.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -35,12 +35,20 @@ func montar() -> void:
 	_lugares.add_theme_constant_override("v_separation", 5)
 	rolagem.add_child(_lugares)
 
-	var direita := janela(Vector2(416, 0), Vector2(404, ALTURA), 8)
+	var direita := janela(Vector2(416, 0), Vector2(404, ALTURA), 6)
 	var cabeca := HBoxContainer.new()
 	direita.add_child(cabeca)
-	_nome = rotulo(cabeca, "", "Titulo")
-	_nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_idioma = rotulo(cabeca, "", "Sub")
+	var textos := VBoxContainer.new()
+	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cabeca.add_child(textos)
+	_nome = rotulo(textos, "", "Titulo")
+	_idioma = rotulo(textos, "", "Sub")
+	_arte = TextureRect.new()
+	_arte.custom_minimum_size = Vector2(168, 72)
+	_arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_arte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cabeca.add_child(_arte)
 	_salario = _linha_valor(direita, "Salário médio de pleno", Paleta.AMARELO)
 	_aluguel = _linha_valor(direita, "Aluguel da quitinete", Paleta.ROSA)
 	_custo = _barra(direita, "Custo de vida", Paleta.ROSA)
@@ -74,7 +82,7 @@ func _barra(pai: Control, texto: String, cor: Color) -> ProgressBar:
 	caixa.add_theme_constant_override("separation", 8)
 	pai.add_child(caixa)
 	var r := rotulo(caixa, texto)
-	r.custom_minimum_size = Vector2(150, 0)
+	r.custom_minimum_size = Vector2(140, 0)
 	var barra := ProgressBar.new()
 	barra.show_percentage = false
 	barra.custom_minimum_size = Vector2(0, 12)
@@ -107,6 +115,7 @@ func _montar_lugares() -> void:
 		b.button_pressed = l["nome"] == escolhas["regiao_lugar"]
 		b.custom_minimum_size = Vector2(178, 32)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.theme_type_variation = "Aba"
 		b.pressed.connect(_escolher_lugar.bind(l["nome"]))
 		_lugares.add_child(b)
 
@@ -129,3 +138,4 @@ func _atualizar() -> void:
 	_vagas.value = l["vagas"]
 	_remoto.value = l["remoto"]
 	_piada.text = l["piada"]
+	_arte.texture = CatalogoNovoJogoV2.ilustracao_regiao(grupo, str(l["nome"]))

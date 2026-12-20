@@ -12,7 +12,10 @@
 - Os pets V2 estáticos estão integrados como candidato. Falta a revisão visual do proprietário.
 - As animações de pets V2 estão integradas como candidato. Falta a revisão visual do proprietário. Os quadros são desenhos candidatos, não interpolação.
 - Os comportamentos autônomos dos pets V2 estão integrados como candidato. Falta a revisão de gameplay do proprietário. A casa não tem estoque de comida nem de água; o consumo autônomo espera essa decisão. A faixa de passeio ainda pode cruzar a leitura visual das caixas. Não há NavigationAgent na quitinete.
-- O ADR 0011 está PROPOSTO. Compra de ração, estoque, potes, passeio com cão, limpeza do aquário, cama, brinquedo, indicadores, humor gradual e persistência de recursos não estão implementados e não estão aprovados.
+- O ADR 0011 está PROPOSTO. Compra de ração, estoque, potes, passeio com cão, limpeza do aquário, cama, brinquedo, indicadores, balões, painel de decisão, bônus de RPG, humor gradual e persistência de recursos não estão implementados e não estão aprovados.
+- Os bônus propostos Networking, Resiliência, Comunicação, Foco, Criatividade, Lógica, Negociação, Organização e Paciência não existem no catálogo real. As habilidades atuais são `front`, `back`, `mobile`, `devops` e `dados`, de 0 a 5. Falta decidir o mapeamento ou a criação aprovada de atributo.
+- Passeio, brincadeira, higiene, escovação e manutenção do aquário ainda não estão em `NecessidadesPet`. Falta decidir o que persiste e o que deriva.
+- O Novo Jogo V2 está integrado como candidato. Falta a revisão visual do proprietário. As poses de contato do pacote (2 geometrias, Pintada) estão no disco e não entram no palco enquanto o alinhamento não for aprovado. As outras 70 geometrias continuam pendentes de produção.
 - A implementação das novas funcionalidades dos pets está temporariamente adiada. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
 - O validador lista caminhos preparados ausentes. Isso é esperado.
 

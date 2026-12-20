@@ -1,6 +1,6 @@
 # Progressão
 
-Stacks do jogador: front, back, mobile, devops e dados, de 0 a 5. Três entregas revisadas sobem um ponto na especialidade do emprego, até 5. O poder de cada nível está em [minigames.md](minigames.md).
+Stacks do jogador: front, back, mobile, devops e dados, de 0 a 5. Três entregas revisadas sobem um ponto na especialidade do emprego, até 5. O poder de cada nível está em [minigames.md](minigames.md). O pet não altera stack. Os bônus de RPG propostos no ADR 0011 não existem neste catálogo.
 
 Confiança começa na jornada e muda com atraso, falta, saída, daily, onboarding e entregas. Ela não muda o salário. PIP e demissão usam os limiares de `Consequencias`.
 

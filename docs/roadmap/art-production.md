@@ -2,7 +2,7 @@
 
 ## Prioridade atual
 
-A prioridade do projeto, em 2026-12-19, é a evolução da direção artística, das interfaces, dos cenários e da experiência visual. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 permanece PROPOSTO.
+A prioridade do projeto, em 2026-12-19, é a evolução da direção artística, das interfaces, dos cenários e da experiência visual. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 permanece PROPOSTO. O Novo Jogo V2 está integrado como candidato. Balões e poses de contato no palco ainda não foram aprovados.
 
 O trabalho visual atual cobre identidade, interfaces, cenários, mobília, objetos interativos, padronização de pixel art, consistência entre personagens, pets e ambientes, animações, transições e a leitura em Android e iOS.
 

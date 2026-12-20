@@ -4,7 +4,7 @@ extends Control
 ## e grava as escolhas no dicionário compartilhado "escolhas".
 
 const LARGURA := 820.0
-const ALTURA := 282.0
+const ALTURA := 300.0
 
 var escolhas: Dictionary
 
@@ -14,17 +14,21 @@ func _ready() -> void:
 	montar()
 
 
-## Sobrescrever nas etapas.
 func montar() -> void:
 	pass
 
 
-## Primeiro controle que recebe o foco ao abrir a etapa.
 func primeiro_foco() -> Control:
 	return null
 
 
-# ---------- Peças de interface ----------
+func campo_invalido() -> Control:
+	return null
+
+
+func mostrar_erros(_erros: Array) -> void:
+	pass
+
 
 func janela(posicao: Vector2, tamanho: Vector2, separacao := 8) -> VBoxContainer:
 	var painel := PanelContainer.new()
@@ -39,7 +43,6 @@ func janela(posicao: Vector2, tamanho: Vector2, separacao := 8) -> VBoxContainer
 	return coluna
 
 
-## Linha com rótulo à esquerda e as opções à direita (quebrando linha se precisar).
 func linha(pai: Control, titulo: String) -> HFlowContainer:
 	var caixa := HBoxContainer.new()
 	caixa.add_theme_constant_override("separation", 8)
@@ -48,7 +51,7 @@ func linha(pai: Control, titulo: String) -> HFlowContainer:
 	r.text = titulo
 	r.theme_type_variation = "Sub"
 	r.add_theme_font_size_override("font_size", 18)
-	r.custom_minimum_size = Vector2(96, 0)
+	r.custom_minimum_size = Vector2(88, 0)
 	caixa.add_child(r)
 	var opcoes := HFlowContainer.new()
 	opcoes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -58,7 +61,6 @@ func linha(pai: Control, titulo: String) -> HFlowContainer:
 	return opcoes
 
 
-## Botões de escolha única. "opcoes" é uma lista de [id, texto].
 func botoes(pai: Control, opcoes: Array, atual: String, ao_escolher: Callable, largura := 80) -> Array[Button]:
 	var grupo := ButtonGroup.new()
 	var lista: Array[Button] = []
@@ -69,13 +71,13 @@ func botoes(pai: Control, opcoes: Array, atual: String, ao_escolher: Callable, l
 		b.button_group = grupo
 		b.button_pressed = opcao[0] == atual
 		b.custom_minimum_size = Vector2(largura, 34)
+		b.theme_type_variation = "Aba"
 		b.pressed.connect(ao_escolher.bind(opcao[0]))
 		pai.add_child(b)
 		lista.append(b)
 	return lista
 
 
-## Quadradinhos de cor. "opcoes" é uma lista de [hex, nome da cor].
 func amostras(pai: Control, opcoes: Array, atual: String, ao_escolher: Callable) -> void:
 	var grupo := ButtonGroup.new()
 	for opcao in opcoes:
@@ -94,13 +96,13 @@ func amostras(pai: Control, opcoes: Array, atual: String, ao_escolher: Callable)
 		pai.add_child(b)
 
 
-## Botão liga e desliga (óculos, barba).
 func alternar(pai: Control, texto: String, ligado: bool, ao_mudar: Callable) -> Button:
 	var b := Button.new()
 	b.text = texto
 	b.toggle_mode = true
 	b.button_pressed = ligado
 	b.custom_minimum_size = Vector2(80, 34)
+	b.theme_type_variation = "Aba"
 	b.toggled.connect(ao_mudar)
 	pai.add_child(b)
 	return b
@@ -114,7 +116,7 @@ func campo_nome(pai: Control, titulo: String, valor: String, exemplo: String, ao
 	r.text = titulo
 	r.theme_type_variation = "Sub"
 	r.add_theme_font_size_override("font_size", 18)
-	r.custom_minimum_size = Vector2(96, 0)
+	r.custom_minimum_size = Vector2(88, 0)
 	caixa.add_child(r)
 	var campo := LineEdit.new()
 	campo.text = valor

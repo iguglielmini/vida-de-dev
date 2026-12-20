@@ -2,7 +2,7 @@
 
 Escolhidos na criação e guardados em `s.pet` como tipo, raça, nome e necessidades. Vazio significa sem pet. O id do peixe no save continua `peixe`. A arte usa `peixinho`.
 
-Na casa e na mudança, `Moradores` mostra o pet com `CompositorPet` e decide com `ComportamentoPetV2`. Sem pet não há compositor nem motor. A prévia de Novo Jogo continua estática.
+Na casa e na mudança, `Moradores` mostra o pet com `CompositorPet` e decide com `ComportamentoPetV2`. Sem pet não há compositor nem motor. A prévia de Novo Jogo V2 anima o pet com `CompositorPet`. Com reduzir movimento, fica o sprite estático.
 
 ## Necessidades
 
@@ -42,10 +42,18 @@ A arte em uso é o candidato Pets V2. Sprite 128×112, âncora (64, 104). As ani
 
 O aceite visual e de gameplay desta coleção ainda não foi registrado.
 
+## Efeito atual
+
+`Consequencias.EFEITOS_PET` aplica humor, estresse e energia ao acordar. Os textos de raça em `Catalogo.RACAS` já descrevem traço e cuidado. Isso é o comportamento vigente. Não há bônus de stack por pet.
+
 ## Proposta futura
 
-O ADR [0011](../decisions/0011-cuidados-pets-v2.md) está PROPOSTO. Ele descreve um sistema futuro de cuidados, recursos e comportamentos. Não altera o candidato atual.
+O ADR [0011](../decisions/0011-cuidados-pets-v2.md) está PROPOSTO. O título atual é Sistema RPG de Pets: Atributos, Responsabilidades, Necessidades e Interações Contextuais. Não altera o candidato atual.
 
-Continuam proposta, sem implementação nesta data: compra de ração, estoque doméstico, potes, alimentação e hidratação autônomas, passeio com cão, carinho além do cuidado diário, limpeza do aquário, cama, brinquedo, indicadores, integração nova com Saúde e economia, humor gradual, persistência de recursos, balanceamento novo e comportamentos extras por espécie.
+Os bônus +2 propostos — Networking, Resiliência, Comunicação, Foco, Criatividade, Lógica, Negociação, Organização e Paciência — não existem no catálogo real. As habilidades do jogador são `front`, `back`, `mobile`, `devops` e `dados`, de 0 a 5. Qualquer implementação futura mapeia para o catálogo existente ou espera aprovação de atributo novo. Não se cria sistema paralelo.
 
-A implementação dessas funcionalidades está temporariamente adiada. A prioridade do projeto passou a ser visual. Qualquer volta a esse sistema deve manter `NecessidadesPet` como fonte única, reutilizar `CompositorPet` e não duplicar economia, inventário, relógio ou save.
+Necessidades já persistidas: fome, sede, atenção e cansaço, conforme a espécie. Passeio, brincadeira, higiene, escovação e manutenção do aquário continuam proposta. Falta decidir o que persiste e o que deriva de `NecessidadesPet`.
+
+Também continuam proposta: balão de pensamento, painel "atender agora / agora não", cuidados com recurso, poses novas do Paper Doll, prévia animada e nome obrigatório no Novo Jogo.
+
+A implementação dessas funcionalidades está temporariamente adiada. A prioridade do projeto passou a ser visual. Qualquer volta a esse sistema deve manter `NecessidadesPet` como fonte única, reutilizar `CompositorPet` e `FiguraPersonagem`, aplicar bônus de forma idempotente e não duplicar economia, inventário, relógio, save ou atributos.

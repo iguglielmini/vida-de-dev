@@ -14,6 +14,7 @@ func montar() -> void:
 		var o: Dictionary = Catalogo.ORIGENS[id]
 		var cartao := Button.new()
 		cartao.theme_type_variation = "Cartao"
+		cartao.clip_contents = true
 		cartao.toggle_mode = true
 		cartao.button_group = grupo
 		cartao.button_pressed = id == escolhas["origem"]
@@ -34,25 +35,20 @@ func primeiro_foco() -> Control:
 
 func _montar_conteudo(cartao: Button, id: String, o: Dictionary) -> void:
 	var coluna := VBoxContainer.new()
-	coluna.position = Vector2(14, 12)
-	coluna.size = Vector2(LARGURA_CARTAO - 28, ALTURA - 26)
-	coluna.add_theme_constant_override("separation", 6)
+	coluna.position = Vector2(12, 10)
+	coluna.size = Vector2(LARGURA_CARTAO - 24, ALTURA - 20)
+	coluna.add_theme_constant_override("separation", 4)
 	cartao.add_child(coluna)
 
-	var cabeca := HBoxContainer.new()
-	cabeca.add_theme_constant_override("separation", 10)
-	coluna.add_child(cabeca)
 	var icone := TextureRect.new()
-	icone.texture = load("res://assets/art/novo_jogo/%s.png" % id)
+	icone.texture = CatalogoNovoJogoV2.origem(id)
 	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icone.stretch_mode = TextureRect.STRETCH_SCALE
-	icone.custom_minimum_size = Vector2(72, 72)
-	cabeca.add_child(icone)
-	var textos := VBoxContainer.new()
-	textos.alignment = BoxContainer.ALIGNMENT_CENTER
-	cabeca.add_child(textos)
-	_titulos[id] = rotulo(textos, o["nome"].to_upper(), "Titulo")
-	rotulo(textos, o["tempo"], "Sub")
+	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	icone.custom_minimum_size = Vector2(LARGURA_CARTAO - 24, 108)
+	icone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	coluna.add_child(icone)
+	_titulos[id] = rotulo(coluna, o["nome"].to_upper(), "Titulo")
+	rotulo(coluna, o["tempo"], "Sub")
 
 	for pro in o["pros"]:
 		rotulo(coluna, "+ " + pro, "", Paleta.VERDE)
@@ -63,9 +59,7 @@ func _montar_conteudo(cartao: Button, id: String, o: Dictionary) -> void:
 	coluna.add_child(espaco)
 	var frase := rotulo(coluna, o["frase"], "Sub")
 	frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	frase.custom_minimum_size = Vector2(LARGURA_CARTAO - 28, 0)
-
-	# Tudo dentro do cartão deixa o clique passar para o botão.
+	frase.custom_minimum_size = Vector2(LARGURA_CARTAO - 24, 0)
 	_ignorar_mouse(coluna)
 
 
