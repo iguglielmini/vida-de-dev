@@ -23,8 +23,6 @@ func montar() -> void:
 	_vitrine = Vitrine.new()
 	_vitrine.position = Vector2.ZERO
 	add_child(_vitrine)
-	_campo = _vitrine.montar_campo_nome("Nome do pet *", escolhas["pet"].get("nome", ""), "", _mudar_nome)
-	_linha_nome = _campo.get_parent()
 
 	var coluna := janela(Vector2(312, 0), Vector2(508, ALTURA), 6)
 	var topo := HBoxContainer.new()
@@ -44,7 +42,7 @@ func montar() -> void:
 	coluna.add_child(_peixe_painel)
 	var cartao_peixe := PanelContainer.new()
 	cartao_peixe.theme_type_variation = "Chip"
-	cartao_peixe.custom_minimum_size = Vector2(200, 188)
+	cartao_peixe.custom_minimum_size = Vector2(200, 156)
 	_peixe_painel.add_child(cartao_peixe)
 	var coluna_peixe := VBoxContainer.new()
 	cartao_peixe.add_child(coluna_peixe)
@@ -66,7 +64,7 @@ func montar() -> void:
 	_peixe_cuidados.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_peixe_cuidados.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_peixe_cuidados.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_peixe_cuidados.custom_minimum_size = Vector2(0, 120)
+	_peixe_cuidados.custom_minimum_size = Vector2(0, 96)
 	lado.add_child(_peixe_cuidados)
 
 	_sem_pet_arte = TextureRect.new()
@@ -74,10 +72,12 @@ func montar() -> void:
 	_sem_pet_arte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sem_pet_arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_sem_pet_arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sem_pet_arte.custom_minimum_size = Vector2(0, 120)
+	_sem_pet_arte.custom_minimum_size = Vector2(0, 96)
 	coluna.add_child(_sem_pet_arte)
 
 	_descricao = caixa_dica(coluna, "")
+	_campo = campo_nome(coluna, "Nome do pet *", escolhas["pet"].get("nome", ""), "", _mudar_nome)
+	_linha_nome = _campo.get_parent()
 	_proposta = rotulo(coluna, "Proposta em revisão. Não concede ponto nesta versão.", "Sub")
 	_proposta.add_theme_font_size_override("font_size", 14)
 	_traco = _descricao
@@ -163,12 +163,12 @@ func _cartao_raca(r: Dictionary, grupo: ButtonGroup) -> Button:
 	b.toggle_mode = true
 	b.button_group = grupo
 	b.button_pressed = r["id"] == escolhas["pet"]["raca"]
-	b.custom_minimum_size = Vector2(118, 176)
+	b.custom_minimum_size = Vector2(118, 148)
 	b.clip_contents = true
 	b.pressed.connect(_escolher_raca.bind(r["id"]))
 	var coluna := VBoxContainer.new()
 	coluna.position = Vector2(4, 4)
-	coluna.size = Vector2(110, 160)
+	coluna.size = Vector2(110, 140)
 	coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(coluna)
 	var arte := TextureRect.new()
@@ -176,7 +176,7 @@ func _cartao_raca(r: Dictionary, grupo: ButtonGroup) -> Button:
 	arte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	arte.custom_minimum_size = Vector2(110, 72)
+	arte.custom_minimum_size = Vector2(110, 56)
 	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coluna.add_child(arte)
 	var nome := Label.new()

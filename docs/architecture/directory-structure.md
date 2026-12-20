@@ -30,6 +30,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `catalogo_pets.gd` | Arte dos pets: id real, chave V2, SpriteFrames, cache e fallback |
 | `catalogo_novo_jogo_v2.gd` | Arte, propostas visuais e resolvedor de pose do Novo Jogo V2 |
 | `contato_palco_v21b.gd` | Matemática de âncora do piloto de contato. Não desenha. |
+| `ancoras_palco_novo_jogo.gd` | Âncoras do palco do Novo Jogo, da arte do estúdio para a vitrine |
 | `validacao_novo_jogo.gd` | Nome do dev, nome do pet, origem e região na criação |
 | `pets_v2/necessidades_pet.gd` | Déficits do pet no save e contexto da casa |
 | `pets_v2/comportamento_pet_v2.gd` | Máquina de estados do pet, sem cena e sem save |

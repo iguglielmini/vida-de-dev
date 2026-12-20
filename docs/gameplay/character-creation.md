@@ -4,7 +4,7 @@
 
 A etapa de personagem grava sexo, corpo, altura, cabelo, barba, óculos, pele e roupa em `escolhas["personagem"]`. O novo jogo força cabelo `curto`, peça `camiseta`, barba `nenhuma` e `cores_personalizadas` vazio. `Catalogo.personagem_padrao()` ainda nasce `baguncado` com moletom para saves e testes do `BonecoDev` não quebrarem. Esse padrão antigo não é um paper doll completo.
 
-A vitrine da criação usa `FiguraPersonagem` quando a combinação tem PNG. Caso contrário, `RetratoDev` e o aviso de pintura antiga. O palco separa o campo de nome da área do personagem. Sortear e Resetar mudam só a aparência e preservam o nome.
+A vitrine da criação usa `FiguraPersonagem` quando a combinação tem PNG. Caso contrário, `RetratoDev` e o aviso de pintura antiga. `AncorasPalcoNovoJogo` posiciona o estúdio, o personagem, o pet e a fumaça a partir das âncoras da arte. Sem pet, o dev fica no centro do palco, com os pés em `chao_palco`. Com pet terrestre, o par fica centralizado e o animal permanece no mesmo chão, perto do personagem. A fumaça sobe da caneca e não acompanha a figura. Na etapa de personagem, o nome do dev fica no cabeçalho. Na etapa de pet, o palco fica só com a apresentação; o nome do animal fica no painel, abaixo da descrição da raça. Sortear e Resetar mudam só a aparência e preservam o nome.
 
 Origens em `Catalogo.ORIGENS`: faculdade, bootcamp, autodidata. Regiões em grupos brasil, latam, eua e europa. Aluguel, salário de referência, custo e moeda vêm da região. A Paraíba é o lugar inicial do script de estado; a partida nova usa a escolha do jogador.
 
@@ -19,4 +19,4 @@ Mensagens atuais:
 - Origem: título `Toda carreira tem um começo!` e texto `Escolha como você entrou nesse universo de bugs e reuniões.`
 - Região: título `Onde vamos fazer deploy?` e texto `Escolha onde sua carreira vai começar.`
 
-Os cartões mostram bônus e ônus só como proposta do ADR 0011, sem conceder ponto. A pose de contato entra só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Fora dessa combinação, a figura frontal permanece. Sem pose compatível, o aquário fica no cartão e não no chão do palco. O popup de validação é candidato e ainda não tem aceite visual.
+Os cartões mostram bônus e ônus só como proposta do ADR 0011, sem conceder ponto. A pose de contato entra só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Fora dessa combinação, a figura frontal permanece. Sem pose compatível, o aquário fica no cartão e não no chão do palco. As 69 geometrias sem pose de contato continuam pendentes. O popup de validação e a composição do palco são candidatos e ainda não têm aceite visual.

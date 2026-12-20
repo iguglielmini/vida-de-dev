@@ -1,5 +1,17 @@
 # Registro
 
+## 2026-12-20 — Âncoras do palco do Novo Jogo candidatas
+
+Correção de composição da vitrine. Continua candidato: o aceite visual não foi registrado.
+
+- `AncorasPalcoNovoJogo` converte `floor_anchor`, `coffee_emitter` e `star_emitter` da arte do estúdio para a vitrine.
+- Sem pet, o personagem fica no centro do palco, com os pés em `chao_palco`. Com pet terrestre, o par fica centralizado e o animal permanece perto do dev, no mesmo chão.
+- A fumaça nasce em `origem_fumaca_cafe`, atrás do personagem, e não acompanha a figura.
+- O nome do pet saiu do palco e ficou no painel, abaixo da descrição da raça. Os popups de validação continuam.
+- Etapas concluídas e pendentes usam texto claro sobre o chip escuro.
+- Contato continua só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. As outras combinações permanecem no fallback frontal.
+- Sem mudança de economia, save, habilidade ou comportamento de pet.
+
 ## 2026-12-20 — Popup de validação do Novo Jogo candidato
 
 As mensagens de erro da criação passaram a um popup modal reutilizável. Continua candidato: o aceite visual não foi registrado.

@@ -49,10 +49,12 @@ static func aplicar(raiz: Control) -> void:
 	tema.set_stylebox("focus", "Cartao", foco_cartao)
 	tema.set_type_variation("EtapaFeita", "Button")
 	_botao(tema, "EtapaFeita", "etapa_concluida", "etapa_concluida", "botao_desabilitado")
+	_fonte_etapa(tema, "EtapaFeita", CREME)
 	tema.set_type_variation("EtapaAtual", "Button")
 	_botao(tema, "EtapaAtual", "botao_selecionado", "botao_selecionado", "botao_desabilitado")
 	tema.set_type_variation("EtapaPendente", "Button")
 	_botao(tema, "EtapaPendente", "etapa_pendente", "etapa_pendente", "botao_desabilitado")
+	_fonte_etapa(tema, "EtapaPendente", CREME)
 
 	tema.set_type_variation("Janela", "PanelContainer")
 	tema.set_stylebox("panel", "Janela", nine("painel"))
@@ -139,3 +141,8 @@ static func _botao(tema: Theme, tipo: String, normal: String, selecionado: Strin
 	for estado in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		tema.set_color(estado, tipo, TINTA)
 	tema.set_color("font_disabled_color", tipo, Color("6a6a7a"))
+
+
+static func _fonte_etapa(tema: Theme, tipo: String, cor: Color) -> void:
+	for estado in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		tema.set_color(estado, tipo, cor)

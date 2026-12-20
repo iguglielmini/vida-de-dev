@@ -65,6 +65,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - O ADR 0011 está PROPOSTO. Não implemente funcionalidade nova de pet nesta prioridade. Não crie segunda fonte de verdade, atributo paralelo, nem duplique economia, inventário, relógio, save ou `CompositorPet`. Os bônus propostos não existem em `s.stacks`. A prioridade atual é a evolução visual do jogo.
 - O Novo Jogo V2.1 é candidato. O contato experimental vale só para o piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Não use o piloto como substituto das outras geometrias. Não declare aceite visual antes da revisão.
 - O popup de validação do Novo Jogo é candidato. `PopupNotificacao` apresenta o erro. `ValidacaoNovoJogo` decide o bloqueio. Sem pet não pede nome do animal. Não declare aceite visual antes da revisão.
+- A composição do palco do Novo Jogo é candidata. `AncorasPalcoNovoJogo` posiciona personagem, pet e fumaça a partir da arte do estúdio. Não declare aceite visual antes da revisão.
 
 ## Fluxo
 

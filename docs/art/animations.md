@@ -38,6 +38,8 @@ Os oito pets terrestres têm `dormir`: dois quadros alternados a 1050 ms. Cães 
 
 O popup de validação do Novo Jogo abre e fecha com fade curto. `reduzir_movimento` mostra a pose parada, sem fade. Nada disso entra no save. O aceite visual ainda não está registrado.
 
+No palco do Novo Jogo, a fumaça da caneca, o brilho da estrela e a respiração do personagem respeitam `reduzir_movimento`. A fumaça nasce em `origem_fumaca_cafe` e não acompanha a figura. O pet permanece com as patas em `chao_palco` durante a animação. A composição do palco é candidata e ainda não tem aceite visual.
+
 A pose de programar de frente foi reprovada. A direção de três quartos de costas está aprovada para as 72 geometrias. O proprietário aprovou o V2 e os cabelos frontais em 2026-12-19. `baguncado`, `cavanhaque` e barba feminina continuam em pé na sala.
 
 ## Pausa, redução de movimento e cache

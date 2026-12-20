@@ -1,5 +1,7 @@
 # Contato físico — V2.1B piloto
 
+A vitrine atual converte as âncoras da arte do estúdio em `AncorasPalcoNovoJogo`. A análise abaixo registra o diagnóstico da integração anterior. O aceite visual do palco ainda não foi registrado.
+
 ## Fonte de verdade observada
 
 Repositório iguglielmini/vida-de-dev, branch feat/layout-melhorias, versão com os arquivos da integração candidata V2. Manifesto frontal `colecao_aprovada/expansao_corpos.json`: 72 looks. Manifesto do pet animado: sprites 128×112, âncora (64,104), orientação cachorro esquerda/gato direita. O catálogo usa altura `medio` (não `media`), roupa `camisa` no estado, com nome `social` no manifesto da arte. Novo piloto com chave `m_musculoso_alto_moletom`. Original frontal, cabeça, cabelo curto e barba longa foram obtidos por leitura do GitHub, verificados por Git blob SHA. Nenhum PNG original editado. As dependências exatas no lab são só prova.

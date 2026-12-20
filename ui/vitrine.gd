@@ -10,9 +10,8 @@ const LARGURA := 300.0
 const ALTURA := 300.0
 const CABECALHO := 32.0
 const RODAPE := 28.0
-const CHAO := 270.0
-const PET_X := 168.0
 const ESCALA_AQUARIO := 0.82
+const TAMANHO_ESTUDIO := Vector2(310, 341)
 
 var _cena: Control
 var _estudio: TextureRect
@@ -55,6 +54,8 @@ var _zoom_rosto := false
 var _pet_fixo := Vector2.ZERO
 var _tem_pet_fixo := false
 var _acoes_aparencia := false
+var _chao := 270.0
+var _ancoras: Dictionary = {}
 
 
 func _init() -> void:
@@ -73,10 +74,13 @@ func _init() -> void:
 	_estudio.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_estudio.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_estudio.stretch_mode = TextureRect.STRETCH_KEEP
-	_estudio.position = Vector2(-5, -20)
-	_estudio.size = Vector2(310, 341)
+	_estudio.size = TAMANHO_ESTUDIO
 	_estudio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cena.add_child(_estudio)
+	_posicionar_estudio()
+
+	_fumaca = _efeito()
+	_brilho = _efeito()
 
 	_retrato = RetratoDev.new()
 	_cena.add_child(_retrato)
@@ -108,8 +112,6 @@ func _init() -> void:
 	_palmas.visible = false
 	_cena.add_child(_palmas)
 
-	_fumaca = _efeito()
-	_brilho = _efeito()
 	_coracao = _efeito()
 	_coracao.visible = false
 
@@ -257,16 +259,12 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	_pet.visible = com_pet and not peixe
 	_compositor.visible = false
 	_compositor.scale = Vector2.ONE
-	var sola := 244.0
-	if figura == _figura:
-		sola = float(ContratoPersonagem.pes().y)
-	var base_y := CHAO - sola
+	_atualizar_ancoras(com_pet and not peixe)
+	_posicionar_figura(figura)
 	if com_pet and not peixe:
-		figura.position = Vector2(18, base_y)
-		_posicionar_pet(str(pet.get("raca", "")), CHAO)
+		_posicionar_pet(str(pet.get("raca", "")))
 		_preparar_compositor(pet)
 	else:
-		figura.position = Vector2((LARGURA - figura.size.x) / 2.0, base_y)
 		_pet.texture = null
 		_pet.size = CatalogoPets.TAMANHO_SPRITE
 		_compositor.visible = false
@@ -377,19 +375,44 @@ func retangulo_cabeca() -> Rect2:
 
 
 func fumaca_na_caneca() -> bool:
-	var cafe := _ponto_estudio(CatalogoNovoJogoV2.manifesto().get("stage", {}).get("coffee_emitter", [83, 144]))
-	var centro := _fumaca.position + _fumaca.size * 0.5
-	return centro.distance_to(cafe) <= 28.0
+	var cafe: Vector2 = _ancoras.get("origem_fumaca_cafe", Vector2.ZERO)
+	var base := _fumaca.position + Vector2(_fumaca.size.x * 0.5, _fumaca.size.y)
+	return base.distance_to(cafe) <= 2.0
+
+
+func posicao_fumaca() -> Vector2:
+	return _fumaca.position
+
+
+func fumaca_atras_do_personagem() -> bool:
+	return _fumaca.get_index() < _figura.get_index() and _fumaca.get_index() < _retrato.get_index()
 
 
 func pet_no_chao() -> bool:
 	if str(_pet_dados.get("tipo", "")) == "peixe":
 		return false
 	if _compositor.visible:
-		return is_equal_approx(_compositor.position.y + CatalogoPets.ANCORA.y, CHAO)
+		return is_equal_approx(_compositor.position.y + CatalogoPets.ANCORA.y, _chao)
 	if _pet.visible:
-		return is_equal_approx(_pet.position.y + CatalogoPets.ANCORA.y, CHAO)
+		return is_equal_approx(_pet.position.y + CatalogoPets.ANCORA.y, _chao)
 	return true
+
+
+func chao_palco() -> float:
+	return _chao
+
+
+func ancora(nome: String) -> Vector2:
+	return _ancoras.get(nome, Vector2.ZERO)
+
+
+func personagem_no_chao() -> bool:
+	var figura: Control = _figura if _figura.visible else _retrato
+	if _pose.visible:
+		return is_equal_approx(_pose.position.y + PoseContatoNovoJogo.PES.y, _chao)
+	if figura == _figura:
+		return is_equal_approx(_figura.position.y + float(ContratoPersonagem.pes().y), _chao)
+	return is_equal_approx(_retrato.position.y + _retrato.size.y, _chao)
 
 
 func _pode_contato() -> bool:
@@ -479,7 +502,7 @@ func _avancar_interacao() -> void:
 		_compositor.scale = Vector2.ONE
 		_tem_pet_fixo = false
 		if _compositor.visible:
-			_posicionar_pet(str(_pet_dados.get("raca", "")), CHAO)
+			_posicionar_pet(str(_pet_dados.get("raca", "")))
 			_compositor.tocar(CatalogoPets.descanso(str(_pet_dados.get("tipo", "")), false))
 		_mostrar_coracao = false
 		_coracao.visible = false
@@ -506,7 +529,7 @@ func _aplicar_quadro_pose(nome: String) -> void:
 		return
 	_quadro_pose = nome
 	_pose.mostrar(_aparencia, _geo, nome)
-	_pose.position = Vector2(_pe_dev_contato().x - PoseContatoNovoJogo.PES.x, CHAO - PoseContatoNovoJogo.PES.y)
+	_pose.position = Vector2(_pe_dev_contato().x - PoseContatoNovoJogo.PES.x, _chao - PoseContatoNovoJogo.PES.y)
 	_pose.visible = true
 	_palmas.texture = _pose.textura_palmas()
 	_palmas.position = _pose.position
@@ -552,7 +575,7 @@ func _fixar_pet_contato() -> void:
 	var raca := str(_pet_dados.get("raca", ""))
 	var cabeca := CatalogoNovoJogoV2.cabeca_pet(raca, 1 if hold.ends_with("01") else 0, _espelhar_pet())
 	var contato := ContatoPalcoV21B.contact(_pe_dev_contato(), Vector2(float(mao[0]), float(mao[1])), cabeca, false)
-	_pet_fixo = contato.get("pet_origin", Vector2(PET_X, CHAO - CatalogoPets.ANCORA.y))
+	_pet_fixo = contato.get("pet_origin", _ancoras.get("posicao_pet", Vector2.ZERO))
 	_tem_pet_fixo = true
 	_pet.position = _pet_fixo
 	_compositor.position = _pet_fixo
@@ -576,22 +599,21 @@ func _usar_pose_reduzida() -> void:
 
 
 func _pe_dev_contato() -> Vector2:
-	if str(_pet_dados.get("tipo", "")) == "peixe" or _pet_dados.is_empty():
-		return Vector2(150, CHAO)
-	return Vector2(92, CHAO)
+	return _ancoras.get("pe_personagem", Vector2(LARGURA * 0.5, _chao))
 
 
-func _posicionar_pet(raca: String, chao_y: float) -> void:
+func _posicionar_pet(raca: String) -> void:
 	_pet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if CatalogoPets.sprite_v2(raca):
 		_pet.stretch_mode = TextureRect.STRETCH_KEEP
 		_pet.size = CatalogoPets.TAMANHO_SPRITE
-		_pet.position = Vector2(PET_X, chao_y - CatalogoPets.ANCORA.y)
+		_pet.position = _ancoras.get("posicao_pet", Vector2.ZERO)
 		_alinhar_compositor()
 		return
-	_pet.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_pet.stretch_mode = TextureRect.STRETCH_KEEP
 	_pet.size = CatalogoPets.TAMANHO_FALLBACK_PALCO
-	_pet.position = Vector2(160, chao_y - CatalogoPets.TAMANHO_FALLBACK_PALCO.y)
+	var pe: Vector2 = _ancoras.get("pe_pet", Vector2(LARGURA * 0.5, _chao))
+	_pet.position = Vector2(pe.x - _pet.size.x * 0.5, pe.y - _pet.size.y)
 
 
 func _efeito() -> TextureRect:
@@ -604,20 +626,45 @@ func _efeito() -> TextureRect:
 	return no
 
 
-func _ponto_estudio(ponto: Array) -> Vector2:
-	return _estudio.position + Vector2(float(ponto[0]), float(ponto[1]))
+func _escala_estudio() -> Vector2:
+	if TAMANHO_ESTUDIO.x <= 0.0 or TAMANHO_ESTUDIO.y <= 0.0:
+		return Vector2.ONE
+	return Vector2(_estudio.size.x / TAMANHO_ESTUDIO.x, _estudio.size.y / TAMANHO_ESTUDIO.y)
+
+
+func _posicionar_estudio() -> void:
+	var stage: Dictionary = CatalogoNovoJogoV2.manifesto().get("stage", {})
+	var piso := AncorasPalcoNovoJogo.ponto_arte(stage, "floor_anchor", [155, 245])
+	var escala := Vector2.ONE
+	var chao_ui := Vector2(LARGURA * 0.5, ALTURA - RODAPE - 2.0)
+	_estudio.position = AncorasPalcoNovoJogo.origem_estudio(chao_ui, piso, escala)
+	_chao = chao_ui.y
+	_atualizar_ancoras(false)
+
+
+func _atualizar_ancoras(com_pet: bool) -> void:
+	var stage: Dictionary = CatalogoNovoJogoV2.manifesto().get("stage", {})
+	_ancoras = AncorasPalcoNovoJogo.mapa(stage, _estudio.position, _escala_estudio(), com_pet)
+	_chao = float(_ancoras["chao_palco"].y)
+
+
+func _posicionar_figura(figura: Control) -> void:
+	var origem: Vector2 = _ancoras.get("posicao_personagem", Vector2.ZERO)
+	if figura == _figura:
+		figura.position = origem
+		return
+	var pe := Vector2(figura.size.x * 0.5, figura.size.y)
+	var alvo: Vector2 = _ancoras.get("pe_personagem", Vector2(LARGURA * 0.5, _chao))
+	figura.position = alvo - pe
 
 
 func _posicionar_efeitos() -> void:
-	var palco: Dictionary = CatalogoNovoJogoV2.manifesto().get("stage", {})
-	var cafe: Array = palco.get("coffee_emitter", [83, 144])
-	var estrela: Array = palco.get("star_emitter", [279, 120])
-	var origem_cafe := _ponto_estudio(cafe)
-	var origem_estrela := _ponto_estudio(estrela)
-	_fumaca.position = origem_cafe - Vector2(16, 32)
+	var origem_cafe: Vector2 = _ancoras.get("origem_fumaca_cafe", Vector2.ZERO)
+	var origem_estrela: Vector2 = _ancoras.get("origem_brilho", Vector2.ZERO)
 	_fumaca.size = Vector2(32, 32)
-	_brilho.position = origem_estrela - Vector2(12, 24)
+	_fumaca.position = origem_cafe - Vector2(16, 32)
 	_brilho.size = Vector2(24, 24)
+	_brilho.position = origem_estrela - Vector2(12, 12)
 	_coracao.size = Vector2(32, 32)
 	_coracao.position = _pet.position + Vector2(48, -8)
 

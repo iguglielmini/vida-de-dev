@@ -17,6 +17,7 @@
 - Passeio, brincadeira, higiene, escovação e manutenção do aquário ainda não estão em `NecessidadesPet`. Falta decidir o que persiste e o que deriva.
 - O Novo Jogo V2.1 está integrado como candidato. Falta a revisão visual do proprietário. O piloto de contato cobre só `m_musculoso_alto_moletom` com Pug, Laranja e peixe. As duas poses legadas V2 continuam no disco e fora do palco. As outras 69 geometrias continuam pendentes. O ZIP de correção visual V2.1A não estava no disco; o layout seguiu os mockups já aprovados. Máscaras de recoloração e transições de aproximação/retorno do piloto continuam pendentes.
 - O popup de validação do Novo Jogo está integrado como candidato. Falta a revisão visual do proprietário. Origem e região já nascem selecionadas; o popup dessas etapas aparece quando a escolha fica vazia ou inválida.
+- A composição do palco do Novo Jogo está integrada como candidato. Falta a revisão visual do proprietário. Contato continua só no piloto com Pug, Laranja e peixe. As outras 69 geometrias e as raças fora do piloto permanecem no fallback frontal, sem pose de carinho simulada.
 - A implementação das novas funcionalidades dos pets está temporariamente adiada. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
 - O validador lista caminhos preparados ausentes. Isso é esperado.
 
