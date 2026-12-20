@@ -45,6 +45,15 @@ func _etapa() -> Control:
 	return cena._etapa
 
 
+func _sprite_do_cartao(card: Button) -> Texture2D:
+	if card == null:
+		return null
+	for no in card.find_children("*", "TextureRect", true, false):
+		if no.texture != null:
+			return no.texture
+	return card.icon
+
+
 func _botao(texto: String) -> Button:
 	for botao in _etapa().find_children("*", "Button", true, false):
 		if botao.text == texto:
@@ -77,8 +86,9 @@ func rodar() -> void:
 	var chao: float = etapa._vitrine._figura.position.y + float(ContratoPersonagem.pes().y)
 	verificar(is_equal_approx(etapa._vitrine._pet.position.y + 104.0, chao), "caramelo no chão")
 	var card := _botao("Caramelo")
-	verificar(card != null and card.icon == CatalogoPets.icone("caramelo"), "ícone do cartão")
-	verificar(card != null and Vector2i(card.icon.get_size()) == Vector2i(80, 80), "ícone 80x80")
+	var arte_cartao := _sprite_do_cartao(card)
+	verificar(card != null and arte_cartao == CatalogoPets.sprite("caramelo"), "sprite do cartão")
+	verificar(arte_cartao != null and Vector2i(arte_cartao.get_size()) == Vector2i(128, 112), "sprite 128x112 no cartão")
 	await captura("cachorro-caramelo")
 
 	for nome in ["Pug", "Golden", "Salsicha"]:
@@ -104,7 +114,8 @@ func rodar() -> void:
 	_clicar("Peixe")
 	await acomodar()
 	verificar(etapa.escolhas["pet"]["raca"] == "peixe", "id real peixe")
-	verificar(etapa._vitrine._pet.texture == CatalogoPets.sprite("peixe"), "sprite peixinho")
+	verificar(not etapa._vitrine._pet.visible, "aquário fora do chão no fallback")
+	verificar(etapa._peixe_arte.texture == CatalogoPets.sprite("peixe"), "sprite peixinho no cartão")
 	verificar(CatalogoPets.chave_arte("peixe") == "peixinho", "mapa peixe")
 	await captura("peixe")
 

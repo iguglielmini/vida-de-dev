@@ -2,7 +2,7 @@
 
 ## Prioridade atual
 
-A prioridade do projeto, em 2026-12-19, é a evolução da direção artística, das interfaces, dos cenários e da experiência visual. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 permanece PROPOSTO. O Novo Jogo V2 está integrado como candidato. Balões e poses de contato no palco ainda não foram aprovados.
+A prioridade do projeto, em 2026-12-19, é a evolução da direção artística, das interfaces, dos cenários e da experiência visual. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 permanece PROPOSTO. O Novo Jogo V2.1 está integrado como candidato. Balões não estão aprovados. O contato no palco é piloto experimental, ainda sem aceite.
 
 O trabalho visual atual cobre identidade, interfaces, cenários, mobília, objetos interativos, padronização de pixel art, consistência entre personagens, pets e ambientes, animações, transições e a leitura em Android e iOS.
 
@@ -57,3 +57,5 @@ Animações de pets V2: 183 PNGs em `assets/art/pets/v2_anim/`, inclusive sono. 
 ## Em produção
 
 O V2 e os cabelos frontais foram aprovados. `andar` e `sentar` no manifesto frontal continuam nomes reservados, sem quadro da coleção em pé. O menu inicial V2, os pets V2, as animações e os comportamentos autônomos aguardam revisão visual e de gameplay. A revisão visual desses candidatos entra na prioridade atual. A implementação de cuidados novos dos pets não entra.
+
+Popup de validação do Novo Jogo: ícones 32×32 em `assets/art/ui/popup/`. Integrado como candidato em `ui/popup_notificacao.gd`. Capturas em `/tmp/popup-notificacao-*.png`. GIF em `_arquivo_local/relatorios_validacao/popup_notificacao/popup-abrir-fechar.gif`. O aceite visual do proprietário ainda não está registrado.

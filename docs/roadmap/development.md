@@ -51,7 +51,8 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 - Exportação Android e iOS, com medição no aparelho. A experiência visual nesses aparelhos entra na prioridade atual.
 - Negociação de proposta.
 - Sistema RPG de pets, depois da prioridade visual e da revisão do ADR 0011. Continua proposta, não regra aprovada.
-- Novo Jogo V2 integrado como candidato. Falta a revisão visual do proprietário. As poses de contato ainda não estão no palco.
+- Novo Jogo V2.1 integrado como candidato. Falta a revisão visual do proprietário. O contato experimental vale só para o piloto musculoso alto de moletom com Pug, Laranja e peixe.
+- Popup de validação do Novo Jogo integrado como candidato. Falta a revisão visual do proprietário. As regras continuam em `ValidacaoNovoJogo`.
 
 ## Fases propostas dos pets
 

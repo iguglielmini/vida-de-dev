@@ -4,6 +4,11 @@ extends RefCounted
 
 const PASTA := "res://assets/art/ui/novo_jogo_v2/"
 const MANIFESTO := PASTA + "manifesto.json"
+const PASTA_V21B := "res://assets/art/ui/novo_jogo_v21b/"
+const MANIFESTO_V21B := PASTA_V21B + "manifesto.json"
+const ANCORAS_V21B := PASTA_V21B + "ancoras_pets.json"
+const PILOTO := "m_musculoso_alto_moletom"
+const RACAS_PILOTO := ["pug", "laranja", "peixe"]
 
 ## Proposta do ADR 0011. Não existe no catálogo real de stacks.
 const PROPOSTAS_PET := {
@@ -30,6 +35,8 @@ const CABECA_PET := {
 }
 
 static var _manifesto: Dictionary = {}
+static var _manifesto_v21b: Dictionary = {}
+static var _ancoras_v21b: Dictionary = {}
 static var _texturas: Dictionary = {}
 static var indisponibilidades: Array[String] = []
 
@@ -49,7 +56,16 @@ static func caminho(relativo: String) -> String:
 
 
 static func textura(relativo: String) -> Texture2D:
-	var chave := caminho(relativo)
+	return _carregar(caminho(relativo))
+
+
+static func textura_piloto(relativo: String) -> Texture2D:
+	return _carregar(PASTA_V21B + relativo)
+
+
+static func _carregar(chave: String) -> Texture2D:
+	if chave == "" or chave.ends_with("/"):
+		return null
 	if _texturas.has(chave):
 		return _texturas[chave]
 	if not ResourceLoader.exists(chave):
@@ -57,6 +73,26 @@ static func textura(relativo: String) -> Texture2D:
 	var tex: Texture2D = load(chave)
 	_texturas[chave] = tex
 	return tex
+
+
+static func manifesto_piloto() -> Dictionary:
+	if not _manifesto_v21b.is_empty():
+		return _manifesto_v21b
+	var texto := FileAccess.get_file_as_string(MANIFESTO_V21B)
+	var dados: Variant = JSON.parse_string(texto)
+	if dados is Dictionary:
+		_manifesto_v21b = dados
+	return _manifesto_v21b
+
+
+static func ancoras_piloto() -> Dictionary:
+	if not _ancoras_v21b.is_empty():
+		return _ancoras_v21b
+	var texto := FileAccess.get_file_as_string(ANCORAS_V21B)
+	var dados: Variant = JSON.parse_string(texto)
+	if dados is Dictionary:
+		_ancoras_v21b = dados
+	return _ancoras_v21b
 
 
 static func fundo() -> Texture2D:
@@ -118,34 +154,37 @@ static func proposta_pet(raca: String) -> Dictionary:
 
 
 static func geometria_contato(aparencia: Dictionary) -> String:
-	var sexo := str(aparencia.get("sexo", ""))
-	if sexo not in ["m", "f"]:
-		_registrar("sexo incompatível com pose de contato")
+	var geo: Dictionary = manifesto_piloto().get("geometry", {})
+	if str(aparencia.get("sexo", "")) != str(geo.get("sexo", "m")):
+		_registrar("piloto exige sexo masculino")
 		return ""
-	if str(aparencia.get("corpo", "")) != "medio" or str(aparencia.get("altura", "")) != "medio":
-		_registrar("geometria fora de medio/media: %s %s %s" % [sexo, aparencia.get("corpo", ""), aparencia.get("altura", "")])
+	if str(aparencia.get("corpo", "")) != str(geo.get("corpo", "musculoso")):
+		_registrar("geometria fora do piloto: " + str(aparencia.get("corpo", "")))
 		return ""
-	if str(aparencia.get("peca", "")) != "camiseta":
+	if str(aparencia.get("altura", "")) != str(geo.get("altura", "alto")):
+		_registrar("altura fora do piloto: " + str(aparencia.get("altura", "")))
+		return ""
+	if str(aparencia.get("peca", "")) != str(geo.get("peca", "moletom")):
 		_registrar("roupa sem pose de contato: " + str(aparencia.get("peca", "")))
 		return ""
 	var cores: Array = aparencia.get("cores_personalizadas", [])
 	if not cores.is_empty():
 		_registrar("recoloração sem máscara aprovada")
 		return ""
-	var cabelo := str(aparencia.get("cabelo", ""))
-	if cabelo not in ["curto", "careca"]:
-		_registrar("cabelo sem pose de contato validada: " + cabelo)
+	if str(aparencia.get("cabelo", "")) != "curto":
+		_registrar("cabelo sem pose de contato validada: " + str(aparencia.get("cabelo", "")))
 		return ""
 	if bool(aparencia.get("oculos", false)):
 		_registrar("óculos sem pose de contato validada")
 		return ""
-	if bool(aparencia.get("barba", false)) or str(aparencia.get("barba_estilo", "nenhuma")) not in ["", "nenhuma"]:
-		_registrar("barba ou bigode sem pose de contato validada")
+	var estilo := str(aparencia.get("barba_estilo", "nenhuma"))
+	if not bool(aparencia.get("barba", false)) or estilo != "longa":
+		_registrar("piloto exige barba longa")
 		return ""
 	if not CatalogoPaper.combinacao_pronta(aparencia):
 		_registrar("paper doll incompleto")
 		return ""
-	return "%s_medio_media_camiseta" % sexo
+	return PILOTO
 
 
 static func clipe_contato(pet: Dictionary) -> String:
@@ -155,38 +194,67 @@ static func clipe_contato(pet: Dictionary) -> String:
 	var raca := str(pet.get("raca", ""))
 	if tipo == "peixe" or raca == "peixe":
 		return "aquario"
-	if raca == "golden":
-		return "cao_alto"
-	if raca in ["pug", "salsicha"]:
-		return "baixo"
-	if tipo == "gato":
-		return "medio"
-	return "cao_alto" if raca == "golden" else "medio"
+	if raca == "pug":
+		return "pug"
+	if raca == "laranja":
+		return "gato"
+	_registrar("raça sem pose de contato calibrada: " + raca)
+	return ""
 
 
 static func quadro_pose(geo: String, quadro: String) -> Dictionary:
-	var poses: Dictionary = manifesto().get("poses", {})
-	var geos: Dictionary = poses.get("geometries", {})
-	var dados: Dictionary = geos.get(geo, {})
-	var quadros: Dictionary = dados.get("frames", {})
+	if geo != PILOTO:
+		return {}
+	var quadros: Dictionary = manifesto_piloto().get("frames", {})
 	return quadros.get(quadro, {})
 
 
 static func clipe(nome: String) -> Dictionary:
+	var clips: Dictionary = manifesto_piloto().get("clips", {})
+	if clips.has(nome):
+		return clips[nome]
 	var poses: Dictionary = manifesto().get("poses", {})
-	var clips: Dictionary = poses.get("clips", {})
-	return clips.get(nome, {})
+	var antigos: Dictionary = poses.get("clips", {})
+	return antigos.get(nome, {})
 
 
-static func junta_cabeca(sexo: String) -> Vector2:
-	var poses: Dictionary = manifesto().get("poses", {})
-	var juntas: Dictionary = poses.get("default_front_head_joint", {})
-	var ponto: Array = juntas.get(sexo, [64, 77])
+static func junta_cabeca(_sexo: String) -> Vector2:
+	var ponto: Array = manifesto_piloto().get("front_neck_unshifted", [64, 77])
 	return Vector2(float(ponto[0]), float(ponto[1]))
+
+
+static func cabeca_pet(raca: String, quadro: int, espelhado: bool) -> Vector2:
+	var chave := "peixinho" if raca == "peixe" else raca
+	var pets: Dictionary = ancoras_piloto().get("pets", {})
+	if raca == "peixe":
+		return Vector2(64, 56)
+	var dados: Dictionary = pets.get(chave, {})
+	var frames: Array = dados.get("frames", [])
+	if frames.is_empty():
+		var antigo: Vector2 = CABECA_PET.get(raca, Vector2(50, 50))
+		return ContatoPalcoV21B.crown(antigo, espelhado)
+	var i := clampi(quadro, 0, frames.size() - 1)
+	var ponto: Array = frames[i].get("head", [50, 50])
+	return ContatoPalcoV21B.crown(Vector2(float(ponto[0]), float(ponto[1])), espelhado)
+
+
+static func quadro_contato(clipe_nome: String) -> String:
+	var clip := clipe(clipe_nome)
+	return str(clip.get("hold", ""))
+
+
+static func pet_compativel_piloto(pet: Dictionary) -> bool:
+	if pet.is_empty():
+		return false
+	return str(pet.get("raca", "")) in RACAS_PILOTO
 
 
 static func limpar_diagnostico() -> void:
 	indisponibilidades.clear()
+
+
+static func registrar(texto: String) -> void:
+	_registrar(texto)
 
 
 static func _registrar(texto: String) -> void:

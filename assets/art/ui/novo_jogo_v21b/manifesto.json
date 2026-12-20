@@ -1,0 +1,236 @@
+{
+  "version": "2.1b-piloto-candidato",
+  "geometry": {
+    "sexo": "m",
+    "corpo": "musculoso",
+    "altura": "alto",
+    "peca": "moletom",
+    "key": "m_musculoso_alto_moletom"
+  },
+  "front_neck_unshifted": [
+    64,
+    77
+  ],
+  "front_head_dy": -14,
+  "pose_canvas": [
+    176,
+    256
+  ],
+  "foot": [
+    64,
+    244
+  ],
+  "recolor": "Pintada somente; sem máscaras aprovadas",
+  "approval": "candidato; não habilitar em produção até aceite",
+  "frames": {
+    "pug_00": {
+      "neck": [
+        80,
+        126
+      ],
+      "hand": [
+        140,
+        187
+      ],
+      "phase": "elevada",
+      "texture": "poses/m_musculoso_alto_moletom/pug_00.png",
+      "feet": [
+        64,
+        244
+      ]
+    },
+    "pug_01": {
+      "neck": [
+        80,
+        126
+      ],
+      "hand": [
+        140,
+        192
+      ],
+      "phase": "contato",
+      "texture": "poses/m_musculoso_alto_moletom/pug_01.png",
+      "feet": [
+        64,
+        244
+      ]
+    },
+    "medio_00": {
+      "neck": [
+        78,
+        125
+      ],
+      "hand": [
+        136,
+        186
+      ],
+      "phase": "contato",
+      "texture": "poses/m_musculoso_alto_moletom/medio_00.png",
+      "feet": [
+        64,
+        244
+      ]
+    },
+    "medio_01": {
+      "neck": [
+        77,
+        124
+      ],
+      "hand": [
+        136,
+        176
+      ],
+      "phase": "elevada",
+      "texture": "poses/m_musculoso_alto_moletom/medio_01.png",
+      "feet": [
+        64,
+        244
+      ]
+    },
+    "aquario_00": {
+      "neck": [
+        64,
+        62
+      ],
+      "grips": [
+        [
+          49,
+          106
+        ],
+        [
+          81,
+          106
+        ]
+      ],
+      "palms": "poses/m_musculoso_alto_moletom/aquario_00_palmas.png",
+      "texture": "poses/m_musculoso_alto_moletom/aquario_00.png",
+      "feet": [
+        64,
+        244
+      ]
+    },
+    "aquario_01": {
+      "neck": [
+        63,
+        62
+      ],
+      "grips": [
+        [
+          47,
+          102
+        ],
+        [
+          79,
+          102
+        ]
+      ],
+      "palms": "poses/m_musculoso_alto_moletom/aquario_01_palmas.png",
+      "texture": "poses/m_musculoso_alto_moletom/aquario_01.png",
+      "feet": [
+        64,
+        244
+      ]
+    }
+  },
+  "clips": {
+    "pug": {
+      "frames": [
+        "pug_00",
+        "pug_01",
+        "pug_00"
+      ],
+      "durations_ms": [
+        260,
+        480,
+        260
+      ],
+      "hold": "pug_01",
+      "state": "candidato"
+    },
+    "gato": {
+      "frames": [
+        "medio_01",
+        "medio_00",
+        "medio_01"
+      ],
+      "durations_ms": [
+        250,
+        500,
+        250
+      ],
+      "hold": "medio_00",
+      "state": "candidato"
+    },
+    "aquario": {
+      "frames": [
+        "aquario_00",
+        "aquario_01"
+      ],
+      "durations_ms": [
+        1400,
+        1000
+      ],
+      "loop": true,
+      "tank_preview_scale": 0.82,
+      "state": "candidato"
+    }
+  },
+  "files": {
+    "poses/m_musculoso_alto_moletom/aquario_00.png": {
+      "sha256": "c63bbeeddcce0321e1111a3f3cf79eb41632dd4781420ccd5c37d12a76fdebaf",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/aquario_00_palmas.png": {
+      "sha256": "42356be50845ba8009e4257f1f4107ef687e9ea41f6f8c1fc669c22ec04fa048",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/aquario_01.png": {
+      "sha256": "da1d9efba05122f13a26b7814776e8786ba2884d935fe2b25ade426cfe5e5a8a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/aquario_01_palmas.png": {
+      "sha256": "6d551224004f70554bce473cb9affca1ae3b038b2ab79245ca45b20bb7271931",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/medio_00.png": {
+      "sha256": "54ef8407c2c01d3110b4168339e8aa76c7b8991e6c2be72359e3d77f0a1b7aab",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/medio_01.png": {
+      "sha256": "46a2286c9138166bfb5358ffef18595837a9631323adbc8f868ad6561cc0c90e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/pug_00.png": {
+      "sha256": "6859d7011003df18bdaa977a289758d1d86242de5777bf4e188df1980a3ff65a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_musculoso_alto_moletom/pug_01.png": {
+      "sha256": "6316bce306f4b2e004eb1a1c68973bf5d4f38a5af411f86f9cc6135cf458f667",
+      "size": [
+        176,
+        256
+      ]
+    }
+  }
+}

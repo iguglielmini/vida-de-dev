@@ -23,6 +23,7 @@ python3 tools/validar_menu_inicial_v2.py
 python3 tools/validar_pets_v2.py
 python3 tools/validar_pets_v2_anim.py
 python3 tools/validar_pets_v2_completo.py
+python3 tools/validar_v21b_piloto.py
 python3 tools/validar_novo_jogo_v2.py
 ```
 
@@ -62,6 +63,8 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - As animações de pets V2 estão integradas como candidato em `assets/art/pets/v2_anim/`. `CompositorPet` anima a casa, a mudança e a prévia do Novo Jogo V2. O rollback estático V2 permanece em `assets/art/pets/v2/`. Não declare aceite visual antes da revisão.
 - Os comportamentos autônomos dos pets V2 estão integrados como candidato. `NecessidadesPet` grava os déficits no schema 14. A casa não autoriza comida nem água enquanto não houver regra de estoque. Não declare aceite de gameplay antes da revisão.
 - O ADR 0011 está PROPOSTO. Não implemente funcionalidade nova de pet nesta prioridade. Não crie segunda fonte de verdade, atributo paralelo, nem duplique economia, inventário, relógio, save ou `CompositorPet`. Os bônus propostos não existem em `s.stacks`. A prioridade atual é a evolução visual do jogo.
+- O Novo Jogo V2.1 é candidato. O contato experimental vale só para o piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Não use o piloto como substituto das outras geometrias. Não declare aceite visual antes da revisão.
+- O popup de validação do Novo Jogo é candidato. `PopupNotificacao` apresenta o erro. `ValidacaoNovoJogo` decide o bloqueio. Sem pet não pede nome do animal. Não declare aceite visual antes da revisão.
 
 ## Fluxo
 

@@ -138,7 +138,7 @@ Efeitos propostos: corações, balões, partículas pequenas e indicador de sati
 
 ## Novo Jogo
 
-O redesign visual do Novo Jogo V2 já mostra sprite, raça, texto satírico, proposta de bônus e ônus, e prévia com o pet animado. O nome do pet passou a ser obrigatório quando há animal. Os +2 continuam proposta: não entram em `s.stacks`. A pose de contato do pacote ainda não foi habilitada no palco.
+O redesign visual do Novo Jogo V2 já mostra sprite, raça, texto satírico, proposta de bônus e ônus, e prévia com o pet animado. O nome do pet passou a ser obrigatório quando há animal. Os +2 continuam proposta: não entram em `s.stacks`. O contato no palco é piloto experimental de uma geometria, ainda sem aceite.
 
 ## Fases futuras
 

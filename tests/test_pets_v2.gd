@@ -63,8 +63,9 @@ func test_vitrine_alinha_ancora_ao_chao() -> void:
 	igual(vitrine._pet.position.y + CatalogoPets.ANCORA.y, chao, "âncora no chão")
 	igual(vitrine._pet.stretch_mode, TextureRect.STRETCH_KEEP, "sem deformar")
 	vitrine.mostrar(aparencia, {"tipo": "peixe", "raca": "peixe", "nome": "Nemo"}, "Dev e Nemo")
-	igual(vitrine._pet.texture, CatalogoPets.sprite("peixe"), "peixe usa peixinho")
-	igual(vitrine._pet.position.y + CatalogoPets.ANCORA.y, chao, "aquário no mesmo chão")
+	verdadeiro(not vitrine._pet.visible, "fallback sem aquário no chão do palco")
+	igual(vitrine.aquarios_visiveis(), 0, "sem aquário duplicado no fallback")
+	igual(CatalogoPets.chave_arte("peixe"), "peixinho", "peixe usa peixinho")
 	aparencia["altura"] = "baixo"
 	vitrine.mostrar(aparencia, {"tipo": "gato", "raca": "laranja", "nome": ""}, "Dev e Laranja")
 	var chao_baixo := vitrine._figura.position.y + float(ContratoPersonagem.pes().y)

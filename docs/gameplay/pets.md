@@ -2,7 +2,7 @@
 
 Escolhidos na criação e guardados em `s.pet` como tipo, raça, nome e necessidades. Vazio significa sem pet. O id do peixe no save continua `peixe`. A arte usa `peixinho`.
 
-Na casa e na mudança, `Moradores` mostra o pet com `CompositorPet` e decide com `ComportamentoPetV2`. Sem pet não há compositor nem motor. A prévia de Novo Jogo V2 anima o pet com `CompositorPet`. Com reduzir movimento, fica o sprite estático.
+Na casa e na mudança, `Moradores` mostra o pet com `CompositorPet` e decide com `ComportamentoPetV2`. Sem pet não há compositor nem motor. A prévia de Novo Jogo V2 anima o pet com `CompositorPet`. Com reduzir movimento, fica o sprite estático. No piloto de contato, o mesmo compositor anima o carinho ou o nado do aquário. Sem pose compatível, cães e gatos continuam no chão do palco e o aquário fica só no cartão.
 
 ## Necessidades
 

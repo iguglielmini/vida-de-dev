@@ -1,6 +1,6 @@
 # Testes
 
-Execução em 2026-12-19, Godot 4.8, nesta árvore de trabalho, depois da integração candidata dos comportamentos dos pets V2.
+Execução em 2026-12-20, Godot 4.8, nesta árvore de trabalho, depois do popup candidato de validação do Novo Jogo.
 
 A tarefa seguinte só registrou o ADR 0011 e a prioridade visual. Não alterou código, asset, cena, save nem regra. A suíte foi reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
 
@@ -8,12 +8,16 @@ A ampliação do ADR 0011 para o sistema RPG de pets também foi só documentaç
 
 A integração candidata do Novo Jogo V2 acrescentou `test_novo_jogo_v2.gd`. A suíte passou a 249 testes, 0 falharam. `verificar_novo_jogo_v2.gd`, `verificar_pets_v2.gd` e `verificar_regressoes.gd`: 0 falhas.
 
+A correção candidata V2.1 acrescentou `test_novo_jogo_v21.gd` e testes de âncora em `test_novo_jogo_v2.gd`. A suíte passou a 261 testes, 0 falharam. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. O aceite visual não foi registrado.
+
+O popup candidato de validação acrescentou testes de mensagem, origem, região e ícones em `test_novo_jogo_v2.gd`. A suíte passou a 263 testes, 0 falharam. `verificar_novo_jogo_v2.gd` e `verificar_regressoes.gd`: 0 falhas. Capturas em `/tmp/popup-notificacao-*.png` e GIFs em `_arquivo_local/relatorios_validacao/popup_notificacao/`. O aceite visual não foi registrado.
+
 Baseline imediatamente anterior, na mesma árvore, antes de editar os comportamentos: 233 testes, 0 falharam.
 
 | Comando | Resultado |
 |---|---|
 | `godot --headless --import` | saiu 0 |
-| `godot --headless -s tests/rodar_testes.gd` | 249 testes, 0 falharam |
+| `godot --headless -s tests/rodar_testes.gd` | 263 testes, 0 falharam |
 | `godot --headless -s tests/verificar_pets_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_anim.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_completo.gd` | 0 falhas |
@@ -47,4 +51,4 @@ O validador do paper doll imprime caminhos preparados sem arquivo. Nesta execuç
 
 Não reuse a contagem 243 depois de adicionar um teste. Rode de novo.
 
-Capturas com janela dos pets: `godot -s tests/verificar_pets_v2.gd -- --capturas`. Arquivos em `/tmp/pets-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2/`. Capturas das animações: `godot -s tests/verificar_pets_v2_anim.gd -- --capturas`. Arquivos em `/tmp/pets-v2-anim-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`. Capturas dos comportamentos: `godot -s tests/verificar_pets_v2_completo.gd -- --capturas`. Arquivos em `/tmp/pets-v2-completo-*.png`. Cópias e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`. Capturas do menu: `godot -s tests/verificar_menu_inicial_v2.gd -- --capturas`. Arquivos em `/tmp/menu-inicial-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/menu_inicial_v2/`.
+Capturas com janela dos pets: `godot -s tests/verificar_pets_v2.gd -- --capturas`. Arquivos em `/tmp/pets-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2/`. Capturas das animações: `godot -s tests/verificar_pets_v2_anim.gd -- --capturas`. Arquivos em `/tmp/pets-v2-anim-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`. Capturas dos comportamentos: `godot -s tests/verificar_pets_v2_completo.gd -- --capturas`. Arquivos em `/tmp/pets-v2-completo-*.png`. Cópias e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`. Capturas do menu: `godot -s tests/verificar_menu_inicial_v2.gd -- --capturas`. Arquivos em `/tmp/menu-inicial-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/menu_inicial_v2/`. Capturas do popup de validação: `godot -s tests/verificar_novo_jogo_v2.gd -- --capturas`. Arquivos em `/tmp/popup-notificacao-*.png`. Quadros e GIFs: `godot -s tests/capturar_popup_notificacao.gd`. Cópias em `_arquivo_local/relatorios_validacao/popup_notificacao/`.

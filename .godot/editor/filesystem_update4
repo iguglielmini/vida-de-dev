@@ -33,3 +33,10 @@ res://scenes/novo_jogo/etapa_origem.gd
 res://scenes/novo_jogo/etapa_personagem.gd
 res://scenes/novo_jogo/etapa_regiao.gd
 res://scenes/novo_jogo/novo_jogo.gd
+res://core/catalogo_novo_jogo_v2.gd
+res://tests/capturar_novo_jogo_v2_gifs.gd
+res://tests/test_novo_jogo_v2.gd
+res://tests/verificar_novo_jogo_v2.gd
+res://ui/pose_contato_novo_jogo.gd
+res://ui/tema_novo_jogo_v2.gd
+res://core/validacao_novo_jogo.gd

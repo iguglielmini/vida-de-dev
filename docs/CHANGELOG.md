@@ -1,5 +1,28 @@
 # Registro
 
+## 2026-12-20 — Popup de validação do Novo Jogo candidato
+
+As mensagens de erro da criação passaram a um popup modal reutilizável. Continua candidato: o aceite visual não foi registrado.
+
+- `PopupNotificacao` apresenta erro, alerta, informação e sucesso, com ícone pixel art, painel do Novo Jogo e fundo escurecido.
+- `ValidacaoNovoJogo` continua a fonte das regras. O popup não decide se o avanço é válido.
+- Nome do dev, nome do pet, origem e região usam as mensagens novas. Sem pet não pede nome do animal.
+- Ao fechar, o foco volta ao campo inválido e o campo fica destacado. Os dados preenchidos permanecem.
+- A animação de abertura e fechamento respeita `reduzir_movimento`.
+- Sem mudança de economia, save, habilidade ou comportamento de pet.
+
+## 2026-12-20 — Novo Jogo V2.1 candidato
+
+Correção visual do fluxo de criação e piloto experimental de contato. Continua candidato: o aceite visual não foi registrado.
+
+- Palco dividido em cabeçalho, apresentação e rodapé. O nome não cobre o personagem.
+- Miniaturas de físico, altura, cabelo e roupa saem do paper doll. Pele entra na aba Corpo. Sortear e Resetar alteram só a aparência.
+- Cartões de pet mostram sprite, raça, proposta de bônus e ônus. Sem pose compatível, o aquário não fica no chão do palco.
+- Piloto `m_musculoso_alto_moletom` habilita contato só com Pug, Laranja e peixe, Pintada, cabelo curto e barba longa.
+- Um único `CompositorPet` anima o aquário nas mãos. As outras geometrias permanecem no fallback frontal.
+- Pacote `vida-de-dev-novo-jogo-v21-correcao-visual.zip` não estava no disco. O layout seguiu os mockups já aprovados em `referencia/novo_jogo/v2/mockups_aprovados/`.
+- Sem bônus real, sem estoque, sem balão e sem mudança de save.
+
 ## 2026-12-19 — Novo Jogo V2 candidato
 
 O fluxo de criação foi redesenhado com os assets de `assets/art/ui/novo_jogo_v2/`. Continua candidato: o aceite visual não foi registrado.

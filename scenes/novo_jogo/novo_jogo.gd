@@ -1,6 +1,7 @@
 extends Control
 ## Novo jogo em 5 etapas: Personagem, Pet, Origem, Região e Confirmar.
 ## As etapas gravam num dicionário só ("escolhas"); a partida é criada no fim.
+## ValidacaoNovoJogo decide o bloqueio. PopupNotificacao só apresenta o erro.
 
 const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 const CENA_MUDANCA := "res://scenes/mudanca/mudanca.tscn"
@@ -28,6 +29,7 @@ var escolhas := {
 var _indice := 0
 var _etapa: EtapaNovoJogo
 var _chips: Array[Button] = []
+var _popup: PopupNotificacao
 
 
 func _ready() -> void:
@@ -40,10 +42,25 @@ func _ready() -> void:
 	escolhas["personagem"]["nome"] = ""
 	_voltar.pressed.connect(_anterior)
 	_proximo.pressed.connect(_seguinte)
+	var camada := CanvasLayer.new()
+	camada.name = "CamadaPopup"
+	camada.layer = 30
+	add_child(camada)
+	_popup = PopupNotificacao.new()
+	_popup.name = "PopupNotificacao"
+	camada.add_child(_popup)
+	_popup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	TemaNovoJogoV2.aplicar(_popup)
+	_popup.fechado.connect(_ao_fechar_popup)
 	_mostrar(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _popup != null and _popup.aberto():
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+			_popup.fechar()
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		_anterior()
 		get_viewport().set_input_as_handled()
@@ -91,22 +108,35 @@ func _montar_passos() -> void:
 
 
 func _ir_para_etapa(indice: int) -> void:
+	if _popup != null and _popup.aberto():
+		return
 	if indice == _indice:
 		return
 	if indice > _indice and not _validar_ate(_indice):
 		return
 	if indice > 0 and not ValidacaoNovoJogo.nome_dev_valido(str(escolhas["personagem"].get("nome", ""))):
 		_mostrar(0)
-		_etapa.mostrar_erros(ValidacaoNovoJogo.erros(escolhas))
+		_apresentar_erros(ValidacaoNovoJogo.erros(escolhas), 0)
 		return
 	if indice > 1 and not ValidacaoNovoJogo.nome_pet_valido(escolhas.get("pet", {})):
 		_mostrar(1)
-		_etapa.mostrar_erros(ValidacaoNovoJogo.erros(escolhas))
+		_apresentar_erros(ValidacaoNovoJogo.erros(escolhas), 1)
+		return
+	if indice > 2 and not ValidacaoNovoJogo.origem_valida(str(escolhas.get("origem", ""))):
+		_mostrar(2)
+		_apresentar_erros(ValidacaoNovoJogo.erros(escolhas), 2)
+		return
+	if indice > 3 and not ValidacaoNovoJogo.regiao_valida(str(escolhas.get("regiao_grupo", "")), str(escolhas.get("regiao_lugar", ""))):
+		_mostrar(3)
+		_apresentar_erros(ValidacaoNovoJogo.erros(escolhas), 3)
 		return
 	_mostrar(indice)
 
 
 func _anterior() -> void:
+	if _popup != null and _popup.aberto():
+		_popup.fechar()
+		return
 	if _indice == 0:
 		Transicao.ir_para(CENA_MENU)
 	else:
@@ -114,13 +144,15 @@ func _anterior() -> void:
 
 
 func _seguinte() -> void:
+	if _popup != null and _popup.aberto():
+		return
 	if not _validar_ate(_indice):
 		return
 	if _indice < ETAPAS.size() - 1:
 		_mostrar(_indice + 1)
 		return
 	if not ValidacaoNovoJogo.pode_comecar(escolhas):
-		_ir_para_erro_nome()
+		_ir_para_erro()
 		return
 	Game.comecar_partida(escolhas)
 	Transicao.ir_para(CENA_MUDANCA)
@@ -134,19 +166,31 @@ func _validar_ate(etapa: int) -> bool:
 			bloqueia = true
 	if not bloqueia:
 		return true
-	_etapa.mostrar_erros(erros)
-	var campo := _etapa.campo_invalido()
-	if campo:
-		campo.grab_focus()
+	_apresentar_erros(erros, etapa)
 	return false
 
 
-func _ir_para_erro_nome() -> void:
+func _ir_para_erro() -> void:
 	var erros := ValidacaoNovoJogo.erros(escolhas)
 	if erros.is_empty():
 		return
 	_mostrar(int(erros[0]["etapa"]))
+	_apresentar_erros(erros, int(erros[0]["etapa"]))
+
+
+func _apresentar_erros(erros: Array, etapa: int) -> void:
 	_etapa.mostrar_erros(erros)
-	var campo := _etapa.campo_invalido()
+	var erro := ValidacaoNovoJogo.primeiro_erro_ate(escolhas, etapa)
+	if erro.is_empty() and not erros.is_empty():
+		erro = erros[0]
+	if erro.is_empty():
+		return
+	_popup.mostrar_erro(erro, _etapa.campo_invalido())
+
+
+func _ao_fechar_popup() -> void:
+	var campo := _popup.campo_retorno()
+	if campo == null and _etapa:
+		campo = _etapa.campo_invalido()
 	if campo:
 		campo.grab_focus()

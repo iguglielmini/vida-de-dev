@@ -32,10 +32,21 @@ static func aplicar(raiz: Control) -> void:
 	_botao(tema, "Aba", "botao_normal", "botao_selecionado", "botao_desabilitado")
 	tema.set_type_variation("Cartao", "Button")
 	_botao(tema, "Cartao", "cartao", "cartao", "botao_desabilitado")
-	for estado in ["font_color", "font_hover_color", "font_focus_color"]:
+	var cartao_sel := StyleBoxFlat.new()
+	cartao_sel.bg_color = Color("2a1848")
+	cartao_sel.border_color = OURO
+	cartao_sel.set_border_width_all(3)
+	cartao_sel.set_content_margin_all(6)
+	tema.set_stylebox("pressed", "Cartao", cartao_sel)
+	tema.set_stylebox("hover_pressed", "Cartao", cartao_sel)
+	for estado in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		tema.set_color(estado, "Cartao", CREME)
-	for estado in ["font_pressed_color", "font_hover_pressed_color"]:
-		tema.set_color(estado, "Cartao", OURO)
+	var foco_cartao := StyleBoxFlat.new()
+	foco_cartao.draw_center = false
+	foco_cartao.border_color = Color("7cc4f0")
+	foco_cartao.set_border_width_all(2)
+	foco_cartao.set_expand_margin_all(3)
+	tema.set_stylebox("focus", "Cartao", foco_cartao)
 	tema.set_type_variation("EtapaFeita", "Button")
 	_botao(tema, "EtapaFeita", "etapa_concluida", "etapa_concluida", "botao_desabilitado")
 	tema.set_type_variation("EtapaAtual", "Button")
@@ -91,6 +102,26 @@ static func nine(nome: String) -> StyleBoxTexture:
 
 static func marcar_erro(campo: LineEdit, erro: bool) -> void:
 	campo.theme_type_variation = "CampoErro" if erro else ""
+
+
+static func marcar_erro_botao(botao: Button, erro: bool) -> void:
+	if botao == null:
+		return
+	if not erro:
+		botao.remove_theme_stylebox_override("normal")
+		botao.remove_theme_stylebox_override("hover")
+		botao.remove_theme_stylebox_override("pressed")
+		botao.remove_theme_stylebox_override("hover_pressed")
+		return
+	var caixa := StyleBoxFlat.new()
+	caixa.bg_color = Color("2a1848")
+	caixa.border_color = Paleta.ROSA
+	caixa.set_border_width_all(3)
+	caixa.set_content_margin_all(6)
+	botao.add_theme_stylebox_override("normal", caixa)
+	botao.add_theme_stylebox_override("hover", caixa)
+	botao.add_theme_stylebox_override("pressed", caixa)
+	botao.add_theme_stylebox_override("hover_pressed", caixa)
 
 
 static func _botao(tema: Theme, tipo: String, normal: String, selecionado: String, desabilitado: String) -> void:

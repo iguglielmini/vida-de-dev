@@ -1,12 +1,18 @@
 class_name Vitrine
 extends PanelContainer
-## Palco do Novo Jogo: estúdio, FiguraPersonagem, pet e efeitos de apresentação.
+## Palco do Novo Jogo: cabeçalho, apresentação e rodapé independentes.
 ## Não altera necessidades, humor, inventário nem o relógio da partida.
+
+signal sortear_pedido
+signal resetar_pedido
 
 const LARGURA := 300.0
 const ALTURA := 300.0
-const CHAO := 245.0
+const CABECALHO := 32.0
+const RODAPE := 28.0
+const CHAO := 270.0
 const PET_X := 168.0
+const ESCALA_AQUARIO := 0.82
 
 var _cena: Control
 var _estudio: TextureRect
@@ -15,13 +21,19 @@ var _figura: FiguraPersonagem
 var _pose: PoseContatoNovoJogo
 var _pet: TextureRect
 var _compositor: CompositorPet
+var _palmas: TextureRect
 var _fumaca: TextureRect
 var _brilho: TextureRect
 var _coracao: TextureRect
 var _legenda: Label
 var _aviso: Label
 var _nome_caixa: LineEdit
+var _cabeca_nome: HBoxContainer
+var _rodape: HBoxContainer
+var _sortear: Button
+var _resetar: Button
 var _toque: Button
+var _zoom: TextureRect
 
 var _aparencia: Dictionary = {}
 var _pet_dados: Dictionary = {}
@@ -39,6 +51,10 @@ var _fumaca_t := 0.0
 var _brilho_t := 0.0
 var _coracao_t := 0.0
 var _mostrar_coracao := false
+var _zoom_rosto := false
+var _pet_fixo := Vector2.ZERO
+var _tem_pet_fixo := false
+var _acoes_aparencia := false
 
 
 func _init() -> void:
@@ -83,31 +99,70 @@ func _init() -> void:
 	_compositor.visible = false
 	_cena.add_child(_compositor)
 
+	_palmas = TextureRect.new()
+	_palmas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_palmas.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_palmas.stretch_mode = TextureRect.STRETCH_KEEP
+	_palmas.size = Vector2(PoseContatoNovoJogo.LARGURA, PoseContatoNovoJogo.ALTURA)
+	_palmas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_palmas.visible = false
+	_cena.add_child(_palmas)
+
 	_fumaca = _efeito()
 	_brilho = _efeito()
 	_coracao = _efeito()
 	_coracao.visible = false
 
+	_zoom = TextureRect.new()
+	_zoom.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_zoom.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_zoom.stretch_mode = TextureRect.STRETCH_KEEP
+	_zoom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_zoom.visible = false
+	_cena.add_child(_zoom)
+
 	_legenda = Label.new()
 	_legenda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_legenda.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_legenda.position = Vector2(8, 268)
-	_legenda.size = Vector2(284, 24)
+	_legenda.position = Vector2(24, ALTURA - RODAPE)
+	_legenda.size = Vector2(252, RODAPE - 2)
 	_legenda.add_theme_color_override("font_color", Paleta.PAPEL)
+	var faixa_legenda := StyleBoxFlat.new()
+	faixa_legenda.bg_color = Color("2a1848")
+	faixa_legenda.border_color = Color("7a6aa0")
+	faixa_legenda.set_border_width_all(1)
+	_legenda.add_theme_stylebox_override("normal", faixa_legenda)
 	_cena.add_child(_legenda)
 
 	_aviso = Label.new()
-	_aviso.position = Vector2(8, 36)
-	_aviso.size = Vector2(284, 32)
+	_aviso.position = Vector2(8, CABECALHO + 2)
+	_aviso.size = Vector2(284, 28)
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.add_theme_font_size_override("font_size", 14)
 	_aviso.add_theme_color_override("font_color", Paleta.AMARELO)
 	_cena.add_child(_aviso)
 
+	_rodape = HBoxContainer.new()
+	_rodape.position = Vector2(10, ALTURA - RODAPE)
+	_rodape.size = Vector2(280, RODAPE - 2)
+	_rodape.add_theme_constant_override("separation", 8)
+	_rodape.visible = false
+	_cena.add_child(_rodape)
+	_sortear = Button.new()
+	_sortear.text = "Sortear"
+	_sortear.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sortear.pressed.connect(func() -> void: sortear_pedido.emit())
+	_rodape.add_child(_sortear)
+	_resetar = Button.new()
+	_resetar.text = "Resetar"
+	_resetar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_resetar.pressed.connect(func() -> void: resetar_pedido.emit())
+	_rodape.add_child(_resetar)
+
 	_toque = Button.new()
 	_toque.flat = true
-	_toque.position = Vector2.ZERO
-	_toque.size = Vector2(LARGURA, ALTURA - 28)
+	_toque.position = Vector2(0, CABECALHO)
+	_toque.size = Vector2(LARGURA, ALTURA - CABECALHO - RODAPE)
 	_toque.modulate = Color(1, 1, 1, 0)
 	_toque.focus_mode = Control.FOCUS_NONE
 	_toque.pressed.connect(repetir_interacao)
@@ -146,33 +201,45 @@ func campo_nome() -> LineEdit:
 
 
 func montar_campo_nome(titulo: String, valor: String, exemplo: String, ao_mudar: Callable) -> LineEdit:
-	if _nome_caixa != null:
-		_nome_caixa.get_parent().queue_free()
-	var caixa := HBoxContainer.new()
-	caixa.position = Vector2(10, 8)
-	caixa.size = Vector2(280, 28)
-	caixa.add_theme_constant_override("separation", 6)
-	_cena.add_child(caixa)
-	_cena.move_child(caixa, _cena.get_child_count() - 2)
+	if _cabeca_nome != null:
+		_cabeca_nome.queue_free()
+	_cabeca_nome = HBoxContainer.new()
+	_cabeca_nome.position = Vector2(8, 2)
+	_cabeca_nome.size = Vector2(284, CABECALHO - 4)
+	_cabeca_nome.add_theme_constant_override("separation", 6)
+	_cena.add_child(_cabeca_nome)
 	var r := Label.new()
 	r.text = titulo
 	r.add_theme_font_size_override("font_size", 16)
-	caixa.add_child(r)
+	_cabeca_nome.add_child(r)
 	_nome_caixa = LineEdit.new()
 	_nome_caixa.text = valor
 	_nome_caixa.placeholder_text = exemplo
 	_nome_caixa.max_length = 16
 	_nome_caixa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_nome_caixa.text_changed.connect(ao_mudar)
-	caixa.add_child(_nome_caixa)
+	_cabeca_nome.add_child(_nome_caixa)
 	return _nome_caixa
+
+
+func mostrar_acoes_aparencia(ligado: bool) -> void:
+	_acoes_aparencia = ligado
+	_rodape.visible = ligado
+	_legenda.visible = not ligado
+
+
+func definir_zoom_rosto(ligado: bool) -> void:
+	_zoom_rosto = ligado
+	_aplicar_zoom()
 
 
 func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	cancelar_animacao()
 	_aparencia = aparencia.duplicate(true)
 	_pet_dados = pet.duplicate(true)
+	_tem_pet_fixo = false
 	var com_pet := not pet.is_empty()
+	var peixe := com_pet and str(pet.get("tipo", "")) == "peixe"
 	var figura: Control = _retrato
 	if CatalogoPaper.combinacao_pronta(aparencia):
 		_retrato.visible = false
@@ -186,13 +253,15 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 		_aviso.text = "Pintura antiga. A combinação ainda não está completa."
 	_aviso.visible = not CatalogoPaper.combinacao_pronta(aparencia)
 	_pose.visible = false
-	_pet.visible = com_pet
+	_palmas.visible = false
+	_pet.visible = com_pet and not peixe
 	_compositor.visible = false
+	_compositor.scale = Vector2.ONE
 	var sola := 244.0
 	if figura == _figura:
 		sola = float(ContratoPersonagem.pes().y)
 	var base_y := CHAO - sola
-	if com_pet:
+	if com_pet and not peixe:
 		figura.position = Vector2(18, base_y)
 		_posicionar_pet(str(pet.get("raca", "")), CHAO)
 		_preparar_compositor(pet)
@@ -206,6 +275,7 @@ func mostrar(aparencia: Dictionary, pet: Dictionary, legenda: String) -> void:
 	_legenda.text = legenda
 	_posicionar_efeitos()
 	_mostrar_efeito_parado()
+	_aplicar_zoom()
 
 
 func apresentar_interacao() -> void:
@@ -213,22 +283,32 @@ func apresentar_interacao() -> void:
 		return
 	_geo = CatalogoNovoJogoV2.geometria_contato(_aparencia)
 	_clipe = CatalogoNovoJogoV2.clipe_contato(_pet_dados)
-	# A pose de contato ainda não assentou no palco. Sem alinhamento aprovado,
-	# a figura frontal permanece e o pet anima sozinho.
-	_usa_contato = false
+	_usa_contato = _pode_contato()
 	_tempo = 0.0
 	_interagindo = not _reduzir()
 	_mostrar_coracao = false
 	_coracao.visible = false
 	_pose.visible = false
+	_palmas.visible = false
+	_quadro_pose = ""
+	_tem_pet_fixo = false
 	if CatalogoPaper.combinacao_pronta(_aparencia):
-		_figura.visible = true
+		_figura.visible = not _usa_contato
 	if _reduzir():
-		_pet.visible = not _pet_dados.is_empty()
-		_compositor.visible = false
-		_mostrar_efeito_parado()
+		if _usa_contato:
+			_usar_pose_reduzida()
+		else:
+			_pet.visible = not _pet_dados.is_empty() and str(_pet_dados.get("tipo", "")) != "peixe"
+			_compositor.visible = str(_pet_dados.get("tipo", "")) == "peixe" and _usa_contato
+			_mostrar_efeito_parado()
 		return
-	_ligar_compositor()
+	if _usa_contato:
+		_figura.visible = false
+		_retrato.visible = false
+		_fixar_pet_contato()
+		_avancar_interacao()
+		return
+	_ligar_compositor_fallback()
 	if str(_pet_dados.get("tipo", "")) != "peixe":
 		_mostrar_coracao = true
 		_coracao.visible = true
@@ -247,11 +327,17 @@ func cancelar_animacao() -> void:
 	_mostrar_coracao = false
 	_coracao.visible = false
 	_pose.visible = false
+	_palmas.visible = false
 	_quadro_pose = ""
+	_usa_contato = false
+	_tem_pet_fixo = false
+	_compositor.scale = Vector2.ONE
 	if _compositor != null:
 		_compositor.visible = false
-	if not _pet_dados.is_empty():
+	if not _pet_dados.is_empty() and str(_pet_dados.get("tipo", "")) != "peixe":
 		_pet.visible = true
+	elif str(_pet_dados.get("tipo", "")) == "peixe":
+		_pet.visible = false
 
 
 func usa_pose_contato() -> bool:
@@ -262,45 +348,111 @@ func interagindo() -> bool:
 	return _interagindo
 
 
+func aquarios_visiveis() -> int:
+	var n := 0
+	if _pet.visible and str(_pet_dados.get("tipo", "")) == "peixe":
+		n += 1
+	if _compositor.visible and str(_pet_dados.get("tipo", "")) == "peixe":
+		n += 1
+	return n
+
+
+func retangulo_nome() -> Rect2:
+	if _cabeca_nome == null:
+		return Rect2()
+	return Rect2(_cabeca_nome.position, _cabeca_nome.size)
+
+
+func retangulo_cabeca() -> Rect2:
+	var figura: Control = _figura if _figura.visible else _retrato
+	if _pose.visible:
+		figura = _pose
+	if _zoom.visible:
+		return Rect2(_zoom.position, _zoom.size)
+	var dy := 0
+	if not _aparencia.is_empty():
+		dy = CatalogoPaper.deslocamento_cabeca(str(_aparencia.get("altura", "medio")))
+	var topo := figura.position.y + 18.0 + float(dy)
+	return Rect2(figura.position.x + 28.0, topo, 72.0, 70.0)
+
+
+func fumaca_na_caneca() -> bool:
+	var cafe := _ponto_estudio(CatalogoNovoJogoV2.manifesto().get("stage", {}).get("coffee_emitter", [83, 144]))
+	var centro := _fumaca.position + _fumaca.size * 0.5
+	return centro.distance_to(cafe) <= 28.0
+
+
+func pet_no_chao() -> bool:
+	if str(_pet_dados.get("tipo", "")) == "peixe":
+		return false
+	if _compositor.visible:
+		return is_equal_approx(_compositor.position.y + CatalogoPets.ANCORA.y, CHAO)
+	if _pet.visible:
+		return is_equal_approx(_pet.position.y + CatalogoPets.ANCORA.y, CHAO)
+	return true
+
+
+func _pode_contato() -> bool:
+	if _geo == "" or _clipe == "":
+		return false
+	if not CatalogoNovoJogoV2.pet_compativel_piloto(_pet_dados):
+		CatalogoNovoJogoV2.registrar("pet incompatível com o piloto")
+		return false
+	if _clipe == "aquario":
+		return true
+	var hold := CatalogoNovoJogoV2.quadro_contato(_clipe)
+	var dados := CatalogoNovoJogoV2.quadro_pose(_geo, hold)
+	if dados.is_empty() or not dados.has("hand"):
+		return false
+	var mao: Array = dados["hand"]
+	var raca := str(_pet_dados.get("raca", ""))
+	var espelhado := _espelhar_pet()
+	var cabeca := CatalogoNovoJogoV2.cabeca_pet(raca, 1 if hold.ends_with("01") else 0, espelhado)
+	var contato := ContatoPalcoV21B.contact(_pe_dev_contato(), Vector2(float(mao[0]), float(mao[1])), cabeca, false)
+	if not bool(contato.get("within_tolerance", false)):
+		CatalogoNovoJogoV2.registrar("contato fora da tolerância: %s" % raca)
+		return false
+	return true
+
+
+func _espelhar_pet() -> bool:
+	var tipo := str(_pet_dados.get("tipo", ""))
+	if tipo == "peixe":
+		return false
+	# Cães nascem à esquerda e gatos à direita. No palco o pet olha o dev à esquerda.
+	return CatalogoPets.orientacao(str(_pet_dados.get("raca", ""))) == "direita"
+
+
 func _preparar_compositor(pet: Dictionary) -> void:
 	_compositor.definir(str(pet.get("raca", "")), str(pet.get("tipo", "")))
-	_compositor.definir_olhando_direita(str(pet.get("tipo", "")) != "gato")
+	_compositor.definir_olhando_direita(false if str(pet.get("tipo", "")) != "peixe" else true)
 	_alinhar_compositor()
 
 
-func _ligar_compositor() -> void:
+func _ligar_compositor_fallback() -> void:
 	if _pet_dados.is_empty():
+		return
+	var tipo := str(_pet_dados.get("tipo", ""))
+	if tipo == "peixe":
+		_pet.visible = false
+		_compositor.visible = false
 		return
 	_pet.visible = false
 	_compositor.visible = true
+	_compositor.scale = Vector2.ONE
 	_alinhar_compositor()
-	var tipo := str(_pet_dados.get("tipo", ""))
-	if tipo == "peixe":
-		_compositor.tocar("nadar")
-	elif _interagindo:
+	if _interagindo:
 		_compositor.tocar("carinho")
 	else:
 		_compositor.tocar(CatalogoPets.descanso(tipo, _reduzir()))
 
 
 func _alinhar_compositor() -> void:
+	if _tem_pet_fixo:
+		_compositor.position = _pet_fixo
+		_pet.position = _pet_fixo
+		return
 	_compositor.position = _pet.position
-
-
-func _usar_pose_reduzida() -> void:
-	_geo = CatalogoNovoJogoV2.geometria_contato(_aparencia)
-	_clipe = CatalogoNovoJogoV2.clipe_contato(_pet_dados)
-	_usa_contato = _geo != "" and _clipe != ""
-	if _usa_contato:
-		var clip: Dictionary = CatalogoNovoJogoV2.clipe(_clipe)
-		var quadros: Array = clip.get("frames", [])
-		var idx := 1 if _clipe != "aquario" and quadros.size() > 1 else 0
-		_aplicar_quadro_pose(str(quadros[idx]) if not quadros.is_empty() else "")
-		_figura.visible = false
-		_retrato.visible = false
-	_pet.visible = not _pet_dados.is_empty()
-	_compositor.visible = false
-	_mostrar_efeito_parado()
 
 
 func _avancar_interacao() -> void:
@@ -318,12 +470,17 @@ func _avancar_interacao() -> void:
 	if not loop and _tempo * 1000.0 >= total:
 		_interagindo = false
 		_pose.visible = false
+		_palmas.visible = false
 		_usa_contato = false
 		if CatalogoPaper.combinacao_pronta(_aparencia):
 			_figura.visible = true
 		_pet.visible = false
-		_compositor.visible = true
-		_compositor.tocar(CatalogoPets.descanso(str(_pet_dados.get("tipo", "")), false))
+		_compositor.visible = str(_pet_dados.get("tipo", "")) != "peixe"
+		_compositor.scale = Vector2.ONE
+		_tem_pet_fixo = false
+		if _compositor.visible:
+			_posicionar_pet(str(_pet_dados.get("raca", "")), CHAO)
+			_compositor.tocar(CatalogoPets.descanso(str(_pet_dados.get("tipo", "")), false))
 		_mostrar_coracao = false
 		_coracao.visible = false
 		return
@@ -337,7 +494,7 @@ func _avancar_interacao() -> void:
 		i = j
 	if _usa_contato:
 		_aplicar_quadro_pose(str(quadros[i]))
-		if _clipe != "aquario" and i >= 1 and i <= 3:
+		if _clipe != "aquario" and i >= 1:
 			_mostrar_coracao = true
 			_coracao.visible = true
 	if str(_pet_dados.get("tipo", "")) != "peixe" and i >= 1:
@@ -345,18 +502,77 @@ func _avancar_interacao() -> void:
 
 
 func _aplicar_quadro_pose(nome: String) -> void:
-	if nome == "" or nome == _quadro_pose:
-		if nome != "":
-			_pose.visible = true
+	if nome == "":
 		return
 	_quadro_pose = nome
-	var aquario: Texture2D = null
-	if _clipe == "aquario":
-		aquario = CatalogoPets.sprite("peixe")
-		_compositor.visible = true
-		_pet.visible = false
-	_pose.mostrar(_aparencia, _geo, nome, aquario)
+	_pose.mostrar(_aparencia, _geo, nome)
 	_pose.position = Vector2(_pe_dev_contato().x - PoseContatoNovoJogo.PES.x, CHAO - PoseContatoNovoJogo.PES.y)
+	_pose.visible = true
+	_palmas.texture = _pose.textura_palmas()
+	_palmas.position = _pose.position
+	_palmas.visible = _palmas.texture != null
+	_figura.visible = false
+	_retrato.visible = false
+	_pet.visible = false
+	if _clipe == "aquario":
+		_posicionar_aquario(nome)
+	else:
+		_compositor.visible = true
+		_compositor.scale = Vector2.ONE
+		_alinhar_compositor()
+		_compositor.tocar("carinho")
+
+
+func _posicionar_aquario(nome: String) -> void:
+	var dados := CatalogoNovoJogoV2.quadro_pose(_geo, nome)
+	var grips: Array = dados.get("grips", [[49, 106], [81, 106]])
+	var esq: Array = grips[0]
+	var dir: Array = grips[1]
+	var origem := ContatoPalcoV21B.tank_origin(
+		_pe_dev_contato(),
+		Vector2(float(esq[0]), float(esq[1])),
+		Vector2(float(dir[0]), float(dir[1])),
+		ESCALA_AQUARIO
+	)
+	_compositor.definir("peixe", "peixe")
+	_compositor.scale = Vector2(ESCALA_AQUARIO, ESCALA_AQUARIO)
+	_compositor.position = origem
+	_compositor.visible = true
+	_compositor.tocar("nadar")
+	_pet.visible = false
+
+
+func _fixar_pet_contato() -> void:
+	if _clipe == "aquario":
+		_tem_pet_fixo = false
+		return
+	var hold := CatalogoNovoJogoV2.quadro_contato(_clipe)
+	var dados := CatalogoNovoJogoV2.quadro_pose(_geo, hold)
+	var mao: Array = dados.get("hand", [140, 192])
+	var raca := str(_pet_dados.get("raca", ""))
+	var cabeca := CatalogoNovoJogoV2.cabeca_pet(raca, 1 if hold.ends_with("01") else 0, _espelhar_pet())
+	var contato := ContatoPalcoV21B.contact(_pe_dev_contato(), Vector2(float(mao[0]), float(mao[1])), cabeca, false)
+	_pet_fixo = contato.get("pet_origin", Vector2(PET_X, CHAO - CatalogoPets.ANCORA.y))
+	_tem_pet_fixo = true
+	_pet.position = _pet_fixo
+	_compositor.position = _pet_fixo
+	_preparar_compositor(_pet_dados)
+
+
+func _usar_pose_reduzida() -> void:
+	_usa_contato = _pode_contato()
+	if _usa_contato:
+		var clip: Dictionary = CatalogoNovoJogoV2.clipe(_clipe)
+		var hold := str(clip.get("hold", ""))
+		if hold == "":
+			var quadros: Array = clip.get("frames", [])
+			hold = str(quadros[0]) if not quadros.is_empty() else ""
+		_fixar_pet_contato()
+		_aplicar_quadro_pose(hold)
+		_figura.visible = false
+		_retrato.visible = false
+		_interagindo = false
+	_mostrar_efeito_parado()
 
 
 func _pe_dev_contato() -> Vector2:
@@ -388,16 +604,46 @@ func _efeito() -> TextureRect:
 	return no
 
 
+func _ponto_estudio(ponto: Array) -> Vector2:
+	return _estudio.position + Vector2(float(ponto[0]), float(ponto[1]))
+
+
 func _posicionar_efeitos() -> void:
 	var palco: Dictionary = CatalogoNovoJogoV2.manifesto().get("stage", {})
 	var cafe: Array = palco.get("coffee_emitter", [83, 144])
 	var estrela: Array = palco.get("star_emitter", [279, 120])
-	_fumaca.position = Vector2(float(cafe[0]) - 21.0, float(cafe[1]) - 36.0)
+	var origem_cafe := _ponto_estudio(cafe)
+	var origem_estrela := _ponto_estudio(estrela)
+	_fumaca.position = origem_cafe - Vector2(16, 32)
 	_fumaca.size = Vector2(32, 32)
-	_brilho.position = Vector2(float(estrela[0]) - 17.0, float(estrela[1]) - 36.0)
+	_brilho.position = origem_estrela - Vector2(12, 24)
 	_brilho.size = Vector2(24, 24)
 	_coracao.size = Vector2(32, 32)
 	_coracao.position = _pet.position + Vector2(48, -8)
+
+
+func _aplicar_zoom() -> void:
+	_zoom.visible = false
+	if not _zoom_rosto:
+		if CatalogoPaper.combinacao_pronta(_aparencia) and not _usa_contato:
+			_figura.visible = true
+		return
+	if not CatalogoPaper.combinacao_pronta(_aparencia):
+		return
+	var montagem := PaperDoll.montar(_aparencia)
+	var img: Image = montagem.get("imagem", null)
+	if img == null:
+		return
+	var dy := CatalogoPaper.deslocamento_cabeca(str(_aparencia.get("altura", "medio")))
+	var y0 := clampi(8 + dy, 0, 80)
+	var recorte := img.get_region(Rect2i(16, y0, 96, 112))
+	recorte.resize(192, 224, Image.INTERPOLATE_NEAREST)
+	_zoom.texture = ImageTexture.create_from_image(recorte)
+	_zoom.size = Vector2(192, 224)
+	_zoom.position = Vector2((LARGURA - 192.0) / 2.0, CABECALHO + 4.0)
+	_zoom.visible = true
+	_figura.visible = false
+	_retrato.visible = false
 
 
 func _avancar_efeito(no: TextureRect, clip: Dictionary, _loop: bool, delta: float, chave: String) -> void:

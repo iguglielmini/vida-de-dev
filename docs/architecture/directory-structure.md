@@ -29,7 +29,8 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `catalogo.gd` | Pets, origens, regiões, vagas antigas, chefes, recrutadores |
 | `catalogo_pets.gd` | Arte dos pets: id real, chave V2, SpriteFrames, cache e fallback |
 | `catalogo_novo_jogo_v2.gd` | Arte, propostas visuais e resolvedor de pose do Novo Jogo V2 |
-| `validacao_novo_jogo.gd` | Nome obrigatório do dev e do pet na criação |
+| `contato_palco_v21b.gd` | Matemática de âncora do piloto de contato. Não desenha. |
+| `validacao_novo_jogo.gd` | Nome do dev, nome do pet, origem e região na criação |
 | `pets_v2/necessidades_pet.gd` | Déficits do pet no save e contexto da casa |
 | `pets_v2/comportamento_pet_v2.gd` | Máquina de estados do pet, sem cena e sem save |
 | `pets_v2/motor_rota_pet_v2.gd` | Interpolação entre pontos já validados |
@@ -50,7 +51,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`.
 
 ## scenes/
 
