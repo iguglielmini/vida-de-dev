@@ -1,0 +1,244 @@
+{
+  "status": "aprovado_pelo_proprietario",
+  "canvas": [
+    128,
+    256
+  ],
+  "ancora_pe": [
+    64,
+    244
+  ],
+  "aparencia_exata": {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "cabelo": "curto",
+    "barba": "longa",
+    "bigode": false,
+    "oculos": true,
+    "cores": "Pintada"
+  },
+  "alias": "m_gordo_alto_camiseta_curto_barba_longa_oculos_pintada",
+  "direcoes": [
+    "frente",
+    "costas",
+    "direita",
+    "esquerda"
+  ],
+  "quadros_por_direcao": 4,
+  "cadencia_ms_referencia": 210,
+  "recoloracao": false,
+  "modularidade": "frente composta das camadas originais; laterais e costas pintadas integrais",
+  "arquivos": {
+    "contato/alcance_00.png": {
+      "sha256": "7452d9c5f5f56df78cd5d79fca65a8935820dc17b5859f3f6d172e12123babdf",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "contato/alcance_01.png": {
+      "sha256": "34d41235d577365aefd473e1ab680372f4b04ec0afc55ea2193ac4715d19eac0",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "contato/alcance_esquerda.png": {
+      "sha256": "7d8017cd0f152efdbef8872bf229db23318485bc3334d17890419d5af8d02cbe",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "costas/00.png": {
+      "sha256": "5874392a9e6719af6d64dea3947e3f4a4b345e89740166c00260e61daacb052d",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "costas/01.png": {
+      "sha256": "f9e058dd073f30a584cf5a08400201211d3a127967cf980763aa9f45260097ae",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "costas/02.png": {
+      "sha256": "c79440b440c720a69660b8b4440d93e2b90c0ee858ae9c372aaadd560fdd8d03",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "costas/03.png": {
+      "sha256": "48211704dcb88aa28307d283f1ba9ca5c0125e2259568f8c77aa9d75656f1a71",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "direita/00.png": {
+      "sha256": "a21ddea0cea7b5556a05be5ca02235098f462a19a223c7f5488ed720565634df",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "direita/01.png": {
+      "sha256": "db32482dd86a8fa581197d62c033f2f97abe7630b86ee2ef3306a87d21bdd5e3",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "direita/02.png": {
+      "sha256": "99fbd32d0b9e1522d76923e08338ac585a36716b002fa37a71f726bd1c750c76",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "direita/03.png": {
+      "sha256": "a4439ba1887c903bd9fcbdae6490a938b4919a50a46441deb916c5dedc8f1afc",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "esquerda/00.png": {
+      "sha256": "5407630a8c0a5d68fc37e2e38cfb2dfb24838332af2fe21bdbaa36579c5b8b38",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "esquerda/01.png": {
+      "sha256": "85488e95908344501ae531131ead4fbedf3691a3b35e0229c105610f1709fa56",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "esquerda/02.png": {
+      "sha256": "a3516b29d22973b6ab4c1afe58d240c8104abdab1d7d08495a386048930a7eb5",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "esquerda/03.png": {
+      "sha256": "efb88a8c9d8032aa3d9c8524fa0c8166291b0d51efed4599c605567d0be24c9e",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "frente/00.png": {
+      "sha256": "0f693810546110fc2f335449f15f499e9f6257d84d43b4d248e0c9defd63bf7b",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "frente/01.png": {
+      "sha256": "d6aa9f0a26805487ce0c1c5e26bdb32f39e5c0bbf7777dc70656e335188975f3",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "frente/02.png": {
+      "sha256": "f5cdc8cda50f420c13826339ae79e7a76d77df1ade53ca3d146e8206a7c349e8",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "frente/03.png": {
+      "sha256": "fe39b1133e4cee49f56d365a7e371fb4ab30f7a9266d305807a4f3726d1958fc",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "repouso/costas.png": {
+      "sha256": "9bdbf9fb6103a4953c3b859f1434df7cc2e162a1bd6f0a3484f0b14dbfbc652c",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "repouso/direita.png": {
+      "sha256": "eb25f99186f9dfdeae29b8424c07161986fa489a17f968c57923b9ad37ac744d",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "repouso/esquerda.png": {
+      "sha256": "810238380b02377bdef6929bfaa852618ff1d0c26de7de56857b93e95810e87f",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "repouso/frente.png": {
+      "sha256": "080ac1ef99fb6780e8cc01d3d8f99cd1c80ba9d903116f0ddb5800e4981eb1df",
+      "canvas": [
+        128,
+        256
+      ]
+    }
+  },
+  "dependencias_legado_demonstracao": {
+    "acessorios/oculos_m.png": {
+      "sha256": "a1427691cc19fe466acb0ffba53d09cdfbbf6cf52d75387f6745a335d212ca60",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "barbas/m_longa.png": {
+      "sha256": "88e912792ae5171a6a7a8392a72656078cdf88f7acc07a0e8a90ad50dbfbe12c",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "cabecas/m.png": {
+      "sha256": "c24e6474e12b81eba4ffb75e146147bfa7787cb9797896acb72682e6113d693e",
+      "canvas": [
+        128,
+        256
+      ]
+    },
+    "cabelos/frente/m_curto.png": {
+      "sha256": "f583ceb791af5340d73df2e63f2e40d1da1d5d3da04e958e635b48a1e841c06b",
+      "canvas": [
+        128,
+        256
+      ]
+    }
+  },
+  "origem": "derivada de caminhada_v3b por tools/gerar_caminhada_v3b_variante.py",
+  "marcos": {
+    "origem": {
+      "topo": 75,
+      "barra": 139,
+      "calcado": 226,
+      "tronco": 58.44230769230769,
+      "pernas": 40.76
+    },
+    "destino": {
+      "topo": 61,
+      "barra": 131,
+      "calcado": 226,
+      "tronco": 76.86206896551724,
+      "pernas": 51.6144578313253
+    }
+  },
+  "aprovado_em": "2026-12-21"
+}

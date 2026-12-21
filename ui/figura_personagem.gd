@@ -288,7 +288,7 @@ func _aplicar_caminhada(preset: String) -> bool:
 
 
 func _aplicar_repouso(preset: String) -> bool:
-	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_repouso(_repouso_direcao), "repouso_%s" % _repouso_direcao)
+	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_repouso(_repouso_direcao, preset), "%s_repouso_%s" % [preset, _repouso_direcao])
 	if img.get_width() != ContratoPersonagem.largura() or img.get_height() != ContratoPersonagem.altura():
 		return false
 	_paper.visible = true
@@ -302,7 +302,10 @@ func _aplicar_repouso(preset: String) -> bool:
 
 
 func _aplicar_alcance() -> bool:
-	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_alcance(), "alcance")
+	var preset := CatalogoCaminhada.preset_de(aparencia)
+	if CatalogoCaminhada.familia(preset) != "v3b":
+		preset = CatalogoCaminhadaV3B.PRESET
+	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_alcance(preset), "%s_alcance" % preset)
 	if img.get_width() != ContratoPersonagem.largura() or img.get_height() != ContratoPersonagem.altura():
 		return false
 	_paper.visible = true
@@ -324,7 +327,7 @@ func _imagem_caminhada(preset: String, direcao: String, quadro: int) -> Image:
 	var h := ContratoPersonagem.altura()
 	var img := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
 	if CatalogoCaminhada.familia(preset) == "v3b":
-		var sprite_v3b := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3B.relativo_direcao(direcao, quadro)))
+		var sprite_v3b := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3B.relativo_direcao(direcao, quadro, preset)))
 		if sprite_v3b.get_width() != w or sprite_v3b.get_height() != h:
 			return Image.new()
 		img.blend_rect(sprite_v3b, Rect2i(0, 0, w, h), Vector2i.ZERO)

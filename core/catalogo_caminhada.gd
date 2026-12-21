@@ -18,7 +18,7 @@ static func preset_de(aparencia: Dictionary) -> String:
 static func familia(preset: String) -> String:
 	if CatalogoCaminhadaV3A.PRESETS.has(preset):
 		return "v3a"
-	if preset == CatalogoCaminhadaV3B.PRESET:
+	if CatalogoCaminhadaV3B.presets().has(preset):
 		return "v3b"
 	return ""
 
@@ -50,10 +50,27 @@ static func tem_alcance(preset: String) -> bool:
 static func limitacao(aparencia: Dictionary) -> String:
 	if preset_de(aparencia) != "":
 		return ""
-	return "aparência sem pose de caminhada: %s/%s/%s/%s/%s" % [
+	return "aparência sem pose de caminhada: %s/%s/%s/%s/%s. Diferente do preset V3B.1 em: %s" % [
 		str(aparencia.get("sexo", "")),
 		str(aparencia.get("corpo", "")),
 		str(aparencia.get("altura", "")),
 		str(aparencia.get("peca", "")),
 		str(aparencia.get("cabelo", "")),
+		", ".join(diferencas_v3b(aparencia)),
 	]
+
+
+## O que impede a aparência de usar a caminhada V3B.1 (barba longa e óculos).
+## Diagnóstico para decidir qual arte produzir; não muda nenhuma regra.
+static func diferencas_v3b(aparencia: Dictionary) -> PackedStringArray:
+	var exigido := {"sexo": "m", "corpo": "medio", "altura": "medio", "peca": "camiseta", "cabelo": "curto", "barba_estilo": "longa"}
+	var faltas := PackedStringArray()
+	for campo in exigido:
+		if str(aparencia.get(campo, "")) != str(exigido[campo]):
+			faltas.append("%s=%s (precisa %s)" % [campo, str(aparencia.get(campo, "")), exigido[campo]])
+	if not bool(aparencia.get("oculos", false)):
+		faltas.append("oculos=false (precisa true)")
+	var cores: Variant = aparencia.get("cores_personalizadas", [])
+	if cores is Array and not (cores as Array).is_empty():
+		faltas.append("cores_personalizadas=%s (precisa Pintada)" % str(cores))
+	return faltas

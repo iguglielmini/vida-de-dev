@@ -1,5 +1,15 @@
 # Registro
 
+## 2026-12-21 — Caminhada V3B.1 para físico gordo e altura alta
+
+Aprovada pelo proprietário em 2026-12-21. O personagem do proprietário (masculino, gordo, alto, camiseta, cabelo curto, barba longa, óculos, Pintada) andava de frente, deslizando, porque só existia a caminhada do físico médio e altura média.
+
+- `tools/gerar_caminhada_v3b_variante.py` deriva a caminhada da arte V3B.1 para outra combinação de físico e altura. As medidas saem das variantes corporais aprovadas (`expansao_corpos.json`): cabeça sobe 14 px, tronco e pernas esticam por trechos, tronco e pernas alargam a partir do centro com uma faixa protegida para rosto e barba. Pés no mesmo ponto.
+- 23 quadros em `assets/art/personagem/paper/caminhada_v3b_gordo_alto/`: quatro direções com quatro quadros, quatro repousos e três de contato com a porta.
+- `CatalogoCaminhadaV3B.VARIANTES` liga "físico|altura" ao preset e à pasta. O preset médio continua igual.
+- `CatalogoCaminhada.limitacao` agora diz campo a campo o que falta para a caminhada.
+- A porta continua recusando altura alta (limitação já registrada); a chegada coloca o personagem dentro e daí ele anda pela casa.
+
 ## 2026-12-21 — Animação do pet na casa segue o deslocamento
 
 Correção. O cachorro andava deitado ou deslizava em pé sem a passada.
