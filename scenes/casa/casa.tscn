@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scenes/casa/casa.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/art/casa/quitinete_vazia.png" id="2_dia"]
+[ext_resource type="Script" path="res://ui/compositor_moradia.gd" id="2_moradia"]
 [ext_resource type="Script" path="res://ui/moradores.gd" id="3_moradores"]
 
 [node name="Casa" type="Control"]
@@ -39,12 +39,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Quarto" type="TextureRect" parent="Palco"]
+[node name="Quarto" type="Control" parent="Palco"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
 mouse_filter = 2
-texture = ExtResource("2_dia")
+script = ExtResource("2_moradia")
 
 [node name="Moradores" type="Control" parent="Palco"]
 unique_name_in_owner = true

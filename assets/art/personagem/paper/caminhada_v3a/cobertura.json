@@ -1,0 +1,506 @@
+[
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "candidato_exato_curto_pintada"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "m",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "magro",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "candidato_exato_curto_pintada"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "medio",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "musculoso",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "baixo",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "medio",
+    "roupa": "social",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "camiseta",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "moletom",
+    "estado": "sem_pose"
+  },
+  {
+    "sexo": "f",
+    "fisico": "gordo",
+    "altura": "alto",
+    "roupa": "social",
+    "estado": "sem_pose"
+  }
+]

@@ -14,5 +14,6 @@
 - O commit `be545a4` guardou a documentação de 2026-12-16. O histórico anterior não descreve os pacotes de personagem. A correção do controlador e os renomes de parâmetro ainda estão sem commit nesta auditoria.
 - Não há medição de memória da coleção no celular.
 - A arte antiga do menu, em `assets/art/abertura/`, e `CamadaRolante` ficaram no disco para rollback. A tela inicial candidata não as usa.
+- A caminhada V3A ainda não tem colisão, oclusão nem âncora de interação. O laboratório reusa `MotorRotaPetV2`, cujo nome continua o do pet. `repouso_frontal.png` do pacote não entra no descanso; o Paper Doll aprovado permanece.
 
 Nada disso foi refatorado na auditoria.

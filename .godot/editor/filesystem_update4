@@ -40,3 +40,4 @@ res://tests/verificar_novo_jogo_v2.gd
 res://ui/pose_contato_novo_jogo.gd
 res://ui/tema_novo_jogo_v2.gd
 res://core/validacao_novo_jogo.gd
+res://core/catalogo_moradias_v1.gd

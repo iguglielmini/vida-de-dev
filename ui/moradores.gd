@@ -20,6 +20,9 @@ var _raca_pet := ""
 var _andando := false
 var _tempo_passo := 0.0
 var _no_ar := false
+## Posição lógica em ponto flutuante. O sprite só recebe o pixel inteiro.
+var _pe_pet_logico := Vector2.ZERO
+var _deslocou_pet := false
 var _sorteio := RandomNumberGenerator.new()
 ## Só o verificador liga isto para capturar comer/beber. O jogo real não autoriza estoque.
 var recursos_captura := false
@@ -122,15 +125,20 @@ func _process(delta: float) -> void:
 	if _rota != null and _rota.em_rota() and _tipo_pet != "peixe" and not _reduzir_movimento():
 		var pe := _pe_do_pet()
 		var passo := _limitar_passeio(_rota.avancar(pe, delta, false))
+		var desloc := passo - pe
+		_deslocou_pet = desloc.length() > 0.01
+		if absf(desloc.x) > 0.01:
+			_pet.definir_olhando_direita(desloc.x > 0.0)
 		if _pet.usa_fallback():
 			_tempo_passo += delta
 			if _tempo_passo >= PASSO:
 				_tempo_passo = 0.0
 				_no_ar = not _no_ar
 		_colocar_pet(passo)
-		_andando = true
+		_andando = _deslocou_pet or (_rota != null and _rota.em_rota())
 	else:
-		_andando = _motor.estado == "andar"
+		_deslocou_pet = false
+		_andando = _motor.estado == "andar" and not _reduzir_movimento()
 		if _motor.estado != "andar":
 			_no_ar = false
 	_motor.atualizar(delta, _contexto())
@@ -169,6 +177,7 @@ func _ao_destino(destino: String, token: int) -> void:
 	var velocidade := 26.0 if _tipo_pet == "gato" else 40.0
 	_rota.iniciar(token, PackedVector2Array([alvo]), velocidade)
 	_andando = true
+	_deslocou_pet = false
 	_aplicar_estado()
 
 
@@ -176,6 +185,7 @@ func _ao_chegar(token: int) -> void:
 	if _motor == null:
 		return
 	_andando = false
+	_deslocou_pet = false
 	_no_ar = false
 	_motor.chegou_destino(token, _contexto())
 	_aplicar_estado()
@@ -206,8 +216,10 @@ func _aplicar_estado() -> void:
 	var acao := _motor.estado
 	if acao == "":
 		return
-	if _reduzir_movimento() and acao == "andar":
+	if acao == "andar" and _reduzir_movimento():
 		acao = CatalogoPets.descanso(_tipo_pet, true)
+	elif acao == "andar" and not _andando and (_rota == null or not _rota.em_rota()):
+		acao = CatalogoPets.descanso(_tipo_pet, false)
 	_pet.tocar(acao)
 
 
@@ -252,6 +264,9 @@ func _soltar_pet() -> void:
 	_pet.encerrar()
 	_pet.queue_free()
 	_pet = null
+	_pe_pet_logico = Vector2.ZERO
+	_deslocou_pet = false
+	_andando = false
 
 
 func _ancora_pet() -> Vector2:
@@ -263,12 +278,14 @@ func _ancora_pet() -> Vector2:
 func _pe_do_pet() -> Vector2:
 	if _pet == null:
 		return canto_pet
-	return _pet.position + _ancora_pet() + Vector2(0, 2 if _no_ar else 0)
+	return _pe_pet_logico
 
 
 func _colocar_pet(pe: Vector2) -> void:
 	if _pet == null:
 		return
+	_pe_pet_logico = pe
+	# Só o desenho arredonda. O passo seguinte parte da posição lógica.
 	_pet.position = (pe - _ancora_pet() - Vector2(0, 2 if _no_ar else 0)).round()
 
 

@@ -42,5 +42,7 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Novo Jogo V2: `assets/art/ui/novo_jogo_v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_novo_jogo_v2.py`.
 - Piloto de contato V2.1B: `assets/art/ui/novo_jogo_v21b/manifesto.json`. Candidato. Validador: `python3 tools/validar_v21b_piloto.py`.
 - Ícones do popup de notificação: `assets/art/ui/popup/`. Candidato visual.
+- Moradias V1: `assets/art/moradias/v1/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_moradias_v1.py`. Prévia e piloto: `referencia/moradias/v1/`.
+- Caminhada V3A: `assets/art/personagem/paper/caminhada_v3a/manifesto.json`. Candidata a aceite visual, só no Character Lab. Validador: `python3 tools/validar_caminhada_v3a.py`. Prévia: `referencia/personagem/v3a/`.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

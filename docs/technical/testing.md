@@ -1,6 +1,6 @@
 # Testes
 
-Execução em 2026-12-20, Godot 4.8, nesta árvore de trabalho, depois da correção candidata das âncoras do palco do Novo Jogo.
+Execução em 2026-12-20, Godot 4.8, nesta árvore de trabalho, depois do piloto candidato de caminhada V3A. Baseline imediatamente anterior, na mesma árvore: 284 testes, 0 falharam.
 
 A tarefa seguinte só registrou o ADR 0011 e a prioridade visual. Não alterou código, asset, cena, save nem regra. A suíte foi reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
 
@@ -19,7 +19,7 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 | Comando | Resultado |
 |---|---|
 | `godot --headless --import` | saiu 0 |
-| `godot --headless -s tests/rodar_testes.gd` | 272 testes, 0 falharam |
+| `godot --headless -s tests/rodar_testes.gd` | 289 testes, 0 falharam |
 | `godot --headless -s tests/verificar_pets_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_anim.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_completo.gd` | 0 falhas |
@@ -38,6 +38,11 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 | `python3 tools/validar_posto_v2a.py` | 240 PNGs, saída 0, mobília V1 com hash idêntico |
 | `python3 tools/validar_posto_v2.py` | 2328 PNGs, saída 0, 6 hashes de mobília V1 |
 | `python3 tools/validar_cabelos_frontais_v2.py` | 16 PNGs, saída 0 |
+| `python3 tools/validar_caminhada_v3a.py` | 209 verificações, saída 0 |
+| `python3 tools/validar_moradias_v1.py` | 689 verificações, saída 0 |
+| `tests/verificar_caminhada_v3a.gd` | 0 falhas |
+| `tests/verificar_moradias_v1.gd` | 0 falhas |
+| `tests/verificar_moradias_v11.gd` | 0 falhas |
 | `tests/verificar_daily.gd` | 0 falhas |
 | `tests/verificar_desktop.gd` | 0 falhas |
 | `tests/verificar_posto_v1.gd` | 0 falhas |
@@ -47,10 +52,10 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 
 `tests/test_*.gd` estende `tests/caso_de_teste.gd`. Helpers: `igual` e `verdadeiro`. Uma falha não aborta o arquivo. O runner só carrega arquivos cujo nome começa com `test_`.
 
-`tests/verificar_*.gd` estende `SceneTree` e percorre interface com save isolado. Não contam nos 243. Com janela, `-- --capturas` grava PNG em `/tmp/`. Headless não gera essas imagens.
+`tests/verificar_*.gd` estende `SceneTree` e percorre interface com save isolado. Não contam nos 289. Com janela, `-- --capturas` grava PNG em `/tmp/`. Headless não gera essas imagens.
 
 O validador do paper doll imprime caminhos preparados sem arquivo. Nesta execução: canvas 128×256, obrigatórios presentes 27/27, coleção aprovada com 544 sprites, saída 0. Os preparados ausentes são olhos, sobrancelhas, bocas e `bigodes/m_curto.png`. Ausência de preparado não derruba o validador.
 
-Não reuse a contagem 243 depois de adicionar um teste. Rode de novo.
+Não reuse a contagem 289 depois de adicionar um teste. Rode de novo.
 
 Capturas com janela dos pets: `godot -s tests/verificar_pets_v2.gd -- --capturas`. Arquivos em `/tmp/pets-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2/`. Capturas das animações: `godot -s tests/verificar_pets_v2_anim.gd -- --capturas`. Arquivos em `/tmp/pets-v2-anim-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`. Capturas dos comportamentos: `godot -s tests/verificar_pets_v2_completo.gd -- --capturas`. Arquivos em `/tmp/pets-v2-completo-*.png`. Cópias e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`. Capturas do menu: `godot -s tests/verificar_menu_inicial_v2.gd -- --capturas`. Arquivos em `/tmp/menu-inicial-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/menu_inicial_v2/`. Capturas do popup de validação: `godot -s tests/verificar_novo_jogo_v2.gd -- --capturas`. Arquivos em `/tmp/popup-notificacao-*.png`. Quadros e GIFs: `godot -s tests/capturar_popup_notificacao.gd`. Cópias em `_arquivo_local/relatorios_validacao/popup_notificacao/`. Capturas do palco: `godot -s tests/capturar_palco_novo_jogo.gd`. Arquivos em `/tmp/palco-novo-jogo-*.png`. GIFs em `_arquivo_local/relatorios_validacao/palco_novo_jogo/`.

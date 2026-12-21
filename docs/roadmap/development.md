@@ -46,13 +46,16 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 
 - Freela com contrato jogável.
 - Startup e contratação de funcionários.
-- Upgrade de casa, móveis e setup. Entra na prioridade visual atual.
+- Upgrade jogável de casa, móveis e setup. A estrutura visual candidata já existe. Compra e save ainda não entram.
 - Finais além dos quatro atuais, se o projeto quiser outros.
 - Exportação Android e iOS, com medição no aparelho. A experiência visual nesses aparelhos entra na prioridade atual.
 - Negociação de proposta.
 - Sistema RPG de pets, depois da prioridade visual e da revisão do ADR 0011. Continua proposta, não regra aprovada.
 - Novo Jogo V2.1 integrado como candidato. Falta a revisão visual do proprietário. O contato experimental vale só para o piloto musculoso alto de moletom com Pug, Laranja e peixe.
 - Popup de validação do Novo Jogo integrado como candidato. Falta a revisão visual do proprietário. As regras continuam em `ValidacaoNovoJogo`.
+- Moradias V1 integradas como candidato. Quitinete jogável com janela regional. Apartamento e casa no laboratório. Sem compra e sem aceite visual.
+- Moradias V1.1: correção candidata do passeio do pet, das caixas no piso e dos potes separados. Sem aceite visual.
+- Caminhada V3A: piloto candidato no Character Lab. Dois presets. Casa jogável sem caminhada. Sem aceite visual.
 
 ## Fases propostas dos pets
 

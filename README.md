@@ -39,9 +39,10 @@ godot --headless --import
 godot --headless -s tests/rodar_testes.gd
 godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
+python3 tools/validar_caminhada_v3a.py
 ```
 
-Em 2026-12-20, depois da correção candidata das âncoras do palco do Novo Jogo: 272 testes de regra, 0 falharam. O baseline imediatamente anterior era 263. `validar_pets_v2.py` conferiu 18 PNGs. `validar_pets_v2_completo.py` conferiu 183 PNGs de animação. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
+Em 2026-12-20, depois do piloto candidato de caminhada V3A: 289 testes de regra, 0 falharam. O baseline imediatamente anterior era 284. `validar_caminhada_v3a.py` conferiu 209 verificações. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
 
 Capturas, com janela:
 
@@ -71,7 +72,7 @@ O mapa completo está em [docs/architecture/directory-structure.md](docs/archite
 
 Criação de personagem, pet, origem, região e mudança. Casa com relógio. Celular com Linkadão, mensagens, empregos, banco, agenda, saúde, expediente e garagem. Teste técnico, entrevista, proposta e contratação CLT ou PJ. Expediente com deslocamento, onboarding, daily, sprint e minigames por especialidade. Saúde, PIP, demissão e quatro fins: aposentadoria, burnout, AVC e falência.
 
-Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, três roupas, quatro cabelos, barbas, bigode, óculos, nove expressões, piscar, fala e respiração. Longo e cacheado usam a revisão `cabelos_frontais_v2`, aprovada pelo proprietário em 2026-12-19. Combinação sem arquivo continua no desenho antigo. O posto de costas V2 também foi aprovado nessa data. O menu inicial V2 está na tela inicial como candidato visual, ainda sem aceite do proprietário. Os pets V2 estão na criação, na confirmação e na casa como candidato visual, ainda sem aceite do proprietário. As animações e os comportamentos autônomos de pets V2 estão na casa e na mudança como candidato, ainda sem aceite visual nem de gameplay. O Novo Jogo V2.1 está no fluxo de criação como candidato visual, ainda sem aceite do proprietário. O popup de validação da criação e a composição do palco também são candidatos, ainda sem aceite visual. A alimentação e a hidratação autônomas esperam a definição de disponibilidade de recursos.
+Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, três roupas, quatro cabelos, barbas, bigode, óculos, nove expressões, piscar, fala e respiração. Longo e cacheado usam a revisão `cabelos_frontais_v2`, aprovada pelo proprietário em 2026-12-19. Combinação sem arquivo continua no desenho antigo. O posto de costas V2 também foi aprovado nessa data. O menu inicial V2 está na tela inicial como candidato visual, ainda sem aceite do proprietário. Os pets V2 estão na criação, na confirmação e na casa como candidato visual, ainda sem aceite do proprietário. As animações e os comportamentos autônomos de pets V2 estão na casa e na mudança como candidato, ainda sem aceite visual nem de gameplay. O Novo Jogo V2.1 está no fluxo de criação como candidato visual, ainda sem aceite do proprietário. O popup de validação da criação e a composição do palco também são candidatos, ainda sem aceite visual. A alimentação e a hidratação autônomas esperam a definição de disponibilidade de recursos. O piloto de caminhada V3A está no Character Lab como candidato a aceite visual. A casa jogável ainda não anda.
 
 A prioridade atual do projeto é visual: identidade, interfaces, cenários, mobília, pixel art, consistência entre personagem, pet e ambiente, animações, transições e experiência em Android e iOS. Novas funcionalidades dos pets ficam adiadas. O ADR 0011 registra o sistema RPG de pets como PROPOSTO. Os bônus sugeridos não existem no catálogo atual de habilidades.
 

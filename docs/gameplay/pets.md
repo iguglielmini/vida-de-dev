@@ -24,7 +24,7 @@ Durante o sono visual na casa, o cansaço não cresce. Sono interrompido não ap
 
 Prioridade: beber, comer, pedir atenção com latido ou miado, dormir, passear, descansar. Latido e miado têm intervalo de 12 s. O peixe permanece nadando e interrompe para comer ou observar.
 
-Cães e gatos passeiam na faixa já usada pela casa, `area_passeio`. O deslocamento é contínuo. O espelho não muda a posição. Não há NavigationAgent nesta cena. A faixa é o limite caminhável atual. Caixas e móveis ainda pedem revisão visual.
+Cães e gatos passeiam na faixa já usada pela casa, `area_passeio`. `Moradores` guarda o pé em ponto flutuante e arredonda só o sprite. O passo é velocidade vezes delta, inclusive em 30, 60, 120 e 144 fps. A passada acompanha o deslocamento. O espelho segue a direção e não muda a âncora. Chegada, cancelamento, pausa e reduzir movimento voltam ao descanso. Não há NavigationAgent nesta cena. A faixa é o limite caminhável atual. A rota continua em `MotorRotaPetV2`.
 
 Com reduzir movimento, o pet não passeia e a animação congela num quadro significativo. A pausa congela decisão e animação. Sair da cena cancela rota, consumo e ação transitória.
 

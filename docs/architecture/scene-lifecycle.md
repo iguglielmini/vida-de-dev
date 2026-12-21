@@ -20,6 +20,8 @@ Padrão visual: raiz em tela cheia, `Fundo` (`ColorRect`) e `Palco` de 844×390 
 
 Pausa do jogo usa a pausa da árvore. `FiguraPersonagem` é `PROCESS_MODE_PAUSABLE`. Ao sair da árvore, a figura para a animação do rosto e a respiração.
 
-`Character Lab` (`scenes/dev/character_lab.tscn`) é ferramenta interna. Não faz parte do fluxo do jogador.
+`Character Lab` (`scenes/dev/character_lab.tscn`) é ferramenta interna. Não faz parte do fluxo do jogador. O modo Caminhada V3A demonstra o piloto candidato. A casa jogável não usa essa pose.
+
+`Laboratório de Moradias` (`scenes/dev/laboratorio_moradias.tscn`) também é ferramenta interna. A casa jogável usa o mesmo `CompositorMoradia` da quitinete candidata.
 
 Combinação de paper doll incompleta continua no `BonecoDev` ou, na criação, no `RetratoDev`. A casa, o expediente, a entrevista, Empregos e o fim de jogo usam `FiguraPersonagem`, que escolhe o paper doll quando `CatalogoPaper.combinacao_pronta` é verdadeiro.

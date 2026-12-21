@@ -4,6 +4,7 @@ extends Control
 ## Combinação completa usa o PaperDoll. Sem arquivo, fica o desenho provisório.
 ## A pose padrão é a frontal em pé. A respiração só troca corpo, roupa e um pixel da cabeça.
 ## O posto troca o desenho inteiro pela pose de costas. Sem rosto frontal em cima.
+## A caminhada V3A é candidata e só entra quando a aparência fecha o piloto exato.
 
 var _provisorio: BonecoDev
 var _paper: PaperDoll
@@ -14,7 +15,11 @@ var _quadro_mostrado := ""
 var _ar_mostrado := ""
 var _posto_quadro := ""
 var _posto_ligados: Dictionary = {}
+var _caminhada_direcao := ""
+var _caminhada_quadro := 0
+var _caminhada_andando := false
 var aparencia: Dictionary = {}
+static var _texturas_caminhada: Dictionary = {}
 
 
 func _init() -> void:
@@ -29,7 +34,7 @@ func _init() -> void:
 
 
 func _process(delta: float) -> void:
-	if _posto_quadro != "":
+	if _posto_quadro != "" or _caminhada_andando:
 		return
 	var mudou_emocao := _rosto.avancar(delta)
 	if not _paper.visible and not CatalogoPaper.combinacao_pronta(aparencia):
@@ -53,6 +58,7 @@ func definir(dados: Dictionary, sentado := false, escala_provisoria := 1) -> voi
 	_escala_provisoria = escala_provisoria
 	_posto_quadro = ""
 	_posto_ligados = {}
+	_limpar_caminhada()
 	_aplicar()
 
 
@@ -64,6 +70,7 @@ func definir_posto(dados: Dictionary, quadro: String, ligados: Dictionary = {}) 
 		_posto_ligados = {}
 		return false
 	aparencia = dados
+	_limpar_caminhada()
 	_posto_quadro = quadro if quadro != "" else PostoV1.quadro_base()
 	_posto_ligados = ligados.duplicate()
 	_rosto.parar_animacao()
@@ -74,6 +81,41 @@ func definir_posto(dados: Dictionary, quadro: String, ligados: Dictionary = {}) 
 
 func em_posto() -> bool:
 	return _posto_quadro != ""
+
+
+## Pose de caminhada do piloto. Recusa aparência sem preset. Não troca a figura.
+## Parado volta ao Paper Doll frontal. Frente reusa cabeça e cabelo aprovados.
+func definir_caminhada(dados: Dictionary, direcao: String, quadro: int, andando: bool) -> bool:
+	aparencia = dados
+	_posto_quadro = ""
+	_posto_ligados = {}
+	if not andando:
+		_limpar_caminhada()
+		_aplicar()
+		return CatalogoCaminhadaV3A.preset_de(dados) != ""
+	var preset := CatalogoCaminhadaV3A.preset_de(dados)
+	if preset == "" or direcao not in CatalogoCaminhadaV3A.DIRECOES:
+		_limpar_caminhada()
+		_aplicar()
+		return false
+	_caminhada_andando = true
+	_caminhada_direcao = direcao
+	_caminhada_quadro = clampi(quadro, 0, CatalogoCaminhadaV3A.QUADROS - 1)
+	_rosto.parar_animacao()
+	_rosto.parar_respiracao()
+	return _aplicar_caminhada(preset)
+
+
+func em_caminhada() -> bool:
+	return _caminhada_andando
+
+
+func direcao_caminhada() -> String:
+	return _caminhada_direcao
+
+
+func quadro_caminhada() -> int:
+	return _caminhada_quadro
 
 
 func definir_expressao(id: String) -> void:
@@ -146,6 +188,11 @@ func _movimento_reduzido() -> bool:
 
 
 func _aplicar(quadro: String = "") -> void:
+	if _caminhada_andando:
+		var piloto := CatalogoCaminhadaV3A.preset_de(aparencia)
+		if piloto != "" and _aplicar_caminhada(piloto):
+			return
+		_limpar_caminhada()
 	if _posto_quadro != "":
 		var preset := PostoV1.preset_de(aparencia)
 		if preset != "":
@@ -187,6 +234,66 @@ func _aplicar_posto(preset: String) -> void:
 	_ar_mostrado = "base"
 
 
+func _limpar_caminhada() -> void:
+	_caminhada_andando = false
+	_caminhada_direcao = ""
+	_caminhada_quadro = 0
+
+
+func _aplicar_caminhada(preset: String) -> bool:
+	var img := _imagem_caminhada(preset, _caminhada_direcao, _caminhada_quadro)
+	if img.get_width() != ContratoPersonagem.largura() or img.get_height() != ContratoPersonagem.altura():
+		_limpar_caminhada()
+		return false
+	_paper.visible = true
+	_provisorio.visible = false
+	_paper.aplicar_imagem(img, 1)
+	size = _paper.size
+	custom_minimum_size = size
+	_quadro_mostrado = "%s_%d" % [_caminhada_direcao, _caminhada_quadro]
+	_ar_mostrado = "base"
+	return true
+
+
+func _imagem_caminhada(preset: String, direcao: String, quadro: int) -> Image:
+	var chave := "%s_%s_%d" % [preset, direcao, quadro]
+	if _texturas_caminhada.has(chave):
+		var guardada: Image = _texturas_caminhada[chave]
+		return guardada
+	var w := ContratoPersonagem.largura()
+	var h := ContratoPersonagem.altura()
+	var img := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	if direcao == "frente":
+		var corpo := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3A.relativo_corpo(preset, quadro)))
+		if corpo.get_width() != w or corpo.get_height() != h:
+			return Image.new()
+		img.blend_rect(corpo, Rect2i(0, 0, w, h), Vector2i.ZERO)
+		var sexo := str(aparencia.get("sexo", "m"))
+		var cabeca := _rgba(PaperDoll.carregar(CatalogoPaper.cabeca(sexo)))
+		if cabeca.get_width() == w and cabeca.get_height() == h:
+			img.blend_rect(cabeca, Rect2i(0, 0, w, h), Vector2i.ZERO)
+		var cabelo := _rgba(PaperDoll.carregar(CatalogoPaper.cabelo_frente(sexo, "curto")))
+		if cabelo.get_width() == w and cabelo.get_height() == h:
+			img.blend_rect(cabelo, Rect2i(0, 0, w, h), Vector2i.ZERO)
+	else:
+		var sprite := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3A.relativo_direcao(preset, direcao, quadro)))
+		if sprite.get_width() != w or sprite.get_height() != h:
+			return Image.new()
+		img.blend_rect(sprite, Rect2i(0, 0, w, h), Vector2i.ZERO)
+	_texturas_caminhada[chave] = img
+	return img
+
+
+func _rgba(origem: Image) -> Image:
+	if origem.get_width() <= 0:
+		return origem
+	if origem.get_format() == Image.FORMAT_RGBA8:
+		return origem
+	var copia := origem.duplicate()
+	copia.convert(Image.FORMAT_RGBA8)
+	return copia
+
+
 func usa_paper() -> bool:
 	return _paper.visible
 
@@ -205,7 +312,7 @@ var texture: Texture2D:
 func ancora_pes() -> Vector2:
 	if _posto_quadro != "":
 		return Vector2(PostoV1.ancora_pes())
-	if _paper.visible:
+	if _caminhada_andando or _paper.visible:
 		var pe := ContratoPersonagem.pes()
 		return Vector2(pe)
 	return Vector2(BonecoDev.CENTRO_X, BonecoDev.LINHA_PE) * float(_provisorio.escala)

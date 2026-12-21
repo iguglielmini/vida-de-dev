@@ -1,5 +1,35 @@
 # Registro
 
+## 2026-12-20 — Personagem V3A caminhada candidata
+
+Piloto de caminhada em quatro direções. Continua candidato a aceite visual. A casa jogável não anda.
+
+- `CatalogoCaminhadaV3A` aceita só os dois presets exatos, Pintada e sem acessório. Aparência divergente permanece no Paper Doll frontal.
+- `FiguraPersonagem` desenha a passada. Frente reusa cabeça e cabelo curto aprovados. O descanso parado continua na figura aprovada.
+- O Character Lab ganhou o modo Caminhada, com deslocamento real, pausa, reinício, reduzir movimento, âncoras e os dois presets. O movimento reusa `MotorRotaPetV2`.
+- Sem segundo compositor, relógio, save ou motor de produção. Sem café, porta, sentar ou circulação na moradia jogável.
+- Suíte: 289 testes, 0 falharam. Validador: 209 verificações, 0 falhas.
+
+## 2026-12-20 — Moradias V1.1 candidatas
+
+Correção de integração da quitinete jogável. Continua candidato: o aceite visual não foi registrado.
+
+- `Moradores` guarda a posição do pet em ponto flutuante. O sprite arredonda só o desenho. O passo usa velocidade e delta, então o cachorro percorre a faixa em 30, 60, 120 e 144 fps.
+- A passada acompanha o deslocamento. O espelho segue a direção. Chegada, cancelamento, pausa e reduzir movimento voltam ao repouso. Continua o mesmo `MotorRotaPetV2`.
+- As caixas da quitinete descem para o piso, à frente da geladeira, sem cobrir a porta. O PNG não mudou.
+- Os potes de água e ração ficam lado a lado, com folga pela largura visível, nas três moradias.
+- Sem mudança de economia, save, necessidades ou regra de gameplay.
+
+## 2026-12-20 — Moradias V1 candidatas
+
+Integração visual candidata do pacote de moradias. Continua candidato: o aceite visual não foi registrado.
+
+- A quitinete jogável passou a `CompositorMoradia`, com estrutura, janela regional, mobília inicial e iluminação por período. `quitinete_vazia.png` fica para rollback.
+- `CatalogoMoradiasV1` resolve Paraíba, São Paulo e Amazonas. Outro lugar usa vista neutra.
+- Apartamento e casa entram no laboratório `scenes/dev/laboratorio_moradias.tscn`. A troca de nível de móvel não altera o save.
+- O fluxo de mudança, a caminhada e a porta animada continuam pendentes. O piloto ilustrado não substitui o paper doll.
+- Sem compra, economia nova ou mudança de schema.
+
 ## 2026-12-20 — Âncoras do palco do Novo Jogo candidatas
 
 Correção de composição da vitrine. Continua candidato: o aceite visual não foi registrado.

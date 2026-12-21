@@ -1,0 +1,1700 @@
+{
+  "versao": "moradias-v1-lote-visual",
+  "estado": "candidato",
+  "resolucao_jogo": [
+    844,
+    390
+  ],
+  "canvas_cenario": [
+    1024,
+    474
+  ],
+  "coordenadas": "Todas em pixels do cenário fonte; conversão uniforme e única para palco. Sem offsets por resolução.",
+  "periodos_propostos": {
+    "manha": [
+      420,
+      540
+    ],
+    "dia": [
+      540,
+      1020
+    ],
+    "tarde": [
+      1020,
+      1140
+    ],
+    "noite": [
+      1140,
+      1381
+    ]
+  },
+  "regioes_suportadas": [
+    "paraiba",
+    "sao_paulo",
+    "amazonas"
+  ],
+  "fallback_regiao": "não substituir uma região por outra; usar vista genérica identificada em integração futura, ou janela atual até arte disponível",
+  "estruturas": {
+    "quitinete": {
+      "arquivo": "assets/art/moradias/v1/estrutura/quitinete.png",
+      "canvas": [
+        1024,
+        474
+      ],
+      "sha256": "96087dc62b3901b5e2877d3c2be24e58d07812ba642d81b3a3e018761bd6d21c",
+      "janelas": [
+        {
+          "panorama": [
+            159,
+            100,
+            132,
+            122
+          ],
+          "vidros": [
+            [
+              159,
+              100,
+              64,
+              122
+            ],
+            [
+              232,
+              100,
+              59,
+              122
+            ]
+          ]
+        }
+      ],
+      "entrada": {
+        "vao": [
+          904,
+          125,
+          82,
+          216
+        ],
+        "pe": [
+          945,
+          350
+        ]
+      },
+      "piso": [
+        [
+          105,
+          358
+        ],
+        [
+          870,
+          358
+        ],
+        [
+          1000,
+          447
+        ],
+        [
+          30,
+          447
+        ]
+      ],
+      "slots": {
+        "cama": [
+          139,
+          357
+        ],
+        "mesa": [
+          370,
+          349
+        ],
+        "computador": [
+          370,
+          244
+        ],
+        "cadeira": [
+          370,
+          378
+        ],
+        "pia": [
+          570,
+          343
+        ],
+        "fogao": [
+          687,
+          343
+        ],
+        "geladeira": [
+          790,
+          343
+        ],
+        "caixas": [
+          820,
+          400
+        ],
+        "agua": [
+          150,
+          387
+        ],
+        "comida": [
+          230,
+          387
+        ],
+        "pet_cama": [
+          144,
+          407
+        ],
+        "cafe": [
+          420,
+          244
+        ]
+      }
+    },
+    "apartamento": {
+      "arquivo": "assets/art/moradias/v1/estrutura/apartamento.png",
+      "canvas": [
+        1024,
+        474
+      ],
+      "sha256": "d7b951860488fba059610d580a51044232d64af572b73575c9c473cf4898afc1",
+      "janelas": [
+        {
+          "panorama": [
+            335,
+            121,
+            181,
+            93
+          ],
+          "vidros": [
+            [
+              335,
+              121,
+              85,
+              93
+            ],
+            [
+              428,
+              121,
+              88,
+              93
+            ]
+          ]
+        }
+      ],
+      "entrada": {
+        "vao": [
+          947,
+          117,
+          58,
+          226
+        ],
+        "pe": [
+          975,
+          362
+        ]
+      },
+      "piso": [
+        [
+          190,
+          331
+        ],
+        [
+          900,
+          331
+        ],
+        [
+          1004,
+          449
+        ],
+        [
+          27,
+          449
+        ]
+      ],
+      "slots": {
+        "sofa": [
+          290,
+          350
+        ],
+        "mesa": [
+          540,
+          327
+        ],
+        "computador": [
+          540,
+          225
+        ],
+        "cadeira": [
+          540,
+          370
+        ],
+        "pia": [
+          695,
+          315
+        ],
+        "fogao": [
+          795,
+          315
+        ],
+        "geladeira": [
+          885,
+          324
+        ],
+        "pet_cama": [
+          210,
+          406
+        ],
+        "agua": [
+          700,
+          410
+        ],
+        "comida": [
+          772,
+          410
+        ]
+      },
+      "observacao": "porta lateral esquerda representa quarto separado; quarto e banheiro ainda sem planta interna. A grade inferior da varanda permanece na estrutura, sem textura de paisagem atrás na V1."
+    },
+    "casa": {
+      "arquivo": "assets/art/moradias/v1/estrutura/casa.png",
+      "canvas": [
+        1024,
+        474
+      ],
+      "sha256": "8c824b9adb28f6f398597380d07b1a2c0d114c935c5ceb5373cbe89be1f675cc",
+      "janelas": [
+        {
+          "panorama": [
+            408,
+            101,
+            200,
+            164
+          ],
+          "vidros": [
+            [
+              408,
+              101,
+              200,
+              164
+            ]
+          ]
+        },
+        {
+          "panorama": [
+            739,
+            99,
+            95,
+            70
+          ],
+          "vidros": [
+            [
+              739,
+              99,
+              41,
+              70
+            ],
+            [
+              788,
+              99,
+              46,
+              70
+            ]
+          ]
+        }
+      ],
+      "entrada": {
+        "vao": [
+          948,
+          101,
+          58,
+          232
+        ],
+        "pe": [
+          977,
+          360
+        ]
+      },
+      "piso": [
+        [
+          180,
+          328
+        ],
+        [
+          900,
+          328
+        ],
+        [
+          1000,
+          449
+        ],
+        [
+          25,
+          449
+        ]
+      ],
+      "slots": {
+        "sofa": [
+          226,
+          390
+        ],
+        "mesa": [
+          385,
+          310
+        ],
+        "computador": [
+          385,
+          208
+        ],
+        "cadeira": [
+          385,
+          350
+        ],
+        "pia": [
+          695,
+          326
+        ],
+        "fogao": [
+          795,
+          326
+        ],
+        "geladeira": [
+          885,
+          330
+        ],
+        "pet_cama": [
+          125,
+          411
+        ],
+        "agua": [
+          700,
+          409
+        ],
+        "comida": [
+          772,
+          409
+        ]
+      },
+      "observacao": "Quarto e banheiro são transições futuras; a abertura central de jardim é uma vista, ainda não mapa navegável."
+    }
+  },
+  "paisagens": {
+    "paraiba": {
+      "manha": {
+        "arquivo": "assets/art/moradias/v1/paisagens/paraiba/manha.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "0c1f5ff95d496e5736c8d400b974d6f3b8250b457af357826befd97177f9eaeb"
+      },
+      "dia": {
+        "arquivo": "assets/art/moradias/v1/paisagens/paraiba/dia.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "6748429a15301316e83ff20769ebedea463f20af28437d4faa187fa4c88d2ef8"
+      },
+      "tarde": {
+        "arquivo": "assets/art/moradias/v1/paisagens/paraiba/tarde.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "b98375514a1aa34683e5cfa3e442884dac39928d69754566a211545238bac1a1"
+      },
+      "noite": {
+        "arquivo": "assets/art/moradias/v1/paisagens/paraiba/noite.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "e4eac448acf0d08921fbf252e76a1813ee9a7ebc70b0e643812f4b52d1368ad2"
+      }
+    },
+    "sao_paulo": {
+      "manha": {
+        "arquivo": "assets/art/moradias/v1/paisagens/sao_paulo/manha.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "8bb71f2063bb47008771bfe12192e5c421b1e0e582718c20f0066455a0bf84cb"
+      },
+      "dia": {
+        "arquivo": "assets/art/moradias/v1/paisagens/sao_paulo/dia.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "1ee309f3d02badd19914c94979d49e4d3eb795539c936be61f3e0b99f236e165"
+      },
+      "tarde": {
+        "arquivo": "assets/art/moradias/v1/paisagens/sao_paulo/tarde.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "5715a93640a685388cb6cd72e812e528c26bc87bd3778c9a01b5181080ed8b27"
+      },
+      "noite": {
+        "arquivo": "assets/art/moradias/v1/paisagens/sao_paulo/noite.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "63718605c8ee3570c2130529089b797b3fe2e647b4efb4cd9399739540b6d602"
+      }
+    },
+    "amazonas": {
+      "manha": {
+        "arquivo": "assets/art/moradias/v1/paisagens/amazonas/manha.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "a8b70806eabf2ab271d1c0fd01664e55e678f8032c9e55229a3872fedcf7aa13"
+      },
+      "dia": {
+        "arquivo": "assets/art/moradias/v1/paisagens/amazonas/dia.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "3df43144371b286c106865ba9f8ba88a7955a4b31e3209b20ecbf3dbcc4648ad"
+      },
+      "tarde": {
+        "arquivo": "assets/art/moradias/v1/paisagens/amazonas/tarde.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "afad74d748dc8d5ff7669c0654d13d8cfb6866bbe8500f541699f412910ac977"
+      },
+      "noite": {
+        "arquivo": "assets/art/moradias/v1/paisagens/amazonas/noite.png",
+        "canvas": [
+          360,
+          360
+        ],
+        "sha256": "4954bb5d01e878a70082a72f53a1bc4691365eb73c972dfdb25720d0512ee182"
+      }
+    }
+  },
+  "objetos": {
+    "cama/01_colchao": {
+      "arquivo": "assets/art/moradias/v1/objetos/cama/01_colchao.png",
+      "canvas": [
+        210,
+        190
+      ],
+      "ancora": [
+        105,
+        185
+      ],
+      "bbox": [
+        52,
+        77,
+        106,
+        109
+      ],
+      "recorte_fonte": [
+        25,
+        145,
+        200,
+        206
+      ],
+      "sha256": "e3855dfe8a674048dc10651780ab6602bdff55bac0ea91a8761b8faef579372d"
+    },
+    "cama/02_solteiro": {
+      "arquivo": "assets/art/moradias/v1/objetos/cama/02_solteiro.png",
+      "canvas": [
+        210,
+        190
+      ],
+      "ancora": [
+        105,
+        185
+      ],
+      "bbox": [
+        52,
+        26,
+        105,
+        160
+      ],
+      "recorte_fonte": [
+        341,
+        72,
+        183,
+        279
+      ],
+      "sha256": "2d260d03ec63baff08f0db9ff06393a224a6a0a5d2173c4c43aeb3e01af45066"
+    },
+    "cama/03_casal": {
+      "arquivo": "assets/art/moradias/v1/objetos/cama/03_casal.png",
+      "canvas": [
+        210,
+        190
+      ],
+      "ancora": [
+        105,
+        185
+      ],
+      "bbox": [
+        20,
+        12,
+        170,
+        174
+      ],
+      "recorte_fonte": [
+        597,
+        85,
+        258,
+        264
+      ],
+      "sha256": "fbe5c7819d2929a85d32c1b35dd5d4194bfc45253c092056f0c5b4862b8a5b76"
+    },
+    "cama/04_premium": {
+      "arquivo": "assets/art/moradias/v1/objetos/cama/04_premium.png",
+      "canvas": [
+        210,
+        190
+      ],
+      "ancora": [
+        105,
+        185
+      ],
+      "bbox": [
+        7,
+        6,
+        195,
+        180
+      ],
+      "recorte_fonte": [
+        901,
+        69,
+        306,
+        282
+      ],
+      "sha256": "df0390d3a8cc300722b546553f1d8a9c7be51f28912b40dc1893d6a7342c7407"
+    },
+    "computador/01_notebook": {
+      "arquivo": "assets/art/moradias/v1/objetos/computador/01_notebook.png",
+      "canvas": [
+        200,
+        100
+      ],
+      "ancora": [
+        100,
+        95
+      ],
+      "bbox": [
+        55,
+        19,
+        89,
+        77
+      ],
+      "recorte_fonte": [
+        63,
+        464,
+        145,
+        126
+      ],
+      "sha256": "f0830817fcac8a6f7a55ab272785e8777fc25718cff7e087f241216fa79e699e"
+    },
+    "computador/02_desktop": {
+      "arquivo": "assets/art/moradias/v1/objetos/computador/02_desktop.png",
+      "canvas": [
+        200,
+        100
+      ],
+      "ancora": [
+        100,
+        95
+      ],
+      "bbox": [
+        34,
+        13,
+        131,
+        83
+      ],
+      "recorte_fonte": [
+        308,
+        456,
+        203,
+        128
+      ],
+      "sha256": "9e4cb1637eec8e29a2f071bcab52909f905136f50f336fa722e83377bc9f4ff8"
+    },
+    "computador/03_duplo": {
+      "arquivo": "assets/art/moradias/v1/objetos/computador/03_duplo.png",
+      "canvas": [
+        200,
+        100
+      ],
+      "ancora": [
+        100,
+        95
+      ],
+      "bbox": [
+        17,
+        10,
+        166,
+        86
+      ],
+      "recorte_fonte": [
+        575,
+        449,
+        261,
+        135
+      ],
+      "sha256": "079037845fc2a05ed1763142dbbac6ed57577a3082938572b9868591a438d1f2"
+    },
+    "computador/04_triplo": {
+      "arquivo": "assets/art/moradias/v1/objetos/computador/04_triplo.png",
+      "canvas": [
+        200,
+        100
+      ],
+      "ancora": [
+        100,
+        95
+      ],
+      "bbox": [
+        3,
+        14,
+        194,
+        82
+      ],
+      "recorte_fonte": [
+        883,
+        449,
+        326,
+        138
+      ],
+      "sha256": "6781cd24de92072d1bb868469f504bf40d7442a19eda44e300c176cd308e0803"
+    },
+    "geladeira/01_antiga": {
+      "arquivo": "assets/art/moradias/v1/objetos/geladeira/01_antiga.png",
+      "canvas": [
+        158,
+        200
+      ],
+      "ancora": [
+        79,
+        195
+      ],
+      "bbox": [
+        29,
+        40,
+        100,
+        156
+      ],
+      "recorte_fonte": [
+        59,
+        687,
+        153,
+        239
+      ],
+      "sha256": "12ab4b0f349818fe67563a7918b304f1ce6b7308390b2c3ed0bfda37eeb34017"
+    },
+    "geladeira/02_simples": {
+      "arquivo": "assets/art/moradias/v1/objetos/geladeira/02_simples.png",
+      "canvas": [
+        158,
+        200
+      ],
+      "ancora": [
+        79,
+        195
+      ],
+      "bbox": [
+        26,
+        12,
+        105,
+        184
+      ],
+      "recorte_fonte": [
+        343,
+        661,
+        153,
+        267
+      ],
+      "sha256": "de70e2aeedc4cdf995e6063584825e8659026d5c0e1a33bcc211f3a93abd69fd"
+    },
+    "geladeira/03_duplex": {
+      "arquivo": "assets/art/moradias/v1/objetos/geladeira/03_duplex.png",
+      "canvas": [
+        158,
+        200
+      ],
+      "ancora": [
+        79,
+        195
+      ],
+      "bbox": [
+        10,
+        4,
+        138,
+        192
+      ],
+      "recorte_fonte": [
+        625,
+        656,
+        196,
+        272
+      ],
+      "sha256": "08262f83b7bb2ec7d1d570ae6425815eb6250d22549c8cf88052763806a33f16"
+    },
+    "geladeira/04_premium": {
+      "arquivo": "assets/art/moradias/v1/objetos/geladeira/04_premium.png",
+      "canvas": [
+        158,
+        200
+      ],
+      "ancora": [
+        79,
+        195
+      ],
+      "bbox": [
+        4,
+        12,
+        150,
+        184
+      ],
+      "recorte_fonte": [
+        938,
+        649,
+        230,
+        282
+      ],
+      "sha256": "72a5bca25c94d068ae8460f178c16daf791ab79c0c6da24328ce9d68da85e606"
+    },
+    "cadeira/01_madeira": {
+      "arquivo": "assets/art/moradias/v1/objetos/cadeira/01_madeira.png",
+      "canvas": [
+        124,
+        146
+      ],
+      "ancora": [
+        62,
+        141
+      ],
+      "bbox": [
+        28,
+        20,
+        67,
+        122
+      ],
+      "recorte_fonte": [
+        68,
+        1009,
+        129,
+        236
+      ],
+      "sha256": "001d9bde4d838bbb129a92a4fba974a1bcee150c8317cfddf899d9e1267ba53d"
+    },
+    "cadeira/02_escritorio": {
+      "arquivo": "assets/art/moradias/v1/objetos/cadeira/02_escritorio.png",
+      "canvas": [
+        124,
+        146
+      ],
+      "ancora": [
+        62,
+        141
+      ],
+      "bbox": [
+        17,
+        18,
+        90,
+        124
+      ],
+      "recorte_fonte": [
+        333,
+        997,
+        182,
+        250
+      ],
+      "sha256": "255b38a038e8b6908a1d08fc779e58d34b86a5e8e7731e3d4c1b975489514bd3"
+    },
+    "cadeira/03_gamer": {
+      "arquivo": "assets/art/moradias/v1/objetos/cadeira/03_gamer.png",
+      "canvas": [
+        124,
+        146
+      ],
+      "ancora": [
+        62,
+        141
+      ],
+      "bbox": [
+        13,
+        5,
+        98,
+        137
+      ],
+      "recorte_fonte": [
+        627,
+        974,
+        198,
+        276
+      ],
+      "sha256": "7ab9b94cda76052d785498e593745441c4d3a92f26a7798e4cc708af91540c64"
+    },
+    "cadeira/04_ergonomica": {
+      "arquivo": "assets/art/moradias/v1/objetos/cadeira/04_ergonomica.png",
+      "canvas": [
+        124,
+        146
+      ],
+      "ancora": [
+        62,
+        141
+      ],
+      "bbox": [
+        9,
+        4,
+        105,
+        138
+      ],
+      "recorte_fonte": [
+        947,
+        975,
+        210,
+        275
+      ],
+      "sha256": "a390508f47bf64aed312c13dc08a22038000bf60feabd5cf2dc91e07ba1bec67"
+    },
+    "mesa/01_simples": {
+      "arquivo": "assets/art/moradias/v1/objetos/mesa/01_simples.png",
+      "canvas": [
+        200,
+        134
+      ],
+      "ancora": [
+        100,
+        129
+      ],
+      "bbox": [
+        23,
+        22,
+        154,
+        108
+      ],
+      "recorte_fonte": [
+        38,
+        108,
+        259,
+        182
+      ],
+      "sha256": "43d4f8c0db33592a15fcca4cd0ff665665c26e4afdac0dfd4881e11fa06c76dc"
+    },
+    "mesa/02_melhorada": {
+      "arquivo": "assets/art/moradias/v1/objetos/mesa/02_melhorada.png",
+      "canvas": [
+        200,
+        134
+      ],
+      "ancora": [
+        100,
+        129
+      ],
+      "bbox": [
+        4,
+        22,
+        192,
+        108
+      ],
+      "recorte_fonte": [
+        337,
+        108,
+        323,
+        181
+      ],
+      "sha256": "315b250f1f7508c29854cd5a2840cf80766e0d78fd5cbab67da6ec8e593a9328"
+    },
+    "cozinha/pia": {
+      "arquivo": "assets/art/moradias/v1/objetos/cozinha/pia.png",
+      "canvas": [
+        146,
+        156
+      ],
+      "ancora": [
+        73,
+        151
+      ],
+      "bbox": [
+        3,
+        8,
+        139,
+        144
+      ],
+      "recorte_fonte": [
+        714,
+        47,
+        243,
+        251
+      ],
+      "sha256": "ed46591274de2457aafdd5b530c5d66897f5942c42d996f57dd8984228ff11fe"
+    },
+    "cozinha/fogao": {
+      "arquivo": "assets/art/moradias/v1/objetos/cozinha/fogao.png",
+      "canvas": [
+        116,
+        148
+      ],
+      "ancora": [
+        58,
+        143
+      ],
+      "bbox": [
+        11,
+        4,
+        93,
+        140
+      ],
+      "recorte_fonte": [
+        1030,
+        54,
+        167,
+        251
+      ],
+      "sha256": "fbaeebae19da11f2ee1dc9535588fb9ce548425e6f660ebc7ecb9ea6341228bb"
+    },
+    "sofa/01_basico": {
+      "arquivo": "assets/art/moradias/v1/objetos/sofa/01_basico.png",
+      "canvas": [
+        200,
+        140
+      ],
+      "ancora": [
+        100,
+        135
+      ],
+      "bbox": [
+        15,
+        13,
+        170,
+        123
+      ],
+      "recorte_fonte": [
+        26,
+        401,
+        282,
+        204
+      ],
+      "sha256": "2f9061f0b60ba31355b0f15e55ab34b4444b70f317ca13a858c9019c3a4cdf70"
+    },
+    "sofa/02_confortavel": {
+      "arquivo": "assets/art/moradias/v1/objetos/sofa/02_confortavel.png",
+      "canvas": [
+        200,
+        140
+      ],
+      "ancora": [
+        100,
+        135
+      ],
+      "bbox": [
+        4,
+        21,
+        192,
+        115
+      ],
+      "recorte_fonte": [
+        339,
+        399,
+        352,
+        211
+      ],
+      "sha256": "89bc7e38102b4dc1688b25e2e4d66327e3f0da71587bf587a16b2e9a662b854f"
+    },
+    "mudanca/caixas": {
+      "arquivo": "assets/art/moradias/v1/objetos/mudanca/caixas.png",
+      "canvas": [
+        110,
+        120
+      ],
+      "ancora": [
+        55,
+        115
+      ],
+      "bbox": [
+        6,
+        1,
+        97,
+        115
+      ],
+      "recorte_fonte": [
+        754,
+        391,
+        187,
+        222
+      ],
+      "sha256": "102a9f9341cd4d71b7a81c41b7ff12d22066be616892acb11cb8b802a74d93c7"
+    },
+    "decoracao/caneca": {
+      "arquivo": "assets/art/moradias/v1/objetos/decoracao/caneca.png",
+      "canvas": [
+        45,
+        42
+      ],
+      "ancora": [
+        22,
+        37
+      ],
+      "bbox": [
+        4,
+        7,
+        36,
+        31
+      ],
+      "recorte_fonte": [
+        1039,
+        441,
+        155,
+        134
+      ],
+      "sha256": "4ecaddcb4756ff25415f606189649f18094d1fbf7efb4c55a2cf6a3d0785747c"
+    },
+    "pet/agua": {
+      "arquivo": "assets/art/moradias/v1/objetos/pet/agua.png",
+      "canvas": [
+        64,
+        46
+      ],
+      "ancora": [
+        32,
+        41
+      ],
+      "bbox": [
+        4,
+        5,
+        55,
+        37
+      ],
+      "recorte_fonte": [
+        75,
+        719,
+        181,
+        123
+      ],
+      "sha256": "4d771f68820a8c3d4c4636b3f3c663ee3c990efe6686e97eb42d7bcf453cf160"
+    },
+    "pet/comida": {
+      "arquivo": "assets/art/moradias/v1/objetos/pet/comida.png",
+      "canvas": [
+        64,
+        46
+      ],
+      "ancora": [
+        32,
+        41
+      ],
+      "bbox": [
+        4,
+        5,
+        55,
+        37
+      ],
+      "recorte_fonte": [
+        370,
+        715,
+        189,
+        126
+      ],
+      "sha256": "eaa225654eabd76ce2d57941845bacc410bdd9708925ec8844006ac204071dab"
+    },
+    "pet/cama": {
+      "arquivo": "assets/art/moradias/v1/objetos/pet/cama.png",
+      "canvas": [
+        128,
+        75
+      ],
+      "ancora": [
+        64,
+        70
+      ],
+      "bbox": [
+        11,
+        2,
+        105,
+        69
+      ],
+      "recorte_fonte": [
+        658,
+        691,
+        250,
+        164
+      ],
+      "sha256": "a41965b1553197c7eb785e3609d3727d143cd20caa232202159422459d23258b"
+    },
+    "pet/arranhador": {
+      "arquivo": "assets/art/moradias/v1/objetos/pet/arranhador.png",
+      "canvas": [
+        88,
+        118
+      ],
+      "ancora": [
+        44,
+        113
+      ],
+      "bbox": [
+        4,
+        18,
+        79,
+        96
+      ],
+      "recorte_fonte": [
+        1010,
+        653,
+        171,
+        208
+      ],
+      "sha256": "29512e29b590111b602032df823fdc439ed60a27511fca0943078a42d52e0fe9"
+    },
+    "banheiro/pia_espelho": {
+      "arquivo": "assets/art/moradias/v1/objetos/banheiro/pia_espelho.png",
+      "canvas": [
+        110,
+        164
+      ],
+      "ancora": [
+        55,
+        159
+      ],
+      "bbox": [
+        2,
+        5,
+        105,
+        155
+      ],
+      "recorte_fonte": [
+        981,
+        933,
+        188,
+        278
+      ],
+      "sha256": "b1dd969ffe02c1811a43f85c1aa8d9b0720bd51d39a23096a0d2db77ae825f77"
+    },
+    "porta/00_fechada": {
+      "arquivo": "assets/art/moradias/v1/porta/00_fechada.png",
+      "canvas": [
+        164,
+        230
+      ],
+      "ancora": [
+        160,
+        225
+      ],
+      "bbox": [
+        27,
+        4,
+        134,
+        222
+      ],
+      "recorte_fonte": [
+        83,
+        940,
+        168,
+        279
+      ],
+      "sha256": "a6917abe40f070e45c335ba7a697bd482560860388d2c8f67f1417ade9fcdb21"
+    },
+    "porta/01_entreaberta": {
+      "arquivo": "assets/art/moradias/v1/porta/01_entreaberta.png",
+      "canvas": [
+        164,
+        230
+      ],
+      "ancora": [
+        160,
+        225
+      ],
+      "bbox": [
+        60,
+        4,
+        101,
+        222
+      ],
+      "recorte_fonte": [
+        417,
+        930,
+        135,
+        297
+      ],
+      "sha256": "3d41b6154df09295d6dc10187b4fd8639b912ccb422a1b0a67a51ee49dd3a975"
+    },
+    "porta/02_aberta": {
+      "arquivo": "assets/art/moradias/v1/porta/02_aberta.png",
+      "canvas": [
+        164,
+        230
+      ],
+      "ancora": [
+        160,
+        225
+      ],
+      "bbox": [
+        111,
+        4,
+        50,
+        222
+      ],
+      "recorte_fonte": [
+        764,
+        931,
+        67,
+        296
+      ],
+      "sha256": "583bc44e5af798b9d0cbfef40efa5f26ebbc8286f596deb95d3a0a7e65f4f2ea"
+    }
+  },
+  "dev_piloto_referencia": {
+    "andar_frente/00": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_frente/00.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        20,
+        26,
+        88,
+        219
+      ],
+      "recorte_fonte": [
+        70,
+        27,
+        137,
+        340
+      ],
+      "sha256": "9b1ceaa5e709f95502a1f5dde6f7bf7a904e5d81408078ed555ddf74774b36ee"
+    },
+    "andar_frente/01": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_frente/01.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        19,
+        28,
+        89,
+        217
+      ],
+      "recorte_fonte": [
+        323,
+        27,
+        138,
+        336
+      ],
+      "sha256": "00fc08e5e28463b3a8a6f784f297f47d835fb926defe942d9bf1a6dc6fc6c35f"
+    },
+    "andar_frente/02": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_frente/02.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        21,
+        26,
+        86,
+        219
+      ],
+      "recorte_fonte": [
+        582,
+        27,
+        134,
+        340
+      ],
+      "sha256": "157283fd65b4728c483480bf663e2eabfcf7867fd51092b6f4fe8570e5fdd5f5"
+    },
+    "andar_frente/03": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_frente/03.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        19,
+        28,
+        89,
+        217
+      ],
+      "recorte_fonte": [
+        835,
+        27,
+        138,
+        336
+      ],
+      "sha256": "cd976113f5f76d00f1f97360789bb4b3797e1b8fb6d9ba54e52e432363dfef79"
+    },
+    "andar_direita/00": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_direita/00.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        12,
+        35,
+        103,
+        210
+      ],
+      "recorte_fonte": [
+        56,
+        410,
+        160,
+        325
+      ],
+      "sha256": "c276df68d27b43fb33277fdca7e76e48d2ed8e9acea27b4fc9d9d21cb9a07f54"
+    },
+    "andar_direita/01": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_direita/01.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        39,
+        35,
+        50,
+        210
+      ],
+      "recorte_fonte": [
+        352,
+        410,
+        77,
+        325
+      ],
+      "sha256": "fb1968bb71baae5af484074444570d76185552c2d16661d608d9b0d3c42f1694"
+    },
+    "andar_direita/02": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_direita/02.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        9,
+        35,
+        110,
+        210
+      ],
+      "recorte_fonte": [
+        561,
+        410,
+        171,
+        325
+      ],
+      "sha256": "ef5da580cd7bd8c241f45c69884469136150d23e6e1461746e0ff5d8593c4a16"
+    },
+    "andar_direita/03": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_direita/03.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        39,
+        35,
+        49,
+        210
+      ],
+      "recorte_fonte": [
+        865,
+        410,
+        76,
+        325
+      ],
+      "sha256": "bdb1fecfc1b32636be93714f7bae1d6cdddfed9c20c1780fea94de0bf6f61232"
+    },
+    "andar_costas/00": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_costas/00.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        20,
+        30,
+        87,
+        215
+      ],
+      "recorte_fonte": [
+        63,
+        795,
+        135,
+        333
+      ],
+      "sha256": "43268190e180810ef809bd1f1fdfe9f748df7116dfd63efa4e8f8545e359a740"
+    },
+    "andar_costas/01": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_costas/01.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        23,
+        34,
+        82,
+        211
+      ],
+      "recorte_fonte": [
+        325,
+        795,
+        127,
+        327
+      ],
+      "sha256": "48dc24d822f3262c97e4fd0f42c84d40cc0b975f7cd3946cde48682dc720a459"
+    },
+    "andar_costas/02": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_costas/02.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        20,
+        30,
+        88,
+        215
+      ],
+      "recorte_fonte": [
+        573,
+        795,
+        136,
+        333
+      ],
+      "sha256": "1e2b4805702f02d53e8b7b6fe786804b93f3dd9b2d0ac42561f5e0efd43386cf"
+    },
+    "andar_costas/03": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_costas/03.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        23,
+        34,
+        82,
+        211
+      ],
+      "recorte_fonte": [
+        838,
+        795,
+        127,
+        327
+      ],
+      "sha256": "4a2811f9c21b8d133d26937143ed549f49384f6496a5b204632b35775cf2e228"
+    },
+    "ociosidade/00": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/ociosidade/00.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        19,
+        23,
+        90,
+        222
+      ],
+      "recorte_fonte": [
+        65,
+        1180,
+        140,
+        344
+      ],
+      "sha256": "72527b52fa4637c215ae021eb4446a42bc4c37686dbae03c58e30c75ecae10ae"
+    },
+    "ociosidade/01": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/ociosidade/01.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        22,
+        24,
+        84,
+        221
+      ],
+      "recorte_fonte": [
+        322,
+        1181,
+        130,
+        343
+      ],
+      "sha256": "e681f942b90894ee84d7e6d7cc8f2c0e8887608c9305c78ae9d73149fc625d60"
+    },
+    "ociosidade/02": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/ociosidade/02.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        23,
+        13,
+        81,
+        232
+      ],
+      "recorte_fonte": [
+        580,
+        1165,
+        126,
+        359
+      ],
+      "sha256": "98f7896b89e13a0c695caf97b0f7d5d8530c0eab017f2c44cc9cf21d3177f96e"
+    },
+    "ociosidade/03": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/ociosidade/03.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "bbox": [
+        22,
+        26,
+        83,
+        219
+      ],
+      "recorte_fonte": [
+        842,
+        1185,
+        128,
+        339
+      ],
+      "sha256": "78f0cb05f844ed7fd0f0fc6a987e111269384005f6a926fa43b220f18dd32357"
+    },
+    "andar_esquerda/00": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_esquerda/00.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "sha256": "3392c76b0ecfe80df9eff2744b225a408964c5fc41f0c63bd3def4a89b8df50c",
+      "espelho_de": "referencia/moradias/v1/piloto_dev/andar_direita/00.png"
+    },
+    "andar_esquerda/01": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_esquerda/01.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "sha256": "9486a28aac99fac3471d402ab2c86870d4668c6ea14216fdc465bbba3b9b7cf8",
+      "espelho_de": "referencia/moradias/v1/piloto_dev/andar_direita/01.png"
+    },
+    "andar_esquerda/02": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_esquerda/02.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "sha256": "3f304a501c4493545c9f5cdff3c7311a8733d6edf12ffbce4bd3b680fbbc7632",
+      "espelho_de": "referencia/moradias/v1/piloto_dev/andar_direita/02.png"
+    },
+    "andar_esquerda/03": {
+      "arquivo": "referencia/moradias/v1/piloto_dev/andar_esquerda/03.png",
+      "canvas": [
+        128,
+        256
+      ],
+      "ancora": [
+        64,
+        244
+      ],
+      "sha256": "9a7e774a80b7ca069c5a56757e6dae391a495d7c90c61e309a9fb930e1756ba9",
+      "espelho_de": "referencia/moradias/v1/piloto_dev/andar_direita/03.png"
+    }
+  },
+  "pronto_paper_doll": 0,
+  "pendencias": [
+    "planta de quarto/banheiro e quintal navegáveis",
+    "demais regiões e transições de iluminação sem reflexo diurno fixo",
+    "mobília faltante (TV, ventilador, climatização, banheiros completos)",
+    "poses modulares aprovadas para 72 geometrias e ações; piloto não tem máscaras",
+    "frente e costas precisam redesenho de passada alternada",
+    "encaixe e oclusão da porta lateral apartamento/casa",
+    "colisões e rotas de runtime",
+    "aceite visual no Godot"
+  ]
+}

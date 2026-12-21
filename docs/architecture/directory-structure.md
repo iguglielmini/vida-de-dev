@@ -29,6 +29,8 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `catalogo.gd` | Pets, origens, regiões, vagas antigas, chefes, recrutadores |
 | `catalogo_pets.gd` | Arte dos pets: id real, chave V2, SpriteFrames, cache e fallback |
 | `catalogo_novo_jogo_v2.gd` | Arte, propostas visuais e resolvedor de pose do Novo Jogo V2 |
+| `catalogo_moradias_v1.gd` | Manifesto, região, período, mobília e âncoras das moradias V1 |
+| `catalogo_caminhada_v3a.gd` | Piloto candidato de caminhada: preset exato, fase e caminhos |
 | `contato_palco_v21b.gd` | Matemática de âncora do piloto de contato. Não desenha. |
 | `ancoras_palco_novo_jogo.gd` | Âncoras do palco do Novo Jogo, da arte do estúdio para a vitrine |
 | `validacao_novo_jogo.gd` | Nome do dev, nome do pet, origem e região na criação |
@@ -52,8 +54,8 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `CompositorMoradia` em `compositor_moradia.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`.
 
 ## scenes/
 
-`abertura`, `menu/tela_inicial`, `opcoes`, `novo_jogo`, `mudanca`, `casa`, `celular`, `teste/teste_tecnico`, `entrevista`, `trabalho`, `fim_de_jogo`, `dev/character_lab`.
+`abertura`, `menu/tela_inicial`, `opcoes`, `novo_jogo`, `mudanca`, `casa`, `celular`, `teste/teste_tecnico`, `entrevista`, `trabalho`, `fim_de_jogo`, `dev/character_lab`, `dev/laboratorio_moradias`.

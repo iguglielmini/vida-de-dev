@@ -4,15 +4,12 @@ extends Control
 
 const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 const CENA_FIM := "res://scenes/fim_de_jogo/fim_de_jogo.tscn"
-const HORA_ANOITECER := 17 * 60
-const HORA_NOITE := 19 * 60
 const TEMPO_AVISO := 2.5
-## Cor que multiplica o quarto à noite (azulado e escuro).
-const TOM_NOITE := Color(0.42, 0.45, 0.75)
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 
 @onready var _noite: ColorRect = %Noite
+@onready var _quarto: CompositorMoradia = %Quarto
 @onready var _moradores: Moradores = %Moradores
 @onready var _data: Label = %Data
 @onready var _hora: Label = %Hora
@@ -39,6 +36,19 @@ func _ready() -> void:
 	if not Trabalho.pode_dormir(Game.state):
 		Transicao.ir_para.call_deferred("res://scenes/trabalho/trabalho.tscn")
 		return
+	_quarto.configurar(
+		"quitinete",
+		CatalogoMoradiasV1.layout_inicial(),
+		Game.state.regiao_grupo,
+		Game.state.regiao_lugar,
+		Game.state.minuto,
+	)
+	_moradores.pe_personagem = CatalogoMoradiasV1.pe_personagem("quitinete")
+	_moradores.area_passeio = CatalogoMoradiasV1.area_passeio("quitinete")
+	if str(Game.state.pet.get("tipo", "")) == "peixe":
+		_moradores.canto_pet = CatalogoMoradiasV1.pe_peixe("quitinete")
+	else:
+		_moradores.canto_pet = CatalogoMoradiasV1.pe_pet("quitinete")
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
 	$Palco/ChipStatus.offset_bottom = 82.0
 	_saude_hud = Label.new()
@@ -53,9 +63,8 @@ func _ready() -> void:
 	trabalho.pressed.connect(func(): Transicao.ir_para("res://scenes/trabalho/trabalho.tscn"))
 	$Palco/Botoes.add_child(trabalho)
 	trabalho.name = "Trabalhar"
-	var multiplicar := CanvasItemMaterial.new()
-	multiplicar.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
-	_noite.material = multiplicar
+	_noite.visible = false
+	_noite.color = Color.WHITE
 	Game.tempo_mudou.connect(_atualizar)
 	Game.evento.connect(_on_evento)
 	%Pausar.pressed.connect(_pausar)
@@ -112,8 +121,8 @@ func _atualizar(s: GameState) -> void:
 	if has_node("Palco/Botoes/Trabalhar"):
 		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
 	_moradores.definir_base(Expressoes.do_jogador(s))
-	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
-	_noite.color = Color.WHITE.lerp(TOM_NOITE, clampf(t, 0.0, 1.0))
+	_quarto.aplicar_estado(s)
+	_moradores.modulate = CatalogoMoradiasV1.cor_periodo(CatalogoMoradiasV1.periodo_de(s.minuto))
 
 
 func _on_evento(nome: String) -> void:

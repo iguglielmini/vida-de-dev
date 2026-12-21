@@ -26,13 +26,13 @@ Integrado fora do save. V1 tem dois presets. V2A acrescenta oito. V2 cobre as 72
 
 ## O que não está integrado
 
-`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há quadros desses movimentos para a coleção. Não há café nem caminhada no personagem jogável. A digitação de costas vale para as aparências que `PostoV1.preset_de` reconhece.
+`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há café no personagem jogável. A caminhada V3A é candidata só no Character Lab, com quatro quadros por direção. A fase segue a distância percorrida. Parado volta ao Paper Doll frontal. Reduzir movimento congela o quadro 0. A casa jogável continua sem caminhada. A digitação de costas vale para as aparências que `PostoV1.preset_de` reconhece.
 
 O menu inicial candidato anima só a arte decorativa do terraço: mãos do dev, rabo do gato e fumaça do café. Esses loops não entram no save e param com reduzir movimento.
 
 ## Pets
 
-Candidato. `CompositorPet` monta um `AnimatedSprite2D` por pet, com `SpriteFrames` em cache. Canvas 128×112, âncora (64, 104), filtro Nearest. Andar é ciclo no sprite; o deslocamento vem de `Moradores`. Cães nascem desenhados à esquerda e gatos à direita. O espelho não desloca o retângulo. Peixe não espelha. `parado` usa o PNG V2. Sem pet não há compositor. Reduzir movimento congela um quadro significativo da ação e impede o passeio. A pausa congela o avanço. Sair da cena encerra o compositor. No Novo Jogo V2, a prévia usa o mesmo `CompositorPet`. Com reduzir movimento, volta ao sprite estático.
+Candidato. `CompositorPet` monta um `AnimatedSprite2D` por pet, com `SpriteFrames` em cache. Canvas 128×112, âncora (64, 104), filtro Nearest. Andar é ciclo no sprite; o deslocamento vem de `Moradores`. A posição lógica do pet permanece em ponto flutuante. Só o sprite arredonda. Cães nascem desenhados à esquerda e gatos à direita. O espelho não desloca o retângulo. Peixe não espelha. `parado` usa o PNG V2. Sem pet não há compositor. Reduzir movimento congela um quadro significativo da ação e impede o passeio. A pausa congela o avanço. Sair da cena encerra o compositor. No Novo Jogo V2, a prévia usa o mesmo `CompositorPet`. Com reduzir movimento, volta ao sprite estático.
 
 Os oito pets terrestres têm `dormir`: dois quadros alternados a 1050 ms. Cães e gatos passeiam na faixa da casa. O peixe nada no aquário. A casa dispara carinho ou observar quando o cuidado existente do app Saúde termina. Comer e beber autônomos esperam regra de estoque. Não há áudio novo. Cuidados novos, potes, cama, brinquedo e balão de pensamento não estão implementados. O piloto de contato V2.1B entra no palco só para `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. A cabeça reutiliza o Paper Doll aprovado e compensa o deslocamento de altura. O aquário usa o mesmo `CompositorPet`. Fora dessa combinação, a figura frontal permanece. Qualquer pose nova do dev usa o Paper Doll aprovado, via `FiguraPersonagem`. O ADR 0011 permanece PROPOSTO. A prioridade atual é visual.
 
