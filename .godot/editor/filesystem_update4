@@ -74,3 +74,6 @@ res://ui/popup_notificacao.gd
 res://ui/som_digitacao.gd
 res://tests/verificar_introducao.gd
 res://ui/cinematica_chegada.gd
+res://scenes/celular/app_inicio.gd
+res://scenes/celular/celular.tscn
+res://tests/verificar_consequencias.gd

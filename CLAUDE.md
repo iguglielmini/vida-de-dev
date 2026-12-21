@@ -35,6 +35,7 @@ python3 tools/validar_caminhada_v3a.py
 python3 tools/validar_moradia_v3b.py
 python3 tools/validar_digitacao.py
 python3 tools/validar_audio.py
+python3 tools/validar_celular_v3.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.
@@ -81,6 +82,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - A moradia V3B.1 é candidata. A casa jogável anda só nos presets com arte. Altura alta ainda não atravessa a porta.
 - A mobília V1.2 é candidata. A quitinete inicial usa cama horizontal e estação em 3/4. Upgrade, apartamento e casa continuam no V1. A chegada espera o personagem e o pet saírem do vão. Não declare aceite visual antes da revisão.
 - A introdução de partida nova é candidata. Novo Jogo abre direto a quitinete, e `CinematicaChegada` acompanha a chegada de `Moradores` com relógio parado. `scenes/mudanca` é rollback. Aparência sem caminhada ou sem passagem entra por corte curto. Teste: `godot --headless -s tests/verificar_introducao.gd`.
+- O Celular V3 é candidato. Home vertical e apps em paisagem. `vagas` é Linkadão. `empregos` é Contratos. Overlay em `CanvasLayer`. Pose de contato não entra enquanto `pose_aprovada` for falso. Rollback em `assets/art/celular/`. Não declare aceite visual antes da revisão.
 
 ## Fluxo
 

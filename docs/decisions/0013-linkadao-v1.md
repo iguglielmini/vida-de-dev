@@ -68,7 +68,7 @@ Desvantagens: o feed de um save existente muda a partir da próxima vaga sortead
 
 - Logos gerados por código (32 px, iniciais e glifo do setor). São identidade provisória até a revisão de arte.
 - Os nomes são paródia de marcas reais. O pacote avisa que precisam de revisão antes de uso comercial; o mapa de inspiração fica só em `referencia/linkadao/`, fora da importação do Godot.
-- Personagem segurando o celular continua sendo mãos e mangas recoloridas, sem pose do Paper Doll.
+- O Celular V3 candidato tira as mãos e mangas da cena. A pose de contato continua sem aceite.
 - Sem aceite visual do proprietário.
 
 ## Estratégia de evolução

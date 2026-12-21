@@ -1,5 +1,15 @@
 # Registro
 
+## 2026-12-21 — Celular V3 candidato
+
+Candidato a aceite visual. Sem mudança de save, economia ou IDs de app.
+
+- Home em smartphone vertical 190×354. Apps reais abrem na carcaça paisagem 720×320, com conteúdo 548×204.
+- `vagas` continua Linkadão. `empregos` continua Contratos. Estudos e Evolução são só arte.
+- Overlay em `CanvasLayer` acima do mundo e do HUD. Mãos, mangas e dedos antigos saíram da cena e ficaram no disco.
+- Pose de contato V2 não entra: o manifesto marca `pose_aprovada` falso.
+- Suíte: 331 testes, 0 falharam. Capturas e GIF reais em `_arquivo_local/relatorios_validacao/celular_v3/`.
+
 ## 2026-12-21 — Opções da pausa cobrem a casa
 
 Correção. Pausar → Opções deixava o personagem, o pet, o HUD e os botões da casa por cima da janela.

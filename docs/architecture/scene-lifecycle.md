@@ -14,7 +14,7 @@ expediente → teste não fica aqui; o teste técnico abre a partir da mensagem
 
 Padrão visual: raiz em tela cheia, `Fundo` (`ColorRect`) e `Palco` de 844×390 com offsets −422, −195, 422, 195.
 
-`Transicao` troca a cena. O celular é um controle por cima da casa ou de outra cena. O relógio de `Game` continua em `_process` com o celular aberto.
+`Transicao` troca a cena. O celular é um controle por cima da casa ou de outra cena. O overlay visual fica num `CanvasLayer` acima do mundo e do HUD. O relógio de `Game` continua em `_process` com o celular aberto.
 
 A tela de opções é uma camada por cima da cena atual, no menu e na pausa da casa. O `z_index` dela fica acima do HUD, da pausa e do personagem, cujo `z_index` acompanha o pé.
 

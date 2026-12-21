@@ -46,6 +46,8 @@ Godot 4.8, GDScript, sem C#. `project.godot` versão 0.1.0. Viewport 844×390, j
 
 O áudio usa os arquivos autorizados em `assets/audio/`. `Som` toca trilha do título, ambiente do expediente, clique, erro, vibração e bug. `SomDigitacao` clica nos dois terminais. O clique Mellau (CC BY-NC) não entra. Não há `export_presets.cfg`.
 
+O celular V3 é candidato. Home vertical e apps em paisagem. IDs intactos: `vagas` é Linkadão, `empregos` é Contratos. Overlay em `CanvasLayer`. Pose de contato não entra enquanto `pose_aprovada` for falso.
+
 ## Comandos
 
 ```bash
@@ -64,7 +66,9 @@ python3 tools/validar_moradias_v12.py
 python3 tools/validar_linkadao.py
 python3 tools/validar_digitacao.py
 python3 tools/validar_audio.py
+python3 tools/validar_celular_v3.py
 godot --headless -s tests/verificar_linkadao.gd
+godot --headless -s tests/verificar_celular_v3.gd
 godot --headless -s tests/verificar_som_digitacao.gd
 godot --headless -s tests/verificar_introducao.gd
 python3 tools/validar_caminhada_v3a.py
@@ -77,7 +81,9 @@ Introdução: `godot -s tests/capturar_introducao.gd` grava os quadros em `_arqu
 
 Linkadão V1: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as 12 telas e `godot -s tests/capturar_linkadao_gifs.gd` grava os quadros das animações, os dois em `_arquivo_local/relatorios_validacao/linkadao/`. `python3 tools/montar_gifs_linkadao.py` junta os quadros em GIFs. Textos do app ficam em `data/linkadao/textos_v1.json`, nunca nos scripts de interface. Ver ADR 0013.
 
-Resultado da suíte em 2026-12-21, depois do áudio autorizado: 326 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 322. Não reuse o número 326 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1 e a mobília V1.2 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
+Celular V3: `godot -s tests/capturar_celular_v3.gd` grava as telas em `_arquivo_local/relatorios_validacao/celular_v3/` e `python3 tools/montar_gif_celular_v3.py` monta o GIF.
+
+Resultado da suíte em 2026-12-21, depois do Celular V3 candidato: 331 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 326. Não reuse o número 331 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1, a mobília V1.2 e o Celular V3 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
 
 ## Arquitetura
 

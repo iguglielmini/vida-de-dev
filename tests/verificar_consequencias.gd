@@ -62,11 +62,11 @@ func rodar() -> void:
 	casa.get_node("Palco").add_child(celular)
 	await acomodar()
 	var botao_saude: Button
-	for b in celular.get_node("%Dock").find_children("*", "Button", true, false):
+	for b in celular.get_node("%TelaHome").find_children("*", "Button", true, false):
 		if b.tooltip_text == "Saúde":
 			botao_saude = b
 			break
-	verificar(botao_saude != null, "botão Saúde existe no dock")
+	verificar(botao_saude != null, "botão Saúde existe na home")
 	botao_saude.pressed.emit()
 	await acomodar()
 	var app: Control = celular._app

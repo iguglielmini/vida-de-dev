@@ -1,0 +1,476 @@
+{
+  "versao": "3.0-candidato",
+  "canvas": [
+    844,
+    390
+  ],
+  "filtro": "nearest",
+  "vertical": {
+    "posicao": [
+      485,
+      18
+    ],
+    "tamanho": [
+      190,
+      354
+    ],
+    "area_segura": [
+      12,
+      18,
+      166,
+      318
+    ],
+    "cabecalho": [
+      14,
+      20,
+      162,
+      34
+    ],
+    "grade": [
+      14,
+      61,
+      162,
+      222
+    ],
+    "celula": [
+      54,
+      74
+    ],
+    "rodape": [
+      14,
+      290,
+      162,
+      43
+    ]
+  },
+  "paisagem": {
+    "posicao": [
+      62,
+      35
+    ],
+    "tamanho": [
+      720,
+      320
+    ],
+    "area_segura": [
+      54,
+      30,
+      612,
+      258
+    ],
+    "cabecalho": [
+      54,
+      30,
+      612,
+      27
+    ],
+    "conteudo": [
+      86,
+      59,
+      548,
+      204
+    ],
+    "rodape": [
+      54,
+      266,
+      612,
+      22
+    ]
+  },
+  "apps": [
+    {
+      "id": "vagas",
+      "rotulo": "Linkadão",
+      "icone": "icones/linkadao.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "empregos",
+      "rotulo": "Contratos",
+      "icone": "icones/empregos.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "banco",
+      "rotulo": "Banco",
+      "icone": "icones/banco.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "mensagens",
+      "rotulo": "Mensagens",
+      "icone": "icones/mensagens.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "agenda",
+      "rotulo": "Agenda",
+      "icone": "icones/agenda.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "saude",
+      "rotulo": "Saúde",
+      "icone": "icones/saude.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "trabalho",
+      "rotulo": "Expediente",
+      "icone": "icones/expediente.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "transporte",
+      "rotulo": "Garagem",
+      "icone": "icones/garagem.png",
+      "pagina": 0,
+      "status": "ativo"
+    },
+    {
+      "id": "imoveis",
+      "rotulo": "Imóveis",
+      "icone": "icones/imoveis.png",
+      "pagina": 0,
+      "status": "bloqueado"
+    },
+    {
+      "id": "casa",
+      "rotulo": "Casa",
+      "icone": "icones/casa.png",
+      "pagina": 1,
+      "status": "bloqueado"
+    },
+    {
+      "id": "mochila",
+      "rotulo": "Mochila",
+      "icone": "icones/mochila.png",
+      "pagina": 1,
+      "status": "bloqueado"
+    },
+    {
+      "id": "startup",
+      "rotulo": "AbreFácil",
+      "icone": "icones/startup.png",
+      "pagina": 1,
+      "status": "bloqueado"
+    },
+    {
+      "id": null,
+      "rotulo": "Estudos",
+      "icone": "icones/estudos.png",
+      "pagina": 1,
+      "status": "planejado_v1"
+    },
+    {
+      "id": null,
+      "rotulo": "Evolução",
+      "icone": "icones/evolucao.png",
+      "pagina": 1,
+      "status": "planejado_v1"
+    }
+  ],
+  "arquivos": [
+    {
+      "caminho": "assets/art/personagem/paper/celular_v2/consultar.png",
+      "tamanho": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        30,
+        18,
+        98,
+        245
+      ],
+      "sha256": "7d867fddf13e02f6e674fd54bb4a8248aefbf49e960c79cadd37e4c55682ef24"
+    },
+    {
+      "caminho": "assets/art/personagem/paper/celular_v2/consultar_02.png",
+      "tamanho": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        28,
+        18,
+        97,
+        245
+      ],
+      "sha256": "0c10e53fe027338478a61d82762271e8adde9121b774101b39c8a58a163738fd"
+    },
+    {
+      "caminho": "assets/art/personagem/paper/celular_v2/retirar.png",
+      "tamanho": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        30,
+        18,
+        107,
+        245
+      ],
+      "sha256": "44aebbda26f8d2e16ef332a6195b6aa31ada0a3d2c2bae89de8c843c4ec403e5"
+    },
+    {
+      "caminho": "assets/art/personagem/paper/celular_v2/tocar.png",
+      "tamanho": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        28,
+        18,
+        97,
+        245
+      ],
+      "sha256": "01fee8895b2dc2469a00e80d5525bf1b928963ef8c399a4d00106000cc1ef858"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/carcaca-paisagem.png",
+      "tamanho": [
+        720,
+        320
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        720,
+        314
+      ],
+      "sha256": "3f36c150ecdef1f2d878ab92c170b58a890c2e92f6ff5eba53ebe73388640c1e"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/carcaca-vertical.png",
+      "tamanho": [
+        190,
+        354
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        190,
+        354
+      ],
+      "sha256": "4083d4ba30c50e535d322a50c69782a8d42a4923eb738c2a4b7e259728ebf28f"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/agenda.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        44
+      ],
+      "sha256": "a2a99d6d97c604570c13df2b835aa2d4cd0766e311c0161a950567f4a2866042"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/banco.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        1,
+        44,
+        43
+      ],
+      "sha256": "a48fe73e53b6e0a53996a74e2ce9cdc16c0f0a0b43bd4d6a3644291c56dedd76"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/casa.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        43,
+        44
+      ],
+      "sha256": "2d2c6d5145e7e5838b649a96a828735b84a2f69af002c5ee51d5a1b6d81b3975"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/empregos.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        1,
+        44,
+        43
+      ],
+      "sha256": "1cfb1fc0d3200fd0b69b7871e5e93f4dbb1014519beaef732865cc39f73fdd4b"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/estudos.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        1,
+        43,
+        44
+      ],
+      "sha256": "64ec01c3973a769780ae8608e8f9ecc0b516684b67743793031091a77b84b3fa"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/evolucao.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        1,
+        1,
+        42,
+        44
+      ],
+      "sha256": "e6a5ff5aa46e5c755edee4f80e308c86a222725f7769ca0fc7f530320c2a4862"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/expediente.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        44
+      ],
+      "sha256": "1c2d295d44225c374c0fa844a50e8edb869f906bf86319ebd5c8b2779fb6a0ed"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/garagem.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        1,
+        44,
+        43
+      ],
+      "sha256": "1e0158c41cfeea073b90c047b7d574099d4880253a6143614dd2764da5c63b0f"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/imoveis.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        43
+      ],
+      "sha256": "efde9d140b2185846e98c3522dd758e7879a983115a6456db25d1f118f0a6f23"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/linkadao.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        43,
+        44
+      ],
+      "sha256": "35ad307d355130827acd06f31e32a79bcccda558b01161f3bedf36dd408681c3"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/mensagens.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        43
+      ],
+      "sha256": "a0e792e3397322073f394e7d65f7012247d89d6f526e77806e02a63a4a25fd8d"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/mochila.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        43,
+        44
+      ],
+      "sha256": "224c0321720f9b1ffda7ba3423ca5c65baf210c080b32bdadfb58138e7256778"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/saude.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        43
+      ],
+      "sha256": "e9db19616b2cbfd3da48d111e108bea26c15fe87195c6d6fcb9592a79383ed27"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/startup.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        1,
+        1,
+        41,
+        44
+      ],
+      "sha256": "177ef833421a2d4bc68bd72064c219d227806e7276f251c8aaeeb86356dac8d5"
+    },
+    {
+      "caminho": "assets/art/ui/celular_v3/icones/vagas.png",
+      "tamanho": [
+        44,
+        44
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        44,
+        43
+      ],
+      "sha256": "e22fa0a436303526a02f6a1e39c506d5853e13f095b67e8ee9e18452bda3d7cd"
+    }
+  ]
+}

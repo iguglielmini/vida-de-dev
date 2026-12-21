@@ -12,6 +12,8 @@ Um menu separado da casa pararia o relógio ou esconderia o lugar onde o persona
 
 O celular abre por cima da cena. O relógio continua. Apps prontos: Linkadão, Expediente, Garagem, Mensagens, Empregos, Banco, Agenda e Saúde. Mochila, Imóveis, Casa e AbreFácil aparecem desligados.
 
+A integração candidata V3 usa home vertical e apps em paisagem, sem mudar os IDs. `vagas` é o Linkadão. `empregos` é Contratos. Estudos e Evolução não têm rota no MVP.
+
 ## Alternativas
 
 Um HUD com todos os botões na casa apertaria a tela de 844×390.
@@ -34,7 +36,7 @@ Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#g
 | Versão de destino | Transversal |
 | Status da decisão | EM USO |
 | Status de execução | IMPLEMENTADA |
-| Aceite visual | PENDENTE para o celular redesenhado |
+| Aceite visual | PENDENTE para o celular V3 candidato |
 | Dependências | 0002 |
 | Critérios de aceite | Apps abrem por cima da cena sem parar o relógio |
 | Pendências | Apps Mochila, Imóveis, Casa e AbreFácil desligados |

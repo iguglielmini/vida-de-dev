@@ -44,7 +44,7 @@ python3 tools/validar_moradia_v3b.py
 python3 tools/validar_moradias_v12.py
 ```
 
-Em 2026-12-21, depois do áudio autorizado: 326 testes de regra, 0 falharam. O baseline imediatamente anterior nesta árvore era 322. `validar_audio.py` conferiu 11 WAVs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md) e em [docs/technical/audio.md](docs/technical/audio.md).
+Em 2026-12-21, depois do Celular V3 candidato: 331 testes de regra, 0 falharam. O baseline imediatamente anterior nesta árvore era 326. `validar_celular_v3.py` conferiu 21 PNGs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
 
 Capturas, com janela:
 
