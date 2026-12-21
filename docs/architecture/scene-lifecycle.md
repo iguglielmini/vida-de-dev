@@ -1,9 +1,9 @@
 # Ciclo de vida das cenas
 
-A cena principal é `scenes/abertura/abertura.tscn`. O terminal da abertura e o da saída (`EfeitoDesligar`) digitam o texto e tocam o clique de `SomDigitacao`.
+A cena principal é `scenes/abertura/abertura.tscn`. O terminal da abertura e o da saída (`EfeitoDesligar`) digitam o texto e tocam o clique de `SomDigitacao`. A trilha do título toca na abertura e no menu. O expediente toca o ambiente de escritório.
 
 ```text
-abertura → tela inicial → novo jogo → mudança → casa
+abertura → tela inicial → novo jogo → casa (introdução na quitinete; `mudanca` só rollback)
 
 A tela inicial candidata V2 desenha o terraço com `MenuInicialArte`. Continuar, Novo jogo, Opções e Sair continuam no controlador `tela_inicial.gd`.
                        → continuar → casa
@@ -15,6 +15,8 @@ expediente → teste não fica aqui; o teste técnico abre a partir da mensagem
 Padrão visual: raiz em tela cheia, `Fundo` (`ColorRect`) e `Palco` de 844×390 com offsets −422, −195, 422, 195.
 
 `Transicao` troca a cena. O celular é um controle por cima da casa ou de outra cena. O relógio de `Game` continua em `_process` com o celular aberto.
+
+A tela de opções é uma camada por cima da cena atual, no menu e na pausa da casa. O `z_index` dela fica acima do HUD, da pausa e do personagem, cujo `z_index` acompanha o pé.
 
 `Game` instala `ConviteDaily` como `CanvasLayer`. O convite aparece na casa, no celular ou no expediente e usa os sinais do jogo. Não tem relógio próprio.
 

@@ -52,7 +52,8 @@ A quitinete usa `quitinete_v3b.png` com o vão aberto. `quitinete.png` permanece
 
 - Poses modulares de andar para as outras 70 geometrias, sentar, deitar, café, geladeira e carinho.
 - Passagem da porta para altura alta. A folha livre mede cerca de 234 px; a altura alta ainda não foi liberada.
-- `scenes/mudanca` permanece com legendas.
+- `scenes/mudanca` saiu do fluxo; fica como rollback.
+- Pose de carregar o aquário na chegada.
 - Aquário. O peixe usa `CompositorPet`, sem sprite de aquário neste pacote.
 - Apartamento e casa no fluxo jogável.
 - Plantas de quarto, banheiro e quintal.
@@ -61,3 +62,33 @@ A quitinete usa `quitinete_v3b.png` com o vão aberto. `quitinete.png` permanece
 - Aceite visual.
 
 Validador: `python3 tools/validar_moradias_v1.py` e `python3 tools/validar_moradias_v12.py`. Testes: `tests/test_moradias_v1.gd`, `tests/test_moradias_v11.gd`, `tests/test_moradias_v12.gd`, `tests/verificar_moradias_v1.gd`, `tests/verificar_moradias_v11.gd` e `tests/verificar_moradias_v12.gd`. Contrato: [production/moradias-v1.md](production/moradias-v1.md) e [production/moradias-v12-mobilia.md](production/moradias-v12-mobilia.md). Capturas da correção V1.1 em `_arquivo_local/relatorios_validacao/moradias_v11/`. Capturas da V1.2 em `_arquivo_local/relatorios_validacao/moradias_v12/`.
+
+## Introdução de partida nova
+
+Candidata a aceite visual desde 2026-12-21. Novo Jogo → Confirmar abre direto `scenes/casa`. A introdução roda na própria quitinete jogável, com a mesma composição que fica no jogo. `scenes/mudanca` e `quitinete_vazia.png` ficam só para rollback, fora do fluxo.
+
+- `Game.chegada_pendente` é consumida no `_ready` da casa, em todos os caminhos (inclusive com caminhada desligada). Carregar save, voltar do trabalho ou fechar o celular não repetem.
+- `Moradores` continua dono da chegada: estabelecimento (1,6 s, porta fechada, sem moradores), porta abrindo pelos sete quadros de `CatalogoPortaV3B`, personagem entrando com caminhada real, cão ou gato entrando atrás, porta fechando assim que os dois saem do vão (o pet termina o caminho com a porta fechando), olhar em volta quando há repouso direcional.
+- `CinematicaChegada` (`ui/cinematica_chegada.gd`) é só a camada: faixas, legendas, aviso do Linkadão, Pular e Continuar. Não desenha cenário nem moradores.
+- Aparência sem caminhada ou sem passagem pela porta (altura alta): corte curto de 0,6 s (`Moradores.DURACAO_CORTE`). A tela escurece, o personagem aparece já dentro num ponto livre, a tela clareia. Não há caminhada falsa nem travessia de parede. O corte não é cobertura de animação.
+- Peixe: o aquário já está no lugar (`pe_peixe`); o peixe não anda pela porta. A pose de carregar o aquário não existe e não é usada. Sem pet, a etapa some.
+- Legendas: "Enfim, seu primeiro lar. Pequeno, mas o boleto é grande.", a fala do pet e, no fim, saldo, aluguel e prazo reais da partida. O aviso do Linkadão usa `s.vagas.size()`. Não há número fixo.
+- Na tela final o personagem fica parado (sem rotina autônoma) até Continuar. Na saída, o HUD aparece depois que o aviso do Linkadão some.
+- Relógio parado (`Game.rodando = false`) e HUD escondido do começo até Continuar ou Pular. Toque no mundo e celular não respondem. Esc pula; no fim, Esc continua.
+- Pular cancela rotas, põe personagem e pet em pontos livres, fecha a porta, libera o jogo e mostra o aviso do Linkadão no HUD.
+- Reduzir movimento: a chegada termina no mesmo quadro e a camada abre direto no fim, sem animação.
+- Caminhada desligada nas opções: moradores parados no lugar, só legendas e aviso.
+
+Teste: `godot --headless -s tests/verificar_introducao.gd`. Quadros: `godot -s tests/capturar_introducao.gd`, depois `python3 tools/montar_gif_introducao.py`.
+
+### Cobertura da chegada (auditoria 2026-12-21)
+
+| Aparência | Caminhada | Porta | Como entra na introdução |
+|---|---|---|---|
+| V3A masculino médio/médio, camiseta, curto, sem óculos e barba | sim | passa | anda pela porta |
+| V3A feminino médio/médio, camiseta, curto, sem óculos e barba | sim | passa | anda pela porta |
+| V3B.1 masculino médio/médio, camiseta, curto, barba longa, óculos, Pintada | sim | passa | anda pela porta |
+| V3B.1 masculino gordo/alto, mesma roupa e acessórios | sim (aprovada) | não passa (241 px > folha de ~234 px) | corte curto |
+| Todas as outras combinações (70 geometrias e variações de cabelo, roupa, acessório, cor) | não | não se aplica | corte curto |
+
+O corte preserva a aparência escolhida e não conta como cobertura de animação. Depois da chegada, aparência sem caminhada fica parada: `Moradores.pode_andar()` bloqueia rotina, clique no piso e rota, para a figura nunca deslizar de frente (correção de 2026-12-21, captura do proprietário com barba longa e sem óculos). Pendências de produção: caminhada para as outras geometrias, recoloração na caminhada, passagem de altura alta pela porta e pose de carregar o aquário.

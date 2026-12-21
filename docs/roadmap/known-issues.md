@@ -4,7 +4,7 @@
 - Cartões do Linkadão: textos precisam quebrar na largura do app. Há teste de regressão para o limite.
 - `cavanhaque`, polo e blazer estão nos ids e não têm arte modular.
 - Não há cena de cliente.
-- O único áudio é o clique da digitação na abertura e na saída. Não há trilha, clique de botão nem som de notificação.
+- O áudio autorizado está integrado. Latido e miado do pet continuam só visuais. Não há mixagem medida para alto-falante de celular.
 - Não há preset de exportação.
 - `baguncado`, `cavanhaque` e barba feminina continuam sem pose de costas. No quadro e no desafio o desktop continua no lugar da sala.
 - Aprovação visual dos pilotos de expressão, piscar, fala e respiração não está registrada fora dos testes automáticos.
@@ -19,6 +19,7 @@
 - O popup de validação do Novo Jogo está integrado como candidato. Falta a revisão visual do proprietário. Origem e região já nascem selecionadas; o popup dessas etapas aparece quando a escolha fica vazia ou inválida.
 - A composição do palco do Novo Jogo está integrada como candidato. Falta a revisão visual do proprietário. Contato continua só no piloto com Pug, Laranja e peixe. As outras 69 geometrias e as raças fora do piloto permanecem no fallback frontal, sem pose de carinho simulada.
 - As moradias V1 estão integradas como candidato. A correção V1.1 da quitinete também é candidata. Falta a revisão visual do proprietário. A quitinete jogável usa a composição nova. Apartamento e casa ficam no laboratório. Região sem paisagem mostra vista neutra. O peixe ainda não tem aquário neste pacote. A faixa de passeio não desvia da mobília. Porta e poses de atividade esperam arte modular. O personagem nativo cobre parte da cadeira na quitinete.
+- A introdução de partida nova na quitinete é candidata (2026-12-21). Falta o aceite visual. Só quatro aparências entram andando; as demais e a altura alta entram por corte curto. Tabela em [moradias](../art/moradias.md#cobertura-da-chegada-auditoria-2026-12-21).
 - A moradia V3B.1 é candidata. A casa jogável anda só nos dois presets V3A e no preset masculino com barba longa e óculos (médio/médio e, desde 2026-12-21, gordo/alto, derivado por ferramenta e aprovado). As outras 70 geometrias, recoloração, cabelos e acessórios ainda não têm pose. Altura alta ainda não atravessa a porta. Perfil e costas não são Paper Doll modular. A pose de alcance da maçaneta espera revisão.
 - A mobília V1.2 é candidata. Falta a revisão visual do proprietário. Só a quitinete inicial usa a cama horizontal e a estação em 3/4. Upgrades, apartamento e casa continuam no desenho V1. Sentar, deitar, dormir e programar na casa ainda não têm pose. A cadeira ainda não separa encosto e assento. A chegada da partida real entra, o pet segue e a porta fecha. Sombras de contato, perspectiva mista com a cozinha e a respiração de 1 px ainda pedem olho do proprietário.
 - A implementação das novas funcionalidades dos pets está temporariamente adiada. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.

@@ -12,6 +12,11 @@ const MotorScript := preload("res://core/pets_v2/comportamento_pet_v2.gd")
 const RotaScript := preload("res://core/pets_v2/motor_rota_pet_v2.gd")
 const VEL_PET_CAO := 40.0
 const VEL_PET_GATO := 26.0
+## Corte curto da introdução para aparências sem caminhada ou sem passagem pela porta:
+## a tela escurece, o personagem aparece já dentro, num ponto livre, e a tela clareia.
+const DURACAO_CORTE := 0.6
+## Quitinete vazia, porta fechada, antes da porta abrir: o plano de estabelecimento.
+const DURACAO_ESTABELECIMENTO := 1.6
 
 var _figura: FiguraPersonagem
 var _pet: CompositorPet
@@ -139,18 +144,53 @@ func pular_chegada() -> void:
 	if not chegada_ativa and _estado_chegada == "":
 		_encerrar_chegada()
 		return
+	# Para tudo o que estava em curso antes de reposicionar: nada de rota pela metade.
+	if _rota_dev != null:
+		_rota_dev.cancelar()
+	if _rota != null:
+		_rota.cancelar()
+	_andando_dev = false
+	_andando = false
+	_alcance = false
+	_interacao_porta = false
+	_rota_pet_nav = false
+	_destino_pet_chegada = Vector2.ZERO
+	_definir_porta(0)
+	_montar_navegacao()
 	_figura.visible = true
-	_pe_dev_logico = pe_personagem
-	_colocar_dev(_pe_dev_logico)
+	_figura.modulate.a = 1.0
+	_colocar_dev(_ponto_livre_dev(CatalogoMoradiasV1.ponto_dentro("quitinete") if circulacao_casa else pe_personagem))
 	_figura.definir_caminhada(_aparencia, "frente", 0, false)
 	if _pet != null and _tipo_pet != "":
 		_pet.visible = true
 		if _tipo_pet == "peixe":
 			_colocar_pet(canto_pet)
 		else:
-			_colocar_pet(canto_pet)
-	_definir_porta(0)
+			_colocar_pet(_livre_pet_perto(canto_pet))
+	_aplicar_estado()
 	_encerrar_chegada()
+
+
+## Etapa atual da chegada ("" fora dela). A camada da introdução acompanha por aqui.
+func estado_chegada() -> String:
+	return _estado_chegada
+
+
+## A aparência atravessa a porta andando? Sem isso a chegada usa o corte curto.
+func cruza_porta() -> bool:
+	return CatalogoCaminhada.preset_de(_aparencia) != "" and CatalogoPortaV3B.passagem_liberada(_aparencia)
+
+
+func _ponto_livre_dev(pe: Vector2) -> Vector2:
+	if _nav_dev != null and not _nav_dev.livre(pe, _dyn_dev()):
+		return _nav_dev.ponto_livre_proximo(pe, _dyn_dev())
+	return pe
+
+
+func _livre_pet_perto(pe: Vector2) -> Vector2:
+	if _nav_pet != null and not _nav_pet.livre(pe, _dyn_pet()):
+		return _nav_pet.ponto_livre_proximo(pe, _dyn_pet())
+	return pe
 
 
 func clique_piso(ponto: Vector2) -> bool:
@@ -177,8 +217,14 @@ func interagir_porta() -> bool:
 	return ir_para(marcador)
 
 
+## Só desloca quem tem caminhada desenhada. Sem as poses, o personagem fica parado:
+## mover a figura de frente seria deslizar (flutuar), o que é proibido.
+func pode_andar() -> bool:
+	return CatalogoCaminhada.preset_de(_aparencia) != ""
+
+
 func ir_para(destino: Vector2) -> bool:
-	if not circulacao_casa:
+	if not circulacao_casa or not pode_andar():
 		return false
 	_montar_navegacao()
 	if _nav_dev == null:
@@ -363,33 +409,39 @@ func _passo_chegada(delta: float) -> void:
 	_relogio_chegada += delta
 	match _estado_chegada:
 		"vazia":
-			if _relogio_chegada > 0.45:
+			if _relogio_chegada > DURACAO_ESTABELECIMENTO:
 				_estado_chegada = "abrindo"
 				_relogio_chegada = 0.0
 		"abrindo":
 			_quadro_porta = mini(6, int(_relogio_chegada / CatalogoPortaV3B.DURACAO_QUADRO))
 			_definir_porta(_quadro_porta)
 			if _quadro_porta >= 6 and _relogio_chegada > 7.0 * CatalogoPortaV3B.DURACAO_QUADRO:
-				_figura.visible = true
 				_montar_navegacao()
-				_estado_chegada = "entrando_dev"
 				_relogio_chegada = 0.0
 				var destino := CatalogoMoradiasV1.ponto_dentro("quitinete")
-				var pode_cruzar := CatalogoCaminhada.preset_de(_aparencia) != "" and CatalogoPortaV3B.passagem_liberada(_aparencia)
-				if pode_cruzar:
+				if cruza_porta():
+					_figura.visible = true
+					_estado_chegada = "entrando_dev"
 					_pe_dev_logico = CatalogoMoradiasV1.ponto_porta("quitinete")
 					_colocar_dev(_pe_dev_logico)
 					ir_para(destino)
 				else:
-					print("Moradia V3B.1: passagem da porta não habilitada para esta aparência")
-					_pe_dev_logico = destino
-					_colocar_dev(destino)
-					_figura.definir_caminhada(_aparencia, "frente", 0, false)
+					# Sem caminhada ou sem passagem: corte curto, nunca deslizar nem atravessar.
+					print("Moradia V3B.1: chegada por corte (", CatalogoCaminhada.limitacao(_aparencia) if CatalogoCaminhada.preset_de(_aparencia) == "" else "altura não passa na porta", ")")
+					_estado_chegada = "revelando"
+		"revelando":
+			if not _figura.visible and _relogio_chegada >= DURACAO_CORTE * 0.5:
+				_colocar_dev(_ponto_livre_dev(CatalogoMoradiasV1.ponto_dentro("quitinete")))
+				_figura.definir_caminhada(_aparencia, "frente", 0, false)
+				_figura.visible = true
+			if _relogio_chegada >= DURACAO_CORTE:
+				_estado_chegada = "entrando_dev"
+				_relogio_chegada = 0.0
 		"entrando_dev":
 			if CatalogoCaminhada.preset_de(_aparencia) != "":
 				_passo_dev(delta)
-			var dentro := CatalogoMoradiasV1.ponto_dentro("quitinete")
-			var chegou := _pe_dev_logico.distance_to(dentro) <= 8.0
+			var dentro := _destino_dev if cruza_porta() and _destino_dev != Vector2.ZERO else CatalogoMoradiasV1.ponto_dentro("quitinete")
+			var chegou := _pe_dev_logico.distance_to(dentro) <= 8.0 or not cruza_porta()
 			if not chegou and (_rota_dev == null or not _rota_dev.em_rota()):
 				ir_para(dentro)
 				return
@@ -410,7 +462,8 @@ func _passo_chegada(delta: float) -> void:
 		"entrando_pet":
 			var vao := CatalogoMoradiasV1.ponto_porta("quitinete").x - 36.0
 			var pet_dentro := _pet == null or _pe_do_pet().x <= vao
-			if (_rota == null or not _rota.em_rota()) and pet_dentro:
+			# Fecha assim que o pet sai do vão; ele termina a caminhada até o canto com a porta fechando.
+			if pet_dentro:
 				_estado_chegada = "fechando"
 				_relogio_chegada = 0.0
 			elif (_rota == null or not _rota.em_rota()) and not pet_dentro:
@@ -424,9 +477,15 @@ func _passo_chegada(delta: float) -> void:
 				_estado_chegada = "observar"
 				_relogio_chegada = 0.0
 				_olhando = 0.0
-				_figura.definir_caminhada(_aparencia, "costas", 0, false, "costas")
+				if CatalogoCaminhada.tem_repouso_direcional(CatalogoCaminhada.preset_de(_aparencia)):
+					_figura.definir_caminhada(_aparencia, "costas", 0, false, "costas")
 		"observar":
 			_olhando += delta
+			# Olhar em volta só com as poses de repouso direcionais; sem elas, fica de frente.
+			if not CatalogoCaminhada.tem_repouso_direcional(CatalogoCaminhada.preset_de(_aparencia)):
+				if _olhando > 0.6:
+					_encerrar_chegada()
+				return
 			if _olhando > 0.45:
 				_figura.definir_caminhada(_aparencia, "esquerda", 0, false, "esquerda")
 			if _olhando > 0.90:
@@ -447,6 +506,11 @@ func _encerrar_chegada() -> void:
 
 
 func _passo_dev(delta: float) -> void:
+	if not pode_andar():
+		if _rota_dev != null and _rota_dev.em_rota():
+			_rota_dev.cancelar()
+		_andando_dev = false
+		return
 	if _rota_dev == null or not _rota_dev.em_rota():
 		if _andando_dev:
 			_andando_dev = false

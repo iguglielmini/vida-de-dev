@@ -24,6 +24,14 @@ func rodar() -> void:
 	var configs := root.get_node_or_null("Settings")
 	if configs != null:
 		configs.reduzir_movimento = false
+	var som := root.get_node_or_null("Som")
+	verificar(som != null, "autoload Som")
+	if som != null:
+		som.tocar_titulo()
+		verificar(som.faixa_atual() == "titulo", "trilha do título")
+		som.clique()
+		som.parar_musica()
+		verificar(som.faixa_atual() == "", "trilha para")
 	var abertura: Control = load("res://scenes/abertura/abertura.tscn").instantiate()
 	root.add_child(abertura)
 	await acomodar(12)
@@ -36,6 +44,8 @@ func rodar() -> void:
 		verificar(som_abertura.pronto(), "abertura carrega os WAV")
 		verificar(som_abertura._ativo, "abertura acompanha a digitação")
 		verificar(som_abertura.disparos() > 0, "abertura dispara clique")
+	if som != null:
+		verificar(som.faixa_atual() == "titulo", "abertura mantém a trilha")
 	abertura.queue_free()
 	await acomodar(2)
 

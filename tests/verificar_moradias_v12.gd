@@ -73,6 +73,10 @@ func rodar() -> void:
 	verificar(casa_chegada.get_node("%Quarto").quadro_porta() == 0, "porta fecha depois da chegada")
 	verificar(chegada.pe_do_personagem().distance_to(CatalogoMoradiasV1.ponto_porta("quitinete")) > 40.0, "personagem sai do vão")
 	verificar(chegada._pe_do_pet().x < CatalogoMoradiasV1.ponto_porta("quitinete").x - 36.0, "pet sai do vão")
+	# A introdução segura o controle até o Continuar (desde 2026-12-21).
+	verificar(casa_chegada.em_introducao(), "introdução aguarda Continuar")
+	casa_chegada.introducao().continuar()
+	await acomodar()
 	verificar(chegada.controle_liberado, "controle liberado depois da chegada")
 	casa_chegada.queue_free()
 	await acomodar()

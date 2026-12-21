@@ -25,6 +25,10 @@ func _ready() -> void:
 
 
 func desligar() -> void:
+	var som := get_node_or_null("/root/Som")
+	if som != null:
+		som.parar_musica()
+		som.parar_escritorio()
 	var tela := get_viewport().get_visible_rect().size
 	var fundo := ColorRect.new()
 	fundo.color = Paleta.FUNDO_TERMINAL

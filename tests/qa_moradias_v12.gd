@@ -129,26 +129,19 @@ func rodar() -> void:
 	await salvar("06-novo-jogo-confirmar.png")
 	novo.get_node("%Proximo").pressed.emit()
 	await acomodar(40)
-	await salvar("07-mudanca.png")
+	await salvar("07-introducao.png")
 
-	var mudanca: Control = null
-	for filho in root.get_children():
-		if filho.find_child("Pular", true, false) != null:
-			mudanca = filho
-	registrar(mudanca != null, "cena de mudança abriu")
-	if mudanca != null:
-		mudanca.get_node("%Pular").pressed.emit()
-		await acomodar(40)
-	await salvar("08-chegada-ou-casa.png")
-
+	# Desde 2026-12-21 a introdução roda na própria quitinete: não há cena de mudança no meio.
 	var casa: Control = null
 	for filho in root.get_children():
 		if filho.find_child("Quarto", true, false) != null:
 			casa = filho
-	registrar(casa != null, "quitinete jogável abriu")
+	registrar(casa != null, "quitinete jogável abriu direto")
 	if casa == null:
 		_encerrar()
 		return
+	registrar(casa.em_introducao(), "introdução na quitinete")
+	await salvar("08-chegada-ou-casa.png")
 
 	var moradores = casa.get_node("%Moradores")
 	var quarto = casa.get_node("%Quarto")
@@ -157,6 +150,11 @@ func rodar() -> void:
 		await process_frame
 	await salvar("09-casa-apos-chegada.png")
 	registrar(not moradores.em_chegada(), "chegada terminou")
+	registrar(casa.em_introducao() and casa.introducao().continuar_visivel(), "Continuar no fim da introdução")
+	if casa.em_introducao():
+		casa.introducao().continuar()
+	await acomodar(30)
+	registrar(not casa.em_introducao() and game.rodando, "jogo liberado após Continuar")
 	registrar(quarto.quadro_porta() == 0, "porta fechada depois da chegada")
 	registrar(moradores.pe_do_personagem().distance_to(CatalogoMoradiasV1.ponto_porta("quitinete")) > 40.0, "personagem saiu do vão")
 	registrar(moradores._pe_do_pet().x < CatalogoMoradiasV1.ponto_porta("quitinete").x - 36.0, "pet saiu do vão")

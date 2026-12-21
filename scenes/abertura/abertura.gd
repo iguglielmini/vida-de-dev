@@ -28,6 +28,7 @@ func _ready() -> void:
 	_marca.modulate.a = 0.0
 	_som = SomDigitacao.new()
 	add_child(_som)
+	Som.tocar_titulo()
 	var rotulos: Array[Label] = []
 	for linha in LINHAS:
 		var rotulo := Label.new()

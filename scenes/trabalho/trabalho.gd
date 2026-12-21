@@ -76,12 +76,14 @@ func _ready() -> void:
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	_mostrar()
 	_relogio(Game.state)
+	Som.tocar_escritorio()
 	if not Settings.reduzir_movimento:
 		$Palco.modulate.a = 0
 		create_tween().tween_property($Palco, "modulate:a", 1.0, 0.2)
 
 func _exit_tree() -> void:
 	Game.rodando = false
+	Som.parar_escritorio()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED and is_node_ready() and not _pausado:
@@ -289,7 +291,10 @@ func _transportes(volta: bool) -> void:
 func _agir(acao: String, valor: int = 0) -> void:
 	if _pausado:
 		return
+	var tinha_bug := _tem_bug()
 	Game.acao_trabalho(acao, valor)
+	if not tinha_bug and _tem_bug():
+		Som.bug()
 	var resultado := ""
 	if acao in ["responder", "tempo_esgotado"]:
 		resultado = Expressoes.resultado_do_aviso(str(Game.state.trabalho.get("aviso", "")))
@@ -300,6 +305,14 @@ func _agir(acao: String, valor: int = 0) -> void:
 		_ambiente.reagir_npc(str(fala["npc"]))
 	_scroll.scroll_vertical = 0
 	_agendar()
+
+func _tem_bug() -> bool:
+	var sprint: Dictionary = Game.state.trabalho.get("sprint", {})
+	var tarefas: Array = sprint.get("tarefas", [])
+	for item in tarefas:
+		if typeof(item) == TYPE_DICTIONARY and bool((item as Dictionary).get("bug", false)):
+			return true
+	return false
 
 func _viajar(modo: String, volta: bool) -> void:
 	if _pausado:

@@ -13,4 +13,4 @@ Com a opção ligada:
 
 A pausa do jogo usa `PROCESS_MODE_PAUSABLE` na figura. Sair da árvore destrói os timers da animação.
 
-O tema usa VT323 no texto e Press Start 2P nos títulos, sem antialiasing. Não há modo de daltonismo, texto escalável nem audiodescrição. O volume de efeitos controla o clique da digitação. Não há trilha.
+O tema usa VT323 no texto e Press Start 2P nos títulos, sem antialiasing. Não há modo de daltonismo, texto escalável nem audiodescrição. O volume de música controla a trilha e o ambiente. O volume de efeitos controla clique, digitação, erro, vibração e bug. Com reduzir movimento, a digitação não clica.

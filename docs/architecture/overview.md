@@ -30,6 +30,7 @@ Ordem em `project.godot`:
 | UiTheme | `autoload/ui_theme.gd` | Tema pixelado. Fontes com `load()` |
 | Transicao | `autoload/transicao.gd` | Troca de cena com fade |
 | Game | `autoload/game.gd` | Partida, relógio, sinais, atalhos de regra |
+| Som | `autoload/som.gd` | Trilha, ambiente e efeitos. Volumes em `Settings` |
 
 ## Catálogos e dados
 
@@ -43,4 +44,4 @@ A regra devolve evento. A cena escolhe o rosto com `Expressoes` e desenha com `F
 
 ## O que não existe
 
-Não há servidor, banco externo, C# nem plugin de animação de esqueleto. Os barramentos `Musica` e `Efeitos` existem em `Settings`. O único som integrado é o clique da digitação na abertura e na saída, no barramento `Efeitos`. Não há trilha.
+Não há servidor, banco externo, C# nem plugin de animação de esqueleto. Os barramentos `Musica` e `Efeitos` existem em `Settings`. `Som` toca a trilha do título, o ambiente do expediente e os efeitos autorizados.

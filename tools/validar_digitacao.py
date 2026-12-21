@@ -27,11 +27,11 @@ def main() -> int:
 			if wav.getsampwidth() != 2:
 				print(nome, "precisa ser 16 bits")
 				falhas += 1
-			if wav.getframerate() != 22050:
-				print(nome, "precisa ser 22050 Hz")
+			if wav.getframerate() != 44100:
+				print(nome, "precisa ser 44100 Hz")
 				falhas += 1
 			n = wav.getnframes()
-			if n < 400 or n > 2000:
+			if n < 800 or n > 5300:
 				print(nome, "duração fora do clique curto:", n)
 				falhas += 1
 	if falhas:

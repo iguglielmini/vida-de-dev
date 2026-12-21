@@ -13,7 +13,7 @@ A graça está na sátira do processo seletivo e do dia de trabalho. Os nomes de
 - Versão do projeto em `project.godot`: 0.1.0.
 - Save schema 14.
 
-O primeiro áudio é o clique da digitação na abertura e na saída. Não há trilha. Não há preset de exportação versionado.
+O áudio usa os arquivos autorizados: trilha do título, digitação, clique, erro, vibração, bug e ambiente do expediente. Não há preset de exportação versionado.
 
 ## Requisitos
 
@@ -44,7 +44,7 @@ python3 tools/validar_moradia_v3b.py
 python3 tools/validar_moradias_v12.py
 ```
 
-Em 2026-12-21, depois do clique de digitação: 321 testes de regra, 0 falharam. O baseline imediatamente anterior nesta árvore era 317. `validar_digitacao.py` conferiu 5 WAVs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md) e em [docs/technical/audio.md](docs/technical/audio.md).
+Em 2026-12-21, depois do áudio autorizado: 326 testes de regra, 0 falharam. O baseline imediatamente anterior nesta árvore era 322. `validar_audio.py` conferiu 11 WAVs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md) e em [docs/technical/audio.md](docs/technical/audio.md).
 
 Capturas, com janela:
 
@@ -58,10 +58,10 @@ Os PNG saem em `/tmp/`.
 
 ```text
 core/       Regras puras. Sem nó e sem autoload
-autoload/   Settings, SaveSystem, UiTheme, Transicao, Game
+autoload/   Settings, SaveSystem, UiTheme, Transicao, Game, Som
 scenes/     Telas
 ui/         Paper doll, figura, tema, expediente
-assets/     PNG, fontes, WAV da digitação e a coleção de personagem
+assets/     PNG, fontes, WAV de áudio e a coleção de personagem
 data/       Perguntas geradas
 tools/      Python. Ignorado pelo Godot
 tests/      test_*.gd e verificar_*.gd
@@ -72,7 +72,7 @@ O mapa completo está em [docs/architecture/directory-structure.md](docs/archite
 
 ## O que já dá para jogar
 
-Criação de personagem, pet, origem, região e mudança. Casa com relógio. Celular com Linkadão, mensagens, empregos, banco, agenda, saúde, expediente e garagem. Teste técnico, entrevista, proposta e contratação CLT ou PJ. Expediente com deslocamento, onboarding, daily, sprint e minigames por especialidade. Saúde, PIP, demissão e quatro fins: aposentadoria, burnout, AVC e falência.
+Criação de personagem, pet, origem e região, com introdução na própria quitinete. Casa com relógio. Celular com Linkadão, mensagens, empregos, banco, agenda, saúde, expediente e garagem. Teste técnico, entrevista, proposta e contratação CLT ou PJ. Expediente com deslocamento, onboarding, daily, sprint e minigames por especialidade. Saúde, PIP, demissão e quatro fins: aposentadoria, burnout, AVC e falência.
 
 Personagem completo usa o paper doll: dois sexos, quatro corpos, três alturas, três roupas, quatro cabelos, barbas, bigode, óculos, nove expressões, piscar, fala e respiração. Longo e cacheado usam a revisão `cabelos_frontais_v2`, aprovada pelo proprietário em 2026-12-19. Combinação sem arquivo continua no desenho antigo. O posto de costas V2 também foi aprovado nessa data. O menu inicial V2 está na tela inicial como candidato visual, ainda sem aceite do proprietário. Os pets V2 estão na criação, na confirmação e na casa como candidato visual, ainda sem aceite do proprietário. As animações e os comportamentos autônomos de pets V2 estão na casa e na mudança como candidato, ainda sem aceite visual nem de gameplay. O Novo Jogo V2.1 está no fluxo de criação como candidato visual, ainda sem aceite do proprietário. O popup de validação da criação e a composição do palco também são candidatos, ainda sem aceite visual. A alimentação e a hidratação autônomas esperam a definição de disponibilidade de recursos. A moradia V3B.1 está na quitinete como candidata: porta modular, chegada e circulação nas aparências com pose. O aceite visual ainda não foi registrado.
 

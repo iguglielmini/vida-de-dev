@@ -1,6 +1,6 @@
 # Testes
 
-Execução em 2026-12-21, Godot 4.8, nesta árvore de trabalho, depois do clique de digitação na abertura e na saída. Baseline imediatamente anterior nesta árvore, com o Linkadão já integrado: 317 testes, 0 falharam.
+Execução em 2026-12-21, Godot 4.8, nesta árvore de trabalho, depois do áudio autorizado. Baseline imediatamente anterior nesta árvore: 322 testes, 0 falharam.
 
 A tarefa seguinte só registrou o ADR 0011 e a prioridade visual. Não alterou código, asset, cena, save nem regra. A suíte foi reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
 
@@ -19,9 +19,10 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 | Comando | Resultado |
 |---|---|
 | `godot --headless --import` | saiu 0 |
-| `godot --headless -s tests/rodar_testes.gd` | 321 testes, 0 falharam |
+| `godot --headless -s tests/rodar_testes.gd` | 326 testes, 0 falharam |
 | `godot --headless -s tests/verificar_som_digitacao.gd` | 0 falhas |
 | `python3 tools/validar_digitacao.py` | 5 WAVs, saída 0 |
+| `python3 tools/validar_audio.py` | 11 WAVs, saída 0 |
 | `godot --headless -s tests/verificar_pets_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_anim.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_pets_v2_completo.gd` | 0 falhas |

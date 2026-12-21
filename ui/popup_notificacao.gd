@@ -67,6 +67,10 @@ func mostrar(tipo: Tipo, titulo: String, mensagem: String, campo_retorno: Contro
 	visible = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_botao.grab_focus()
+	if tipo == Tipo.ERRO or tipo == Tipo.ALERTA:
+		var som := get_node_or_null("/root/Som")
+		if som != null:
+			som.erro()
 	if _sem_animacao():
 		_aplicar_pose_parada()
 		return

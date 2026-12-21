@@ -4,7 +4,10 @@ extends Control
 ## ValidacaoNovoJogo decide o bloqueio. PopupNotificacao só apresenta o erro.
 
 const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
+## Rollback: a cena antiga da mudança (arte `quitinete_vazia.png`) fica no projeto,
+## fora do fluxo. A introdução agora acontece na própria quitinete jogável.
 const CENA_MUDANCA := "res://scenes/mudanca/mudanca.tscn"
+const CENA_CASA := "res://scenes/casa/casa.tscn"
 const ETAPAS := [
 	["Personagem", preload("res://scenes/novo_jogo/etapa_personagem.gd")],
 	["Pet", preload("res://scenes/novo_jogo/etapa_pet.gd")],
@@ -155,7 +158,7 @@ func _seguinte() -> void:
 		_ir_para_erro()
 		return
 	Game.comecar_partida(escolhas)
-	Transicao.ir_para(CENA_MUDANCA)
+	Transicao.ir_para(CENA_CASA)
 
 
 func _validar_ate(etapa: int) -> bool:

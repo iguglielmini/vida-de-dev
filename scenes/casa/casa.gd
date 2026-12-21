@@ -25,6 +25,7 @@ const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 var _tween_aviso: Tween
 var _tween_vibrar: Tween
 var _saude_hud: Label
+var _intro: CinematicaChegada
 
 
 func _ready() -> void:
@@ -50,12 +51,14 @@ func _ready() -> void:
 	else:
 		_moradores.canto_pet = CatalogoMoradiasV1.pe_pet("quitinete")
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	# A introdução de uma partida nova acontece aqui, na quitinete que segue no jogo.
+	# A flag é consumida já: nem recarregar a cena nem voltar do trabalho repete a chegada.
+	var introducao := Game.chegada_pendente
+	Game.chegada_pendente = false
 	if Settings.caminhada_casa:
 		_moradores.ativar_circulacao(CatalogoMoradiasV1.layout_inicial())
-		if Game.chegada_pendente:
+		if introducao:
 			_moradores.iniciar_chegada()
-		else:
-			Game.chegada_pendente = false
 	var piso: Control = %PisoClique
 	piso.gui_input.connect(_ao_piso)
 	$Palco/ChipStatus.offset_bottom = 82.0
@@ -91,9 +94,62 @@ func _ready() -> void:
 	botao_celular.resized.connect(func(): botao_celular.pivot_offset = botao_celular.size / 2.0)
 	Settings.mudou.connect(_atualizar_notificacoes)
 	_atualizar_notificacoes()
+	if introducao:
+		_comecar_introducao()
+		return
+	_liberar_relogio()
+
+
+func _liberar_relogio() -> void:
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	if not Game.rodando:
 		_mostrar_fim_do_dia()
+
+
+## Introdução: relógio parado, HUD escondido, camada de cinema por cima do palco.
+## Abaixo da pausa e do fim do dia, para a pausa do celular continuar por cima.
+func _comecar_introducao() -> void:
+	Game.rodando = false
+	for no in _hud():
+		no.visible = false
+	_intro = CinematicaChegada.new()
+	var palco: Control = $Palco
+	palco.add_child(_intro)
+	palco.move_child(_intro, _pausa.get_index())
+	_intro.concluida.connect(_ao_fim_da_introducao)
+	_intro.iniciar(_moradores, Game.state)
+
+
+func em_introducao() -> bool:
+	return _intro != null
+
+
+func introducao() -> CinematicaChegada:
+	return _intro
+
+
+func _ao_fim_da_introducao(pulou: bool) -> void:
+	_intro = null
+	for no in _hud():
+		no.visible = true
+		if not Settings.reduzir_movimento:
+			no.modulate.a = 0.0
+			# Espera o aviso do Linkadão sumir antes do relógio aparecer no mesmo canto.
+			create_tween().tween_property(no, "modulate:a", 1.0, CinematicaChegada.SAIDA).set_delay(CinematicaChegada.SAIDA * 0.6)
+	_aviso_chip.hide()
+	_atualizar(Game.state)
+	_atualizar_notificacoes()
+	%Celular.grab_focus()
+	_liberar_relogio()
+	if pulou:
+		_avisar("Linkadão: " + CinematicaChegada.texto_linkadao(Game.state))
+
+
+func _hud() -> Array[Control]:
+	var nos: Array[Control] = []
+	for caminho in ["Palco/ChipTempo", "Palco/ChipStatus", "Palco/Botoes"]:
+		nos.append(get_node(caminho) as Control)
+	return nos
 
 
 func _exit_tree() -> void:
@@ -251,6 +307,8 @@ func _salvar_e_sair() -> void:
 
 
 func _ao_piso(event: InputEvent) -> void:
+	if _intro != null:
+		return
 	if _moradores.em_chegada():
 		if event is InputEventMouseButton and event.pressed:
 			_moradores.pular_chegada()
@@ -265,6 +323,8 @@ func _ao_piso(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _intro != null:
+		return # a introdução cuida de Pular e Continuar
 	if _moradores.em_chegada() and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")):
 		_moradores.pular_chegada()
 		get_viewport().set_input_as_handled()
@@ -280,6 +340,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _avisar(texto: String) -> void:
+	if _intro != null:
+		return
 	_aviso.text = texto
 	_aviso_chip.show()
 	_aviso_chip.modulate.a = 1.0

@@ -34,6 +34,7 @@ python3 tools/validar_moradias_v12.py
 python3 tools/validar_caminhada_v3a.py
 python3 tools/validar_moradia_v3b.py
 python3 tools/validar_digitacao.py
+python3 tools/validar_audio.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.
@@ -41,7 +42,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 ## Arquitetura
 
 - `core/`: regras puras. Funções estáticas recebem `GameState` e devolvem `Array[String]`. Sem nós, cenas ou autoloads.
-- Autoloads: `Settings`, `SaveSystem`, `UiTheme`, `Transicao`, `Game`.
+- Autoloads: `Settings`, `SaveSystem`, `UiTheme`, `Transicao`, `Game`, `Som`.
 - Cenas leem `Game.state` e reagem a `tempo_mudou` e `evento`.
 - Personagem completo: `FiguraPersonagem` + `PaperDoll`. `BonecoDev` e `RetratoDev` só cobrem combinação incompleta.
 - `ControladorExpressao` lê `CatalogoPaper` com `load()`, não pelo nome global.
@@ -79,6 +80,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - A correção V1.1 é candidata. O pet anda com posição lógica contínua. Caixas no piso e potes separados ainda esperam revisão visual.
 - A moradia V3B.1 é candidata. A casa jogável anda só nos presets com arte. Altura alta ainda não atravessa a porta.
 - A mobília V1.2 é candidata. A quitinete inicial usa cama horizontal e estação em 3/4. Upgrade, apartamento e casa continuam no V1. A chegada espera o personagem e o pet saírem do vão. Não declare aceite visual antes da revisão.
+- A introdução de partida nova é candidata. Novo Jogo abre direto a quitinete, e `CinematicaChegada` acompanha a chegada de `Moradores` com relógio parado. `scenes/mudanca` é rollback. Aparência sem caminhada ou sem passagem entra por corte curto. Teste: `godot --headless -s tests/verificar_introducao.gd`.
 
 ## Fluxo
 

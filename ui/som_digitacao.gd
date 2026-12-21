@@ -1,7 +1,8 @@
 class_name SomDigitacao
 extends Node
 ## Cliques da digitação do terminal. Um player por voz, no barramento Efeitos.
-## Espaço usa o WAV mais grave. `visible_ratio` do Label define quantos caracteres já saíram.
+## As fatias saem da gravação de teclado autorizada. Espaço usa o WAV mais grave.
+## `visible_ratio` do Label define quantos caracteres já saíram.
 
 const CAMINHOS_TECLA := [
 	"res://assets/audio/digitacao/tecla_1.wav",

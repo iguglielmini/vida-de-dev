@@ -44,7 +44,7 @@ Textos em português do Brasil, curtos, sem empresas reais. A linha "Na prática
 
 Godot 4.8, GDScript, sem C#. `project.godot` versão 0.1.0. Viewport 844×390, janela 1688×780, `canvas_items` + `expand`, orientação paisagem, Nearest, `gl_compatibility` no desktop e no mobile. Fontes VT323 e Press Start 2P via `load()` em `UiTheme`.
 
-O primeiro áudio é o clique da digitação na abertura e na saída (`SomDigitacao`, WAV em `assets/audio/digitacao/`). Não há trilha. Não há `export_presets.cfg`.
+O áudio usa os arquivos autorizados em `assets/audio/`. `Som` toca trilha do título, ambiente do expediente, clique, erro, vibração e bug. `SomDigitacao` clica nos dois terminais. O clique Mellau (CC BY-NC) não entra. Não há `export_presets.cfg`.
 
 ## Comandos
 
@@ -63,17 +63,21 @@ python3 tools/validar_moradias_v1.py
 python3 tools/validar_moradias_v12.py
 python3 tools/validar_linkadao.py
 python3 tools/validar_digitacao.py
+python3 tools/validar_audio.py
 godot --headless -s tests/verificar_linkadao.gd
 godot --headless -s tests/verificar_som_digitacao.gd
+godot --headless -s tests/verificar_introducao.gd
 python3 tools/validar_caminhada_v3a.py
 python3 tools/validar_moradia_v3b.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
+Introdução: `godot -s tests/capturar_introducao.gd` grava os quadros em `_arquivo_local/relatorios_validacao/introducao/` e `python3 tools/montar_gif_introducao.py` monta os GIFs. A introdução de partida nova é a chegada de `Moradores` na quitinete jogável com a camada `CinematicaChegada`. Não volte a usar `scenes/mudanca` nem `quitinete_vazia.png` no fluxo normal. Aparência sem caminhada ou sem passagem entra por corte curto, nunca por caminhada falsa.
+
 Linkadão V1: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as 12 telas e `godot -s tests/capturar_linkadao_gifs.gd` grava os quadros das animações, os dois em `_arquivo_local/relatorios_validacao/linkadao/`. `python3 tools/montar_gifs_linkadao.py` junta os quadros em GIFs. Textos do app ficam em `data/linkadao/textos_v1.json`, nunca nos scripts de interface. Ver ADR 0013.
 
-Resultado da suíte em 2026-12-21, depois do clique de digitação: 321 testes, 0 falharam. O baseline imediatamente anterior nesta árvore, com o Linkadão já integrado, era 317. Não reuse o número 321 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1 e a mobília V1.2 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
+Resultado da suíte em 2026-12-21, depois do áudio autorizado: 326 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 322. Não reuse o número 326 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1 e a mobília V1.2 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
 
 ## Arquitetura
 
@@ -88,7 +92,7 @@ flowchart LR
 ```
 
 - `core/`: funções estáticas, `GameState` entra, `Array[String]` sai. Sem nó, cena ou autoload.
-- Autoloads, nesta ordem: Settings, SaveSystem, UiTheme, Transicao, Game.
+- Autoloads, nesta ordem: Settings, SaveSystem, UiTheme, Transicao, Game, Som.
 - Sinais: `tempo_mudou(state)` e `evento(nome)`.
 - Dinheiro em centavos. Formatação só na interface, com `Finance`.
 - JSON devolve float. Use `int()`.
@@ -141,7 +145,7 @@ Tudo isto é visual, temporário e fora do save.
 - As animações de pets V2 são candidato visual em `assets/art/pets/v2_anim/`. `CompositorPet` usa um `AnimatedSprite2D` por instância e o cache de `SpriteFrames`. Canvas 128×112, âncora (64, 104), Nearest. Cães são desenhados à esquerda e gatos à direita; o compositor espelha sem deslocar o retângulo. Peixe não espelha. `parado` é o PNG V2. A prévia de Novo Jogo V2 usa o mesmo compositor. A casa e a mudança usam o compositor. Sem pet não instancia compositor nem motor. A quitinete não tem pote separado, então comer e beber usam o pote incorporado. Cães e gatos têm `dormir` com dois quadros a 1050 ms. Cuidar do pet dispara carinho; observar o aquário dispara observar. Reduzir movimento congela um quadro significativo e impede o passeio. Não declare aceite visual antes da revisão.
 - Os comportamentos autônomos são candidato. `NecessidadesPet` é a fonte única dos déficits em `s.pet.necessidades`. O relógio do jogo cresce os déficits; o quadro da cena só decide e desloca. `ComportamentoPetV2` avalia beber, comer, latir ou miar, dormir, passear e descansar. Cães e gatos andam na faixa `area_passeio`. O peixe nada no aquário. A casa ainda não tem estoque de comida nem de água: o consumo autônomo fica bloqueado até o proprietário definir a regra. Não invente inventário paralelo. Não declare aceite de gameplay antes da revisão.
 - O ADR 0011 está PROPOSTO. Não implemente cuidado, recurso, bônus, balão ou comportamento novo de pet sem tarefa explícita. Não crie segunda fonte de verdade, segundo compositor, atributo paralelo, nem economia, inventário, relógio ou save paralelos. Os bônus propostos não existem no catálogo real de stacks. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
-- As moradias V1 são candidatas. `CatalogoMoradiasV1` e `CompositorMoradia` montam paisagem, estrutura, mobília e iluminação. A quitinete jogável usa essa composição. Apartamento e casa ficam em `scenes/dev/laboratorio_moradias.tscn`. Região sem arte mostra vista neutra. O piloto ilustrado não substitui `FiguraPersonagem`. A mudança continua com legendas. Sem compra e sem campo novo no save. Não declare aceite visual antes da revisão.
+- As moradias V1 são candidatas. `CatalogoMoradiasV1` e `CompositorMoradia` montam paisagem, estrutura, mobília e iluminação. A quitinete jogável usa essa composição. Apartamento e casa ficam em `scenes/dev/laboratorio_moradias.tscn`. Região sem arte mostra vista neutra. O piloto ilustrado não substitui `FiguraPersonagem`. A introdução de partida nova roda na quitinete jogável; `scenes/mudanca` é rollback. Sem compra e sem campo novo no save. Não declare aceite visual antes da revisão.
 - A correção V1.1 também é candidata. `Moradores` guarda o pé do pet em ponto flutuante e arredonda só o sprite. As caixas da quitinete apoiam no piso, à frente da geladeira, fora da porta. Os potes ficam lado a lado. Não declare aceite visual antes da revisão.
 - A moradia V3B.1 é candidata. A porta usa batente e sete quadros. A casa jogável anda nos presets V3A e no preset V3B.1 com barba longa e óculos. `CatalogoCaminhada` recusa aparência divergente e não troca a figura. Altura alta ainda não atravessa a porta. A chegada não entra no save. A chegada espera o personagem no interior e o pet em `pe_pet` antes de fechar a porta. As outras 70 geometrias esperam produção. Não declare aceite visual antes da revisão.
 - A mobília V1.2 é candidata. Na quitinete inicial, `CatalogoMoradiasV1` resolve cama, mesa, cadeira, notebook e caneca para `objetos_revisao_v12/`. Os IDs do catálogo permanecem. Notebook e caneca acompanham a mesa. Upgrade, apartamento e casa continuam no V1. Os PNG antigos ficam para rollback. A navegação da porta usa amostragem densa. Não declare aceite visual antes da revisão.

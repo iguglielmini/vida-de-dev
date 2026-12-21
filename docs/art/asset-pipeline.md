@@ -46,6 +46,6 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Caminhada V3A: `assets/art/personagem/paper/caminhada_v3a/manifesto.json`. Candidata a aceite visual. Validador: `python3 tools/validar_caminhada_v3a.py`. Prévia: `referencia/personagem/v3a/`.
 - Moradia V3B.1: `assets/art/moradias/v1/porta_v3b/` e `assets/art/personagem/paper/caminhada_v3b/`. Candidata. Validador: `python3 tools/validar_moradia_v3b.py`. Prévia: `referencia/moradias/v3b/`.
 - Mobília V1.2: `assets/art/moradias/v1/objetos_revisao_v12/`. Candidata. Validador: `python3 tools/validar_moradias_v12.py`. Prévia: `referencia/moradias/v12/`. Os PNG V1 em `objetos/` ficam para rollback.
-- Digitação: `assets/audio/digitacao/`. WAV originais gerados por `python3 tools/gerar_digitacao.py`. Validador: `python3 tools/validar_digitacao.py`.
+- Áudio: `assets/audio/`. Importação: `python3 tools/importar_audio_freesound.py`. Validadores: `python3 tools/validar_audio.py` e `python3 tools/validar_digitacao.py`. O clique Mellau não entra.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

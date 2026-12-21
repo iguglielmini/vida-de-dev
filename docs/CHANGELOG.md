@@ -1,5 +1,36 @@
 # Registro
 
+## 2026-12-21 — Opções da pausa cobrem a casa
+
+Correção. Pausar → Opções deixava o personagem, o pet, o HUD e os botões da casa por cima da janela.
+
+- Causa: a casa desenha o personagem com `z_index` igual ao pé e o HUD em 400. A tela de opções nascia em 0.
+- `scenes/opcoes/opcoes.tscn` passa a `z_index` 500. Vale no menu e na pausa.
+- `verificar_regressoes.gd` confere que as opções ficam acima do personagem, do HUD e da pausa.
+
+## 2026-12-21 — Hotfix da introdução: chegada na quitinete jogável
+
+Candidato a aceite visual. V1, ADR 0020. Sem mudança de economia, XP, contratação, save ou assets.
+
+- Novo Jogo → Confirmar abre direto `scenes/casa`. A cena antiga `scenes/mudanca` (arte `quitinete_vazia.png`, aviso fixo "3 vagas novas pra você") saiu do fluxo e ficou como rollback, agora com textos reais.
+- Nova camada `CinematicaChegada` (`ui/cinematica_chegada.gd`): faixas, legendas, aviso do Linkadão com `s.vagas.size()`, saldo, aluguel e prazo reais, Pular a qualquer momento e Continuar no fim. Não cria cenário nem segunda máquina de chegada.
+- `Moradores`: plano de estabelecimento de 1,6 s; corte curto de 0,6 s para aparência sem caminhada ou sem passagem pela porta (antes ela surgia dentro com a porta aberta); Pular cancela rotas e põe personagem e pet em pontos livres (antes podia deixar o personagem no vão); olhar em volta só com repouso direcional.
+- `casa.gd`: `Game.chegada_pendente` consumida no `_ready` em todos os caminhos (antes ficava presa com a caminhada desligada); relógio parado e HUD escondido durante a introdução; toque no mundo e celular bloqueados; avisos suspensos até liberar.
+- Testes: `tests/verificar_introducao.gd` (18 cenários do pedido, exceto a suíte completa, que é rodada à parte). `tests/qa_moradias_v12.gd` deixou de esperar a cena de mudança. Captura: `tests/capturar_introducao.gd` e `tools/montar_gif_introducao.py`.
+- Auditoria de cobertura em `docs/art/moradias.md`: quatro aparências entram andando; gordo/alto e o resto entram por corte.
+- Correção: aparência sem caminhada (ex.: barba longa sem óculos) deslizava de frente pela casa na rotina autônoma e no clique. `Moradores.pode_andar()` agora bloqueia rotina, clique e rota sem poses; a figura fica parada. Caso coberto em `verificar_introducao`.
+- Ajustes depois da captura real: a porta fecha quando o pet sai do vão (antes esperava ele chegar ao canto, cerca de 10 s com gato); personagem parado na tela final até Continuar; HUD só aparece depois que o aviso sai.
+- Resultados rodados no Mac pelo proprietário: `verificar_introducao` 0 falhas, `verificar_moradia_v3b` 0 falhas, `verificar_moradias_v12` 0 falhas, suíte 326 testes 0 falhas (antes dos ajustes finais). GIFs reais em `_arquivo_local/relatorios_validacao/introducao/`.
+
+## 2026-12-21 — Áudio autorizado da trilha-sonora
+
+Os arquivos de `Documents/trilha-sonora` entram no jogo, com crédito e licença. O clique Mellau fica de fora porque é CC BY-NC.
+
+- Importação: `python3 tools/importar_audio_freesound.py`. Validação: `python3 tools/validar_audio.py`.
+- Digitação e clique de botão saem de fatias do teclado de aalorv. A trilha do título toca na abertura e no menu. O expediente usa o ambiente de conversa. Celular vibra em mensagem, vaga nova e mudança. Popup de erro e alerta toca o bipe. Bug no expediente toca o squeak.
+- Autoload `Som`. Créditos em `docs/technical/audio.md`.
+- Suíte: 326 testes, 0 falharam. `verificar_som_digitacao.gd`: 0 falhas. Validadores: 5 WAVs de digitação e 11 WAVs no total, saída 0.
+
 ## 2026-12-21 — ADRs e roadmap V1, V2 e V3
 
 Entrega só documental. Nenhum código, save, asset ou cena mudou. Candidata à revisão do proprietário.

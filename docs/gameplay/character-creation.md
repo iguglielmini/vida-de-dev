@@ -1,6 +1,6 @@
 # Criação de personagem
 
-`scenes/novo_jogo` tem cinco etapas: personagem, pet, origem, região e confirmação. Em seguida, `mudanca` mostra a quitinete e segue para a casa.
+`scenes/novo_jogo` tem cinco etapas: personagem, pet, origem, região e confirmação. Em seguida, a introdução roda na própria quitinete jogável (`scenes/casa`, ver [moradias](../art/moradias.md#introdução-de-partida-nova)). `scenes/mudanca` ficou só como rollback.
 
 A etapa de personagem grava sexo, corpo, altura, cabelo, barba, óculos, pele e roupa em `escolhas["personagem"]`. O novo jogo força cabelo `curto`, peça `camiseta`, barba `nenhuma` e `cores_personalizadas` vazio. `Catalogo.personagem_padrao()` ainda nasce `baguncado` com moletom para saves e testes do `BonecoDev` não quebrarem. Esse padrão antigo não é um paper doll completo.
 

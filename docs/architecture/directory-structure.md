@@ -2,10 +2,10 @@
 
 ```text
 core/            Regras puras e dados de partida
-autoload/        Settings, SaveSystem, UiTheme, Transicao, Game
+autoload/        Settings, SaveSystem, UiTheme, Transicao, Game, Som
 ui/              Peças de interface e o paper doll
 scenes/          Telas jogáveis e o Character Lab
-assets/          PNG renderizados, fontes OFL, WAV da digitação, manifests de personagem
+assets/          PNG renderizados, fontes OFL, WAV de áudio, manifests de personagem
 data/            perguntas.json e entrevista.json
 tools/           Geradores Python e validadores
 tests/           test_*.gd e verificar_*.gd
