@@ -24,4 +24,6 @@
 - A implementação das novas funcionalidades dos pets está temporariamente adiada. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
 - O validador lista caminhos preparados ausentes. Isso é esperado.
 
+- O Linkadão V1 está integrado como candidato. A suíte, a verificação de interface e as capturas ainda não rodaram depois da integração. Logos são provisórios, gerados por código. Os nomes das empresas são paródia de marcas reais e precisam de revisão antes de uso comercial. Perfis QA, Suporte, Produto e Consultoria não têm stack no jogo e são ignorados ao sortear a vaga. Com o catálogo, os tipos "agro" e "agencia" não aparecem mais no feed das regiões jogáveis: nenhuma das 37 empresas tem setor ligado a agro, e as duas de agência são de regiões futuras. 23 empresas de regiões futuras não aparecem. As 12 características de RPG não têm efeito nem valores. O personagem segurando o celular continua com mãos e mangas recoloridas, sem pose do Paper Doll.
+
 Estes itens continuam abertos.

@@ -70,18 +70,24 @@ func _rodar() -> void:
 	_game.state = GameState.from_dict({"schema_version": 4})
 	_celular.abrir_app("vagas")
 	await _acomodar()
-	var rotulos: Array[Node] = _celular._app.find_children("*", "Label", true, false)
+	# Linkadão V1: o lado negativo e o requisito ficam no detalhe da vaga, não no cartão.
+	var linkadao: Control = _celular._app
 	for vaga in _game.state.vagas:
+		linkadao.abrir_detalhe(vaga["id"])
+		await _acomodar()
+		var rotulos: Array[Node] = linkadao.detalhe().find_children("*", "Label", true, false)
 		var negativas := 0
 		var requisitos := 0
 		for rotulo in rotulos:
 			if rotulo.text == "Na prática: " + Catalogo.lado_negativo_da_vaga(vaga):
 				negativas += 1
 				_verificar(rotulo.get_theme_color("font_color") == Paleta.ROSA, "lado negativo em vermelho")
-			if str(rotulo.text).contains(str(vaga["requisito"])):
+			if str(rotulo.text) == str(vaga["requisito"]):
 				requisitos += 1
 		_verificar(negativas == 1, "cada vaga tem seu lado negativo")
 		_verificar(requisitos == 1, "requisito antigo aparece uma vez")
+		linkadao.fechar_detalhe()
+		await _acomodar()
 	await _capturar("linkadao")
 	_game.state = partida
 	_celular.abrir_app("empregos")

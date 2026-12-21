@@ -44,6 +44,8 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 
 ## Planejado
 
+- Linkadão V1 integrado como candidato: catálogo de 60 empresas fictícias (37 jogáveis), busca, filtros, detalhe, histórico, popups e animações. Falta rodar a suíte no Mac, registrar as capturas reais e a revisão visual e de nomes do proprietário. ADR 0013 PROPOSTO. Características de RPG das empresas continuam só propostas.
+
 - Freela com contrato jogável.
 - Startup e contratação de funcionários.
 - Upgrade jogável de casa, móveis e setup. A estrutura visual candidata já existe. Compra e save ainda não entram.

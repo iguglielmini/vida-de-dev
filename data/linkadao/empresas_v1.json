@@ -1,0 +1,1405 @@
+{
+  "versao": "linkadao-satira-v1",
+  "estado": "proposta_para_aceite",
+  "aviso": "Empresas, nomes, situações e anúncios são fictícios e satíricos. Não descrevem empregadores reais. Nenhum efeito de gameplay habilitado. IDs, regiões, perfis e nomes devem ser validados no catálogo real antes de integrar.",
+  "total": 60,
+  "regioes_proposta": {
+    "brasil": "Brasil",
+    "america_latina": "América Latina",
+    "eua": "Estados Unidos",
+    "canada": "Canadá",
+    "europa": "Europa",
+    "asia": "Ásia",
+    "oceania": "Oceania",
+    "oriente_medio": "Oriente Médio",
+    "africa": "África"
+  },
+  "regioes_iniciais_a_mapear": [
+    "america_latina",
+    "brasil",
+    "eua",
+    "europa"
+  ],
+  "empresas": [
+    {
+      "id_proposto": "nubug",
+      "nome_ficticio": "NuBug",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Fintech",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Plano de estudos patrocinado",
+        "Autonomia para experimentar"
+      ],
+      "onus": [
+        "Incidentes de madrugada",
+        "Revisões de código intermináveis"
+      ],
+      "frase_recrutamento": "Se seu deploy quebrar, a gente manda um emoji roxo de apoio.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "ifome",
+      "nome_ficticio": "iFome",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Delivery",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Cupom de almoço",
+        "Aprendizado em sistemas distribuídos"
+      ],
+      "onus": [
+        "Pico de pedidos no horário do jantar",
+        "Alertas no fim de semana"
+      ],
+      "frase_recrutamento": "Temos fome de inovação. De almoço também.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "itaue",
+      "nome_ficticio": "ItaUé",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Banco",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Benefícios robustos",
+        "Mentoria de veteranos"
+      ],
+      "onus": [
+        "Processo de aprovação burocrático",
+        "Reunião para aprovar outra reunião"
+      ],
+      "frase_recrutamento": "Ué, quem aprovou esse chamado?",
+      "perfis_propostos": [
+        "Backend",
+        "QA",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "pedrapay",
+      "nome_ficticio": "PedraPay",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Pagamentos",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experiência com transações",
+        "Contato direto com clientes"
+      ],
+      "onus": [
+        "Chamados de maquininha urgentes",
+        "Metas de disponibilidade agressivas"
+      ],
+      "frase_recrutamento": "Trabalhe com soluções sólidas. Só não deixe cair o sistema.",
+      "perfis_propostos": [
+        "Backend",
+        "Suporte",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "tudovs",
+      "nome_ficticio": "TudoVS",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "ERP",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Conhecimento de negócios",
+        "Estabilidade de projetos"
+      ],
+      "onus": [
+        "Customização sem fim",
+        "Legado que ninguém quer tocar"
+      ],
+      "frase_recrutamento": "Temos um módulo para tudo, inclusive para abrir outro módulo.",
+      "perfis_propostos": [
+        "Full Stack",
+        "ERP",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "vendeex",
+      "nome_ficticio": "VendeEx",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "E-commerce",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experiência em escala",
+        "Projetos internacionais"
+      ],
+      "onus": [
+        "Black Friday de emergência",
+        "Integrações inesperadas"
+      ],
+      "frase_recrutamento": "Seu desafio é fazer o carrinho andar sem atropelar o banco.",
+      "perfis_propostos": [
+        "Backend",
+        "Frontend",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "globo-loop",
+      "nome_ficticio": "GloboLoop",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Mídia e streaming",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Criatividade e visibilidade",
+        "Equipe multidisciplinar"
+      ],
+      "onus": [
+        "Plantão em eventos ao vivo",
+        "Mudança de escopo de última hora"
+      ],
+      "frase_recrutamento": "O show precisa continuar, mesmo com o servidor em loop.",
+      "perfis_propostos": [
+        "Frontend",
+        "Mobile",
+        "DevOps"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "magalu-gambi",
+      "nome_ficticio": "MegaLu Labs",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Varejo digital",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos variados",
+        "Descontos de funcionário"
+      ],
+      "onus": [
+        "Picos de promoção",
+        "Dependências entre equipes"
+      ],
+      "frase_recrutamento": "O carrinho é pequeno, o backlog é gigante.",
+      "perfis_propostos": [
+        "Full Stack",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "bradesbug",
+      "nome_ficticio": "BradesBug",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Banco",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Trilha de carreira",
+        "Experiência em arquitetura corporativa"
+      ],
+      "onus": [
+        "Aprovação de acesso demorada",
+        "Sistemas antigos com regras obscuras"
+      ],
+      "frase_recrutamento": "Modernizar é fácil. Difícil é achar quem conhece o código.",
+      "perfis_propostos": [
+        "Java",
+        "Backend",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "petrobyte",
+      "nome_ficticio": "PetroByte",
+      "mercado_proposto": "Brasil",
+      "regiao_proposta": "brasil",
+      "setor": "Energia e engenharia",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos de longo prazo",
+        "Conhecimento em dados industriais"
+      ],
+      "onus": [
+        "Documentação técnica extensa",
+        "Mudanças com muitas aprovações"
+      ],
+      "frase_recrutamento": "Perfuramos o backlog até encontrar o bug.",
+      "perfis_propostos": [
+        "Dados",
+        "Backend",
+        "Engenharia"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "mercado-preso",
+      "nome_ficticio": "Mercado Preso",
+      "mercado_proposto": "Argentina",
+      "regiao_proposta": "america_latina",
+      "setor": "Marketplace",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos regionais",
+        "Aprendizado de pagamentos"
+      ],
+      "onus": [
+        "Picos de venda inesperados",
+        "Integrações logísticas complexas"
+      ],
+      "frase_recrutamento": "A entrega é livre. O prazo, nem tanto.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "globug",
+      "nome_ficticio": "GloBug",
+      "mercado_proposto": "Argentina",
+      "regiao_proposta": "america_latina",
+      "setor": "Consultoria",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Inglês no trabalho",
+        "Rodízio de projetos"
+      ],
+      "onus": [
+        "Troca frequente de contexto",
+        "Reuniões em fusos diferentes"
+      ],
+      "frase_recrutamento": "Transformamos negócios e renomeamos o backlog.",
+      "perfis_propostos": [
+        "Full Stack",
+        "QA",
+        "Cloud"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "rappbug",
+      "nome_ficticio": "RappBug",
+      "mercado_proposto": "Colômbia",
+      "regiao_proposta": "america_latina",
+      "setor": "Delivery",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experimentação de produto",
+        "Desenvolvimento mobile"
+      ],
+      "onus": [
+        "Operação imprevisível",
+        "Correções urgentes em feriados"
+      ],
+      "frase_recrutamento": "Seu sprint chega em trinta minutos. A documentação não.",
+      "perfis_propostos": [
+        "Mobile",
+        "Backend",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "plataforma-nu-vem",
+      "nome_ficticio": "Plataforma NuVem",
+      "mercado_proposto": "Colômbia",
+      "regiao_proposta": "america_latina",
+      "setor": "EdTech",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Acesso a cursos",
+        "Comunidade técnica"
+      ],
+      "onus": [
+        "Muitas demandas de conteúdo",
+        "Pressão para lançar features"
+      ],
+      "frase_recrutamento": "Nunca pare de aprender. Nunca pare de corrigir.",
+      "perfis_propostos": [
+        "Frontend",
+        "Backend",
+        "Produto"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "kiu-bug",
+      "nome_ficticio": "KiuBug Labs",
+      "mercado_proposto": "México",
+      "regiao_proposta": "america_latina",
+      "setor": "Infraestrutura",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Aprendizado de redes",
+        "Experiência em cloud"
+      ],
+      "onus": [
+        "Plantão de infraestrutura",
+        "Tickets com prioridade máxima"
+      ],
+      "frase_recrutamento": "O mundo está na nuvem. O chamado está na sua fila.",
+      "perfis_propostos": [
+        "Cloud",
+        "SRE",
+        "Suporte"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "nota-nada",
+      "nome_ficticio": "Not Nada",
+      "mercado_proposto": "Chile",
+      "regiao_proposta": "america_latina",
+      "setor": "FoodTech",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Pesquisa e inovação",
+        "Projetos de dados diferentes"
+      ],
+      "onus": [
+        "Experimentos que falham",
+        "Requisitos mudam com testes"
+      ],
+      "frase_recrutamento": "Não é carne, não é leite, não é o requisito da sprint passada.",
+      "perfis_propostos": [
+        "Dados",
+        "IA",
+        "Backend"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "gugol",
+      "nome_ficticio": "GuGól",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Busca e tecnologia",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Pesquisa técnica",
+        "Ferramentas de ponta"
+      ],
+      "onus": [
+        "Entrevista com algoritmos difíceis",
+        "Processos de revisão extensos"
+      ],
+      "frase_recrutamento": "Sabemos responder tudo, menos quando termina a reunião.",
+      "perfis_propostos": [
+        "Backend",
+        "IA",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "microsofre",
+      "nome_ficticio": "MicroSofre",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Software e cloud",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Ecossistema de ferramentas",
+        "Trilha técnica ampla"
+      ],
+      "onus": [
+        "Compatibilidade com versões antigas",
+        "Muitas dependências de produto"
+      ],
+      "frase_recrutamento": "Sua atualização foi instalada. Sua paciência ainda não.",
+      "perfis_propostos": [
+        "Backend",
+        "Cloud",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "amazoom",
+      "nome_ficticio": "AmaZoom",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Comércio e cloud",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experiência em alta escala",
+        "Aprendizado de arquitetura distribuída"
+      ],
+      "onus": [
+        "Metas operacionais exigentes",
+        "Alertas em dias de pico"
+      ],
+      "frase_recrutamento": "Entrega em um dia; investigação do incidente em três.",
+      "perfis_propostos": [
+        "Backend",
+        "DevOps",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "pera",
+      "nome_ficticio": "Pera Inc.",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Hardware e software",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Produtos refinados",
+        "Aprendizado de design"
+      ],
+      "onus": [
+        "Revisão de detalhe rigorosa",
+        "Ciclos de lançamento intensos"
+      ],
+      "frase_recrutamento": "Think diferente. Documente exatamente igual.",
+      "perfis_propostos": [
+        "Mobile",
+        "Frontend",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "metas-meta",
+      "nome_ficticio": "Meta de Meta",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Plataformas sociais",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experimentos de produto",
+        "Projetos de dados em escala"
+      ],
+      "onus": [
+        "Mudança frequente de métricas",
+        "Discussão sobre engajamento sem fim"
+      ],
+      "frase_recrutamento": "Sua meta é bater a meta da reunião de metas.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "IA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "envidiabyte",
+      "nome_ficticio": "EnvidiaByte",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Computação gráfica e IA",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos de computação avançada",
+        "Mentoria especializada"
+      ],
+      "onus": [
+        "Perfil técnico exigente",
+        "Depuração de baixo nível complexa"
+      ],
+      "frase_recrutamento": "A GPU voa. O build ainda está compilando.",
+      "perfis_propostos": [
+        "C++",
+        "IA",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "nerdflix",
+      "nome_ficticio": "NerdFlicks",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Streaming",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Autonomia de equipes",
+        "Experiência em streaming"
+      ],
+      "onus": [
+        "Incidentes de transmissão",
+        "Decisões técnicas de alto impacto"
+      ],
+      "frase_recrutamento": "Só mais um episódio. Só mais um hotfix.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "teslag",
+      "nome_ficticio": "TesLag",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Tecnologia automotiva",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos experimentais",
+        "Integração hardware e software"
+      ],
+      "onus": [
+        "Mudanças de prioridade",
+        "Testes extensos de integração"
+      ],
+      "frase_recrutamento": "O carro acelera. A pipeline também deveria.",
+      "perfis_propostos": [
+        "Embarcados",
+        "Backend",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "ubug",
+      "nome_ficticio": "U-Bug",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Mobilidade",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Sistemas em tempo real",
+        "Experiência geográfica"
+      ],
+      "onus": [
+        "Operação em horários de pico",
+        "Algoritmos de despacho complexos"
+      ],
+      "frase_recrutamento": "Seu chamado está a cinco minutos. Ou vinte.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "oraculag",
+      "nome_ficticio": "Oráculag",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Banco de dados e ERP",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Especialização em dados",
+        "Projetos corporativos"
+      ],
+      "onus": [
+        "Consultas legadas misteriosas",
+        "Atualizações com grande dependência"
+      ],
+      "frase_recrutamento": "O oráculo prevê um timeout na próxima query.",
+      "perfis_propostos": [
+        "SQL",
+        "Backend",
+        "ERP"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "salesforca",
+      "nome_ficticio": "SalesForça",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "CRM",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experiência de negócios",
+        "Ecossistema de integrações"
+      ],
+      "onus": [
+        "Customizações demais",
+        "Workflows difíceis de rastrear"
+      ],
+      "frase_recrutamento": "Seu pipeline de vendas tem outro pipeline.",
+      "perfis_propostos": [
+        "Full Stack",
+        "CRM",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "adobug",
+      "nome_ficticio": "AdoBug",
+      "mercado_proposto": "Estados Unidos",
+      "regiao_proposta": "eua",
+      "setor": "Software criativo",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Contato com design",
+        "Projetos de mídia"
+      ],
+      "onus": [
+        "Arquivos e formatos complexos",
+        "Testes de regressão visual extensos"
+      ],
+      "frase_recrutamento": "Salve seu trabalho antes de salvar o mundo.",
+      "perfis_propostos": [
+        "Frontend",
+        "C++",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "shopifila",
+      "nome_ficticio": "ShopiFila",
+      "mercado_proposto": "Canadá",
+      "regiao_proposta": "canada",
+      "setor": "E-commerce",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Experiência com produto digital",
+        "Integrações comerciais"
+      ],
+      "onus": [
+        "Filas em datas promocionais",
+        "Demandas de lojistas urgentes"
+      ],
+      "frase_recrutamento": "A loja está aberta. O seu pull request também.",
+      "perfis_propostos": [
+        "Backend",
+        "Frontend",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "blackbug",
+      "nome_ficticio": "BlackBug",
+      "mercado_proposto": "Canadá",
+      "regiao_proposta": "canada",
+      "setor": "Segurança e software embarcado",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Especialização técnica",
+        "Projetos de alta confiabilidade"
+      ],
+      "onus": [
+        "Protocolos complexos",
+        "Documentação de compatibilidade extensa"
+      ],
+      "frase_recrutamento": "A segurança vem primeiro. A senha, depois de três aprovações.",
+      "perfis_propostos": [
+        "Segurança",
+        "Embarcados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "cgi-loop",
+      "nome_ficticio": "C.G.I. Loop",
+      "mercado_proposto": "Canadá",
+      "regiao_proposta": "canada",
+      "setor": "Consultoria",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Variedade de setores",
+        "Projetos internacionais"
+      ],
+      "onus": [
+        "Troca de clientes",
+        "Reuniões e planilhas excessivas"
+      ],
+      "frase_recrutamento": "Seu projeto mudou de nome. Seu ticket continua.",
+      "perfis_propostos": [
+        "Full Stack",
+        "Consultoria",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "spotifila",
+      "nome_ficticio": "SpotiFila",
+      "mercado_proposto": "Suécia",
+      "regiao_proposta": "europa",
+      "setor": "Áudio e streaming",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Criatividade de produto",
+        "Experiência de recomendação"
+      ],
+      "onus": [
+        "Fila de experimentos",
+        "Discussões de métricas"
+      ],
+      "frase_recrutamento": "Sua daily vai tocar em modo repetição.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "Mobile"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "sapaciencia",
+      "nome_ficticio": "S.A.Paciência",
+      "mercado_proposto": "Alemanha",
+      "regiao_proposta": "europa",
+      "setor": "ERP",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Especialização empresarial",
+        "Carreira em integrações"
+      ],
+      "onus": [
+        "Configuração extensa",
+        "Regra de negócio em três módulos"
+      ],
+      "frase_recrutamento": "Uma configuração por vez. Respire.",
+      "perfis_propostos": [
+        "ERP",
+        "Java",
+        "Consultoria"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "revolta",
+      "nome_ficticio": "Revolta",
+      "mercado_proposto": "Reino Unido",
+      "regiao_proposta": "europa",
+      "setor": "Fintech",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos internacionais",
+        "Aprendizado em pagamentos"
+      ],
+      "onus": [
+        "Requisitos regulatórios complexos",
+        "Incidentes em fusos diversos"
+      ],
+      "frase_recrutamento": "Revoltamos o sistema financeiro. Às vezes, a API também.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "ubisofre",
+      "nome_ficticio": "UbiSofre",
+      "mercado_proposto": "França",
+      "regiao_proposta": "europa",
+      "setor": "Jogos",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Criatividade e animação",
+        "Projetos de entretenimento"
+      ],
+      "onus": [
+        "Polimento de último minuto",
+        "Builds demorados"
+      ],
+      "frase_recrutamento": "Seu personagem tem menos bugs que o editor.",
+      "perfis_propostos": [
+        "Game Dev",
+        "C++",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "bookim",
+      "nome_ficticio": "Bookim",
+      "mercado_proposto": "Países Baixos",
+      "regiao_proposta": "europa",
+      "setor": "Turismo digital",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Experiência em produto",
+        "Projetos globais"
+      ],
+      "onus": [
+        "Picos em alta temporada",
+        "Testes de conversão intermináveis"
+      ],
+      "frase_recrutamento": "Reserve seu hotel. O cronograma é sujeito a disponibilidade.",
+      "perfis_propostos": [
+        "Frontend",
+        "Backend",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "santa-divida",
+      "nome_ficticio": "SantaDívida",
+      "mercado_proposto": "Espanha",
+      "regiao_proposta": "europa",
+      "setor": "Banco",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos financeiros",
+        "Estabilidade de carreira"
+      ],
+      "onus": [
+        "Aprovações lentas",
+        "Integração de sistemas antigos"
+      ],
+      "frase_recrutamento": "Seu pull request será analisado em até cinco dias úteis.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "asmlenta",
+      "nome_ficticio": "ASM-Lenta",
+      "mercado_proposto": "Países Baixos",
+      "regiao_proposta": "europa",
+      "setor": "Semicondutores",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Engenharia especializada",
+        "Projetos de precisão"
+      ],
+      "onus": [
+        "Ciclos de teste longos",
+        "Requisitos rigorosos"
+      ],
+      "frase_recrutamento": "Precisão nanométrica. Prazo panorâmico.",
+      "perfis_propostos": [
+        "Embarcados",
+        "C++",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "siemensme",
+      "nome_ficticio": "SempreMensagens",
+      "mercado_proposto": "Alemanha",
+      "regiao_proposta": "europa",
+      "setor": "Tecnologia industrial",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Projetos de automação",
+        "Conhecimento industrial"
+      ],
+      "onus": [
+        "Testes físicos demorados",
+        "Integrações com equipamentos antigos"
+      ],
+      "frase_recrutamento": "A máquina trabalha vinte e quatro horas. O ticket não dorme.",
+      "perfis_propostos": [
+        "Automação",
+        "Backend",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "klarna-na",
+      "nome_ficticio": "Clarna? Não.",
+      "mercado_proposto": "Suécia",
+      "regiao_proposta": "europa",
+      "setor": "Fintech",
+      "estado_regiao": "mapear_catalogo_atual",
+      "vantagens": [
+        "Aprendizado de risco e produto",
+        "Experiência internacional"
+      ],
+      "onus": [
+        "Regras de parcelamento complexas",
+        "Mudanças de critérios de crédito"
+      ],
+      "frase_recrutamento": "Divida a compra em parcelas. O bug, não.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "sambug",
+      "nome_ficticio": "SamBug",
+      "mercado_proposto": "Coreia do Sul",
+      "regiao_proposta": "asia",
+      "setor": "Eletrônicos e software",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Integração com dispositivos",
+        "Projetos de pesquisa"
+      ],
+      "onus": [
+        "Muitas variantes de hardware",
+        "Testes de compatibilidade extensos"
+      ],
+      "frase_recrutamento": "Compatível com quase tudo, exceto o prazo.",
+      "perfis_propostos": [
+        "Mobile",
+        "Embarcados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "soninho",
+      "nome_ficticio": "Soninho",
+      "mercado_proposto": "Japão",
+      "regiao_proposta": "asia",
+      "setor": "Eletrônicos e mídia",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Produtos criativos",
+        "Experiência de hardware e software"
+      ],
+      "onus": [
+        "Ciclos de release exigentes",
+        "Dependências entre áreas"
+      ],
+      "frase_recrutamento": "Seu projeto é de entretenimento. Sua planilha, nem tanto.",
+      "perfis_propostos": [
+        "C++",
+        "Game Dev",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "nintendoi",
+      "nome_ficticio": "Nintendói",
+      "mercado_proposto": "Japão",
+      "regiao_proposta": "asia",
+      "setor": "Jogos",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Criatividade lúdica",
+        "Polimento de produto"
+      ],
+      "onus": [
+        "Iterações de design longas",
+        "Testes de controle detalhados"
+      ],
+      "frase_recrutamento": "O jogo é divertido. O relatório do bug também precisa ser.",
+      "perfis_propostos": [
+        "Game Dev",
+        "QA",
+        "Frontend"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "tencentavos",
+      "nome_ficticio": "TenCentavos",
+      "mercado_proposto": "China",
+      "regiao_proposta": "asia",
+      "setor": "Plataformas e jogos",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Ecossistema amplo",
+        "Experiência em escala"
+      ],
+      "onus": [
+        "Produtos com muitas integrações",
+        "Métricas de operação complexas"
+      ],
+      "frase_recrutamento": "Cada centavo conta. Cada frame também.",
+      "perfis_propostos": [
+        "Backend",
+        "Game Dev",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "alibuga",
+      "nome_ficticio": "AliBugá",
+      "mercado_proposto": "China",
+      "regiao_proposta": "asia",
+      "setor": "E-commerce e cloud",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Experiência comercial global",
+        "Projetos distribuídos"
+      ],
+      "onus": [
+        "Picos sazonais enormes",
+        "Desafios logísticos"
+      ],
+      "frase_recrutamento": "Abra a caverna do backlog. Existem quarenta tickets.",
+      "perfis_propostos": [
+        "Backend",
+        "Cloud",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "huai-fi",
+      "nome_ficticio": "Huai-Fi",
+      "mercado_proposto": "China",
+      "regiao_proposta": "asia",
+      "setor": "Telecomunicações",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Conhecimento de redes",
+        "Projetos de infraestrutura"
+      ],
+      "onus": [
+        "Protocolos exigentes",
+        "Testes em dispositivos variados"
+      ],
+      "frase_recrutamento": "Sinal cheio. Fila de suporte também.",
+      "perfis_propostos": [
+        "Redes",
+        "Embarcados",
+        "Backend"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "infos-os",
+      "nome_ficticio": "InfoS.O.S.",
+      "mercado_proposto": "Índia",
+      "regiao_proposta": "asia",
+      "setor": "Consultoria",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Treinamento estruturado",
+        "Projetos internacionais"
+      ],
+      "onus": [
+        "Chamados de contextos diferentes",
+        "Reuniões em horários variados"
+      ],
+      "frase_recrutamento": "Estamos aqui para ajudar. Abra o ticket número um.",
+      "perfis_propostos": [
+        "Full Stack",
+        "QA",
+        "Cloud"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "tata-chamados",
+      "nome_ficticio": "TeraChamados",
+      "mercado_proposto": "Índia",
+      "regiao_proposta": "asia",
+      "setor": "Serviços de TI",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Portfólio amplo",
+        "Mentoria de projetos"
+      ],
+      "onus": [
+        "Dependência de aprovações",
+        "Mudança de cliente ou projeto"
+      ],
+      "frase_recrutamento": "Seu chamado será encaminhado ao encaminhador responsável.",
+      "perfis_propostos": [
+        "Backend",
+        "Consultoria",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "ta-sem-chip",
+      "nome_ficticio": "TáSemChip",
+      "mercado_proposto": "Taiwan",
+      "regiao_proposta": "asia",
+      "setor": "Semicondutores",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Pesquisa de precisão",
+        "Especialização de engenharia"
+      ],
+      "onus": [
+        "Ciclos de produção complexos",
+        "Testes e documentação rigorosos"
+      ],
+      "frase_recrutamento": "Antes de culpar o chip, verifique o firmware.",
+      "perfis_propostos": [
+        "Embarcados",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "atlas-chamados",
+      "nome_ficticio": "AtlasChamados",
+      "mercado_proposto": "Austrália",
+      "regiao_proposta": "oceania",
+      "setor": "Ferramentas de desenvolvimento",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Aprendizado de processos",
+        "Projetos de colaboração"
+      ],
+      "onus": [
+        "Backlog muito organizado e enorme",
+        "Discussão sobre status de ticket"
+      ],
+      "frase_recrutamento": "Temos um ticket para explicar o ticket.",
+      "perfis_propostos": [
+        "Backend",
+        "Frontend",
+        "Produto"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "canvaza",
+      "nome_ficticio": "CanvaZa",
+      "mercado_proposto": "Austrália",
+      "regiao_proposta": "oceania",
+      "setor": "Design digital",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Projetos criativos",
+        "Acessibilidade visual"
+      ],
+      "onus": [
+        "Iterações constantes de UX",
+        "Revisão de alinhamentos minuciosa"
+      ],
+      "frase_recrutamento": "Arraste, solte e reabra o bug de dois pixels.",
+      "perfis_propostos": [
+        "Frontend",
+        "Design Systems",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "xeropilha",
+      "nome_ficticio": "XeroPilha",
+      "mercado_proposto": "Nova Zelândia",
+      "regiao_proposta": "oceania",
+      "setor": "Contabilidade digital",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Conhecimento financeiro",
+        "Integrações de negócios"
+      ],
+      "onus": [
+        "Regras contábeis complexas",
+        "Fechamento de mês puxado"
+      ],
+      "frase_recrutamento": "O balanço fecha. O backlog não.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "care-em",
+      "nome_ficticio": "CaréEm",
+      "mercado_proposto": "Emirados Árabes Unidos",
+      "regiao_proposta": "oriente_medio",
+      "setor": "Mobilidade e serviços",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Conhecimento de operações",
+        "Projetos mobile"
+      ],
+      "onus": [
+        "Picos de demanda",
+        "Integração de múltiplos serviços"
+      ],
+      "frase_recrutamento": "A corrida chegou. O deploy está a caminho.",
+      "perfis_propostos": [
+        "Mobile",
+        "Backend",
+        "SRE"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "wix-ufa",
+      "nome_ficticio": "WixUfa",
+      "mercado_proposto": "Israel",
+      "regiao_proposta": "oriente_medio",
+      "setor": "Ferramentas web",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Criatividade no desenvolvimento",
+        "Experiência de produto"
+      ],
+      "onus": [
+        "Muitas variações de layout",
+        "Bugs de responsividade"
+      ],
+      "frase_recrutamento": "Crie um site em minutos. Corrija o CSS até amanhã.",
+      "perfis_propostos": [
+        "Frontend",
+        "Produto",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "check-chamado",
+      "nome_ficticio": "CheckChamado",
+      "mercado_proposto": "Israel",
+      "regiao_proposta": "oriente_medio",
+      "setor": "Segurança",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Especialização em segurança",
+        "Projetos técnicos desafiadores"
+      ],
+      "onus": [
+        "Análises detalhadas de alertas",
+        "Revisões de segurança rigorosas"
+      ],
+      "frase_recrutamento": "Tudo passa pelo firewall. Menos a demanda urgente.",
+      "perfis_propostos": [
+        "Segurança",
+        "Backend",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "talabug",
+      "nome_ficticio": "TalaBug",
+      "mercado_proposto": "Kuwait",
+      "regiao_proposta": "oriente_medio",
+      "setor": "Delivery",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Integração de mercados",
+        "Experiência de operação"
+      ],
+      "onus": [
+        "Horários de pico",
+        "Demandas logísticas urgentes"
+      ],
+      "frase_recrutamento": "Seu lanche está pronto. O hotfix está em preparação.",
+      "perfis_propostos": [
+        "Mobile",
+        "Backend",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "jumija",
+      "nome_ficticio": "JumiJá",
+      "mercado_proposto": "Mercados africanos",
+      "regiao_proposta": "africa",
+      "setor": "Marketplace",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Aprendizado de logística regional",
+        "Produtos adaptáveis"
+      ],
+      "onus": [
+        "Integrações com redes variáveis",
+        "Desafios de entrega"
+      ],
+      "frase_recrutamento": "O sistema funciona offline. A cobrança pelo prazo, não.",
+      "perfis_propostos": [
+        "Backend",
+        "Mobile",
+        "Dados"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "safaricom-erro",
+      "nome_ficticio": "SafáriComErro",
+      "mercado_proposto": "Quênia",
+      "regiao_proposta": "africa",
+      "setor": "Telecomunicações e pagamentos",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Projetos de conectividade",
+        "Experiência em pagamentos móveis"
+      ],
+      "onus": [
+        "Operações críticas",
+        "Integrações de infraestrutura complexas"
+      ],
+      "frase_recrutamento": "Sua conexão está ótima. O chamado segue em análise.",
+      "perfis_propostos": [
+        "Redes",
+        "Backend",
+        "Mobile"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "flutteronda",
+      "nome_ficticio": "FlutterOnda",
+      "mercado_proposto": "Nigéria",
+      "regiao_proposta": "africa",
+      "setor": "Pagamentos",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Experiência internacional de transações",
+        "Aprendizado de fintech"
+      ],
+      "onus": [
+        "Integrações de moedas complexas",
+        "Investigação de falhas de pagamento"
+      ],
+      "frase_recrutamento": "O dinheiro atravessa fronteiras. O bug atravessa camadas.",
+      "perfis_propostos": [
+        "Backend",
+        "Dados",
+        "QA"
+      ],
+      "efeitos_habilitados": false
+    },
+    {
+      "id_proposto": "payem-paz",
+      "nome_ficticio": "PagEmPaz",
+      "mercado_proposto": "Nigéria",
+      "regiao_proposta": "africa",
+      "setor": "Fintech",
+      "estado_regiao": "expansao_futura",
+      "vantagens": [
+        "Contato com pequenos negócios",
+        "Experiência de APIs"
+      ],
+      "onus": [
+        "Requisitos de integração diversos",
+        "Incidentes que exigem investigação rápida"
+      ],
+      "frase_recrutamento": "Aqui tudo é transação. Até pedir ajuda.",
+      "perfis_propostos": [
+        "Backend",
+        "QA",
+        "Suporte"
+      ],
+      "efeitos_habilitados": false
+    }
+  ]
+}

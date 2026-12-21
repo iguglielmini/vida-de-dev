@@ -41,11 +41,18 @@ func test_lado_negativo_das_vagas_antigas_nao_repete_anuncio() -> void:
 
 
 func test_lado_negativo_gerado_e_estavel_e_compativel_com_save() -> void:
-	var s := Simulation.nova_partida({"semente": 42})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 123
 	var tipos := {}
+	# Desde o Linkadão V1 o tipo vem do setor da empresa do catálogo. Os tipos possíveis são
+	# os das empresas das quatro regiões jogáveis.
+	var esperados := {}
+	for grupo in Catalogo.ORDEM_REGIOES:
+		for e in CatalogoLinkadao.para_grupo(grupo):
+			esperados[CatalogoLinkadao.tipo_da_empresa(e)] = true
 	for i in 200:
+		var grupo: String = Catalogo.ORDEM_REGIOES[i % Catalogo.ORDEM_REGIOES.size()]
+		var s := Simulation.nova_partida({"semente": 42, "regiao_grupo": grupo, "regiao_lugar": Catalogo.REGIOES[grupo]["lugares"][0]["nome"]})
 		var vaga := GeradorVagas.gerar(s, rng)
 		var antes := vaga.duplicate(true)
 		var lado := Catalogo.lado_negativo_da_vaga(vaga)
@@ -54,7 +61,9 @@ func test_lado_negativo_gerado_e_estavel_e_compativel_com_save() -> void:
 		verdadeiro(lado != vaga["requisito"] and not vaga["descricao"].has(lado))
 		igual(lado, Catalogo.lado_negativo_da_vaga(JSON.parse_string(JSON.stringify(vaga))))
 		igual(vaga, antes, "apresentação não altera a vaga salva")
-	igual(tipos.size(), GeradorVagas.TIPOS.size(), "cobre todos os tipos de empresa")
+	igual(tipos.size(), esperados.size(), "cobre todos os tipos de empresa do catálogo jogável")
+	for tipo in GeradorVagas.TIPOS:
+		verdadeiro(Catalogo.LADO_NEGATIVO_TIPOS.has(tipo), "lado negativo para " + tipo)
 	verdadeiro(not Catalogo.lado_negativo_da_vaga({}).is_empty())
 	verdadeiro(not Catalogo.lado_negativo_da_vaga({"id": "antiga", "tipo": "desconhecido"}).is_empty())
 

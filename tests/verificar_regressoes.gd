@@ -67,11 +67,12 @@ func rodar() -> void:
 	celular.abrir_app("vagas")
 	await acomodar()
 	var app: Control = celular._app
-	var scroll: ScrollContainer = app.get_child(0)
+	var scroll: ScrollContainer = app.get("_lista_rolagem")
 	verificar(scroll.size.x <= 548, "Linkadão não cresce horizontalmente")
-	for painel in scroll.find_children("*", "PanelContainer", true, false):
-		if painel is Control:
-			verificar(painel.size.x <= 548, "cartão cabe no celular")
+	var cartoes: Array = app.cartoes()
+	verificar(not cartoes.is_empty(), "Linkadão mostra cartões")
+	for cartao in cartoes:
+		verificar(cartao.size.x <= 548, "cartão cabe no celular")
 	await captura("linkadao")
 	game.state.emprego = {"candidatura": "pj", "empresa": "Codeify IT Services", "inicio_dia": 11, "salario": 270000, "pagamento": "dia_10"}
 	Banco.atualizar(game.state)

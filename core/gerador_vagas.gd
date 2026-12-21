@@ -5,6 +5,10 @@ extends RefCounted
 ##
 ## Uma vaga tem os mesmos campos das de Catalogo.VAGAS (o ProcessoSeletivo usa só esses)
 ## e mais os do feed: tipo, local, descricao, beneficio, selos, candidatos, postada_dia, expira_dia.
+##
+## Desde o Linkadão V1 a empresa vem do catálogo fictício (CatalogoLinkadao), sempre da região
+## do jogador. O setor da empresa escolhe o tipo (contrato, salário, resposta, ghosting) e os
+## perfis dela escolhem a stack. A vaga guarda "empresa_id"; vagas antigas não têm e continuam valendo.
 
 const MAXIMO_ABERTAS := 12
 const VAGAS_NO_PRIMEIRO_DIA := 6
@@ -192,10 +196,14 @@ static func vaga(s: GameState, id: String) -> Dictionary:
 
 
 static func gerar(s: GameState, rng: RandomNumberGenerator) -> Dictionary:
-	var tipo_id := _sortear_peso(rng, TIPOS.keys().map(func(k): return [k, TIPOS[k]["peso"]]))
+	var catalogo := CatalogoLinkadao.para_grupo(s.regiao_grupo)
+	var empresa: Dictionary = _um(rng, catalogo) if not catalogo.is_empty() else {}
+	var tipo_id := CatalogoLinkadao.tipo_da_empresa(empresa) if not empresa.is_empty() \
+		else _sortear_peso(rng, TIPOS.keys().map(func(k): return [k, TIPOS[k]["peso"]]))
 	var tipo: Dictionary = TIPOS[tipo_id]
 	var nivel := _sortear_peso(rng, NIVEIS)
-	var stack: String = _um(rng, TITULOS.keys())
+	var stacks: Array = CatalogoLinkadao.stacks_da_empresa(empresa) if not empresa.is_empty() else TITULOS.keys()
+	var stack: String = _um(rng, stacks)
 	var cargo := "%s %s" % [_um(rng, TITULOS[stack]), NOME_NIVEL[nivel]]
 	if rng.randf() < CHANCE_TITULO_FAMOSO:
 		cargo = _um(rng, TITULOS_FAMOSOS) + " " + cargo
@@ -225,11 +233,17 @@ static func gerar(s: GameState, rng: RandomNumberGenerator) -> Dictionary:
 	if str(frases[1]).begins_with("Somos uma família"):
 		ghosting += 0.1
 
+	var nome := _nome_empresa(rng, tipo)
+	var cor: String = _um(rng, tipo["cores"])
+	if not empresa.is_empty():
+		nome = str(empresa["nome_ficticio"])
+		cor = str(CatalogoLinkadao.identidade(empresa["id_proposto"]).get("cor", cor))
 	return {
 		"id": _novo_id(s),
-		"empresa": _nome_empresa(rng, tipo),
+		"empresa": nome,
+		"empresa_id": str(empresa.get("id_proposto", "")),
 		"tipo": tipo_id,
-		"cor": _um(rng, tipo["cores"]),
+		"cor": cor,
 		"cargo": cargo,
 		"contrato": contrato,
 		"dias_de_trabalho": [1, 2, 3, 4, 5],
