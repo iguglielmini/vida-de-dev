@@ -1,17 +1,18 @@
 # Caminhada do personagem
 
-Candidata a aceite visual. A casa jogável continua sem caminhada. O piloto V3A vive só no Character Lab.
+Candidata a aceite visual. A casa jogável anda para as aparências com preset exato. O Character Lab continua disponível.
 
 ## O que está integrado
 
 `CatalogoCaminhadaV3A` resolve o piloto. `FiguraPersonagem.definir_caminhada` mostra a pose. O laboratório desloca o pé com `MotorRotaPetV2`. Não há segundo compositor, relógio, save nem motor de produção.
 
-Dois presets exatos:
+`CatalogoCaminhada` tenta o V3A e depois o V3B.1. Presets exatos:
 
 - `m_medio_medio_camiseta_curto`
 - `f_medio_medio_camiseta_curto`
+- `m_medio_medio_camiseta_curto_barba_longa_oculos_pintada`
 
-A condição é cumulativa: sexo, físico médio, altura média, camiseta, cabelo curto, Pintada, sem barba, bigode ou óculos. Fora disso a figura frontal permanece. O laboratório não troca a aparência por outro preset.
+A condição é cumulativa. Fora disso a figura frontal permanece e a limitação é registrada. A casa e o laboratório não trocam a aparência por outro preset. O V3B.1 não recolore os quadros novos.
 
 Canvas 128×256. Pés em (64, 244). Filtro Nearest. Escala 1.
 
@@ -25,9 +26,9 @@ Parado não anima caminhada. Chegada interrompe a pose. Pausa congela coordenada
 
 O modo Caminhada abre a quitinete candidata com `CompositorMoradia`. Controles: V3A M, V3A F, quatro direções, pausa, reiniciar, reduzir movimento e âncoras. Clique no piso também desloca. A faixa do laboratório ainda atravessa mobília.
 
-## O que a casa ainda não faz
+## Casa jogável
 
-A moradia jogável não chama `definir_caminhada`. Porta, café, sentar, geladeira, sono e circulação autônoma do dev continuam fora deste lote.
+Com `Settings.caminhada_casa`, a quitinete chama `definir_caminhada`. Clique ou toque no piso desloca o personagem. A rotina autônoma anda até janela, mesa, cama, geladeira e área livre, observa e descansa. Atividade sem pose termina em repouso. A chegada depois do Novo Jogo abre a porta, faz o personagem entrar e, se houver cão ou gato, o pet segue até `pe_pet`. A chegada só fecha a porta depois que os dois saem do vão. Voltar do celular ou carregar partida não repete a chegada. Aparência sem preset ou com altura alta não atravessa a porta.
 
 ## Evolução prevista, sem implementação
 

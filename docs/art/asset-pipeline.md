@@ -43,6 +43,8 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Piloto de contato V2.1B: `assets/art/ui/novo_jogo_v21b/manifesto.json`. Candidato. Validador: `python3 tools/validar_v21b_piloto.py`.
 - Ícones do popup de notificação: `assets/art/ui/popup/`. Candidato visual.
 - Moradias V1: `assets/art/moradias/v1/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_moradias_v1.py`. Prévia e piloto: `referencia/moradias/v1/`.
-- Caminhada V3A: `assets/art/personagem/paper/caminhada_v3a/manifesto.json`. Candidata a aceite visual, só no Character Lab. Validador: `python3 tools/validar_caminhada_v3a.py`. Prévia: `referencia/personagem/v3a/`.
+- Caminhada V3A: `assets/art/personagem/paper/caminhada_v3a/manifesto.json`. Candidata a aceite visual. Validador: `python3 tools/validar_caminhada_v3a.py`. Prévia: `referencia/personagem/v3a/`.
+- Moradia V3B.1: `assets/art/moradias/v1/porta_v3b/` e `assets/art/personagem/paper/caminhada_v3b/`. Candidata. Validador: `python3 tools/validar_moradia_v3b.py`. Prévia: `referencia/moradias/v3b/`.
+- Mobília V1.2: `assets/art/moradias/v1/objetos_revisao_v12/`. Candidata. Validador: `python3 tools/validar_moradias_v12.py`. Prévia: `referencia/moradias/v12/`. Os PNG V1 em `objetos/` ficam para rollback.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

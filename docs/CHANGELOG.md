@@ -1,5 +1,42 @@
 # Registro
 
+## 2026-12-21 — ADR 0012 de melhorias e débito técnico
+
+Só documentação. Nenhum código, asset ou save mudou.
+
+- Novo ADR [0012](decisions/0012-melhorias-e-debito-tecnico.md), PROPOSTO, com sete grupos de melhoria levantados na análise completa do projeto.
+- Prioridade alta para tirar `.godot/` do Git (8.562 arquivos de cache versionados) e para fechar a fila de aceite visual.
+- `roadmap/technical-debt.md` e o índice de decisões apontam para o ADR.
+
+## 2026-12-21 — Correção da chegada na quitinete V1.2
+
+Candidato a aceite visual. A partida real do Novo Jogo voltou a entrar na quitinete.
+
+- A amostragem do piso passou a 8 pontos por pixel. O atalho da porta raspava as caixas e cancelava a caminhada.
+- A chegada só avança quando o personagem alcança o interior. O pet segue `pe_pet`, não um ponto atrás do personagem.
+- A porta fecha depois da entrada. Personagem e pet saem do vão e o HUD fica livre.
+- Suíte: 302 testes, 0 falharam. `verificar_moradias_v12.gd` espera a chegada completa. O aceite visual ainda não foi registrado.
+
+## 2026-12-21 — Mobília V1.2 candidata
+
+Candidato a aceite visual. A quitinete inicial passa a usar cama horizontal e estação em 3/4.
+
+- Cinco IDs iniciais resolvem para `objetos_revisao_v12/`. Os PNG V1 ficam para rollback.
+- Notebook e caneca acompanham a mesa. Cadeira independente, voltada ao notebook.
+- Pegadas novas na navegação. Porta V3B.1, HUD, janela, potes, caixas e Posto V2 intactos.
+- Upgrade, apartamento e casa continuam no V1. Sem pose de sentar, dormir ou programar.
+- Suíte: 301 testes, 0 falharam. Validador V1.2: 97 verificações, 0 falhas.
+
+## 2026-12-21 — Moradia V3B.1 porta e circulação candidatas
+
+Candidato a aceite visual. A casa jogável passa a abrir a porta, receber o personagem e deixá-lo circular nas aparências suportadas.
+
+- Porta modular com batente e sete quadros. Rollback da estrutura em `quitinete.png`.
+- Chegada depois do Novo Jogo. Não entra no save e não se repete ao voltar do celular.
+- Caminhada na quitinete para os dois presets V3A e o preset V3B.1 com barba longa e óculos.
+- Navegação no piso, colisão de mobília e HUD, rotina visual inicial. Sem economia nova e sem mudança de schema.
+- Suíte: 294 testes, 0 falharam. Validador V3B.1: 168 verificações, 0 falhas.
+
 ## 2026-12-20 — Personagem V3A caminhada candidata
 
 Piloto de caminhada em quatro direções. Continua candidato a aceite visual. A casa jogável não anda.

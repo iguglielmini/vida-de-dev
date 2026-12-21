@@ -4,6 +4,14 @@ extends RefCounted
 ## para o palco e resolve região, período e mobília. Sem preço, save ou relógio próprio.
 
 const MANIFESTO := "res://assets/art/moradias/v1/manifesto.json"
+const MANIFESTO_V12 := "res://assets/art/moradias/v1/objetos_revisao_v12/manifesto.json"
+const IDS_REVISAO_V12: Array[String] = [
+	"cama/01_colchao",
+	"mesa/01_simples",
+	"cadeira/01_madeira",
+	"computador/01_notebook",
+	"decoracao/caneca",
+]
 const CANVAS := Vector2(1024, 474)
 const PALCO := Vector2(844, 390)
 const MORADIAS: Array[String] = ["quitinete", "apartamento", "casa"]
@@ -29,6 +37,7 @@ const PILOTO_ACOES: Array[String] = [
 ]
 
 static var _manifesto: Dictionary = {}
+static var _manifesto_v12: Dictionary = {}
 
 
 static func manifesto() -> Dictionary:
@@ -42,7 +51,43 @@ static func manifesto() -> Dictionary:
 
 static func recarregar() -> void:
 	_manifesto = {}
+	_manifesto_v12 = {}
 	manifesto()
+	manifesto_v12()
+
+
+static func manifesto_v12() -> Dictionary:
+	if _manifesto_v12.is_empty():
+		var texto := FileAccess.get_file_as_string(MANIFESTO_V12)
+		var lido: Variant = JSON.parse_string(texto)
+		if typeof(lido) == TYPE_DICTIONARY:
+			_manifesto_v12 = lido
+	return _manifesto_v12
+
+
+static func objeto_v12(id: String) -> Dictionary:
+	var todos: Dictionary = manifesto_v12().get("objetos", {})
+	if not todos.has(id):
+		return {}
+	return todos[id]
+
+
+static func usa_revisao_v12(moradia: String, layout: Dictionary, id: String) -> bool:
+	if moradia != "quitinete" or objeto_v12(id).is_empty():
+		return false
+	match id:
+		"cama/01_colchao":
+			return _nivel(layout, "cama", 4) == 1
+		"mesa/01_simples":
+			return _nivel(layout, "mesa", 2) == 1
+		"cadeira/01_madeira":
+			return _nivel(layout, "cadeira", 4) == 1
+		"computador/01_notebook":
+			return _nivel(layout, "computador", 4) == 1 and _nivel(layout, "mesa", 2) == 1
+		"decoracao/caneca":
+			return _nivel(layout, "mesa", 2) == 1
+		_:
+			return false
 
 
 static func escala() -> float:
@@ -192,6 +237,7 @@ static func pecas(moradia: String, layout: Dictionary) -> Array[Dictionary]:
 		saida.append(_peca("agua", "pet/agua", slots["agua"], 7))
 	if slots.has("comida"):
 		saida.append(_peca("comida", "pet/comida", slots["comida"], 7))
+	_aplicar_revisao_v12(moradia, layout, saida)
 	return saida
 
 
@@ -311,6 +357,11 @@ static func obstaculos_palco(moradia: String, layout: Dictionary, porta_fechada:
 	var saida: Array[Rect2] = []
 	var piso := piso_retangulo(moradia)
 	for peca in pecas(moradia, layout):
+		if str(peca.get("camada_v12", "")) == "sobre_mesa":
+			continue
+		if peca.has("pegada"):
+			saida.append(retangulo_fonte_para_palco(peca["pegada"]))
+			continue
 		var vis := area_interacao(peca)
 		var base := vis.end.y
 		# Faixa rasa no pé do móvel: bloqueia atravessar e deixa o corredor da frente.
@@ -340,6 +391,129 @@ static func ponto_dentro(moradia: String) -> Vector2:
 	var centro := pe_personagem(moradia)
 	centro.y = minf(centro.y, 342.0)
 	return centro
+
+
+static func retangulo_fonte_para_palco(fonte: Variant) -> Rect2:
+	if typeof(fonte) != TYPE_ARRAY:
+		return Rect2()
+	var r: Array = fonte
+	if r.size() < 4:
+		return Rect2()
+	var origem := para_palco(Vector2(int(r[0]), int(r[1])))
+	var fim := para_palco(Vector2(int(r[0]) + int(r[2]), int(r[1]) + int(r[3])))
+	return Rect2(origem, fim - origem)
+
+
+static func ponto_aproximacao(moradia: String, acao: String) -> Vector2:
+	var pecas_sala := pecas(moradia, layout_inicial())
+	for peca in pecas_sala:
+		for item in peca.get("interacao", []):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			if str(item.get("acao", "")) != acao:
+				continue
+			var pe: Array = item.get("posicao_pe", [])
+			if pe.size() < 2:
+				continue
+			var ponto := para_palco(Vector2(int(pe[0]), int(pe[1])))
+			var piso := piso_retangulo(moradia)
+			ponto.x = clampf(ponto.x, piso.position.x + 8.0, piso.end.x - 8.0)
+			ponto.y = clampf(ponto.y, piso.position.y + 8.0, piso.end.y - 6.0)
+			return ponto
+	return Vector2.ZERO
+
+
+static func ponto_no_poligono(ponto: Vector2, poligono: Array) -> bool:
+	if poligono.size() < 3:
+		return false
+	var dentro := false
+	var j := poligono.size() - 1
+	for i in poligono.size():
+		var a: Array = poligono[i]
+		var b: Array = poligono[j]
+		var yi := float(a[1])
+		var yj := float(b[1])
+		if (yi > ponto.y) != (yj > ponto.y):
+			var xi := float(a[0])
+			var xj := float(b[0])
+			var corte := (xj - xi) * (ponto.y - yi) / (yj - yi) + xi
+			if ponto.x < corte:
+				dentro = not dentro
+		j = i
+	return dentro
+
+
+static func tampo_mesa_fonte(peca_mesa: Dictionary) -> Array:
+	var local: Array = peca_mesa.get("tampo_poligono_local", [])
+	if local.is_empty():
+		return []
+	var origem: Vector2 = peca_mesa.get("pos_fonte", Vector2.ZERO)
+	var saida: Array = []
+	for item in local:
+		saida.append([int(origem.x) + int(item[0]), int(origem.y) + int(item[1])])
+	return saida
+
+
+static func _aplicar_revisao_v12(moradia: String, layout: Dictionary, pecas_sala: Array[Dictionary]) -> void:
+	if moradia != "quitinete":
+		return
+	var mesa_pos := Vector2.ZERO
+	var mesa_v12 := false
+	var slots_mesa: Dictionary = {}
+	for i in pecas_sala.size():
+		var peca: Dictionary = pecas_sala[i]
+		var id := str(peca.get("id", ""))
+		if not usa_revisao_v12(moradia, layout, id):
+			continue
+		var ficha := objeto_v12(id)
+		_preencher_v12(peca, ficha)
+		if str(peca.get("slot", "")) == "mesa":
+			mesa_v12 = true
+			mesa_pos = _vetor(ficha.get("pos", [0, 0]))
+			slots_mesa = ficha.get("slots_locais", {})
+		pecas_sala[i] = peca
+	if not mesa_v12:
+		return
+	for i in pecas_sala.size():
+		var peca: Dictionary = pecas_sala[i]
+		var slot := str(peca.get("slot", ""))
+		if slot != "computador" and slot != "cafe":
+			continue
+		var chave := "notebook" if slot == "computador" else "caneca"
+		if not slots_mesa.has(chave):
+			continue
+		var local: Array = slots_mesa[chave]
+		var ancora: Vector2 = peca["ancora"]
+		var pe := mesa_pos + Vector2(int(local[0]), int(local[1]))
+		peca["pe_fonte"] = pe
+		peca["pos_fonte"] = pe - ancora
+		peca["pai"] = "mesa/01_simples"
+		pecas_sala[i] = peca
+
+
+static func _preencher_v12(peca: Dictionary, ficha: Dictionary) -> void:
+	var pos := _vetor(ficha.get("pos", [0, 0]))
+	var ancora := _vetor(ficha.get("ancora", [0, 0]))
+	peca["arquivo"] = str(ficha.get("arquivo", peca.get("arquivo", "")))
+	peca["canvas"] = _vetor(ficha.get("canvas", [0, 0]))
+	peca["ancora"] = ancora
+	peca["bbox"] = ficha.get("bbox_alpha", [0, 0, 0, 0])
+	peca["pos_fonte"] = pos
+	peca["pe_fonte"] = pos + ancora
+	peca["revisao"] = "v12"
+	peca["camada_v12"] = str(ficha.get("camada", "movel"))
+	if ficha.has("pegada"):
+		peca["pegada"] = ficha["pegada"]
+	if ficha.has("sombra"):
+		peca["sombra"] = ficha["sombra"]
+	if ficha.has("interacao"):
+		peca["interacao"] = ficha["interacao"]
+	if ficha.has("tampo_poligono_local"):
+		peca["tampo_poligono_local"] = ficha["tampo_poligono_local"]
+	if ficha.has("assento_local"):
+		peca["assento_local"] = ficha["assento_local"]
+	if ficha.has("contato_base_local"):
+		peca["contato_base_local"] = ficha["contato_base_local"]
 
 
 static func _vetor(valor: Variant) -> Vector2:

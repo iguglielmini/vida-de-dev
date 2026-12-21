@@ -15,3 +15,4 @@ Cada arquivo registra uma decisão confirmada no código, uma direção explíci
 | [0009](0009-posto-tres-quartos.md) | Posto de trabalho de três quartos de costas | em uso; V2 aprovado em 2026-12-19 |
 | [0010](0010-sala-e-desktop.md) | Sala do personagem separada do desktop | em uso |
 | [0011](0011-cuidados-pets-v2.md) | Sistema RPG de Pets: Atributos, Responsabilidades, Necessidades e Interações Contextuais | PROPOSTO |
+| [0012](0012-melhorias-e-debito-tecnico.md) | Melhorias e débito técnico do repositório | PROPOSTO |

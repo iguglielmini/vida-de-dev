@@ -1,0 +1,352 @@
+{
+  "versao": "moradias-v1.2-mobilia",
+  "status": "candidato",
+  "canvas_fonte": [
+    1024,
+    474
+  ],
+  "canvas_jogo": [
+    844,
+    390
+  ],
+  "coordenadas": "pos = topo esquerdo em canvas fonte; ancora = pixel local; pegada = reta no piso em canvas fonte; apenas uma conversao uniforme para palco; slots filhos relativos ao topo esquerdo da mesa",
+  "escopo": {
+    "nivel_inicial": true,
+    "moradias": [
+      "quitinete"
+    ],
+    "revisao_upgrade": false,
+    "poses_interacao": false
+  },
+  "objetos": {
+    "cama/01_colchao": {
+      "pos": [
+        28,
+        229
+      ],
+      "ancora": [
+        140,
+        143
+      ],
+      "pegada": [
+        47,
+        345,
+        244,
+        31
+      ],
+      "interacao": [
+        {
+          "acao": "dormir",
+          "posicao_pe": [
+            182,
+            389
+          ],
+          "direcao": "costas",
+          "estado_pose": "pendente"
+        }
+      ],
+      "sombra": [
+        168,
+        367,
+        125,
+        12
+      ],
+      "mapeia": "cama/01_colchao",
+      "camada": "movel",
+      "arquivo": "assets/art/moradias/v1/objetos_revisao_v12/cama/01_colchao.png",
+      "canvas": [
+        280,
+        144
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        280,
+        144
+      ],
+      "sha256": "e6c2744bf732cad3e7ac39c827eef5d7b815a2931226068cf369374dcc0f0198",
+      "contatos_piso_locais": [
+        [
+          16,
+          143
+        ],
+        [
+          123,
+          143
+        ],
+        [
+          244,
+          143
+        ],
+        [
+          267,
+          122
+        ]
+      ]
+    },
+    "mesa/01_simples": {
+      "pos": [
+        326,
+        240
+      ],
+      "ancora": [
+        88,
+        154
+      ],
+      "pegada": [
+        335,
+        339,
+        159,
+        56
+      ],
+      "interacao": [
+        {
+          "acao": "aproximar_estacao",
+          "posicao_pe": [
+            431,
+            424
+          ],
+          "direcao": "costas",
+          "estado_pose": "pendente"
+        }
+      ],
+      "sombra": [
+        415,
+        392,
+        80,
+        10
+      ],
+      "mapeia": "mesa/01_simples",
+      "camada": "movel",
+      "tampo_poligono_local": [
+        [
+          0,
+          22
+        ],
+        [
+          82,
+          0
+        ],
+        [
+          175,
+          25
+        ],
+        [
+          107,
+          61
+        ]
+      ],
+      "slots_locais": {
+        "notebook": [
+          79,
+          37
+        ],
+        "caneca": [
+          145,
+          31
+        ]
+      },
+      "arquivo": "assets/art/moradias/v1/objetos_revisao_v12/mesa/01_simples.png",
+      "canvas": [
+        176,
+        156
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        176,
+        155
+      ],
+      "sha256": "1f6cb3f4e7fec1c224feb71a897c6f549ea17ecc6bbef522270962e6bfe15db4",
+      "contatos_piso_locais": [
+        [
+          14,
+          124
+        ],
+        [
+          60,
+          104
+        ],
+        [
+          158,
+          128
+        ],
+        [
+          98,
+          154
+        ]
+      ]
+    },
+    "cadeira/01_madeira": {
+      "pos": [
+        326,
+        284
+      ],
+      "ancora": [
+        45,
+        119
+      ],
+      "pegada": [
+        337,
+        375,
+        76,
+        33
+      ],
+      "interacao": [
+        {
+          "acao": "sentar",
+          "posicao_pe": [
+            431,
+            424
+          ],
+          "direcao": "costas",
+          "estado_pose": "pendente"
+        }
+      ],
+      "sombra": [
+        372,
+        400,
+        38,
+        8
+      ],
+      "mapeia": "cadeira/01_madeira",
+      "camada": "movel_frente",
+      "assento_local": [
+        52,
+        57
+      ],
+      "arquivo": "assets/art/moradias/v1/objetos_revisao_v12/cadeira/01_madeira.png",
+      "canvas": [
+        91,
+        120
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        91,
+        120
+      ],
+      "sha256": "a7461d2147ac21d10f905111051c64ff842efe7c51a405bc5ef703171ff9701b",
+      "contatos_piso_locais": [
+        [
+          9,
+          105
+        ],
+        [
+          39,
+          119
+        ],
+        [
+          85,
+          105
+        ]
+      ]
+    },
+    "computador/01_notebook": {
+      "pos": [
+        353,
+        200
+      ],
+      "ancora": [
+        52,
+        77
+      ],
+      "pai": "mesa/01_simples",
+      "slot": "notebook",
+      "mapeia": "computador/01_notebook",
+      "camada": "sobre_mesa",
+      "contato_base_local": [
+        [
+          0,
+          59
+        ],
+        [
+          53,
+          77
+        ],
+        [
+          93,
+          63
+        ],
+        [
+          46,
+          49
+        ]
+      ],
+      "arquivo": "assets/art/moradias/v1/objetos_revisao_v12/computador/01_notebook.png",
+      "canvas": [
+        104,
+        78
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        104,
+        78
+      ],
+      "sha256": "dd495657898124bb30242520d71c12ab7ca8e1a550e75d8355cf4f9d7f27c3ba"
+    },
+    "decoracao/caneca": {
+      "pos": [
+        454,
+        241
+      ],
+      "ancora": [
+        17,
+        30
+      ],
+      "pai": "mesa/01_simples",
+      "slot": "caneca",
+      "mapeia": "decoracao/caneca",
+      "camada": "sobre_mesa",
+      "arquivo": "assets/art/moradias/v1/objetos_revisao_v12/decoracao/caneca.png",
+      "canvas": [
+        34,
+        31
+      ],
+      "bbox_alpha": [
+        0,
+        0,
+        34,
+        31
+      ],
+      "sha256": "5d2d795c219869a179bbdb19d92c88967a5ae4796f4ae87973677bb7528a30ca",
+      "contato_base_local": [
+        [
+          1,
+          23
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          32,
+          24
+        ],
+        [
+          17,
+          20
+        ]
+      ]
+    }
+  },
+  "potes": {
+    "agua": [
+      133,
+      416
+    ],
+    "comida": [
+      215,
+      416
+    ],
+    "nota": "posicoes fonte dos pés, reutilizar PNGs existentes, adequar largura e folga ao compositor real"
+  },
+  "prova": {
+    "porta": "referência antiga V1, não importar",
+    "casa_jogavel": "não testada; checkout local Grok"
+  },
+  "nota_pegadas": "A cadeira pode se sobrepor à pegada da mesa como conjunto de trabalho (encaixe intencional); navegação usa união e acesso externo livre.",
+  "observacao_cadeira": "Assento local proposto para futura pose, não é pose de contato aprovada. O PNG é completo; para sentar, separar encosto/oclusão com máscara validada antes de usar pose.",
+  "observacao_cama": "Cama horizontal com base de madeira do conceito aceito; ID antigo 01_colchao preservado. Não implica compra/upgrade."
+}

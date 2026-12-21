@@ -26,7 +26,7 @@ Integrado fora do save. V1 tem dois presets. V2A acrescenta oito. V2 cobre as 72
 
 ## O que não está integrado
 
-`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há café no personagem jogável. A caminhada V3A é candidata só no Character Lab, com quatro quadros por direção. A fase segue a distância percorrida. Parado volta ao Paper Doll frontal. Reduzir movimento congela o quadro 0. A casa jogável continua sem caminhada. A digitação de costas vale para as aparências que `PostoV1.preset_de` reconhece.
+`prova.json` lista `andar` e `sentar` entre as animações previstas. Não há café no personagem jogável. A caminhada candidata tem quatro quadros por direção. A fase segue a distância percorrida. Parado volta ao Paper Doll frontal, com piscar e respiração. Reduzir movimento congela o quadro 0. A casa jogável anda só nas aparências com preset. A digitação de costas vale para as aparências que `PostoV1.preset_de` reconhece. A estação residencial V1.2 ainda não tem pose de sentar ou programar; o Posto V2 aprovado permanece no expediente.
 
 O menu inicial candidato anima só a arte decorativa do terraço: mãos do dev, rabo do gato e fumaça do café. Esses loops não entram no save e param com reduzir movimento.
 

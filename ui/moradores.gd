@@ -55,6 +55,8 @@ var _alcance := false
 var _olhando := 0.0
 var _layout: Dictionary = {}
 var _rota_pet_nav := false
+var _destino_dev := Vector2.ZERO
+var _destino_pet_chegada := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -194,6 +196,7 @@ func ir_para(destino: Vector2) -> bool:
 		return false
 	_token_dev += 1
 	_fase_dev = 0.0
+	_destino_dev = alvo
 	var dir := CatalogoCaminhada.direcao_do_vetor(rota[0] - origem)
 	return _rota_dev.iniciar(_token_dev, rota, CatalogoCaminhada.velocidade(dir))
 
@@ -293,6 +296,8 @@ func _process(delta: float) -> void:
 			_rota.cancelar()
 			_rota_pet_nav = false
 			passo = pe
+			if chegada_ativa and _destino_pet_chegada != Vector2.ZERO:
+				_ir_pet_para(_destino_pet_chegada)
 		var desloc := passo - pe
 		_deslocou_pet = desloc.length() > 0.01
 		if absf(desloc.x) > 0.01:
@@ -382,13 +387,19 @@ func _passo_chegada(delta: float) -> void:
 		"entrando_dev":
 			if CatalogoCaminhada.preset_de(_aparencia) != "":
 				_passo_dev(delta)
-			if _rota_dev == null or not _rota_dev.em_rota():
+			var dentro := CatalogoMoradiasV1.ponto_dentro("quitinete")
+			var chegou := _pe_dev_logico.distance_to(dentro) <= 8.0
+			if not chegou and (_rota_dev == null or not _rota_dev.em_rota()):
+				ir_para(dentro)
+				return
+			if chegou and (_rota_dev == null or not _rota_dev.em_rota()):
 				if _pet != null and _tipo_pet in ["cachorro", "gato"]:
 					_pet.visible = true
 					_colocar_pet(CatalogoMoradiasV1.ponto_porta("quitinete") + Vector2(-8, 4))
 					_estado_chegada = "entrando_pet"
 					_relogio_chegada = 0.0
-					_ir_pet_para(CatalogoMoradiasV1.ponto_dentro("quitinete") + Vector2(-36, 6))
+					_destino_pet_chegada = CatalogoMoradiasV1.pe_pet("quitinete")
+					_ir_pet_para(_destino_pet_chegada)
 				else:
 					if _pet != null and _tipo_pet == "peixe":
 						_pet.visible = true
@@ -402,7 +413,9 @@ func _passo_chegada(delta: float) -> void:
 				_estado_chegada = "fechando"
 				_relogio_chegada = 0.0
 			elif (_rota == null or not _rota.em_rota()) and not pet_dentro:
-				_ir_pet_para(CatalogoMoradiasV1.ponto_dentro("quitinete") + Vector2(-28, 4))
+				if _destino_pet_chegada == Vector2.ZERO:
+					_destino_pet_chegada = CatalogoMoradiasV1.pe_pet("quitinete")
+				_ir_pet_para(_destino_pet_chegada)
 		"fechando":
 			_quadro_porta = maxi(0, 6 - int(_relogio_chegada / CatalogoPortaV3B.DURACAO_QUADRO))
 			_definir_porta(_quadro_porta)
@@ -444,6 +457,8 @@ func _passo_dev(delta: float) -> void:
 		_rota_dev.cancelar()
 		_andando_dev = false
 		_figura.definir_caminhada(_aparencia, _dir_dev, 0, false)
+		if _destino_dev != Vector2.ZERO:
+			ir_para(_destino_dev)
 		return
 	_pe_dev_logico = novo
 	var v := novo - anterior
@@ -474,6 +489,14 @@ func _passo_rotina() -> void:
 		_figura.tocar_expressao("neutro", 1.2)
 		return
 	var alvo: Vector2 = destinos.get(atividade, destinos["circular"])
+	if atividade == "cama":
+		var ponto_cama := CatalogoMoradiasV1.ponto_aproximacao("quitinete", "dormir")
+		if ponto_cama != Vector2.ZERO:
+			alvo = ponto_cama
+	elif atividade == "mesa":
+		var ponto_mesa := CatalogoMoradiasV1.ponto_aproximacao("quitinete", "aproximar_estacao")
+		if ponto_mesa != Vector2.ZERO:
+			alvo = ponto_mesa
 	if atividade == "circular":
 		alvo = Vector2(_sorteio.randf_range(piso.position.x + 40.0, piso.end.x - 80.0), _sorteio.randf_range(piso.position.y + 10.0, piso.end.y - 8.0))
 	ir_para(alvo)

@@ -12,4 +12,4 @@ O pet terrestre percorre `area_passeio` com posição lógica contínua. As caix
 
 A iluminação segue o período do relógio: manhã, dia, tarde e noite. Há pausa e o botão do celular, que vibra com notificação. Detalhe em [docs/art/moradias.md](../art/moradias.md).
 
-O personagem da casa continua parado. O piloto de caminhada V3A está só no Character Lab, candidato a aceite visual. Detalhe em [docs/art/caminhada.md](../art/caminhada.md).
+A quitinete candidata V3B.1 deixa o personagem circular quando a aparência tem preset de caminhada. Clique no piso, rotina autônoma e chegada pela porta entram nesse candidato. A chegada espera o personagem no interior e o pet em `pe_pet` antes de fechar a porta. Sem pose compatível, a identidade permanece e o personagem não atravessa a porta. A mobília inicial candidata V1.2 troca só o desenho da cama e da estação. Não há pose nova de sentar, dormir ou programar na casa. Detalhe em [docs/art/caminhada.md](../art/caminhada.md) e [docs/art/moradias.md](../art/moradias.md).

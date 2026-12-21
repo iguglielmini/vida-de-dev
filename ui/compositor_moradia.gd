@@ -20,6 +20,7 @@ var _folha: TextureRect
 var _batente: TextureRect
 var _estrutura: TextureRect
 var _moveis: Array[TextureRect] = []
+var _sombras: Array[SombraMoradia] = []
 var _atores: Array[CanvasItem] = []
 
 
@@ -153,6 +154,7 @@ func _montar() -> void:
 	_batente = null
 	_estrutura = null
 	_moveis.clear()
+	_sombras.clear()
 	_periodo = CatalogoMoradiasV1.periodo_de(minuto)
 	_regiao_id = CatalogoMoradiasV1.id_regiao(grupo, lugar)
 	_luz = CatalogoMoradiasV1.cor_periodo(_periodo)
@@ -231,7 +233,13 @@ func _montar_janelas() -> void:
 
 
 func _montar_moveis() -> void:
-	for peca in CatalogoMoradiasV1.pecas(moradia, layout):
+	var pecas := CatalogoMoradiasV1.pecas(moradia, layout)
+	var pe_mesa := 0
+	for peca in pecas:
+		if str(peca.get("slot", "")) == "mesa":
+			pe_mesa = int(CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
+		_montar_sombra(peca)
+	for peca in pecas:
 		var tex := _textura(str(peca["arquivo"]))
 		if tex == null:
 			continue
@@ -246,10 +254,31 @@ func _montar_moveis() -> void:
 		img.modulate = _luz
 		img.set_meta("slot", peca["slot"])
 		img.set_meta("id", peca["id"])
-		img.set_meta("pe_y", CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
-		img.z_index = int(CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
+		img.set_meta("revisao", str(peca.get("revisao", "v1")))
+		var pe_y := int(CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
+		img.set_meta("pe_y", pe_y)
+		if str(peca.get("camada_v12", "")) == "sobre_mesa":
+			img.z_index = pe_mesa + (2 if str(peca.get("slot", "")) == "cafe" else 1)
+		else:
+			img.z_index = pe_y
 		_moveis.append(img)
 		_raiz.add_child(img)
+
+
+func _montar_sombra(peca: Dictionary) -> void:
+	if not peca.has("sombra"):
+		return
+	var def: Array = peca["sombra"]
+	if def.size() < 4:
+		return
+	var sombra := SombraMoradia.new()
+	sombra.position = CatalogoMoradiasV1.para_palco(Vector2(int(def[0]), int(def[1])))
+	sombra.raio = CatalogoMoradiasV1.tamanho_palco(Vector2(int(def[2]), int(def[3])))
+	sombra.z_index = 1
+	sombra.modulate = _luz
+	sombra.set_meta("slot", peca["slot"])
+	_sombras.append(sombra)
+	_raiz.add_child(sombra)
 
 
 func _montar_porta() -> void:
@@ -341,6 +370,9 @@ func _aplicar_luz() -> void:
 	for img in _moveis:
 		if is_instance_valid(img):
 			img.modulate = _luz
+	for sombra in _sombras:
+		if is_instance_valid(sombra):
+			sombra.modulate = _luz
 
 
 func _textura(caminho: String) -> Texture2D:

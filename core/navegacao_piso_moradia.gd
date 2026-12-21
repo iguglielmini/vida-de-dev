@@ -29,7 +29,8 @@ func livre(p: Vector2, dinamicos: Array[Rect2] = []) -> bool:
 
 
 func trecho_livre(a: Vector2, b: Vector2, dinamicos: Array[Rect2] = []) -> bool:
-	var n := maxi(1, ceili(a.distance_to(b) * 2.0))
+	# 8 amostras por pixel: 2/px deixava passar um raspão nas caixas da porta.
+	var n := maxi(1, ceili(a.distance_to(b) * 8.0))
 	for k in n + 1:
 		if not livre(a.lerp(b, float(k) / float(n)), dinamicos):
 			return false

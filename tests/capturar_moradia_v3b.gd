@@ -73,7 +73,7 @@ func rodar() -> void:
 		printerr("captura precisa de janela")
 		quit(1)
 		return
-	create_timer(120).timeout.connect(func():
+	create_timer(160).timeout.connect(func():
 		printerr("captura v3b1 estourou o tempo")
 		quit(1)
 	)
@@ -118,7 +118,7 @@ func rodar() -> void:
 	_partida(pug, v3a, 12 * 60, true)
 	casa = _casa()
 	await acomodar(4)
-	await _gravar_por("entrada", 12000, 2, casa, true)
+	await _gravar_por("entrada", 20000, 3, casa, true)
 	casa.queue_free()
 	await acomodar(4)
 
