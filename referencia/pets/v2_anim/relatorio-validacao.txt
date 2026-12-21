@@ -1,0 +1,10 @@
+Vida de Dev | Pets V2 Animado — candidato
+Validação independente (projeto original não estava disponível):
+- Python/Pillow: 9 pets; 167 PNGs; 68 estados (43 ações principais); hashes, limites, âncoras e sequência OK.
+- Godot 4.8 stable: import headless em projeto isolado, saída 0.
+- 9 recursos SpriteFrames, 68 estados, 179 entradas de quadro; 0 falhas. Teste verificou texturas, contagem, cadência, loop e instanciou AnimatedSprite2D.
+- 9 PNGs de repouso são cópias binariamente idênticas aos sprites estáticos V2.
+- GIFs são composições dos PNGs; o demo de passeio desloca os sprites para representar o ciclo em locomoção e não é captura do jogo.
+- Pequenas variações de desenho entre poses devem ser avaliadas na composição real. Carinho é a reação do animal, sem braço/mão desenhados; vocalização é visual, sem novos sons.
+- Caminhada para animais terrestres; nado/ alimentação/observação para o peixe.
+- Nenhuma modificação ou teste de gameplay foi efetuado no jogo original. Integração e aceite visual ainda pendentes.

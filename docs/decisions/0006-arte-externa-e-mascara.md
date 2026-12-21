@@ -23,3 +23,19 @@ PNG novo precisa de importação sem compressão destrutiva e sem `fix_alpha_bor
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0006 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | 0005 |
+| Critérios de aceite | Recoloração por máscara testada |
+| Pendências | Nenhuma |
+| Compatibilidade | Sem cor escolhida o PNG original permanece |

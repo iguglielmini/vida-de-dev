@@ -20,9 +20,21 @@ Nenhuma implementação está concluída se código e documentação divergirem.
 
 Não documente plano como pronto. Não marque uma função como concluída só porque o PNG existe. Separe produção artística, integração, teste automático e aprovação visual.
 
+## Antes de implementar: ADR e versão de destino
+
+As decisões ficam em `docs/decisions/`. Antes de começar qualquer funcionalidade:
+
+1. Leia o [ADR 0014](docs/decisions/0014-escopo-e-evolucao-do-jogo.md) (escopo V1, V2, V3 e governança).
+2. Veja a versão de destino em [docs/decisions/README-RELEASES.md](docs/decisions/README-RELEASES.md).
+3. Leia o ADR do domínio. Só implemente o que estiver CONFIRMADO, com parâmetros aprovados, numa versão aberta.
+4. V2 (rede social) e V3 (networking) não começam no MVP. Não crie campos de save, telas ou dados para elas.
+5. Decisão confirmada não é implementação concluída. Registre execução, teste e aceite visual em separado.
+
+V1, V2 e V3 são versões do produto. Pets V2, Novo Jogo V2.1, Moradias V1.2 e Caminhada V3B.1 são revisões internas de asset ou sistema.
+
 ## O jogo
 
-Simulador satírico de carreira, pixel art, celular na horizontal, Android e iOS como alvo. O jogador cria o personagem, escolhe pet, origem e região, muda para uma quitinete e usa o celular como menu de vagas, teste, entrevista, trabalho, contas e expediente. Freela e startup estão no roadmap.
+Simulador satírico de carreira, pixel art, celular na horizontal, Android e iOS como alvo. O jogador cria o personagem, escolhe pet, origem e região, muda para uma quitinete e usa o celular como menu de vagas, teste, entrevista, trabalho, contas e expediente. Freela e startup estão no backlog, sem versão definida (ADR 0014).
 
 Fins implementados: aposentadoria, burnout, AVC por estresse e falência. Regras em `core/consequencias.gd`.
 
@@ -32,7 +44,9 @@ Textos em português do Brasil, curtos, sem empresas reais. A linha "Na prática
 
 Godot 4.8, GDScript, sem C#. `project.godot` versão 0.1.0. Viewport 844×390, janela 1688×780, `canvas_items` + `expand`, orientação paisagem, Nearest, `gl_compatibility` no desktop e no mobile. Fontes VT323 e Press Start 2P via `load()` em `UiTheme`.
 
-Não há áudio no repositório. Não há `export_presets.cfg`.
+O áudio usa os arquivos autorizados em `assets/audio/`. `Som` toca trilha do título, ambiente do expediente, clique, erro, vibração e bug. `SomDigitacao` clica nos dois terminais. O clique Mellau (CC BY-NC) não entra. Não há `export_presets.cfg`.
+
+O celular V3 é candidato. Home vertical e apps em paisagem. IDs intactos: `vagas` é Linkadão, `empregos` é Contratos. Overlay em `CanvasLayer`. Pose de contato não entra enquanto `pose_aprovada` for falso.
 
 ## Comandos
 
@@ -43,11 +57,33 @@ godot --headless -s tests/verificar_regressoes.gd
 python3 tools/validar_paper.py
 python3 tools/validar_menu_inicial_v2.py
 python3 tools/validar_pets_v2.py
+python3 tools/validar_pets_v2_anim.py
+python3 tools/validar_pets_v2_completo.py
+python3 tools/validar_novo_jogo_v2.py
+python3 tools/validar_v21b_piloto.py
+python3 tools/validar_moradias_v1.py
+python3 tools/validar_moradias_v12.py
+python3 tools/validar_linkadao.py
+python3 tools/validar_digitacao.py
+python3 tools/validar_audio.py
+python3 tools/validar_celular_v3.py
+godot --headless -s tests/verificar_linkadao.gd
+godot --headless -s tests/verificar_celular_v3.gd
+godot --headless -s tests/verificar_som_digitacao.gd
+godot --headless -s tests/verificar_introducao.gd
+python3 tools/validar_caminhada_v3a.py
+python3 tools/validar_moradia_v3b.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída em `/tmp/`.
 
-Resultado da suíte em 2026-12-19, depois da integração candidata dos pets V2: 221 testes, 0 falharam. O baseline imediatamente anterior, nesta árvore, era 215 testes e 0 falhas. Os seis testes novos estão em `test_pets_v2.gd`. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `verificar_assets_pets_v2.gd` e `verificar_pets_v2.gd` passaram. `verificar_regressoes.gd` passou. Não reuse o número 221 depois de criar teste. O menu inicial V2 e os pets V2 estão integrados como candidato. O aceite visual ainda não foi registrado.
+Introdução: `godot -s tests/capturar_introducao.gd` grava os quadros em `_arquivo_local/relatorios_validacao/introducao/` e `python3 tools/montar_gif_introducao.py` monta os GIFs. A introdução de partida nova é a chegada de `Moradores` na quitinete jogável com a camada `CinematicaChegada`. Não volte a usar `scenes/mudanca` nem `quitinete_vazia.png` no fluxo normal. Aparência sem caminhada ou sem passagem entra por corte curto, nunca por caminhada falsa.
+
+Linkadão V1: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as 12 telas e `godot -s tests/capturar_linkadao_gifs.gd` grava os quadros das animações, os dois em `_arquivo_local/relatorios_validacao/linkadao/`. `python3 tools/montar_gifs_linkadao.py` junta os quadros em GIFs. Textos do app ficam em `data/linkadao/textos_v1.json`, nunca nos scripts de interface. Ver ADR 0013.
+
+Celular V3: `godot -s tests/capturar_celular_v3.gd` grava as telas em `_arquivo_local/relatorios_validacao/celular_v3/` e `python3 tools/montar_gif_celular_v3.py` monta o GIF.
+
+Resultado da suíte em 2026-12-21, depois do Celular V3 candidato: 331 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 326. Não reuse o número 331 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1, a mobília V1.2 e o Celular V3 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
 
 ## Arquitetura
 
@@ -62,11 +98,11 @@ flowchart LR
 ```
 
 - `core/`: funções estáticas, `GameState` entra, `Array[String]` sai. Sem nó, cena ou autoload.
-- Autoloads, nesta ordem: Settings, SaveSystem, UiTheme, Transicao, Game.
+- Autoloads, nesta ordem: Settings, SaveSystem, UiTheme, Transicao, Game, Som.
 - Sinais: `tempo_mudou(state)` e `evento(nome)`.
 - Dinheiro em centavos. Formatação só na interface, com `Finance`.
 - JSON devolve float. Use `int()`.
-- Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 13.
+- Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 14.
 - Cores só pela `Paleta`. Estilo pelo tema.
 - Cena nova: raiz em tela cheia, `Fundo`, `Palco` 844×390 com offsets −422, −195, 422, 195.
 - App do celular: no máximo 548×204.
@@ -107,9 +143,18 @@ Tudo isto é visual, temporário e fora do save.
 - O posto de costas consulta três coleções no mesmo resolvedor `PostoV1`. V1 fica em `assets/art/personagem/paper/posto_v1/`: homem médio, moletom, cabelo cacheado; mulher média, camisa social (`camisa` no catálogo, `social` no manifesto), cabelo curto. V2A fica em `assets/art/personagem/paper/posto_v2a/`: oito presets de camiseta, altura média, M/F × magro, médio, musculoso e gordo, cabelo cacheado no homem e curto na mulher. Sem óculos, barba, bigode ou outro acessório. Esses 10 defaults continuam nos ids antigos e nos sprites aprovados. V2 fica em `assets/art/personagem/paper/posto_v2/`: 72 geometrias, M/F × magro, médio, musculoso e gordo × baixo, médio e alto × camiseta, moletom e camisa. Cabelos careca, curto, longo e cacheado. `raspado` vira `careca`. Homem aceita barba curta, longa, bigode e óculos. Mulher aceita óculos. Barba feminina, `cavanhaque` e `baguncado` devolvem vazio. `PostoV1.preset_de` tenta o default legado exato e, se a aparência divergir, a pose V2 da mesma geometria. Não substitua a figura por outro preset e não esconda acessório. A pose de costas não recebe cabeça frontal, piscar, fala nem respiração. Sprite e camada do V2A saem da raiz V2A. Default V2 novo sai de `posto_v2`. Cabelo ou acessório fora do default usa composição modular: `pele_sem_cabeca` sempre em `posto_v2`, roupa no quadro da geometria, cabeça modular, depois barba, bigode e óculos. Mobília sai sempre do V1. Não procure móvel em `posto_v2a` nem em `posto_v2`.
 - A estação tem canvas 240×256, escala 1. Personagem 128×256 em (52, 0). Ordem: mesa, monitor, caneca, teclado, mouse, personagem, cadeira. Sprite completo ou camadas, nunca os dois. Digitação: base 180 ms, esquerda 120, base 150, direita 120. Parado e reduzir movimento ficam em base. A pausa congela o relógio. Nada disso entra no save. Não há segundo compositor nem segundo relógio. A altura sentada desloca o tronco em ±7 px, não os ±14 da pose frontal.
 - O Character Lab tem o modo optativo Posto. Os botões V1 e V2A continuam como demonstração. Fora desses botões, o laboratório monta a aparência atual. Sem pose válida, mostra o fallback e não troca por outro preset. No expediente, a sala mostra a estação quando `PostoV1.preset_de` reconhece a aparência, a sala está visível e a fase não é daily, justificativa, onboarding, interrupção nem trajeto. Quadro e desafio continuam no desktop. A cobertura aprovada é 72 geometrias.
-- Não implemente caminhada nem café. O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19. A pose frontal de programar continua reprovada. ADR 0009.
+- O V2 e os cabelos frontais foram aprovados pelo proprietário em 2026-12-19. A pose frontal de programar continua reprovada. ADR 0009. Não implemente café. A caminhada V3A/V3B.1 é candidata. Não troque a aparência do jogador por um piloto incompatível.
 - O menu inicial V2 é candidato visual. Não o trate como aprovado. A figura do terraço não substitui `FiguraPersonagem`.
+- O Novo Jogo V2.1 é candidato visual em `scenes/novo_jogo/`. Nome do dev e, com pet, nome do pet são obrigatórios. Origem e região também precisam de escolha válida. Bônus de pet na criação são proposta. O palco usa `AncorasPalcoNovoJogo`: sem pet o personagem fica no centro; com pet terrestre o par fica centralizado no mesmo chão. A fumaça nasce na caneca e não segue a figura. O nome do pet fica no painel, abaixo da descrição da raça. O contato experimental entra só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Fora disso, fallback frontal. Sem pose compatível, o aquário não fica no chão do palco. Não declare aceite visual antes da revisão.
+- O popup de validação é candidato. `PopupNotificacao` só apresenta o erro. `ValidacaoNovoJogo` decide o bloqueio. Sem pet não pede nome do animal. Ao fechar, o foco volta ao campo inválido. Não declare aceite visual antes da revisão.
 - Os pets V2 são candidato visual. `CatalogoPets` resolve a raça. O save continua com `peixe`, não `peixinho`. Sem pet não tem textura. Os PNG antigos em `assets/art/pets/` ficam para rollback. Não declare aceite visual antes da revisão.
+- As animações de pets V2 são candidato visual em `assets/art/pets/v2_anim/`. `CompositorPet` usa um `AnimatedSprite2D` por instância e o cache de `SpriteFrames`. Canvas 128×112, âncora (64, 104), Nearest. Cães são desenhados à esquerda e gatos à direita; o compositor espelha sem deslocar o retângulo. Peixe não espelha. `parado` é o PNG V2. A prévia de Novo Jogo V2 usa o mesmo compositor. A casa e a mudança usam o compositor. Sem pet não instancia compositor nem motor. A quitinete não tem pote separado, então comer e beber usam o pote incorporado. Cães e gatos têm `dormir` com dois quadros a 1050 ms. Cuidar do pet dispara carinho; observar o aquário dispara observar. Reduzir movimento congela um quadro significativo e impede o passeio. Não declare aceite visual antes da revisão.
+- Os comportamentos autônomos são candidato. `NecessidadesPet` é a fonte única dos déficits em `s.pet.necessidades`. O relógio do jogo cresce os déficits; o quadro da cena só decide e desloca. `ComportamentoPetV2` avalia beber, comer, latir ou miar, dormir, passear e descansar. Cães e gatos andam na faixa `area_passeio`. O peixe nada no aquário. A casa ainda não tem estoque de comida nem de água: o consumo autônomo fica bloqueado até o proprietário definir a regra. Não invente inventário paralelo. Não declare aceite de gameplay antes da revisão.
+- O ADR 0011 está PROPOSTO. Não implemente cuidado, recurso, bônus, balão ou comportamento novo de pet sem tarefa explícita. Não crie segunda fonte de verdade, segundo compositor, atributo paralelo, nem economia, inventário, relógio ou save paralelos. Os bônus propostos não existem no catálogo real de stacks. A prioridade atual é visual: identidade, interfaces, cenários, mobília, pixel art, consistência, animação, transição e experiência em Android e iOS.
+- As moradias V1 são candidatas. `CatalogoMoradiasV1` e `CompositorMoradia` montam paisagem, estrutura, mobília e iluminação. A quitinete jogável usa essa composição. Apartamento e casa ficam em `scenes/dev/laboratorio_moradias.tscn`. Região sem arte mostra vista neutra. O piloto ilustrado não substitui `FiguraPersonagem`. A introdução de partida nova roda na quitinete jogável; `scenes/mudanca` é rollback. Sem compra e sem campo novo no save. Não declare aceite visual antes da revisão.
+- A correção V1.1 também é candidata. `Moradores` guarda o pé do pet em ponto flutuante e arredonda só o sprite. As caixas da quitinete apoiam no piso, à frente da geladeira, fora da porta. Os potes ficam lado a lado. Não declare aceite visual antes da revisão.
+- A moradia V3B.1 é candidata. A porta usa batente e sete quadros. A casa jogável anda nos presets V3A e no preset V3B.1 com barba longa e óculos. `CatalogoCaminhada` recusa aparência divergente e não troca a figura. Altura alta ainda não atravessa a porta. A chegada não entra no save. A chegada espera o personagem no interior e o pet em `pe_pet` antes de fechar a porta. As outras 70 geometrias esperam produção. Não declare aceite visual antes da revisão.
+- A mobília V1.2 é candidata. Na quitinete inicial, `CatalogoMoradiasV1` resolve cama, mesa, cadeira, notebook e caneca para `objetos_revisao_v12/`. Os IDs do catálogo permanecem. Notebook e caneca acompanham a mesa. Upgrade, apartamento e casa continuam no V1. Os PNG antigos ficam para rollback. A navegação da porta usa amostragem densa. Não declare aceite visual antes da revisão.
 
 [docs/art/animations.md](docs/art/animations.md)
 
@@ -152,8 +197,9 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não altere regra, pixel, save ou arquitetura numa tarefa que só pede documentação.
 - Não invente diálogo, app ou final.
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
-- Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa.
+- Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa. O rollback da quitinete pintada é `quitinete_vazia.png`.
 - O V2 e os cabelos frontais estão aprovados. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Não apague o rollback em `colecao_aprovada/cabelos/`.
+- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada. Não invente Networking, Foco ou outro atributo fora de `s.stacks`.
 
 ## Pendências
 

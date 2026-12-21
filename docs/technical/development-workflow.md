@@ -12,7 +12,7 @@ godot --headless --import
 godot --headless -s tests/rodar_testes.gd
 ```
 
-O primeiro import depois de PNG novo é obrigatório. Ajuste `.import` de personagem conforme [../art/asset-integration.md](../art/asset-integration.md).
+O primeiro import depois de PNG ou WAV novo é obrigatório. Ajuste `.import` de personagem conforme [../art/asset-integration.md](../art/asset-integration.md). Os WAV de `assets/audio/` ficam em PCM, `compress/mode=0`.
 
 ## Mudança de regra
 

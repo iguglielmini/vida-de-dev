@@ -18,8 +18,24 @@ Tween de `scale` para simular respiração foi rejeitado. Gravar o quadro no sav
 
 ## Consequências
 
-Caminhada e café não existem. A digitação e a pose sentada existem no posto de costas, para as aparências que o resolvedor reconhece. O manifesto frontal ainda lista `andar` e `sentar` como nomes previstos da coleção em pé.
+Caminhada e café do personagem não existem. A digitação e a pose sentada existem no posto de costas, para as aparências que o resolvedor reconhece. O manifesto frontal ainda lista `andar` e `sentar` como nomes previstos da coleção em pé. Os pets da casa e da mudança usam `CompositorPet`. Reduzir movimento congela um quadro significativo da ação do pet e impede o passeio.
 
 ## Status
 
 Em uso para piscar, fala e respiração.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0007 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | PENDENTE para pilotos de expressão, fala e respiração |
+| Dependências | 0005 |
+| Critérios de aceite | Reduzir movimento e pausa respeitados |
+| Pendências | Aceite visual dos pilotos |
+| Compatibilidade | Nada entra no save |

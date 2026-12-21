@@ -23,3 +23,19 @@ Personagem novo é um dicionário, não uma cena. Cliente existe como papel de a
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0008 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | 0005 |
+| Critérios de aceite | NPCs sorteados dentro dos ids |
+| Pendências | Ids sem arte em fallback |
+| Compatibilidade | Novos NPCs entram por dados |

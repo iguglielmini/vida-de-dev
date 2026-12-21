@@ -1,0 +1,3857 @@
+{
+  "versao": "2.1-completo-candidato",
+  "canvas": [
+    128,
+    112
+  ],
+  "ancora": [
+    64,
+    104
+  ],
+  "filtro": "nearest",
+  "sem_pet": null,
+  "base": "Pets V2, PNGs parado copiados sem alteração de bytes",
+  "pets": {
+    "caramelo": {
+      "nome": "Caramelo",
+      "especie": "cachorro",
+      "orientacao": "esquerda",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/parado/00.png",
+              "bbox": [
+                28,
+                22,
+                99,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ce748e36541a9f9f99dbad9d808f71eadb2802b4231bd9fece17074f33868de7"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/andar/00.png",
+              "bbox": [
+                21,
+                22,
+                107,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "44cbfbfd936a09c412259677d8fb88470548292191a1340d8df2def4bc4202ac"
+            },
+            {
+              "arquivo": "caramelo/andar/01.png",
+              "bbox": [
+                21,
+                22,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5c9cb87e191456b0f1993606aca8a42a08404e178245bc42c5a7784fdc358697"
+            },
+            {
+              "arquivo": "caramelo/andar/02.png",
+              "bbox": [
+                20,
+                22,
+                108,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9b29470b2c0231251cfdfc5cfca9906a20ff940d564bc8eaa73c1f4a8c31a645"
+            },
+            {
+              "arquivo": "caramelo/andar/03.png",
+              "bbox": [
+                22,
+                22,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "81f7b89098474cd3ea647cb76dac4af2e20edcf82c57a88ead4a19db8d498048"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "latir": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/latir/00.png",
+              "bbox": [
+                24,
+                22,
+                103,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "6854db0594cb6a0d426cc72ab2ef763b5eba29640136b95d5d56ae82acb0b5f9"
+            },
+            {
+              "arquivo": "caramelo/latir/01.png",
+              "bbox": [
+                24,
+                22,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f0b217563e3465ed99a7be5a4ba2fe33b0fc5e6797ddccdd9bc312a5a52d8b2f"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            200,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/comer/00.png",
+              "bbox": [
+                14,
+                32,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "41118b01a2a631c7d9e6a125285c2ee095c926f4a6ba8bfedcb3e22407d3c364"
+            },
+            {
+              "arquivo": "caramelo/comer/01.png",
+              "bbox": [
+                14,
+                32,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9b298dc0f53bcb0b66d98515b1db381cf9d6f0ec3c12b3f3bafe47f536add4d8"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            14,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/comer_sem_pote/00.png",
+              "bbox": [
+                22,
+                32,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "346ccbd06bd5ceb3951d071c56399f12d44ffa752ae87a2f94a8c4f9229a87bf"
+            },
+            {
+              "arquivo": "caramelo/comer_sem_pote/01.png",
+              "bbox": [
+                22,
+                32,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "e5205c1f9df15386a7006a30ed92194cb3f57bd178cbce7f31880d762a26012d"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/beber/00.png",
+              "bbox": [
+                15,
+                31,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "6807d9d58694e0919f832ddcc3c4f6a403e4d251a02fbade8315588c079845ec"
+            },
+            {
+              "arquivo": "caramelo/beber/01.png",
+              "bbox": [
+                15,
+                35,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "bd8c9bd503ec18d21827b44ff7f77e94dc4b31af08b0762e64fda36c7329c463"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            15,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/beber_sem_pote/00.png",
+              "bbox": [
+                23,
+                31,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "12bbd92ffa68cbe3e09a1dc914d513110f135b5cb444c312163ad9f1d1e4a0aa"
+            },
+            {
+              "arquivo": "caramelo/beber_sem_pote/01.png",
+              "bbox": [
+                23,
+                35,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3bbbfef952099d1818c3d04809b9c2d8f876919dffc14be06d1611b0ef57b23b"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/carinho/00.png",
+              "bbox": [
+                24,
+                22,
+                103,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a95f04d06b4456d8b5f6f0e4f1c2eb6616a875794c95c0c90279f7f99f79ec8d"
+            },
+            {
+              "arquivo": "caramelo/carinho/01.png",
+              "bbox": [
+                24,
+                22,
+                103,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b55c84a9dea55fab605b5e472f6e767947fe2ac932cb1f28194139442e33aef4"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "caramelo/dormir/00.png",
+              "bbox": [
+                20,
+                60,
+                108,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "476529cf939f7b1c65e9c851a3031fdddcc1ffdc9f27f0fd6af6afa15bff79fa"
+            },
+            {
+              "arquivo": "caramelo/dormir/01.png",
+              "bbox": [
+                20,
+                59,
+                108,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "74979f63ec685c57833e10e0fc5cea16b5862c6b499b4300c6dfa8663e991724"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "ce748e36541a9f9f99dbad9d808f71eadb2802b4231bd9fece17074f33868de7",
+      "sprite_frames": "caramelo/animacoes.tres"
+    },
+    "pug": {
+      "nome": "Pug",
+      "especie": "cachorro",
+      "orientacao": "esquerda",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "pug/parado/00.png",
+              "bbox": [
+                35,
+                51,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b5d12b0a335da8fe92269cb4209ad459f8428320c3842c3281b2874d902d61fe"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "pug/andar/00.png",
+              "bbox": [
+                33,
+                51,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "315231e6f0c19aa8fa41625a199c71487197da8253e4e228ade77102f72c85a0"
+            },
+            {
+              "arquivo": "pug/andar/01.png",
+              "bbox": [
+                36,
+                51,
+                91,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "760579ff7c82ed4fc59188990cd7d062e5e52d7b34468773b74e0864d5cc576c"
+            },
+            {
+              "arquivo": "pug/andar/02.png",
+              "bbox": [
+                33,
+                51,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "fc1383cc8f71e3c867b6025a6659776cc66ca75f24b7317694ae3bd36c7aac45"
+            },
+            {
+              "arquivo": "pug/andar/03.png",
+              "bbox": [
+                36,
+                51,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "09e005723fb65ef18e92d4f3a1944b0e4d959501505b8922f0daca75ffc425fb"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "latir": {
+          "quadros": [
+            {
+              "arquivo": "pug/latir/00.png",
+              "bbox": [
+                35,
+                52,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "1f1ab61160f523b610a8976461afbcafbadc34c014a230bd08c027708a6fa496"
+            },
+            {
+              "arquivo": "pug/latir/01.png",
+              "bbox": [
+                35,
+                50,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "377a8d8bff7991ffa7d4ecd11210b001608288ebcf84f30cd8a698a913a05bb9"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            200,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "pug/comer/00.png",
+              "bbox": [
+                25,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "66b9566f6682494b3664157b26d7f387d1c3d2c32834a1bb1c494f751e33c901"
+            },
+            {
+              "arquivo": "pug/comer/01.png",
+              "bbox": [
+                25,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ca9ec749191605531fc4039e290f26121b1e43acabdc0b4150f48e3572122cf9"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            25,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "pug/comer_sem_pote/00.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a0cd9d0daf6951a6f8cd3493088f70aefaa346ff5f85f0e99755a370957353ba"
+            },
+            {
+              "arquivo": "pug/comer_sem_pote/01.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "920049ddc61903f34190456b82c9f234965f1f1f48e17b2aea0934f62cd37d4e"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "pug/beber/00.png",
+              "bbox": [
+                27,
+                57,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b0d5ffc177abb775e35b0a7491f2de7180d09b3b1eccfca389ca247f5228faf6"
+            },
+            {
+              "arquivo": "pug/beber/01.png",
+              "bbox": [
+                27,
+                59,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ce16a7c37002c0bca1f9f2dba1f8d7f5a871b951c002129046358db18ef63903"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            27,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "pug/beber_sem_pote/00.png",
+              "bbox": [
+                35,
+                57,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8df09afc79d2321a3e30eb623319032cf48114108247e7476a59c641c9cf620a"
+            },
+            {
+              "arquivo": "pug/beber_sem_pote/01.png",
+              "bbox": [
+                35,
+                59,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "95ec8b6799476e5f87d1cc720443ce79a76eca88cc39df632a2495143c6a3e07"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "pug/carinho/00.png",
+              "bbox": [
+                35,
+                51,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "2809a142687c51e50a24a3fd321ea9421f7afaba8615799e74d690843d361272"
+            },
+            {
+              "arquivo": "pug/carinho/01.png",
+              "bbox": [
+                36,
+                51,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3138f190987959d417fa8dd37fd9ff86bbbd06dc9f64dbfee87e0e6baad73048"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "pug/dormir/00.png",
+              "bbox": [
+                33,
+                75,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "dccc86ee829fad99ebc48ddf3a0d70194c6f12d5fb83a00489844e6fa6147230"
+            },
+            {
+              "arquivo": "pug/dormir/01.png",
+              "bbox": [
+                33,
+                75,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a9abaea062da047b2681e4a75e6fdef2eb892dc9ce360caded8c2240093b680e"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "b5d12b0a335da8fe92269cb4209ad459f8428320c3842c3281b2874d902d61fe",
+      "sprite_frames": "pug/animacoes.tres"
+    },
+    "golden": {
+      "nome": "Golden",
+      "especie": "cachorro",
+      "orientacao": "esquerda",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "golden/parado/00.png",
+              "bbox": [
+                14,
+                9,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "aaef051c54f86a5debaad895f673d4acb0c9a19dcd4158c141d4c9ad0cfd2e86"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "golden/andar/00.png",
+              "bbox": [
+                10,
+                9,
+                118,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3ea3b78e7bedb6313d91ef18d34b5d1c0dc270b39d0a9cb27ff5464edb654724"
+            },
+            {
+              "arquivo": "golden/andar/01.png",
+              "bbox": [
+                11,
+                9,
+                116,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "dc45480356ef034f5fb0c1da81ab5c870fadf7e94d2d8d4b6b563a0d5a489555"
+            },
+            {
+              "arquivo": "golden/andar/02.png",
+              "bbox": [
+                11,
+                10,
+                117,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "bdca6c4f42309decab60eaa2a00ab70a7673e6a004ca857a82fb611007200d8b"
+            },
+            {
+              "arquivo": "golden/andar/03.png",
+              "bbox": [
+                10,
+                9,
+                117,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9728d971e5dc2c4c1ef560d9e7554856a23602e731ec386aadae833428498c6e"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "latir": {
+          "quadros": [
+            {
+              "arquivo": "golden/latir/00.png",
+              "bbox": [
+                13,
+                10,
+                115,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ff854b078507e77933d174dd22cc7f49bc8279d6c02210adb7d801ea4e0cd206"
+            },
+            {
+              "arquivo": "golden/latir/01.png",
+              "bbox": [
+                13,
+                8,
+                115,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "79acccd362d7d07c4ae87ae84fbc717f6379ba883a1b27bf1e244c6f16769e28"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            200,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "golden/comer/00.png",
+              "bbox": [
+                4,
+                20,
+                116,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3dd2f073000b1933bbbe953eef326fc124efcd3a9868a35554836b02305c85a3"
+            },
+            {
+              "arquivo": "golden/comer/01.png",
+              "bbox": [
+                4,
+                20,
+                115,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "17963a2808a42859eb8c0c0a37d08716db62c7a3a0b1d83e0807421953ed1ba5"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            4,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "golden/comer_sem_pote/00.png",
+              "bbox": [
+                12,
+                20,
+                116,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "de7745e41d68428a802baf7d675eca3a10ed29e4d630dea35414d481608843a2"
+            },
+            {
+              "arquivo": "golden/comer_sem_pote/01.png",
+              "bbox": [
+                12,
+                20,
+                115,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "bff8616796e0f650fa077b806b2fb06e999c37ba2081034687e25b0d27663ae9"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "golden/beber/00.png",
+              "bbox": [
+                6,
+                22,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0f95eb4538e1eaec8f52e8db291d936b8ae9caa835a3be27721e8dc04ac540c8"
+            },
+            {
+              "arquivo": "golden/beber/01.png",
+              "bbox": [
+                6,
+                22,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "62ea6527c34ec0676b5ac5a4d4a596b5e93893c98560c49e66225fd82c461e6a"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            6,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "golden/beber_sem_pote/00.png",
+              "bbox": [
+                14,
+                22,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "18a1b94e5e089c7b508c21492f512b309e8cbc1c3992c29f77a5f45835d9919c"
+            },
+            {
+              "arquivo": "golden/beber_sem_pote/01.png",
+              "bbox": [
+                15,
+                22,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d631a64ee232ddf2c4b2c0c5c657216a1d6376d35308a75e3722a7c232d0204a"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "golden/carinho/00.png",
+              "bbox": [
+                14,
+                10,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5db17cb05cdc46653f6f9ed84ec8e4e8450748702025c58c3b781221a2f882bb"
+            },
+            {
+              "arquivo": "golden/carinho/01.png",
+              "bbox": [
+                15,
+                8,
+                113,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ffb41b4e018610d834faaa86918239c355467696781cb2b2f8a5f0aea99804f7"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "golden/dormir/00.png",
+              "bbox": [
+                8,
+                61,
+                120,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b5aa35c44e3c461b7b052261271ff5780ef9be58abc5f81c5839007f2439fa08"
+            },
+            {
+              "arquivo": "golden/dormir/01.png",
+              "bbox": [
+                8,
+                59,
+                120,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d29bb544913deb0ffa4cf5fe96fec4881f38182929076fa00a0f4fb271e16336"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "aaef051c54f86a5debaad895f673d4acb0c9a19dcd4158c141d4c9ad0cfd2e86",
+      "sprite_frames": "golden/animacoes.tres"
+    },
+    "salsicha": {
+      "nome": "Salsicha",
+      "especie": "cachorro",
+      "orientacao": "esquerda",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/parado/00.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "91a601f88a6f3a6174bb82a0bd280d13f29b571cf250e494a0a3084a408623bf"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/andar/00.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "7d998fb8bcbeb2facbf904242446de2b4debe98cf3e59fe78b47096cbbe4e93c"
+            },
+            {
+              "arquivo": "salsicha/andar/01.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "82f811c8c5893096a36d5f04b9233ab0439e62326fd33b603e2638d45fd28250"
+            },
+            {
+              "arquivo": "salsicha/andar/02.png",
+              "bbox": [
+                34,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a3d60a5127f07c81c953accdd542b4c43332ef3122e3dbbb9b9eb6a8052ed11c"
+            },
+            {
+              "arquivo": "salsicha/andar/03.png",
+              "bbox": [
+                33,
+                57,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a2f516512ee02a3d51982207503f698546db6821ef9f0866b5d69c1c84d0537d"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "latir": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/latir/00.png",
+              "bbox": [
+                36,
+                58,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a8b4a3814b9e70b5bcfd5871147227a5a96acc9d54f70d32f4b9a00a5f5d2a0c"
+            },
+            {
+              "arquivo": "salsicha/latir/01.png",
+              "bbox": [
+                36,
+                56,
+                91,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "e923436a2e6d4b7047dd7a7c0994b12f8382b53dc5fe17e2699e12710b9a2986"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            200,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/comer/00.png",
+              "bbox": [
+                24,
+                63,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "dd297f673d95cf31e263a079a603a9057070d733d2a5efb89efa6fd7aef6cead"
+            },
+            {
+              "arquivo": "salsicha/comer/01.png",
+              "bbox": [
+                24,
+                63,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "2e80d304af27876674317e08fcec9715148ee899d1224b6cb665d8a58181dafa"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            24,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/comer_sem_pote/00.png",
+              "bbox": [
+                32,
+                63,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "633406a48df350894a76ed173672e17801bca438163084340317d402f4e80b38"
+            },
+            {
+              "arquivo": "salsicha/comer_sem_pote/01.png",
+              "bbox": [
+                33,
+                63,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0c5a01129e50cedf47117f908e55e156526a03341444e2cb7931b939a8f582be"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/beber/00.png",
+              "bbox": [
+                26,
+                63,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8b3e445756d95494ee1191bc0fb587c23973d91f2ddda4c2b18670f6909c36b8"
+            },
+            {
+              "arquivo": "salsicha/beber/01.png",
+              "bbox": [
+                26,
+                65,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "4c1b7c9f803434c0f5610d35975bb53723684181241f57dece6369fc7a2a6624"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            26,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/beber_sem_pote/00.png",
+              "bbox": [
+                35,
+                63,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "56807aa2fce87485644a20196781c03dfc6bcaeebad6fc7da38e2429f00562a6"
+            },
+            {
+              "arquivo": "salsicha/beber_sem_pote/01.png",
+              "bbox": [
+                34,
+                65,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "59eac2c3f251aa76afbe065e45a18c94db72a1c133794a82ea7397deef537a1e"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/carinho/00.png",
+              "bbox": [
+                36,
+                57,
+                91,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "6e406b6fbca074d7055e864da80248f7403171a63b5a3e4b52dcad4fd8b7395b"
+            },
+            {
+              "arquivo": "salsicha/carinho/01.png",
+              "bbox": [
+                36,
+                57,
+                92,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "420dc612e38e6ce7e8942ce66437852752243fb991b43cd6d7eddc8e0360ec92"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "salsicha/dormir/00.png",
+              "bbox": [
+                26,
+                77,
+                102,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "1c11a6845a83ffdc1c2ab00ae4e45062bd7655f5570895c8b5faf0930dae3fc1"
+            },
+            {
+              "arquivo": "salsicha/dormir/01.png",
+              "bbox": [
+                26,
+                76,
+                102,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "890eb70e2e608db35f13de5e1a9cf35c0e6d3d252b7343d6cb958ddad10dcfb8"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "91a601f88a6f3a6174bb82a0bd280d13f29b571cf250e494a0a3084a408623bf",
+      "sprite_frames": "salsicha/animacoes.tres"
+    },
+    "laranja": {
+      "nome": "Laranja",
+      "especie": "gato",
+      "orientacao": "direita",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "laranja/parado/00.png",
+              "bbox": [
+                38,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "cd9d8b2330af460b120804106facd7ec7bbcbc0eeb64277bfb751064aa2fcc56"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "laranja/andar/00.png",
+              "bbox": [
+                33,
+                53,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "77ad7bb7793aadd5144a4daf1b5216e2e22cc99643193d4ccd4c98c0bcea8fa1"
+            },
+            {
+              "arquivo": "laranja/andar/01.png",
+              "bbox": [
+                34,
+                53,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "88cd23fb42a03d2e67cf2d8f649c1aad13f7ddcee634a951b9b391d70662d7e8"
+            },
+            {
+              "arquivo": "laranja/andar/02.png",
+              "bbox": [
+                33,
+                53,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "965e5fb9c08cf4414998bfe6eee7dc83d22b6246fdd42dbdd773a4d65b3057ed"
+            },
+            {
+              "arquivo": "laranja/andar/03.png",
+              "bbox": [
+                34,
+                53,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ecfd4a6b84e6f0a710f8828610bcaddc494f84df8aca911730b8136be9126e63"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "miar": {
+          "quadros": [
+            {
+              "arquivo": "laranja/miar/00.png",
+              "bbox": [
+                39,
+                39,
+                88,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9e635dc9e13f3d65aa9e747f93d470330a30e4b4eede854d768c883ca5044152"
+            },
+            {
+              "arquivo": "laranja/miar/01.png",
+              "bbox": [
+                38,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "4d325a8592573dca9914f5793f7c4cafa850065249d786faf89c0a5d7fa7e990"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            260,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "laranja/comer/00.png",
+              "bbox": [
+                27,
+                62,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "7caff857ab5d86edaae9498bbef448a9b6309f314eb8628ff6f545dfd61491f1"
+            },
+            {
+              "arquivo": "laranja/comer/01.png",
+              "bbox": [
+                27,
+                62,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8a39ba6448eccc0e3a86fb62ae3c635f02b80adc69582bbc4cfd613cb49de708"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            81,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "laranja/comer_sem_pote/00.png",
+              "bbox": [
+                27,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c1717f6fcf399e94993dfa6ad6dbd9c7bf073ed249652307b71c7563c15f872d"
+            },
+            {
+              "arquivo": "laranja/comer_sem_pote/01.png",
+              "bbox": [
+                27,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "45685ee46b75a9c58fe489c91b61f25acd7c93c5b394285fc43535e7fa74d5f1"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "laranja/beber/00.png",
+              "bbox": [
+                27,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "e03c6020eddad9f3b679a728efbad9c05eb40c3192da003dce5dc9ebf488565a"
+            },
+            {
+              "arquivo": "laranja/beber/01.png",
+              "bbox": [
+                26,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8776b8e40c4432055fc5e6e1c9408702dbd91b8b03366936d170df9c17b18856"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            80,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "laranja/beber_sem_pote/00.png",
+              "bbox": [
+                27,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8e6bba5e9889ffd86181a7c7ef8e83e034b3e62cdb35323260063e519f6a3581"
+            },
+            {
+              "arquivo": "laranja/beber_sem_pote/01.png",
+              "bbox": [
+                26,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "19c9b4cca2071704f8932bcd2336c276065b709e1fe2fd8dc7172d25d5b6699a"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "laranja/carinho/00.png",
+              "bbox": [
+                38,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "445c39e087e4bf6c0a656941bd4a173deab7c685958aad25518363b90a238568"
+            },
+            {
+              "arquivo": "laranja/carinho/01.png",
+              "bbox": [
+                38,
+                39,
+                90,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "60083134f470c306baa9224962b5b88370dddbfaac2bdec684e2179fc7c4ddbe"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "laranja/dormir/00.png",
+              "bbox": [
+                33,
+                66,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "603adeca9c2ca262523af3aaa511396a5118306137445619d91172b14cf73a40"
+            },
+            {
+              "arquivo": "laranja/dormir/01.png",
+              "bbox": [
+                34,
+                66,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c78630ba923137a41545f34f674615bc79ebb14c76687a289de8dcc86b21e1b4"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "cd9d8b2330af460b120804106facd7ec7bbcbc0eeb64277bfb751064aa2fcc56",
+      "sprite_frames": "laranja/animacoes.tres"
+    },
+    "frajola": {
+      "nome": "Frajola",
+      "especie": "gato",
+      "orientacao": "direita",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "frajola/parado/00.png",
+              "bbox": [
+                39,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "8d10c4b8bc9a09b60cc02c8406433de5c7ef62b46c5e5a41b02749c4b4ac7672"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "frajola/andar/00.png",
+              "bbox": [
+                30,
+                53,
+                98,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "da7cf12dd37fe0e466968ae7213279db1ed4cbb21d809801844b716befe8d74b"
+            },
+            {
+              "arquivo": "frajola/andar/01.png",
+              "bbox": [
+                32,
+                53,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d8ba516d55aefcd20bc6db3923f6b0281b959d5ebb51df1ff3ee9951749427f1"
+            },
+            {
+              "arquivo": "frajola/andar/02.png",
+              "bbox": [
+                30,
+                53,
+                97,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "749a6392f6cd80f00d3e50d4816860a8f099e148c1d3673e93aa906ad34e220f"
+            },
+            {
+              "arquivo": "frajola/andar/03.png",
+              "bbox": [
+                32,
+                53,
+                96,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9355c454ed2dc714c881623735ea6399075de3920820435c2273537dd6ffc04a"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "miar": {
+          "quadros": [
+            {
+              "arquivo": "frajola/miar/00.png",
+              "bbox": [
+                39,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "bff7118e714e41b00d328d20f756af9cab9faeb455ace9febd1e3273dcea1686"
+            },
+            {
+              "arquivo": "frajola/miar/01.png",
+              "bbox": [
+                39,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5bb9e55a381ad696099da6064b4ec0318c3d9836cccd3911e2431057c5f1ec9f"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            260,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "frajola/comer/00.png",
+              "bbox": [
+                28,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "952851f8142fe9c130b6b2617dac44bdf7201ce55f9d055df53ce184957295cb"
+            },
+            {
+              "arquivo": "frajola/comer/01.png",
+              "bbox": [
+                27,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "37a3d4e4a0c66aeff1d70a144fe494e9acbc112dcb52d5b362fbd5c67a5ce586"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            80,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "frajola/comer_sem_pote/00.png",
+              "bbox": [
+                28,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "cdc3edd046bb0b74d425dbc461e6098fe4650570c935109c0b13d7eedc57773b"
+            },
+            {
+              "arquivo": "frajola/comer_sem_pote/01.png",
+              "bbox": [
+                27,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "adb20de8b6c1bc6cae06a86f710315d9d6835fd2866b56cde45810ccaf8aaf5c"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "frajola/beber/00.png",
+              "bbox": [
+                28,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f4cf5509ccae478fbbed1a0e0ef8fc40856d517f37761f8e049017e1238fb895"
+            },
+            {
+              "arquivo": "frajola/beber/01.png",
+              "bbox": [
+                27,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5bfe4fde9feebbd2b75095883ea6f1de15c4de3300c4e08bde6dd51e55a36d91"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            80,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "frajola/beber_sem_pote/00.png",
+              "bbox": [
+                28,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "578c62052be62d764621b465b5ebacc455c2595e1aa6e3f0b1057d2c98c30c3b"
+            },
+            {
+              "arquivo": "frajola/beber_sem_pote/01.png",
+              "bbox": [
+                27,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "6ec0a8b2d612fa3c62bc2146a8b730ac0d8e0717ea6ea5869e59856d13038831"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "frajola/carinho/00.png",
+              "bbox": [
+                38,
+                39,
+                89,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5882d6d051b8dd5d7cd522f785fffdb65535aaa457a3a60972d1a07a685c4440"
+            },
+            {
+              "arquivo": "frajola/carinho/01.png",
+              "bbox": [
+                37,
+                39,
+                90,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "66b282cf1b8a3fa789d51b1356d0dcb9b3a2796137c6c8bd0a5baf9ef6205353"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "frajola/dormir/00.png",
+              "bbox": [
+                33,
+                66,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9c22a66bcd3fe01baf32e44267d61dec28c17bdcb9c6adefff212e5ffc93a725"
+            },
+            {
+              "arquivo": "frajola/dormir/01.png",
+              "bbox": [
+                33,
+                66,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "47f4ea6ffca39c7a53b409e2035cb69437bd755bc7e0714f6004a8c1be82c149"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "8d10c4b8bc9a09b60cc02c8406433de5c7ef62b46c5e5a41b02749c4b4ac7672",
+      "sprite_frames": "frajola/animacoes.tres"
+    },
+    "siames": {
+      "nome": "Siamês",
+      "especie": "gato",
+      "orientacao": "direita",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "siames/parado/00.png",
+              "bbox": [
+                41,
+                39,
+                86,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b9e1a5e704f3aa54b8cb4a3f6d3b428b8ca2a030a3ab996221eb15c55ed11610"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "siames/andar/00.png",
+              "bbox": [
+                34,
+                53,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c97f03da34a4612c2797d2b178f7a7761edbb7cf76c98ad6580c20fc04064173"
+            },
+            {
+              "arquivo": "siames/andar/01.png",
+              "bbox": [
+                33,
+                53,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "1d906be859e4240eb9ab7901260a6326ef8a98b7064fa4a436330f4f58cfd173"
+            },
+            {
+              "arquivo": "siames/andar/02.png",
+              "bbox": [
+                33,
+                53,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "70f39bd0a9b9d0facdd0f5ef099a33385d6f2ec0af5a160aa5cd770b9fa642ed"
+            },
+            {
+              "arquivo": "siames/andar/03.png",
+              "bbox": [
+                34,
+                53,
+                93,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "734a6acc6e899336a7df61c6f3f20cf2b2ded915cb29b4f995e0a51faa0a6633"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "miar": {
+          "quadros": [
+            {
+              "arquivo": "siames/miar/00.png",
+              "bbox": [
+                42,
+                39,
+                86,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f9b3941dac461e94d7cff666ab5b6093c18b696844bfcaf271fb142a808bccfe"
+            },
+            {
+              "arquivo": "siames/miar/01.png",
+              "bbox": [
+                42,
+                39,
+                85,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "2ffb6d64bb9cf25e7922fa55b940c5151c2a5489875b216a15cadaafd2215edc"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            260,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "siames/comer/00.png",
+              "bbox": [
+                26,
+                62,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ab9ba2209e28b692e9602e8c450626939f37130964afd8783797d164eacb39fe"
+            },
+            {
+              "arquivo": "siames/comer/01.png",
+              "bbox": [
+                26,
+                62,
+                106,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "40e287d78b4dddfdd4123dfc2f73d2eab1eba586cae912f1723d2549889e5462"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            82,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "siames/comer_sem_pote/00.png",
+              "bbox": [
+                26,
+                62,
+                102,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b5fbf2542c8980a422f192bd9eba44956eacf5d774588f76d85101e132280c02"
+            },
+            {
+              "arquivo": "siames/comer_sem_pote/01.png",
+              "bbox": [
+                26,
+                62,
+                102,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ea4dc0153e0b667c7dff8cafe6a69e7ee16c7ec303af975fc8ba2dd09e78ec73"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "siames/beber/00.png",
+              "bbox": [
+                26,
+                62,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c70b42512e69b69227e987444287562f2f41b40a89f72a0e600cd602f2af22f4"
+            },
+            {
+              "arquivo": "siames/beber/01.png",
+              "bbox": [
+                26,
+                62,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "21ef76ab3ac2f08ebdf6c7f20b7585b53ec2c1d274a6be53be972f381cd9447a"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            81,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "siames/beber_sem_pote/00.png",
+              "bbox": [
+                26,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "9464b8558d78df88ad0826ae787183327995eb582352a17d7d2a6af36b3dd3c7"
+            },
+            {
+              "arquivo": "siames/beber_sem_pote/01.png",
+              "bbox": [
+                26,
+                62,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "2d75685a185be627776783f41967c5262981a43dd87f47e8a14cac9a0052ce49"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "siames/carinho/00.png",
+              "bbox": [
+                40,
+                39,
+                88,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "baf49084ea1363338c96f4606d88e93023bfe58d85a63f2160ff1f3c066a971e"
+            },
+            {
+              "arquivo": "siames/carinho/01.png",
+              "bbox": [
+                42,
+                39,
+                86,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b3776216ed00ff6739b2398e47130e5509f9b099bb27175daa6eb549a5426fe9"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "siames/dormir/00.png",
+              "bbox": [
+                34,
+                66,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "004f3e766dfffe33433460ef35660303a93b09ecb4397849cc57a9f6d34c568a"
+            },
+            {
+              "arquivo": "siames/dormir/01.png",
+              "bbox": [
+                34,
+                66,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "30612ad8cbdff29a7355d72d01294e2891e26d772d033be5c6bac529bca84798"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "b9e1a5e704f3aa54b8cb4a3f6d3b428b8ca2a030a3ab996221eb15c55ed11610",
+      "sprite_frames": "siames/animacoes.tres"
+    },
+    "persa": {
+      "nome": "Persa",
+      "especie": "gato",
+      "orientacao": "direita",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "persa/parado/00.png",
+              "bbox": [
+                33,
+                38,
+                94,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f7756416322d5bc9619e4cb540bbaba03c92e7b3dd24f3932fb80d7651f920f8"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "andar": {
+          "quadros": [
+            {
+              "arquivo": "persa/andar/00.png",
+              "bbox": [
+                27,
+                53,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0e46bb0eda3b52a77ca654486bd7486b6c692fab6ad344736047b50edac82a5a"
+            },
+            {
+              "arquivo": "persa/andar/01.png",
+              "bbox": [
+                27,
+                53,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "89a74cc2119e1501c40f0dd367b1b1ac3c6152ce4ef6d00f04823d51a2769477"
+            },
+            {
+              "arquivo": "persa/andar/02.png",
+              "bbox": [
+                27,
+                53,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "7afd0e76155548c908389a7c033ea9c5e1de1fa1762f47a385699613271d9271"
+            },
+            {
+              "arquivo": "persa/andar/03.png",
+              "bbox": [
+                27,
+                53,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d3ec168f044a1cfb9069c28eda7bb23b4f138bfec29d79cff388f6c9e9ca5df7"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duracoes_ms": [
+            145,
+            115,
+            145,
+            115
+          ],
+          "loop": true
+        },
+        "miar": {
+          "quadros": [
+            {
+              "arquivo": "persa/miar/00.png",
+              "bbox": [
+                31,
+                38,
+                96,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "a59b1e44acfaa02e518e038ee25b74c8f6543fabea87ca8f3443809f19d6a532"
+            },
+            {
+              "arquivo": "persa/miar/01.png",
+              "bbox": [
+                32,
+                38,
+                96,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "e0bdeba0c8e84e933f6cd58d1b0077ea05fc627ac5f6a05f59c583d21e09659b"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            120,
+            260,
+            180
+          ],
+          "loop": false,
+          "evento_audio_quadro": 1
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "persa/comer/00.png",
+              "bbox": [
+                27,
+                61,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0ff377d8f226435fcf188fa884138703b7e3ed331eb5ff6ecc7b8b1ae1d93ab3"
+            },
+            {
+              "arquivo": "persa/comer/01.png",
+              "bbox": [
+                27,
+                61,
+                105,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "644df8e9763765acff313779892f734b13c81215fdf57b172f8a53ba5b6f2771"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "prop": "pote_comida",
+          "posicao_pote": [
+            81,
+            90
+          ]
+        },
+        "comer_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "persa/comer_sem_pote/00.png",
+              "bbox": [
+                27,
+                61,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0e87bafd46a25ad5bda8f64d7fcf2f786d27159c32ad227a187b763cdcc9941b"
+            },
+            {
+              "arquivo": "persa/comer_sem_pote/01.png",
+              "bbox": [
+                27,
+                61,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5e016b7530faf484df865379276634b2d453ea1671766155629cad3206905074"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            210,
+            210
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "beber": {
+          "quadros": [
+            {
+              "arquivo": "persa/beber/00.png",
+              "bbox": [
+                27,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f20e5ffcc9b811e5c316398d8f4d9d9a7ed74f30d5e9e771408ff83f676ebe53"
+            },
+            {
+              "arquivo": "persa/beber/01.png",
+              "bbox": [
+                27,
+                62,
+                104,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "f53b7156258b44f634520b6ca91e453117bf61675975b3c982cedbd3f4c09ac3"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "prop": "pote_agua",
+          "posicao_pote": [
+            80,
+            90
+          ]
+        },
+        "beber_sem_pote": {
+          "quadros": [
+            {
+              "arquivo": "persa/beber_sem_pote/00.png",
+              "bbox": [
+                27,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "bd258ef5de6077e9a3aae71682bd63244b93b4f53a7372b2d5e35261af847a82"
+            },
+            {
+              "arquivo": "persa/beber_sem_pote/01.png",
+              "bbox": [
+                27,
+                62,
+                100,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "88dfc58179b08d8ef03c086334efe5d5934d2776110070396818d316f9eaf77f"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            135,
+            135
+          ],
+          "loop": true,
+          "alternativa_sem_pote": true
+        },
+        "carinho": {
+          "quadros": [
+            {
+              "arquivo": "persa/carinho/00.png",
+              "bbox": [
+                31,
+                38,
+                96,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "987617c744e998be92620803d7f0d2733f0416aeabadbebc773d0ed3c12a3f2a"
+            },
+            {
+              "arquivo": "persa/carinho/01.png",
+              "bbox": [
+                31,
+                38,
+                96,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c3cf21edfd1f57a528790249dbc7477962e4f098b461d9c99a80310e8ae2b1c7"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            0
+          ],
+          "duracoes_ms": [
+            220,
+            480,
+            260
+          ],
+          "loop": false,
+          "reacao": "expressao e postura; mão do jogador pertence à interação do jogo"
+        },
+        "dormir": {
+          "quadros": [
+            {
+              "arquivo": "persa/dormir/00.png",
+              "bbox": [
+                26,
+                58,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ad278afa5c4b30e42ddd528ecf92af0f6073da22fa7b1f167176d5e2cc2f271b"
+            },
+            {
+              "arquivo": "persa/dormir/01.png",
+              "bbox": [
+                26,
+                57,
+                101,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "844a08cbf1c2d4baed4a8440b786c9c4cea20d19a4acbcc9eb23e46e136277f0"
+            }
+          ],
+          "sequencia": [
+            0,
+            1
+          ],
+          "duracoes_ms": [
+            1050,
+            1050
+          ],
+          "loop": true,
+          "reacao": "sono deitado com respiração suave"
+        }
+      },
+      "sha256_base_v2": "f7756416322d5bc9619e4cb540bbaba03c92e7b3dd24f3932fb80d7651f920f8",
+      "sprite_frames": "persa/animacoes.tres"
+    },
+    "peixinho": {
+      "nome": "Peixinho",
+      "especie": "peixe",
+      "orientacao": "bidirecional no aquario",
+      "animacoes": {
+        "parado": {
+          "quadros": [
+            {
+              "arquivo": "peixinho/parado/00.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0f87ef33921c36ef1be2f59bae5c15c5cacecf4ce03744648e7d3d49b6e4981d"
+            }
+          ],
+          "sequencia": [
+            0
+          ],
+          "duracoes_ms": [
+            1000
+          ],
+          "loop": true
+        },
+        "nadar": {
+          "quadros": [
+            {
+              "arquivo": "peixinho/nadar/00.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ccfd6c0982d6a06af8107eb00b0e60f25200fc77048cbbe7d89cbc83800b0640"
+            },
+            {
+              "arquivo": "peixinho/nadar/01.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "56248a9d58662491d112a0a61f973079f1d3d399d3313851f0addf727e99f12e"
+            },
+            {
+              "arquivo": "peixinho/nadar/02.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "46aa1c74cc930dafb9cfeb09aba95bd6deb94e03c18d525381d34a6cf700087a"
+            },
+            {
+              "arquivo": "peixinho/nadar/03.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "7d728bf6d81df6f48c9ebfcc90eac93da35e9e0526ebf17c57b65adf20378603"
+            },
+            {
+              "arquivo": "peixinho/nadar/04.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ebbb219338edfec324a9ffdaf25ffc3f37868e75910db96cbdfb455b4babbb66"
+            },
+            {
+              "arquivo": "peixinho/nadar/05.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d03983f96f2a8d7c52554392d5067c910b0daa39e1ce1fa0501edc0247cf47fa"
+            },
+            {
+              "arquivo": "peixinho/nadar/06.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "47343e118768b64dc7657477bdf32207be14df5c3e66b7a171d7757f234a31c1"
+            },
+            {
+              "arquivo": "peixinho/nadar/07.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "76927b85fe3422e3ec7e9f64247b48f16a5ffbdcd503b76ec51f291e517c5297"
+            },
+            {
+              "arquivo": "peixinho/nadar/08.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "c043d473febaffe034e72049615c036aebaf58038f1c3921d6bebd0eba905752"
+            },
+            {
+              "arquivo": "peixinho/nadar/09.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "5299ae99bd0cd6411b2ca26039c495f6f776cbe41325c4abbf59a0bb079e6e28"
+            },
+            {
+              "arquivo": "peixinho/nadar/10.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "6ee69ec45013a08921c8f04c8c07f370a021ce26f1027417af12355042cde2ff"
+            },
+            {
+              "arquivo": "peixinho/nadar/11.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3912dc5de5865801043c13abbf50470e3621f8702e05a6179476035d634114df"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "duracoes_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "loop": true
+        },
+        "comer": {
+          "quadros": [
+            {
+              "arquivo": "peixinho/comer/00.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d1e5ec58f34db179f67c6cc7bf7135e8ecb2663f91e7997b057c22a2ec41fbd4"
+            },
+            {
+              "arquivo": "peixinho/comer/01.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "4962ffae7dc46c4bb1d3d7dca40ad75e7549ad79e16b2a8b00f51a1607828c52"
+            },
+            {
+              "arquivo": "peixinho/comer/02.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "00e7031616fb063a523b48b86680e3e1c8fd4367af87291a52ec9a5f348dc380"
+            },
+            {
+              "arquivo": "peixinho/comer/03.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "51afb02208887095662c953d6e6d165437306d35c07a98eba7598e74867ec08a"
+            },
+            {
+              "arquivo": "peixinho/comer/04.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "3384ab5e2082e4fdcae23d7f365f26df8e0c160965b109811ce6461a8c410106"
+            },
+            {
+              "arquivo": "peixinho/comer/05.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0355439ca33e51c9446aeb1a9095aabcb9bc1384d7542208070fb4c5ed649c9c"
+            },
+            {
+              "arquivo": "peixinho/comer/06.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0371142f68bee0a946da530a4caaa91ca8ba1ab80c7c4b66f892de15a77ae4d3"
+            },
+            {
+              "arquivo": "peixinho/comer/07.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b859475a38829d882cc2eaebc9b7b1c8b6b5f6dfdf331785e64429a2fe451311"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "duracoes_ms": [
+            180,
+            160,
+            160,
+            210,
+            210,
+            180,
+            160,
+            200
+          ],
+          "loop": false
+        },
+        "observar": {
+          "quadros": [
+            {
+              "arquivo": "peixinho/observar/00.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "b8738c8cac2997c24240074ba30d131a58bde5e415e4d00f6e393a4e7c21b8f6"
+            },
+            {
+              "arquivo": "peixinho/observar/01.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "0371142f68bee0a946da530a4caaa91ca8ba1ab80c7c4b66f892de15a77ae4d3"
+            },
+            {
+              "arquivo": "peixinho/observar/02.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d2789719dd0f6928bd9b751ba6a318c51f1372051c8faab1c452da3266a753cc"
+            },
+            {
+              "arquivo": "peixinho/observar/03.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "d64ef3c8d0f89adb24308a7da2da965cd80f61b5300d435118ef089ab0bda9ed"
+            },
+            {
+              "arquivo": "peixinho/observar/04.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "909a7d443b9a7e2e9876234dfc0a8ddc0fe1c21d2be2673c89b9ba9909dca6ff"
+            },
+            {
+              "arquivo": "peixinho/observar/05.png",
+              "bbox": [
+                32,
+                45,
+                95,
+                104
+              ],
+              "tamanho": [
+                128,
+                112
+              ],
+              "sha256": "ea4f32b2538a98358a0f1fce6b55c99e057bdb2a32b2a858cbc4d03bfeaec2af"
+            }
+          ],
+          "sequencia": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "duracoes_ms": [
+            150,
+            160,
+            220,
+            300,
+            180,
+            160
+          ],
+          "loop": false,
+          "reacao": "nado de aproximação visual; sem carinho físico"
+        }
+      },
+      "sha256_base_v2": "0f87ef33921c36ef1be2f59bae5c15c5cacecf4ce03744648e7d3d49b6e4981d",
+      "sprite_frames": "peixinho/animacoes.tres"
+    }
+  },
+  "props": {
+    "pote_comida": {
+      "arquivo": "props/pote_comida.png",
+      "bbox": [
+        2,
+        4,
+        26,
+        18
+      ],
+      "tamanho": [
+        28,
+        18
+      ],
+      "sha256": "2919e6ae9406a3b318695d63ab59d33f757f838b3120d3626b456b2950bfb0c6"
+    },
+    "pote_agua": {
+      "arquivo": "props/pote_agua.png",
+      "bbox": [
+        2,
+        4,
+        26,
+        18
+      ],
+      "tamanho": [
+        28,
+        18
+      ],
+      "sha256": "3360a84ca7444ec28081a369ca027183abc679b71388b6ce3149a1869822498c"
+    },
+    "aquario_vazio": {
+      "arquivo": "props/aquario_vazio.png",
+      "bbox": [
+        32,
+        45,
+        95,
+        104
+      ],
+      "tamanho": [
+        128,
+        112
+      ],
+      "sha256": "41eed9db0a7f7524a05e986131727a0a0d477b3538b20e596c85985234e58e0c"
+    },
+    "peixe": {
+      "arquivo": "props/peixe.png",
+      "bbox": [
+        0,
+        0,
+        29,
+        22
+      ],
+      "tamanho": [
+        29,
+        22
+      ],
+      "sha256": "32c8251894ddb056cf54f7fa5309ce39f2ce6e830ac64908af10af9261a94f59"
+    }
+  },
+  "nota": "Todos os quadros/estados anteriores preservados; dormir adicionado aos oito terrestres."
+}

@@ -17,7 +17,7 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 		s.nome = "Dev"
 	s.personagem["nome"] = s.nome
 	s.personagem = Aparencia.normalizar(s.personagem)
-	s.pet = escolhas.get("pet", {}).duplicate()
+	s.pet = NecessidadesPet.normalizar(escolhas.get("pet", {}))
 
 	s.regiao_grupo = escolhas.get("regiao_grupo", s.regiao_grupo)
 	s.regiao_lugar = escolhas.get("regiao_lugar", s.regiao_lugar)
@@ -46,11 +46,12 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 	return s
 
 
-static func avancar_tempo(s: GameState, minutos: int) -> Array[String]:
+static func avancar_tempo(s: GameState, minutos: int, pet_dormindo := false) -> Array[String]:
 	var eventos: Array[String] = []
 	if Consequencias.encerrado(s) or minutos <= 0 or s.minuto >= GameClock.FIM_DIA:
 		return eventos
 	s.minuto = mini(s.minuto + minutos, GameClock.FIM_DIA)
+	NecessidadesPet.avancar(s, float(minutos), pet_dormindo)
 	eventos.append_array(Banco.atualizar(s))
 	eventos.append_array(ProcessoSeletivo.atualizar(s))
 	eventos.append_array(Trabalho.atualizar(s))
@@ -65,8 +66,10 @@ static func dormir(s: GameState) -> Array[String]:
 		return eventos
 	Trabalho.fechar_antes_de_dormir(s)
 	var apagou := s.minuto >= GameClock.FIM_DIA
+	var minutos_noite := NecessidadesPet.minutos_ate_acordar(s.minuto, Trabalho.hora_acordar(s))
 	s.dia += 1
 	s.minuto = Trabalho.hora_acordar(s)
+	NecessidadesPet.avancar(s, float(minutos_noite))
 	if not s.emprego.is_empty():
 		s.emprego["pagamentos"] = Contratacao.proximos_pagamentos(s.emprego, s.dia)
 	s.energia = ENERGIA_SE_APAGOU if apagou else ENERGIA_AO_ACORDAR

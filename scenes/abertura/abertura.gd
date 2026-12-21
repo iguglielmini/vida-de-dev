@@ -1,6 +1,7 @@
 extends Control
 ## Abertura: terminal "instalando a carreira", logo e ida automática para o menu.
 ## Qualquer toque ou tecla pula. Com "Reduzir movimento", mostra tudo de uma vez.
+## A digitação toca clique de tecla no barramento Efeitos.
 
 const PROXIMA_CENA := "res://scenes/menu/tela_inicial.tscn"
 const LINHAS := [
@@ -19,11 +20,15 @@ const PAUSA_ENTRE_LINHAS := 0.2
 @onready var _marca: VBoxContainer = %Marca
 
 var _saindo := false
+var _som: SomDigitacao
 
 
 func _ready() -> void:
 	_linha_carreira.modulate.a = 0.0
 	_marca.modulate.a = 0.0
+	_som = SomDigitacao.new()
+	add_child(_som)
+	Som.tocar_titulo()
 	var rotulos: Array[Label] = []
 	for linha in LINHAS:
 		var rotulo := Label.new()
@@ -44,6 +49,8 @@ func _ready() -> void:
 		await get_tree().create_timer(2.0).timeout
 		_ir_para_menu()
 		return
+
+	_som.acompanhar(rotulos)
 
 	_piscar_cursor()
 	var t := create_tween()
@@ -76,4 +83,6 @@ func _ir_para_menu() -> void:
 	if _saindo:
 		return
 	_saindo = true
+	if _som != null:
+		_som.parar()
 	Transicao.ir_para(PROXIMA_CENA)

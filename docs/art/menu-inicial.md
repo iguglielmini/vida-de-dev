@@ -1,6 +1,6 @@
 # Menu inicial
 
-A cena jogável é `scenes/menu/tela_inicial.tscn`. A abertura em `scenes/abertura/` continua sendo o terminal que leva a essa tela.
+A cena jogável é `scenes/menu/tela_inicial.tscn`. A abertura em `scenes/abertura/` continua sendo o terminal que leva a essa tela. Enquanto o terminal digita, `SomDigitacao` toca o clique de tecla. A trilha do título começa na abertura e segue no menu. Continuar, Novo jogo e Sair param a trilha. Sair no menu dispara o mesmo clique no terminal de desligar.
 
 O visual candidato V2 está em `assets/art/menu/inicial_v2/`. O manifesto manda posições, tamanhos, ordem das sete camadas e duração dos quadros. `MenuInicialArte` monta fundo, livros, caneca, dev, corpo do gato, rabo e fumaça. Logo e painel são decoração: não recebem clique. A referência em `referencia/menu_inicial/v2/` não entra no runtime.
 

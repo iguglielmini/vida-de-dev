@@ -49,6 +49,7 @@ func _ready() -> void:
 	(_continuar if tem_save else _novo).grab_focus()
 	_ao_mudar_settings()
 	_ajustar_area_segura()
+	Som.tocar_titulo()
 
 
 func _preparar_estilos() -> void:
@@ -131,6 +132,7 @@ func _atualizar_seta(botao: Button, focado: bool) -> void:
 
 func _on_continuar() -> void:
 	if Game.continuar():
+		Som.parar_musica()
 		if Consequencias.encerrado(Game.state):
 			Transicao.ir_para("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
 			return
@@ -150,6 +152,7 @@ func _on_novo_jogo() -> void:
 			_atualizar_seta(_novo, _novo.has_focus())
 		return
 	# O save antigo só é substituído quando o jogador confirma no fim do Novo jogo.
+	Som.parar_musica()
 	Transicao.ir_para(CENA_NOVO_JOGO)
 
 

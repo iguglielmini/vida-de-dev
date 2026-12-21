@@ -1,0 +1,130 @@
+{
+  "status": "candidato",
+  "canvas": [
+    128,
+    256
+  ],
+  "ancora_pe": [
+    64,
+    244
+  ],
+  "aparencia_exata": {
+    "sexo": "m",
+    "fisico": "medio",
+    "altura": "medio",
+    "roupa": "camiseta",
+    "cabelo": "curto",
+    "barba": "sem",
+    "bigode": false,
+    "oculos": false,
+    "cores": "Pintada"
+  },
+  "baked": true,
+  "recoloracao": false,
+  "pose_aprovada": false,
+  "nota": "Aparência artística aproximada ao preset; diferenças de rosto/cabelo e janela de mão precisam de aceite. Não substituir outras aparências. Repouso original fora da interação.",
+  "sequencias": {
+    "retirar": [
+      [
+        "retirar",
+        220
+      ],
+      [
+        "consultar",
+        180
+      ]
+    ],
+    "consulta": [
+      [
+        "consultar",
+        800
+      ],
+      [
+        "consultar_02",
+        800
+      ]
+    ],
+    "toque": [
+      [
+        "tocar",
+        130
+      ],
+      [
+        "consultar",
+        160
+      ]
+    ],
+    "guardar": [
+      [
+        "consultar",
+        120
+      ],
+      [
+        "retirar",
+        220
+      ],
+      [
+        "repouso_legado",
+        0
+      ]
+    ]
+  },
+  "arquivos": {
+    "consultar.png": {
+      "canvas": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        30,
+        18,
+        98,
+        245
+      ],
+      "sha256": "7d867fddf13e02f6e674fd54bb4a8248aefbf49e960c79cadd37e4c55682ef24",
+      "arquivo": "assets/art/personagem/paper/celular_v2/consultar.png"
+    },
+    "consultar_02.png": {
+      "canvas": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        28,
+        18,
+        97,
+        245
+      ],
+      "sha256": "0c10e53fe027338478a61d82762271e8adde9121b774101b39c8a58a163738fd",
+      "arquivo": "assets/art/personagem/paper/celular_v2/consultar_02.png"
+    },
+    "retirar.png": {
+      "canvas": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        30,
+        18,
+        107,
+        245
+      ],
+      "sha256": "44aebbda26f8d2e16ef332a6195b6aa31ada0a3d2c2bae89de8c843c4ec403e5",
+      "arquivo": "assets/art/personagem/paper/celular_v2/retirar.png"
+    },
+    "tocar.png": {
+      "canvas": [
+        128,
+        256
+      ],
+      "bbox_alpha": [
+        28,
+        18,
+        97,
+        245
+      ],
+      "sha256": "01fee8895b2dc2469a00e80d5525bf1b928963ef8c399a4d00106000cc1ef858",
+      "arquivo": "assets/art/personagem/paper/celular_v2/tocar.png"
+    }
+  }
+}

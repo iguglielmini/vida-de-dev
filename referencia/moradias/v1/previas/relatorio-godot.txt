@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Laboratório isolado: 228 verificações, 0 falhas. Não é a suíte do jogo.

@@ -5,6 +5,7 @@ extends RefCounted
 ## A única diferença é peixe (save) e peixinho (arquivo). Sem pet não tem textura.
 
 const PASTA_V2 := "res://assets/art/pets/v2/"
+const PASTA_ANIM := "res://assets/art/pets/v2_anim/"
 const PASTA_ANTIGA := "res://assets/art/pets/"
 const TAMANHO_SPRITE := Vector2(128, 112)
 const TAMANHO_ICONE := Vector2(80, 80)
@@ -26,10 +27,20 @@ const MAPA_ARTE := {
 	"peixe": "peixinho",
 }
 
+## Ações visuais autorizadas por espécie. Não cria regra de gameplay.
+const ACOES_POR_TIPO := {
+	"cachorro": ["parado", "andar", "latir", "comer", "beber", "carinho", "dormir"],
+	"gato": ["parado", "andar", "miar", "comer", "beber", "carinho", "dormir"],
+	"peixe": ["parado", "nadar", "comer", "observar"],
+}
+const ACOES_COM_POTE := ["comer", "beber"]
+
 static var _texturas: Dictionary = {}
+static var _quadros: Dictionary = {}
 static var _diagnosticos: Array[String] = []
 ## Só para teste de fallback. Não ligar em cena.
 static var simular_ausencia_v2 := false
+static var simular_ausencia_anim := false
 
 
 static func chave_arte(raca: String) -> String:
@@ -86,7 +97,93 @@ static func diagnosticos() -> Array[String]:
 
 static func limpar_cache() -> void:
 	_texturas.clear()
+	_quadros.clear()
 	_diagnosticos.clear()
+
+
+static func tipo_de(raca: String) -> String:
+	for tipo in ["peixe", "gato", "cachorro"]:
+		for item in Catalogo.RACAS[tipo]:
+			if str(item["id"]) == raca:
+				return tipo
+	return ""
+
+
+static func acoes_de(tipo: String) -> Array[String]:
+	var lista: Array[String] = []
+	for acao in ACOES_POR_TIPO.get(tipo, []):
+		lista.append(str(acao))
+	return lista
+
+
+static func acao_permitida(tipo: String, acao: String) -> bool:
+	return acao in acoes_de(tipo)
+
+
+static func orientacao(raca: String) -> String:
+	var tipo := tipo_de(raca)
+	if tipo == "cachorro":
+		return "esquerda"
+	if tipo == "gato":
+		return "direita"
+	if tipo == "peixe":
+		return "bidirecional"
+	return ""
+
+
+static func caminho_sprite_frames(raca: String) -> String:
+	var chave := chave_arte(raca)
+	if chave == "":
+		return ""
+	return PASTA_ANIM + "%s/animacoes.tres" % chave
+
+
+static func animacao_pronta(raca: String) -> bool:
+	if simular_ausencia_anim or simular_ausencia_v2:
+		return false
+	var caminho := caminho_sprite_frames(raca)
+	return caminho != "" and _arquivo_existe(caminho)
+
+
+static func sprite_frames(raca: String) -> SpriteFrames:
+	if raca == "":
+		return null
+	if _quadros.has(raca) and not simular_ausencia_anim and not simular_ausencia_v2:
+		return _quadros[raca]
+	var quadros: SpriteFrames = null
+	if animacao_pronta(raca):
+		quadros = load(caminho_sprite_frames(raca)) as SpriteFrames
+	if quadros == null and raca != "":
+		_registrar("Animação V2 ausente para %s. Usando sprite estático." % raca)
+	if not simular_ausencia_anim and not simular_ausencia_v2:
+		_quadros[raca] = quadros
+	return quadros
+
+
+static func acao_na_cena(tipo: String, acao: String, pote_na_cena: bool) -> String:
+	if not acao_permitida(tipo, acao):
+		return ""
+	if tipo != "peixe" and pote_na_cena and acao in ACOES_COM_POTE:
+		return acao + "_sem_pote"
+	return acao
+
+
+static func usa_pote_incorporado(tipo: String, acao: String, pote_na_cena: bool) -> bool:
+	return tipo != "peixe" and acao in ACOES_COM_POTE and not pote_na_cena
+
+
+static func descanso(tipo: String, reduzir: bool) -> String:
+	if tipo == "peixe" and not reduzir:
+		return "nadar"
+	return "parado"
+
+
+static func acao_cuidado(tipo: String) -> String:
+	if tipo == "peixe":
+		return "observar"
+	if tipo in ["cachorro", "gato"]:
+		return "carinho"
+	return ""
 
 
 static func _resolver(raca: String, tipo: String) -> Texture2D:

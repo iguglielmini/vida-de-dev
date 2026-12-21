@@ -1,5 +1,248 @@
 # Registro
 
+## 2026-12-21 — Celular V3 candidato
+
+Candidato a aceite visual. Sem mudança de save, economia ou IDs de app.
+
+- Home em smartphone vertical 190×354. Apps reais abrem na carcaça paisagem 720×320, com conteúdo 548×204.
+- `vagas` continua Linkadão. `empregos` continua Contratos. Estudos e Evolução são só arte.
+- Overlay em `CanvasLayer` acima do mundo e do HUD. Mãos, mangas e dedos antigos saíram da cena e ficaram no disco.
+- Pose de contato V2 não entra: o manifesto marca `pose_aprovada` falso.
+- Suíte: 331 testes, 0 falharam. Capturas e GIF reais em `_arquivo_local/relatorios_validacao/celular_v3/`.
+
+## 2026-12-21 — Opções da pausa cobrem a casa
+
+Correção. Pausar → Opções deixava o personagem, o pet, o HUD e os botões da casa por cima da janela.
+
+- Causa: a casa desenha o personagem com `z_index` igual ao pé e o HUD em 400. A tela de opções nascia em 0.
+- `scenes/opcoes/opcoes.tscn` passa a `z_index` 500. Vale no menu e na pausa.
+- `verificar_regressoes.gd` confere que as opções ficam acima do personagem, do HUD e da pausa.
+
+## 2026-12-21 — Hotfix da introdução: chegada na quitinete jogável
+
+Candidato a aceite visual. V1, ADR 0020. Sem mudança de economia, XP, contratação, save ou assets.
+
+- Novo Jogo → Confirmar abre direto `scenes/casa`. A cena antiga `scenes/mudanca` (arte `quitinete_vazia.png`, aviso fixo "3 vagas novas pra você") saiu do fluxo e ficou como rollback, agora com textos reais.
+- Nova camada `CinematicaChegada` (`ui/cinematica_chegada.gd`): faixas, legendas, aviso do Linkadão com `s.vagas.size()`, saldo, aluguel e prazo reais, Pular a qualquer momento e Continuar no fim. Não cria cenário nem segunda máquina de chegada.
+- `Moradores`: plano de estabelecimento de 1,6 s; corte curto de 0,6 s para aparência sem caminhada ou sem passagem pela porta (antes ela surgia dentro com a porta aberta); Pular cancela rotas e põe personagem e pet em pontos livres (antes podia deixar o personagem no vão); olhar em volta só com repouso direcional.
+- `casa.gd`: `Game.chegada_pendente` consumida no `_ready` em todos os caminhos (antes ficava presa com a caminhada desligada); relógio parado e HUD escondido durante a introdução; toque no mundo e celular bloqueados; avisos suspensos até liberar.
+- Testes: `tests/verificar_introducao.gd` (18 cenários do pedido, exceto a suíte completa, que é rodada à parte). `tests/qa_moradias_v12.gd` deixou de esperar a cena de mudança. Captura: `tests/capturar_introducao.gd` e `tools/montar_gif_introducao.py`.
+- Auditoria de cobertura em `docs/art/moradias.md`: quatro aparências entram andando; gordo/alto e o resto entram por corte.
+- Correção: aparência sem caminhada (ex.: barba longa sem óculos) deslizava de frente pela casa na rotina autônoma e no clique. `Moradores.pode_andar()` agora bloqueia rotina, clique e rota sem poses; a figura fica parada. Caso coberto em `verificar_introducao`.
+- Ajustes depois da captura real: a porta fecha quando o pet sai do vão (antes esperava ele chegar ao canto, cerca de 10 s com gato); personagem parado na tela final até Continuar; HUD só aparece depois que o aviso sai.
+- Resultados rodados no Mac pelo proprietário: `verificar_introducao` 0 falhas, `verificar_moradia_v3b` 0 falhas, `verificar_moradias_v12` 0 falhas, suíte 326 testes 0 falhas (antes dos ajustes finais). GIFs reais em `_arquivo_local/relatorios_validacao/introducao/`.
+
+## 2026-12-21 — Áudio autorizado da trilha-sonora
+
+Os arquivos de `Documents/trilha-sonora` entram no jogo, com crédito e licença. O clique Mellau fica de fora porque é CC BY-NC.
+
+- Importação: `python3 tools/importar_audio_freesound.py`. Validação: `python3 tools/validar_audio.py`.
+- Digitação e clique de botão saem de fatias do teclado de aalorv. A trilha do título toca na abertura e no menu. O expediente usa o ambiente de conversa. Celular vibra em mensagem, vaga nova e mudança. Popup de erro e alerta toca o bipe. Bug no expediente toca o squeak.
+- Autoload `Som`. Créditos em `docs/technical/audio.md`.
+- Suíte: 326 testes, 0 falharam. `verificar_som_digitacao.gd`: 0 falhas. Validadores: 5 WAVs de digitação e 11 WAVs no total, saída 0.
+
+## 2026-12-21 — ADRs e roadmap V1, V2 e V3
+
+Entrega só documental. Nenhum código, save, asset ou cena mudou. Candidata à revisão do proprietário.
+
+- Integrado o pacote `vida-de-dev-adr-roadmap-v1-v2-v3.zip`. Os IDs propostos 0013 a 0021 colidiam com o ADR 0013 (Linkadão V1) e foram renumerados para 0014 a 0022, sem tocar em ADR antigo.
+- ADR 0014 na raiz: escopo das versões do produto e governança. ADRs 0015 a 0020 em `docs/decisions/v1/`, 0021 em `v2/`, 0022 em `v3/`, cada pasta com índice. Novo `docs/decisions/README-RELEASES.md`.
+- O ADR "Linkadão e recrutamento" do pacote não virou ADR separado, para não duplicar o 0013. A parte nova (atributos e origem na entrevista, estágio) virou o ADR 0017.
+- Os ADRs do pacote foram conferidos contra o código: stacks atuais, dívidas de origem, constantes de recrutamento, banco de 69 perguntas sem IA e QA, desafios sem IA e QA, Linkadão e moradias já integrados. As divergências ficaram em cada ADR.
+- ADRs 0001 a 0013 ganharam uma seção final "Governança" (versão de destino, estados, dependências, critérios, pendências, compatibilidade) para seguir o modelo novo. Justificativa: o modelo exige esses campos em todos os ADRs. O texto das decisões não mudou.
+- Índice de decisões com coluna de versão, modelo e tabela de estados. AGENTS, CLAUDE, README, `docs/README.md`, roadmap e docs de gameplay apontam para os ADRs como planejamento, não como funcionalidade pronta.
+- Freela e startup passam a constar como backlog sem versão.
+
+## 2026-12-21 — Caminhada V3B.1 para físico gordo e altura alta
+
+Aprovada pelo proprietário em 2026-12-21. O personagem do proprietário (masculino, gordo, alto, camiseta, cabelo curto, barba longa, óculos, Pintada) andava de frente, deslizando, porque só existia a caminhada do físico médio e altura média.
+
+- `tools/gerar_caminhada_v3b_variante.py` deriva a caminhada da arte V3B.1 para outra combinação de físico e altura. As medidas saem das variantes corporais aprovadas (`expansao_corpos.json`): cabeça sobe 14 px, tronco e pernas esticam por trechos, tronco e pernas alargam a partir do centro com uma faixa protegida para rosto e barba. Pés no mesmo ponto.
+- 23 quadros em `assets/art/personagem/paper/caminhada_v3b_gordo_alto/`: quatro direções com quatro quadros, quatro repousos e três de contato com a porta.
+- `CatalogoCaminhadaV3B.VARIANTES` liga "físico|altura" ao preset e à pasta. O preset médio continua igual.
+- `CatalogoCaminhada.limitacao` agora diz campo a campo o que falta para a caminhada.
+- A porta continua recusando altura alta (limitação já registrada); a chegada coloca o personagem dentro e daí ele anda pela casa.
+
+## 2026-12-21 — Clique de digitação na abertura e na saída
+
+Primeiro áudio do jogo. Os dois terminais passam a clicar enquanto o texto aparece.
+
+- WAV originais em `assets/audio/digitacao/`: quatro teclas e um espaço. Gerador: `python3 tools/gerar_digitacao.py`. Validador: `python3 tools/validar_digitacao.py`.
+- `SomDigitacao` acompanha o `visible_ratio` e toca no barramento `Efeitos`.
+- Abertura e `EfeitoDesligar` usam o mesmo nó. Com reduzir movimento o texto nasce inteiro e não há clique. Pular a abertura corta o som.
+- Sem trilha e sem som no restante do jogo.
+- Suíte: 321 testes, 0 falharam. `verificar_som_digitacao.gd`: 0 falhas. Validador: 5 WAVs, saída 0.
+
+## 2026-12-21 — Animação do pet na casa segue o deslocamento
+
+Correção. O cachorro andava deitado ou deslizava em pé sem a passada.
+
+- Causa: a animação vinha só do estado do motor do pet. Rotas pedidas pela cena (seguir o dono, entrar pela porta) moviam o pet com o motor em "parado", "dormir" ou "latir". Quando o motor desistia da própria rota por tempo, o pet continuava andando já em "parado".
+- `Moradores.acao_visual()`: em rota, toca "andar" (descanso com reduzir movimento). Parado com o motor em "andar", toca o descanso. Fora de rota, a ação do motor.
+- Quando o motor começa uma ação (dormir, comer, latir, carinho) ou desiste da própria rota, a rota é cancelada e o pet para onde está. A chegada pela porta não é interrompida.
+- O pet só segue o dono quando está à toa.
+- Verificação nova: `tests/verificar_animacao_pet_casa.gd`.
+
+## 2026-12-21 — Linkadão V1 candidato
+
+Candidato a aceite visual. Os testes não foram rodados nesta máquina; o proprietário roda no Mac.
+
+- 60 empresas fictícias do pacote `vida-de-dev-linkadao-catalogo-satira-v1` em `data/linkadao/`. 37 entram no feed das quatro regiões do jogo, 23 ficam para expansão. O mapa de inspiração fica em `referencia/linkadao/`, fora do Godot.
+- O feed sorteia a empresa do catálogo na região do jogador. A vaga ganha o campo opcional `empresa_id`. Schema continua 14, sem migração.
+- App com abas Vagas e Candidaturas, busca, seis filtros, cartão compacto, detalhe com vantagens e desvantagens, estados vazios e popups centrais.
+- Logos de 32 px, marca LINKADÃO e ícones gerados por `tools/gerar_identidade_linkadao.py`.
+- Animações: abrir e guardar o celular, entrada do app, troca lista e detalhe, seleção pulsando, indicador de vagas novas, toque nos botões e confirmação de candidatura. Todas param com reduzir movimento.
+- Esc dentro do Linkadão fecha filtros e detalhe antes de sair do app.
+- Testes novos `test_linkadao.gd`, `verificar_linkadao.gd`, `capturar_linkadao_gifs.gd`. Validador `tools/validar_linkadao.py`: 1108 verificações, 0 falhas. Validador do pacote: 485 verificações, 0 falhas.
+- ADR [0013](decisions/0013-linkadao-v1.md), PROPOSTO.
+
+## 2026-12-21 — ADR 0012 de melhorias e débito técnico
+
+Só documentação. Nenhum código, asset ou save mudou.
+
+- Novo ADR [0012](decisions/0012-melhorias-e-debito-tecnico.md), PROPOSTO, com sete grupos de melhoria levantados na análise completa do projeto.
+- Prioridade alta para tirar `.godot/` do Git (8.562 arquivos de cache versionados) e para fechar a fila de aceite visual.
+- `roadmap/technical-debt.md` e o índice de decisões apontam para o ADR.
+
+## 2026-12-21 — Correção da chegada na quitinete V1.2
+
+Candidato a aceite visual. A partida real do Novo Jogo voltou a entrar na quitinete.
+
+- A amostragem do piso passou a 8 pontos por pixel. O atalho da porta raspava as caixas e cancelava a caminhada.
+- A chegada só avança quando o personagem alcança o interior. O pet segue `pe_pet`, não um ponto atrás do personagem.
+- A porta fecha depois da entrada. Personagem e pet saem do vão e o HUD fica livre.
+- Suíte: 302 testes, 0 falharam. `verificar_moradias_v12.gd` espera a chegada completa. O aceite visual ainda não foi registrado.
+
+## 2026-12-21 — Mobília V1.2 candidata
+
+Candidato a aceite visual. A quitinete inicial passa a usar cama horizontal e estação em 3/4.
+
+- Cinco IDs iniciais resolvem para `objetos_revisao_v12/`. Os PNG V1 ficam para rollback.
+- Notebook e caneca acompanham a mesa. Cadeira independente, voltada ao notebook.
+- Pegadas novas na navegação. Porta V3B.1, HUD, janela, potes, caixas e Posto V2 intactos.
+- Upgrade, apartamento e casa continuam no V1. Sem pose de sentar, dormir ou programar.
+- Suíte: 301 testes, 0 falharam. Validador V1.2: 97 verificações, 0 falhas.
+
+## 2026-12-21 — Moradia V3B.1 porta e circulação candidatas
+
+Candidato a aceite visual. A casa jogável passa a abrir a porta, receber o personagem e deixá-lo circular nas aparências suportadas.
+
+- Porta modular com batente e sete quadros. Rollback da estrutura em `quitinete.png`.
+- Chegada depois do Novo Jogo. Não entra no save e não se repete ao voltar do celular.
+- Caminhada na quitinete para os dois presets V3A e o preset V3B.1 com barba longa e óculos.
+- Navegação no piso, colisão de mobília e HUD, rotina visual inicial. Sem economia nova e sem mudança de schema.
+- Suíte: 294 testes, 0 falharam. Validador V3B.1: 168 verificações, 0 falhas.
+
+## 2026-12-20 — Personagem V3A caminhada candidata
+
+Piloto de caminhada em quatro direções. Continua candidato a aceite visual. A casa jogável não anda.
+
+- `CatalogoCaminhadaV3A` aceita só os dois presets exatos, Pintada e sem acessório. Aparência divergente permanece no Paper Doll frontal.
+- `FiguraPersonagem` desenha a passada. Frente reusa cabeça e cabelo curto aprovados. O descanso parado continua na figura aprovada.
+- O Character Lab ganhou o modo Caminhada, com deslocamento real, pausa, reinício, reduzir movimento, âncoras e os dois presets. O movimento reusa `MotorRotaPetV2`.
+- Sem segundo compositor, relógio, save ou motor de produção. Sem café, porta, sentar ou circulação na moradia jogável.
+- Suíte: 289 testes, 0 falharam. Validador: 209 verificações, 0 falhas.
+
+## 2026-12-20 — Moradias V1.1 candidatas
+
+Correção de integração da quitinete jogável. Continua candidato: o aceite visual não foi registrado.
+
+- `Moradores` guarda a posição do pet em ponto flutuante. O sprite arredonda só o desenho. O passo usa velocidade e delta, então o cachorro percorre a faixa em 30, 60, 120 e 144 fps.
+- A passada acompanha o deslocamento. O espelho segue a direção. Chegada, cancelamento, pausa e reduzir movimento voltam ao repouso. Continua o mesmo `MotorRotaPetV2`.
+- As caixas da quitinete descem para o piso, à frente da geladeira, sem cobrir a porta. O PNG não mudou.
+- Os potes de água e ração ficam lado a lado, com folga pela largura visível, nas três moradias.
+- Sem mudança de economia, save, necessidades ou regra de gameplay.
+
+## 2026-12-20 — Moradias V1 candidatas
+
+Integração visual candidata do pacote de moradias. Continua candidato: o aceite visual não foi registrado.
+
+- A quitinete jogável passou a `CompositorMoradia`, com estrutura, janela regional, mobília inicial e iluminação por período. `quitinete_vazia.png` fica para rollback.
+- `CatalogoMoradiasV1` resolve Paraíba, São Paulo e Amazonas. Outro lugar usa vista neutra.
+- Apartamento e casa entram no laboratório `scenes/dev/laboratorio_moradias.tscn`. A troca de nível de móvel não altera o save.
+- O fluxo de mudança, a caminhada e a porta animada continuam pendentes. O piloto ilustrado não substitui o paper doll.
+- Sem compra, economia nova ou mudança de schema.
+
+## 2026-12-20 — Âncoras do palco do Novo Jogo candidatas
+
+Correção de composição da vitrine. Continua candidato: o aceite visual não foi registrado.
+
+- `AncorasPalcoNovoJogo` converte `floor_anchor`, `coffee_emitter` e `star_emitter` da arte do estúdio para a vitrine.
+- Sem pet, o personagem fica no centro do palco, com os pés em `chao_palco`. Com pet terrestre, o par fica centralizado e o animal permanece perto do dev, no mesmo chão.
+- A fumaça nasce em `origem_fumaca_cafe`, atrás do personagem, e não acompanha a figura.
+- O nome do pet saiu do palco e ficou no painel, abaixo da descrição da raça. Os popups de validação continuam.
+- Etapas concluídas e pendentes usam texto claro sobre o chip escuro.
+- Contato continua só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. As outras combinações permanecem no fallback frontal.
+- Sem mudança de economia, save, habilidade ou comportamento de pet.
+
+## 2026-12-20 — Popup de validação do Novo Jogo candidato
+
+As mensagens de erro da criação passaram a um popup modal reutilizável. Continua candidato: o aceite visual não foi registrado.
+
+- `PopupNotificacao` apresenta erro, alerta, informação e sucesso, com ícone pixel art, painel do Novo Jogo e fundo escurecido.
+- `ValidacaoNovoJogo` continua a fonte das regras. O popup não decide se o avanço é válido.
+- Nome do dev, nome do pet, origem e região usam as mensagens novas. Sem pet não pede nome do animal.
+- Ao fechar, o foco volta ao campo inválido e o campo fica destacado. Os dados preenchidos permanecem.
+- A animação de abertura e fechamento respeita `reduzir_movimento`.
+- Sem mudança de economia, save, habilidade ou comportamento de pet.
+
+## 2026-12-20 — Novo Jogo V2.1 candidato
+
+Correção visual do fluxo de criação e piloto experimental de contato. Continua candidato: o aceite visual não foi registrado.
+
+- Palco dividido em cabeçalho, apresentação e rodapé. O nome não cobre o personagem.
+- Miniaturas de físico, altura, cabelo e roupa saem do paper doll. Pele entra na aba Corpo. Sortear e Resetar alteram só a aparência.
+- Cartões de pet mostram sprite, raça, proposta de bônus e ônus. Sem pose compatível, o aquário não fica no chão do palco.
+- Piloto `m_musculoso_alto_moletom` habilita contato só com Pug, Laranja e peixe, Pintada, cabelo curto e barba longa.
+- Um único `CompositorPet` anima o aquário nas mãos. As outras geometrias permanecem no fallback frontal.
+- Pacote `vida-de-dev-novo-jogo-v21-correcao-visual.zip` não estava no disco. O layout seguiu os mockups já aprovados em `referencia/novo_jogo/v2/mockups_aprovados/`.
+- Sem bônus real, sem estoque, sem balão e sem mudança de save.
+
+## 2026-12-19 — Novo Jogo V2 candidato
+
+O fluxo de criação foi redesenhado com os assets de `assets/art/ui/novo_jogo_v2/`. Continua candidato: o aceite visual não foi registrado.
+
+- Cinco etapas, tema local, palco com estúdio, `FiguraPersonagem` e `CompositorPet`.
+- Nome do dev obrigatório. Nome do pet obrigatório quando há animal.
+- Bônus e ônus aparecem só como proposta do ADR 0011.
+- Poses de contato importadas e ainda desligadas no palco, por falta de alinhamento aprovado.
+- Sem bônus real, sem estoque, sem balão e sem mudança de save.
+
+## 2026-12-19 — ADR 0011 ampliado para o sistema RPG de pets
+
+O ADR 0011 foi atualizado, sem criar um segundo documento. O título passou a ser Sistema RPG de Pets: Atributos, Responsabilidades, Necessidades e Interações Contextuais. O status continua PROPOSTO. Nenhuma regra nova foi implementada. Código, assets, cenas, saves e regras permaneceram.
+
+- Os bônus +2 propostos não existem no catálogo real. As habilidades jogáveis continuam as cinco stacks.
+- Balões, painel de decisão, necessidades novas, poses do dev com o pet e redesign da etapa Pet ficam como proposta.
+- A prioridade visual permanece. As fases 3 a 7 do ADR esperam aprovação específica.
+
+## 2026-12-19 — ADR 0011 proposto e prioridade visual
+
+O sistema de cuidados, recursos e comportamentos autônomos dos Pets V2 foi registrado em `docs/decisions/0011-cuidados-pets-v2.md` com status PROPOSTO. Nenhuma funcionalidade nova de pet foi implementada. Código, assets, cenas, saves e regras permaneceram.
+
+- O candidato atual continua: nove variantes, schema 14, `NecessidadesPet`, `CompositorPet` e motor autônomo. Aceite visual e de gameplay seguem pendentes. Alimentação e hidratação autônomas continuam dependentes da regra de recursos.
+- Compra, estoque, potes, passeio, aquário, cama, brinquedo, indicadores e humor gradual ficam como proposta.
+- A prioridade do projeto passou a ser a evolução visual. A implementação das novas funcionalidades dos pets ficou adiada.
+
+## 2026-12-19 — comportamentos dos pets V2 candidato
+
+O pacote `vida-de-dev-pets-v2-completo.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2_completo/` e depois arquivado em `_arquivo_local/pacotes/importados/`. O laboratório do pacote ficou isolado em `_arquivo_local/temporarios/pets_v2_completo_lab/`. IDs, nomes e o peixe `peixe` permaneceram. O schema subiu para 14 para gravar os déficits.
+
+- Sono novo: 16 PNGs e estado `dormir` nos oito pets terrestres. Os 167 PNGs anteriores e os 18 estáticos V2 foram preservados por hash.
+- `NecessidadesPet` é a fonte única dos déficits. O motor de cena só espelha o save. A casa não autoriza comida nem água enquanto não houver regra de estoque.
+- Baseline antes da edição: 233 testes, 0 falharam. Depois: 243 testes, 0 falharam. Capturas e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`.
+- O aceite visual e de gameplay do proprietário não está registrado. Os comportamentos permanecem candidato.
+
+## 2026-12-19 — animações de pets V2 candidato
+
+O pacote `vida-de-dev-pets-v2-animado.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2_anim/` e depois arquivado em `_arquivo_local/pacotes/importados/`. IDs, nomes, regras e schema 13 permaneceram. O peixe continua `peixe` no save e usa a arte `peixinho`. Os PNG estáticos V2 não foram substituídos.
+
+- Arte em `assets/art/pets/v2_anim/`: 167 PNGs, 9 `SpriteFrames` e manifesto. Referências em `referencia/pets/v2_anim/`.
+- `CompositorPet` anima a casa e a mudança. A prévia de Novo Jogo continua estática. Sem pet não instancia compositor. A quitinete usa comer e beber com pote incorporado.
+- Cuidar do pet dispara carinho; observar o aquário dispara observar. Latir, miar, comer e beber ficam na API visual, sem ação nova de gameplay.
+- Baseline antes da edição: 221 testes, 0 falharam. Depois: 233 testes, 0 falharam. `validar_pets_v2_anim.py` conferiu 167 PNGs. Capturas em `/tmp/pets-v2-anim-*.png` e cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`.
+- O aceite visual do proprietário não está registrado. As animações permanecem candidato.
+
 ## 2026-12-19 — pets V2 candidato
 
 O pacote `vida-de-dev-pets-v2.zip` estava na raiz. Foi extraído em `_arquivo_local/temporarios/pets_v2/` e depois arquivado em `_arquivo_local/pacotes/importados/`. IDs, nomes, regras e schema 13 permaneceram. O peixe continua `peixe` no save e usa a arte `peixinho`.

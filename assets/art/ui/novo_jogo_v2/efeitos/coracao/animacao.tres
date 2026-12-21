@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ui/novo_jogo_v2/efeitos/coracao/00.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/novo_jogo_v2/efeitos/coracao/01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/novo_jogo_v2/efeitos/coracao/02.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/novo_jogo_v2/efeitos/coracao/03.png" id="4"]
+
+[resource]
+animations = [{
+"frames": [
+{
+"duration": 0.100,
+"texture": ExtResource("1")
+},
+{
+"duration": 0.120,
+"texture": ExtResource("2")
+},
+{
+"duration": 0.150,
+"texture": ExtResource("3")
+},
+{
+"duration": 0.180,
+"texture": ExtResource("4")
+}
+],
+"loop": false,
+"name": &"coracao",
+"speed": 1.0
+}]

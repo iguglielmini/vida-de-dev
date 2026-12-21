@@ -4,7 +4,7 @@
 
 Campos atuais: nome, personagem, pet, origem, região, moeda, dia, minuto, saldo, aluguel, próximo aluguel, dívidas, extrato, contas, folhas, energia, humor, estresse, stacks, dias de trabalho, trabalho, veículos, emprego, candidaturas, mensagens, contador de ids, vagas, semente, saúde e fim de jogo.
 
-Stacks: `front`, `back`, `mobile`, `devops` e `dados`, de 0 a 5. Dias de trabalho padrão: segunda a sexta. Pet vazio significa sem pet. Emprego vazio significa sem vínculo. `fim_de_jogo` vazio significa partida em curso.
+Stacks: `front`, `back`, `mobile`, `devops` e `dados`, de 0 a 5. Dias de trabalho padrão: segunda a sexta. Pet vazio significa sem pet. O pet guarda tipo, raça, nome e necessidades. Não há atributo de Networking, Foco ou equivalente no save. Emprego vazio significa sem vínculo. `fim_de_jogo` vazio significa partida em curso.
 
 Valores iniciais no script: saldo 150000, aluguel 65000, energia 100, humor 70, estresse 10. `Simulation.nova_partida` substitui vários deles pela origem e pela região escolhidas.
 

@@ -14,3 +14,5 @@ NPCs saem de listas com aparência, jeito de falar e efeito. `Aparencia.gerar_np
 A aparência permanente entra no save. Expressão temporária, quadro de piscar ou fala e o quadro da respiração não entram. `Aparencia.normalizar` preenche ids que faltam e remove olho, sobrancelha e boca soltos, porque esses traços já estão na cabeça pintada.
 
 `Aparencia.CAMADAS` e `Aparencia.ANCORA_PE` descrevem o contrato antigo do boneco. O paper doll obedece `prova.json`, não essa lista.
+
+A caminhada é candidata a aceite visual. `CatalogoCaminhada` aceita os pilotos V3A e o preset V3B.1 `m_medio_medio_camiseta_curto_barba_longa_oculos_pintada`. Frente V3A reusa a cabeça e o cabelo curto aprovados. Costas e perfil são sprites candidatos. Parado volta ao Paper Doll frontal. Aparência divergente não ganha pose e não é trocada. A casa jogável chama essa caminhada quando o preset existe. Detalhe em [caminhada.md](caminhada.md).

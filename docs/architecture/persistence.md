@@ -2,7 +2,7 @@
 
 `SaveSystem` grava `user://save.json`. Preferências ficam em `user://config.cfg`, separadas da partida.
 
-`SCHEMA_VERSION` é 13. Cada save antigo sobe degrau a degrau em `GameState.migrar`. Saves antigos não podem quebrar.
+`SCHEMA_VERSION` é 14. Cada save antigo sobe degrau a degrau em `GameState.migrar`. Saves antigos não podem quebrar.
 
 | Versão | O que passa a existir |
 |---|---|
@@ -18,7 +18,8 @@
 | 11 | Calendário civil e feriados, sem recalcular o passado |
 | 12 | Saúde, fins de jogo, sem punição retroativa |
 | 13 | Aparência normalizada, incluindo barba e expressão |
+| 14 | Déficits do pet em `s.pet.necessidades`, com valores iniciais no save antigo |
 
 Campo novo entra em `to_dict`, `from_dict` e num passo de `migrar` que incrementa `SCHEMA_VERSION`. Leitura de dado opcional usa `.get(campo, padrão)`.
 
-Animação facial e respiração são estado de nó. Não têm passo de migração.
+Animação facial, respiração, rota do pet e ação transitória são estado de nó. Não têm passo de migração. O save guarda só os déficits.

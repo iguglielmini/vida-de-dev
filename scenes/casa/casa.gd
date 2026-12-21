@@ -4,15 +4,12 @@ extends Control
 
 const CENA_MENU := "res://scenes/menu/tela_inicial.tscn"
 const CENA_FIM := "res://scenes/fim_de_jogo/fim_de_jogo.tscn"
-const HORA_ANOITECER := 17 * 60
-const HORA_NOITE := 19 * 60
 const TEMPO_AVISO := 2.5
-## Cor que multiplica o quarto à noite (azulado e escuro).
-const TOM_NOITE := Color(0.42, 0.45, 0.75)
 const CENA_OPCOES := preload("res://scenes/opcoes/opcoes.tscn")
 const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 
 @onready var _noite: ColorRect = %Noite
+@onready var _quarto: CompositorMoradia = %Quarto
 @onready var _moradores: Moradores = %Moradores
 @onready var _data: Label = %Data
 @onready var _hora: Label = %Hora
@@ -28,6 +25,7 @@ const CENA_CELULAR := preload("res://scenes/celular/celular.tscn")
 var _tween_aviso: Tween
 var _tween_vibrar: Tween
 var _saude_hud: Label
+var _intro: CinematicaChegada
 
 
 func _ready() -> void:
@@ -39,7 +37,30 @@ func _ready() -> void:
 	if not Trabalho.pode_dormir(Game.state):
 		Transicao.ir_para.call_deferred("res://scenes/trabalho/trabalho.tscn")
 		return
+	_quarto.configurar(
+		"quitinete",
+		CatalogoMoradiasV1.layout_inicial(),
+		Game.state.regiao_grupo,
+		Game.state.regiao_lugar,
+		Game.state.minuto,
+	)
+	_moradores.pe_personagem = CatalogoMoradiasV1.pe_personagem("quitinete")
+	_moradores.area_passeio = CatalogoMoradiasV1.area_passeio("quitinete")
+	if str(Game.state.pet.get("tipo", "")) == "peixe":
+		_moradores.canto_pet = CatalogoMoradiasV1.pe_peixe("quitinete")
+	else:
+		_moradores.canto_pet = CatalogoMoradiasV1.pe_pet("quitinete")
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	# A introdução de uma partida nova acontece aqui, na quitinete que segue no jogo.
+	# A flag é consumida já: nem recarregar a cena nem voltar do trabalho repete a chegada.
+	var introducao := Game.chegada_pendente
+	Game.chegada_pendente = false
+	if Settings.caminhada_casa:
+		_moradores.ativar_circulacao(CatalogoMoradiasV1.layout_inicial())
+		if introducao:
+			_moradores.iniciar_chegada()
+	var piso: Control = %PisoClique
+	piso.gui_input.connect(_ao_piso)
 	$Palco/ChipStatus.offset_bottom = 82.0
 	_saude_hud = Label.new()
 	_saude_hud.name = "SaudeHud"
@@ -53,9 +74,8 @@ func _ready() -> void:
 	trabalho.pressed.connect(func(): Transicao.ir_para("res://scenes/trabalho/trabalho.tscn"))
 	$Palco/Botoes.add_child(trabalho)
 	trabalho.name = "Trabalhar"
-	var multiplicar := CanvasItemMaterial.new()
-	multiplicar.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
-	_noite.material = multiplicar
+	_noite.visible = false
+	_noite.color = Color.WHITE
 	Game.tempo_mudou.connect(_atualizar)
 	Game.evento.connect(_on_evento)
 	%Pausar.pressed.connect(_pausar)
@@ -74,24 +94,66 @@ func _ready() -> void:
 	botao_celular.resized.connect(func(): botao_celular.pivot_offset = botao_celular.size / 2.0)
 	Settings.mudou.connect(_atualizar_notificacoes)
 	_atualizar_notificacoes()
+	if introducao:
+		_comecar_introducao()
+		return
+	_liberar_relogio()
+
+
+func _liberar_relogio() -> void:
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	if not Game.rodando:
 		_mostrar_fim_do_dia()
 
 
+## Introdução: relógio parado, HUD escondido, camada de cinema por cima do palco.
+## Abaixo da pausa e do fim do dia, para a pausa do celular continuar por cima.
+func _comecar_introducao() -> void:
+	Game.rodando = false
+	for no in _hud():
+		no.visible = false
+	_intro = CinematicaChegada.new()
+	var palco: Control = $Palco
+	palco.add_child(_intro)
+	palco.move_child(_intro, _pausa.get_index())
+	_intro.concluida.connect(_ao_fim_da_introducao)
+	_intro.iniciar(_moradores, Game.state)
+
+
+func em_introducao() -> bool:
+	return _intro != null
+
+
+func introducao() -> CinematicaChegada:
+	return _intro
+
+
+func _ao_fim_da_introducao(pulou: bool) -> void:
+	_intro = null
+	for no in _hud():
+		no.visible = true
+		if not Settings.reduzir_movimento:
+			no.modulate.a = 0.0
+			# Espera o aviso do Linkadão sumir antes do relógio aparecer no mesmo canto.
+			create_tween().tween_property(no, "modulate:a", 1.0, CinematicaChegada.SAIDA).set_delay(CinematicaChegada.SAIDA * 0.6)
+	_aviso_chip.hide()
+	_atualizar(Game.state)
+	_atualizar_notificacoes()
+	%Celular.grab_focus()
+	_liberar_relogio()
+	if pulou:
+		_avisar("Linkadão: " + CinematicaChegada.texto_linkadao(Game.state))
+
+
+func _hud() -> Array[Control]:
+	var nos: Array[Control] = []
+	for caminho in ["Palco/ChipTempo", "Palco/ChipStatus", "Palco/Botoes"]:
+		nos.append(get_node(caminho) as Control)
+	return nos
+
+
 func _exit_tree() -> void:
 	Game.rodando = false
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		if _pausa.visible:
-			_retomar_jogo()
-		elif has_node("Opcoes") or has_node("Palco/Celular"):
-			return # opções e celular cuidam do próprio Esc
-		elif not _fim_do_dia.visible:
-			_pausar()
-		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
@@ -112,8 +174,10 @@ func _atualizar(s: GameState) -> void:
 	if has_node("Palco/Botoes/Trabalhar"):
 		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
 	_moradores.definir_base(Expressoes.do_jogador(s))
-	var t := float(s.minuto - HORA_ANOITECER) / float(HORA_NOITE - HORA_ANOITECER)
-	_noite.color = Color.WHITE.lerp(TOM_NOITE, clampf(t, 0.0, 1.0))
+	_quarto.aplicar_estado(s)
+	_quarto.definir_quadro_porta(_moradores.porta_atual())
+	_moradores.modulate = CatalogoMoradiasV1.cor_periodo(CatalogoMoradiasV1.periodo_de(s.minuto))
+	_quarto.modulate = Color.WHITE
 
 
 func _on_evento(nome: String) -> void:
@@ -122,6 +186,10 @@ func _on_evento(nome: String) -> void:
 		_moradores.tocar_expressao(reacao, 6.0)
 	else:
 		_moradores.definir_base(Expressoes.do_jogador(Game.state))
+	if nome == "saude_atualizada":
+		var efeito := Consequencias.efeito_pet(Game.state)
+		if not efeito.is_empty() and str(Game.state.saude.get("ultimo_relato", "")) == str(efeito.get("relato", "")):
+			_moradores.reagir_cuidado()
 	match nome:
 		"hora_trabalho":
 			_avisar("Hora de se preparar para o trabalho. Abra o Expediente no celular.")
@@ -166,12 +234,14 @@ func _mostrar_fim_do_dia() -> void:
 
 
 func _dormir() -> void:
+	_moradores.cancelar_rotas()
 	_fim_do_dia.hide()
 	Game.dormir()
 	Game.rodando = not Consequencias.encerrado(Game.state)
 
 
 func _pausar() -> void:
+	_moradores.cancelar_rotas()
 	get_tree().paused = true
 	_pausa.show()
 	_retomar.grab_focus()
@@ -185,6 +255,7 @@ func _retomar_jogo() -> void:
 func _abrir_celular() -> void:
 	if has_node("Palco/Celular"):
 		return
+	_moradores.cancelar_rotas()
 	var celular = CENA_CELULAR.instantiate()
 	var palco := $Palco
 	palco.add_child(celular)
@@ -235,7 +306,42 @@ func _salvar_e_sair() -> void:
 	Transicao.ir_para(CENA_MENU)
 
 
+func _ao_piso(event: InputEvent) -> void:
+	if _intro != null:
+		return
+	if _moradores.em_chegada():
+		if event is InputEventMouseButton and event.pressed:
+			_moradores.pular_chegada()
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_moradores.clique_piso(event.position)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch and event.pressed:
+		_moradores.clique_piso(event.position)
+		get_viewport().set_input_as_handled()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _intro != null:
+		return # a introdução cuida de Pular e Continuar
+	if _moradores.em_chegada() and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")):
+		_moradores.pular_chegada()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if _pausa.visible:
+			_retomar_jogo()
+		elif has_node("Opcoes") or has_node("Palco/Celular"):
+			return # opções e celular cuidam do próprio Esc
+		elif not _fim_do_dia.visible:
+			_pausar()
+		get_viewport().set_input_as_handled()
+
+
 func _avisar(texto: String) -> void:
+	if _intro != null:
+		return
 	_aviso.text = texto
 	_aviso_chip.show()
 	_aviso_chip.modulate.a = 1.0

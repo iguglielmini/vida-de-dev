@@ -23,3 +23,19 @@ Autoloads e `class_name` têm regras de compilação próprias. Exportação mob
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0001 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | Nenhuma |
+| Critérios de aceite | Projeto abre e roda no Godot 4.8 com a suíte de testes |
+| Pendências | Preset de exportação Android e iOS (ADR 0012) |
+| Compatibilidade | Troca de versão do Godot exige ADR novo |

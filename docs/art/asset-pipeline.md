@@ -38,5 +38,15 @@ Um pacote pode estar no passo 5 ou 6 sem estar no 8. Os pacotes de expressão, p
 - Posto V2: `assets/art/personagem/paper/posto_v2/manifesto.json`. 72 geometrias. Mobília continua no V1.
 - Menu inicial V2: `assets/art/menu/inicial_v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_menu_inicial_v2.py`.
 - Pets V2: `assets/art/pets/v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_pets_v2.py`. Rollback: `assets/art/pets/*.png`.
+- Animações de pets V2: `assets/art/pets/v2_anim/manifesto.json`. Candidato visual. Validadores: `python3 tools/validar_pets_v2_anim.py` e `python3 tools/validar_pets_v2_completo.py`. Rollback estático: `assets/art/pets/v2/`.
+- Novo Jogo V2: `assets/art/ui/novo_jogo_v2/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_novo_jogo_v2.py`.
+- Piloto de contato V2.1B: `assets/art/ui/novo_jogo_v21b/manifesto.json`. Candidato. Validador: `python3 tools/validar_v21b_piloto.py`.
+- Ícones do popup de notificação: `assets/art/ui/popup/`. Candidato visual.
+- Moradias V1: `assets/art/moradias/v1/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_moradias_v1.py`. Prévia e piloto: `referencia/moradias/v1/`.
+- Caminhada V3A: `assets/art/personagem/paper/caminhada_v3a/manifesto.json`. Candidata a aceite visual. Validador: `python3 tools/validar_caminhada_v3a.py`. Prévia: `referencia/personagem/v3a/`.
+- Moradia V3B.1: `assets/art/moradias/v1/porta_v3b/` e `assets/art/personagem/paper/caminhada_v3b/`. Candidata. Validador: `python3 tools/validar_moradia_v3b.py`. Prévia: `referencia/moradias/v3b/`.
+- Mobília V1.2: `assets/art/moradias/v1/objetos_revisao_v12/`. Candidata. Validador: `python3 tools/validar_moradias_v12.py`. Prévia: `referencia/moradias/v12/`. Os PNG V1 em `objetos/` ficam para rollback.
+- Áudio: `assets/audio/`. Importação: `python3 tools/importar_audio_freesound.py`. Validadores: `python3 tools/validar_audio.py` e `python3 tools/validar_digitacao.py`. O clique Mellau não entra.
+- Celular V3: `assets/art/ui/celular_v3/manifesto.json`. Candidato visual. Validador: `python3 tools/validar_celular_v3.py`. Rollback: `assets/art/celular/`. Poses de contato em `assets/art/personagem/paper/celular_v2/` não estão aprovadas.
 
 `tools/template_paper.py`, `montar_camadas.py` e `acabar_cabecas.py` ajudam a produção. Não geram um substituto da coleção aprovada.

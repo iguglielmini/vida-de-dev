@@ -24,6 +24,7 @@ SaveSystem="*res://autoload/save_system.gd"
 UiTheme="*res://autoload/ui_theme.gd"
 Transicao="*res://autoload/transicao.gd"
 Game="*res://autoload/game.gd"
+Som="*res://autoload/som.gd"
 
 [display]
 

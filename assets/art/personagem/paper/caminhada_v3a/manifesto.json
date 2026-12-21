@@ -1,0 +1,541 @@
+{
+  "versao": "personagem-v3a-caminhada-piloto",
+  "estado": "candidato_apenas_laboratorio",
+  "canvas": [
+    128,
+    256
+  ],
+  "ancora_pe": [
+    64,
+    244
+  ],
+  "quadros_ms": [
+    210,
+    210,
+    210,
+    210
+  ],
+  "velocidade_demo_px_s": {
+    "lateral": 180,
+    "vertical": 64
+  },
+  "presets": {
+    "m_medio_medio_camiseta_curto": {
+      "aparencia": {
+        "sexo": "m",
+        "fisico": "medio",
+        "altura": "medio",
+        "roupa": "camiseta",
+        "cabelo": "curto",
+        "barba": "sem",
+        "bigode": false,
+        "oculos": false,
+        "cores": "pintada"
+      },
+      "repouso": {
+        "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/repouso_frontal.png",
+        "sha256": "2590907dccaff61947f2f607fdfa25e592e21c8ab41c2ada19571d6f0c71d613",
+        "bbox": [
+          33,
+          18,
+          95,
+          245
+        ]
+      },
+      "direcoes": {
+        "frente": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente/00.png",
+            "sha256": "27ac42767d3ec247e091ab98774ff3d2c47a2d2cd51f2f36d9885ee059da91ed",
+            "bbox": [
+              30,
+              18,
+              96,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente/01.png",
+            "sha256": "aa07574387d101a23ff67e033270606ef24944c6b8d0a9c3ae9feda45919b1f4",
+            "bbox": [
+              31,
+              18,
+              97,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente/02.png",
+            "sha256": "a8f2416ff42be6bd34a941e0d0ae0c5373a1fce501a7523121c79bf504e05c0c",
+            "bbox": [
+              29,
+              18,
+              98,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente/03.png",
+            "sha256": "6e45f2bfded60da6f96477bb76b581ac85b2cc0f85cc83e08b3514b0a94efca6",
+            "bbox": [
+              32,
+              18,
+              97,
+              245
+            ]
+          }
+        ],
+        "direita": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/direita/00.png",
+            "sha256": "12564125cc0cf7ce165d6655a2342d4e5352045511949a97343d8a5d4334c66c",
+            "bbox": [
+              7,
+              20,
+              125,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/direita/01.png",
+            "sha256": "508288818113b6ec3fbf165dfa603f41e09d2c0ea67a999dda95b62b0bfd6fac",
+            "bbox": [
+              42,
+              20,
+              98,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/direita/02.png",
+            "sha256": "e70026f41299b485e296f6784937bdab150d7f17712b57e613e92af5b535fc19",
+            "bbox": [
+              7,
+              20,
+              125,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/direita/03.png",
+            "sha256": "8460aa83c35e89e0b15a8a95a59f238eada91d387c68a88d58c6fe913d59f798",
+            "bbox": [
+              41,
+              20,
+              97,
+              245
+            ]
+          }
+        ],
+        "costas": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/costas/00.png",
+            "sha256": "7d80a7fac4c5cb189aaaa7020d618ccff48797267a88ad0aca6edefba20003d4",
+            "bbox": [
+              29,
+              21,
+              97,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/costas/01.png",
+            "sha256": "da1fa07b3cd62225eb1678a46e5d7ab7b9e1de45bb94fb6b7f2b536e52454116",
+            "bbox": [
+              31,
+              22,
+              96,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/costas/02.png",
+            "sha256": "a91507480704f1997c1bec120d5f53d3a50652cfc67ca88bf6c9e4ae78136381",
+            "bbox": [
+              30,
+              21,
+              99,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/costas/03.png",
+            "sha256": "f2ab6de36d256c623ed630b73102b52868007296287669a87343c465f1bc1dc9",
+            "bbox": [
+              33,
+              22,
+              98,
+              245
+            ]
+          }
+        ],
+        "esquerda": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/esquerda/00.png",
+            "sha256": "97f47fbc577b2a501e796f7b9c9cc8d2d513cea867ac593f953688aa5a250b4b",
+            "bbox": [
+              4,
+              20,
+              122,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/esquerda/01.png",
+            "sha256": "2e1a97f68fe85ff6ef28dee103ed93ae7576c45f5f1d750dcaf21254b2d050ec",
+            "bbox": [
+              31,
+              20,
+              87,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/esquerda/02.png",
+            "sha256": "673ab5b309e60e5c3a858d2d2f50107f2421fa3419f7d82c3ca320122cde09e1",
+            "bbox": [
+              4,
+              20,
+              122,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/esquerda/03.png",
+            "sha256": "97c53ad53f9cf6c8ee5d22306c8aaf335702b71d8df83b0d5bf054a2cf676691",
+            "bbox": [
+              32,
+              20,
+              88,
+              245
+            ]
+          }
+        ]
+      },
+      "frontais_corpo_vestido": [
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente_corpo_vestido/00.png",
+          "sha256": "8cbe89bd0afeb086e51ec3c786dcbe7e5e2e1a6b1eec15f153c20b9b0eb1d9a6",
+          "bbox": [
+            30,
+            70,
+            96,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente_corpo_vestido/01.png",
+          "sha256": "789d0ddc5fb26861f7099cc430250816bb1781da389f1e784172f393bffe0a44",
+          "bbox": [
+            31,
+            70,
+            97,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente_corpo_vestido/02.png",
+          "sha256": "1adaf6c1ea6587f9b4280f533ecfcce24d358409954ce3cac22156ca096b15ff",
+          "bbox": [
+            29,
+            70,
+            98,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/m_medio_medio_camiseta_curto/frente_corpo_vestido/03.png",
+          "sha256": "f4fd9cc173eed1669125817130d6f0ddeb2d55798cddd2eb983c2ad48663a6ee",
+          "bbox": [
+            32,
+            70,
+            97,
+            245
+          ]
+        }
+      ]
+    },
+    "f_medio_medio_camiseta_curto": {
+      "aparencia": {
+        "sexo": "f",
+        "fisico": "medio",
+        "altura": "medio",
+        "roupa": "camiseta",
+        "cabelo": "curto",
+        "barba": "sem",
+        "bigode": false,
+        "oculos": false,
+        "cores": "pintada"
+      },
+      "repouso": {
+        "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/repouso_frontal.png",
+        "sha256": "c8c035f2962968b1128a48b24196f84f5e14287d2c9380edafb75b7391d5e400",
+        "bbox": [
+          31,
+          21,
+          93,
+          245
+        ]
+      },
+      "direcoes": {
+        "frente": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente/00.png",
+            "sha256": "dd4ba0c1c8fcc19235e4b02dbcbd0ae6fe780d13b9bae7b04c9204a7c261066e",
+            "bbox": [
+              33,
+              21,
+              97,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente/01.png",
+            "sha256": "bda2741ccd374204f5c526d0ff7f51bbab22c7fefe945f2b6e95b767e4eea74e",
+            "bbox": [
+              32,
+              21,
+              96,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente/02.png",
+            "sha256": "ec0449391b83202f1e7f911456b42c8d246bd0a710e6187207ee70ea18f5d8c6",
+            "bbox": [
+              32,
+              21,
+              96,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente/03.png",
+            "sha256": "4f4bc76a50888834477628238f7ea3b30b89edaa01373fb9fe15d55272b8d833",
+            "bbox": [
+              33,
+              21,
+              97,
+              245
+            ]
+          }
+        ],
+        "direita": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/direita/00.png",
+            "sha256": "5eea49702e5d29ba24a20d875d84516d218023d95415c087619494c63bb38f60",
+            "bbox": [
+              4,
+              21,
+              126,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/direita/01.png",
+            "sha256": "ac79e2fa25533dd19281e5c9344aae5cb124ae778934a792efce9243bc091d75",
+            "bbox": [
+              40,
+              19,
+              104,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/direita/02.png",
+            "sha256": "e8af38fd14fe9dd193a089262c34a0225f31331235ea13424913a8590bebbe92",
+            "bbox": [
+              1,
+              21,
+              128,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/direita/03.png",
+            "sha256": "bb711db1c7a9e66769aa1c47bf72c76165ed30cee734bac5adf306c98a67b9be",
+            "bbox": [
+              42,
+              19,
+              105,
+              245
+            ]
+          }
+        ],
+        "costas": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/costas/00.png",
+            "sha256": "e5e054aef9a7f971e435afc8c23e9a3946155fcad7cfd45e27b89fc3b66a271a",
+            "bbox": [
+              28,
+              22,
+              91,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/costas/01.png",
+            "sha256": "9ee81c4853c2cdc843259dbd703bd80f4b39496eba115909a9af6ee04971edbe",
+            "bbox": [
+              32,
+              25,
+              96,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/costas/02.png",
+            "sha256": "d3608c1fcbe0a38117d56d33acac92c675f3871c9d8c4a1557effc20e2c61c73",
+            "bbox": [
+              38,
+              22,
+              101,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/costas/03.png",
+            "sha256": "0e28c0fb394419b54565631b9e73bd34f49b24677da445876dad3dfca95e0ea5",
+            "bbox": [
+              33,
+              25,
+              97,
+              245
+            ]
+          }
+        ],
+        "esquerda": [
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/esquerda/00.png",
+            "sha256": "66d9d63d3d2a91c34f795b2cd854d3d731063eb9f3a09de73cab8780cf6c7d0d",
+            "bbox": [
+              3,
+              21,
+              125,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/esquerda/01.png",
+            "sha256": "bbec425d9e89469a2be2dfdbc7d8c80c72806036bfa7e0641a62e6fc7d96e228",
+            "bbox": [
+              25,
+              19,
+              89,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/esquerda/02.png",
+            "sha256": "a83b4c4ae41dbec935247fef2a293f5a400651ab273bd62f781b73ce3e427949",
+            "bbox": [
+              1,
+              21,
+              128,
+              245
+            ]
+          },
+          {
+            "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/esquerda/03.png",
+            "sha256": "8fe596879b8fbef04595f2dbaab2044203f9b7616bbdf32f62168cb6c4806811",
+            "bbox": [
+              24,
+              19,
+              87,
+              245
+            ]
+          }
+        ]
+      },
+      "frontais_corpo_vestido": [
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente_corpo_vestido/00.png",
+          "sha256": "f7335c12e43c36e38e26382fade62f0b5fe3f10f61b854ed88321979172ec085",
+          "bbox": [
+            33,
+            70,
+            97,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente_corpo_vestido/01.png",
+          "sha256": "70914c772b7ba1aee5d0c0e5db424eb75d408bc8c6a23a202c6fc6b912d9807c",
+          "bbox": [
+            32,
+            70,
+            96,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente_corpo_vestido/02.png",
+          "sha256": "f0616146b76fdc8aa7e93fbafae3a0b49fa7866c2094f1575e28490a43b296f2",
+          "bbox": [
+            32,
+            70,
+            96,
+            245
+          ]
+        },
+        {
+          "arquivo": "assets/art/personagem/paper/caminhada_v3a/f_medio_medio_camiseta_curto/frente_corpo_vestido/03.png",
+          "sha256": "cebc7cb6088adcd6d36a846844b4ca7f438ca3920900eb1624614f0aef636b54",
+          "bbox": [
+            33,
+            70,
+            97,
+            245
+          ]
+        }
+      ]
+    }
+  },
+  "referencias_originais": {
+    "presets/m_camiseta.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/presets/m_camiseta.png",
+      "git_blob": "17a098a09b720826dc9661b039d7040d825aa7f2",
+      "sha256": "0edafccc64b1aabe8c4b024c6c8ec34b73a0386c0870b9021d51d1d06b643c8c"
+    },
+    "cabecas/m.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/cabecas/m.png",
+      "git_blob": "7639b3c5fa9b58ad958638dd13eda4e1243e1b33",
+      "sha256": "c24e6474e12b81eba4ffb75e146147bfa7787cb9797896acb72682e6113d693e"
+    },
+    "cabelos/frente/m_curto.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/cabelos/frente/m_curto.png",
+      "git_blob": "44d841d7265e05a003781d707711ce1e7c90c971",
+      "sha256": "f583ceb791af5340d73df2e63f2e40d1da1d5d3da04e958e635b48a1e841c06b"
+    },
+    "presets/f_camiseta.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/presets/f_camiseta.png",
+      "git_blob": "b4aeffe0bdd7134242c84e95c46e30efb92f5262",
+      "sha256": "00a48086a69c6e257c838c2cbd74c96bb45d892fd4298e26b8315c37f4a804ac"
+    },
+    "cabecas/f.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/cabecas/f.png",
+      "git_blob": "b286d8918068fc03eb0a180c2c826f6d3888581d",
+      "sha256": "98e7e2303c62350704e5e4d203afd60c12f0cd5f3d8369c0ba5b8ec7d83ccd0c"
+    },
+    "cabelos/frente/f_curto.png": {
+      "arquivo": "demo/caminhada_v3a/dependencias/cabelos/frente/f_curto.png",
+      "git_blob": "0050d0c05b14d6002f84de515c36b0b59186b515",
+      "sha256": "f200f4ae039289d6525013ccd04d20866a61afad5e56d23e8972cf12e8de3034"
+    }
+  },
+  "cobertura": {
+    "geometrias_total": 72,
+    "candidatas_exatas": 2,
+    "sem_pose": 70,
+    "aprovadas": 0
+  },
+  "limites": [
+    "Sem máscaras ou recoloração nova",
+    "Frente em camadas de corpo vestido e cabeça/cabelo legados; perfil e costas são sprites completos candidatos",
+    "Não suporta outros cabelos, acessórios ou roupas",
+    "Espelho lateral não constitui desenho independente",
+    "Sem pose parada lateral ou traseira; volta ao descanso frontal no laboratório",
+    "Sem porta, sentar, deitar, café, contato com pets ou mudanças de gameplay",
+    "Velocidade inicial calibrada à passada ampla; contato exato do pé deve ser aprovado visualmente"
+  ]
+}

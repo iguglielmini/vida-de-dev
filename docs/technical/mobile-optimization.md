@@ -12,7 +12,7 @@ O que ainda não está feito:
 
 - Não há preset de exportação.
 - Não há orçamento medido de memória dos 544 sprites no aparelho.
-- Não há áudio, então não há mixagem para alto-falante de celular.
+- O áudio autorizado está no jogo. Ainda não há mixagem medida de trilha e ambiente para alto-falante de celular.
 - O Character Lab e os testes de captura rodam no desktop.
 
 Otimização mobile entra no roadmap. Não marque o jogo como publicado em loja.

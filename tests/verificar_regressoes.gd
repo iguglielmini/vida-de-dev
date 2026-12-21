@@ -20,13 +20,13 @@ func captura(nome: String) -> void:
 		root.get_texture().get_image().save_png("/tmp/regressao-%s.png" % nome)
 
 func rodar() -> void:
-	create_timer(25).timeout.connect(func(): quit(1))
+	create_timer(60).timeout.connect(func(): quit(1))
 	root.size = Vector2i(844, 390)
 	var game := root.get_node("Game")
 	game.state = Simulation.nova_partida({"semente": 42})
 	game.rodando = false
 	var memoria := GDScript.new()
-	memoria.source_code = "extends Node\nfunc escrever(_dados: Dictionary) -> Error:\n\treturn OK\n"
+	memoria.source_code = "extends Node\nfunc escrever(_dados: Dictionary) -> Error:\n\treturn OK\nfunc tem_save() -> bool:\n\treturn false\n"
 	verificar(memoria.reload() == OK, "save isolado")
 	root.get_node("SaveSystem").set_script(memoria)
 	root.get_node("Settings").reduzir_movimento = true
@@ -67,11 +67,12 @@ func rodar() -> void:
 	celular.abrir_app("vagas")
 	await acomodar()
 	var app: Control = celular._app
-	var scroll: ScrollContainer = app.get_child(0)
+	var scroll: ScrollContainer = app.get("_lista_rolagem")
 	verificar(scroll.size.x <= 548, "Linkadão não cresce horizontalmente")
-	for painel in scroll.find_children("*", "PanelContainer", true, false):
-		if painel is Control:
-			verificar(painel.size.x <= 548, "cartão cabe no celular")
+	var cartoes: Array = app.cartoes()
+	verificar(not cartoes.is_empty(), "Linkadão mostra cartões")
+	for cartao in cartoes:
+		verificar(cartao.size.x <= 548, "cartão cabe no celular")
 	await captura("linkadao")
 	game.state.emprego = {"candidatura": "pj", "empresa": "Codeify IT Services", "inicio_dia": 11, "salario": 270000, "pagamento": "dia_10"}
 	Banco.atualizar(game.state)
@@ -118,6 +119,29 @@ func rodar() -> void:
 		await acomodar()
 		verificar(janela.size.x <= 804 and janela.size.y <= 366, "pergunta longa cabe: " + str(p.get("id", "")))
 	teste.queue_free()
+	await acomodar()
+	game.state = Simulation.nova_partida({"semente": 42})
+	game.rodando = false
+	game.chegada_pendente = false
+	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
+	root.add_child(casa)
+	await acomodar()
+	casa._pausar()
+	casa._abrir_opcoes()
+	await acomodar()
+	var opcoes: Control = casa.get_node_or_null("Opcoes")
+	verificar(opcoes != null, "pausa abre opções")
+	if opcoes != null:
+		var figura_z: int = casa._moradores._figura.z_index
+		var hud_z: int = casa.get_node("Palco/Botoes").z_index
+		verificar(opcoes.z_index > figura_z, "opções ficam acima do personagem")
+		verificar(opcoes.z_index > hud_z, "opções ficam acima do HUD da casa")
+		verificar(opcoes.z_index > casa.get_node("Palco/Pausa").z_index, "opções ficam acima da pausa")
+	await captura("opcoes-casa")
+	if opcoes != null:
+		opcoes.fechar()
+	casa.queue_free()
+	paused = false
 	await acomodar()
 	print("Regressões de interface: %d falhas" % falhas)
 	quit(0 if falhas == 0 else 1)

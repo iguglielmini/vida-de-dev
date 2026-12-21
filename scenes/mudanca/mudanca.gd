@@ -1,6 +1,8 @@
 extends Control
-## Cena da mudança: legendas em sequência na quitinete nova, o celular vibra com vagas
-## e o jogador segue para a casa. "Pular" vai direto. Com "Reduzir movimento", mostra só o fim.
+## ROLLBACK, fora do fluxo normal desde 2026-12-21: a introdução de partida nova acontece
+## na própria quitinete jogável (`CinematicaChegada` em scenes/casa). Esta cena antiga
+## continua no projeto só para comparação ou retorno rápido.
+## Legendas em sequência, o celular vibra com vagas e o jogador segue para a casa.
 
 const CENA_CASA := "res://scenes/casa/casa.tscn"
 const FADE := 0.45
@@ -28,9 +30,9 @@ func _ready() -> void:
 	var falas := [
 		"Segunda-feira. Quitinete nova, caixas pelo chão.",
 		_fala_do_pet(s.pet),
-		"%s na conta e %s de aluguel em 30 dias. Bora arrumar emprego." % [
-			Finance.formatar_curto(s.saldo, s.moeda), Finance.formatar_curto(s.aluguel, s.moeda)],
+		CinematicaChegada.texto_contas(s),
 	]
+	(_aviso.get_node("Texto") as Label).text = "Bzz! Linkadão: " + CinematicaChegada.texto_linkadao(s)
 
 	if Settings.reduzir_movimento:
 		_legenda.text = falas[2]
@@ -73,6 +75,7 @@ func _mostrar_fim() -> void:
 	_pular.hide()
 	_continuar.show()
 	_continuar.grab_focus()
+	Som.vibrar()
 	if Settings.reduzir_movimento:
 		return
 	# O celular vibrando: o aviso treme de um lado para o outro.

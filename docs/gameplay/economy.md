@@ -11,3 +11,7 @@ Contas só são pagas à mão, com confirmação e saldo suficiente. Inadimplên
 O app Banco mostra extrato, contas e demonstrativo. O recebimento PJ usa a data civil, por exemplo `10 Fevereiro 2024`. A regra de calendário em `core/` e a verificação de interface conferem o dia 10 do mês.
 
 Não há freela jogável. A menção a pagamento de freela no desenho antigo do calendário não cria contratos de freela.
+
+## Planejado para a V1 (não implementado)
+
+Financiamento da Faculdade de R$ 1.000 × 60 (R$ 60.000), só para partidas novas. Hoje o código usa 30.000 centavos × 24, escalado por região. Ver [ADR 0016](../decisions/v1/0016-financiamento-e-economia.md).

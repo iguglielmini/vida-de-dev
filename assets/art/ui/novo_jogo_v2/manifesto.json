@@ -1,0 +1,2016 @@
+{
+  "version": "2.0-candidato",
+  "base_resolution": [
+    844,
+    390
+  ],
+  "filter": "nearest",
+  "stage": {
+    "path": "cenarios/estudio.png",
+    "size": [
+      310,
+      341
+    ],
+    "floor_anchor": [
+      155,
+      245
+    ],
+    "coffee_emitter": [
+      83,
+      144
+    ],
+    "star_emitter": [
+      279,
+      120
+    ]
+  },
+  "backdrop": "cenarios/fundo.png",
+  "ui": {
+    "painel": {
+      "path": "ui/painel.png",
+      "size": [
+        96,
+        48
+      ],
+      "ninepatch": [
+        14,
+        12,
+        14,
+        12
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "botao_normal": {
+      "path": "ui/botao_normal.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "botao_selecionado": {
+      "path": "ui/botao_selecionado.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "etapa_concluida": {
+      "path": "ui/etapa_concluida.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "etapa_pendente": {
+      "path": "ui/etapa_pendente.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "botao_desabilitado": {
+      "path": "ui/botao_desabilitado.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "campo": {
+      "path": "ui/campo.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "campo_erro": {
+      "path": "ui/campo_erro.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    },
+    "cartao": {
+      "path": "ui/cartao.png",
+      "size": [
+        96,
+        40
+      ],
+      "ninepatch": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "content_margin": [
+        7,
+        4,
+        7,
+        4
+      ]
+    }
+  },
+  "origins": {
+    "faculdade": "origens/faculdade.png",
+    "bootcamp": "origens/bootcamp.png",
+    "autodidata": "origens/autodidata.png"
+  },
+  "regions": {
+    "sao_paulo": "regioes/sao_paulo.png",
+    "rio_de_janeiro": "regioes/rio_de_janeiro.png",
+    "minas_gerais": "regioes/minas_gerais.png",
+    "parana": "regioes/parana.png",
+    "santa_catarina": "regioes/santa_catarina.png",
+    "rio_grande_do_sul": "regioes/rio_grande_do_sul.png",
+    "distrito_federal": "regioes/distrito_federal.png",
+    "pernambuco": "regioes/pernambuco.png",
+    "paraiba": "regioes/paraiba.png",
+    "ceara": "regioes/ceara.png",
+    "bahia": "regioes/bahia.png",
+    "amazonas": "regioes/amazonas.png",
+    "america_latina_generica": "regioes/america_latina_generica.png",
+    "eua_generico": "regioes/eua_generico.png",
+    "europa_generica": "regioes/europa_generica.png",
+    "global_generico": "regioes/global_generico.png"
+  },
+  "icons": {
+    "networking": "icones/networking.png",
+    "resiliencia": "icones/resiliencia.png",
+    "comunicacao": "icones/comunicacao.png",
+    "foco": "icones/foco.png",
+    "criatividade": "icones/criatividade.png",
+    "logica": "icones/logica.png",
+    "negociacao": "icones/negociacao.png",
+    "organizacao": "icones/organizacao.png",
+    "paciencia": "icones/paciencia.png",
+    "passeio": "icones/passeio.png",
+    "carinho": "icones/carinho.png",
+    "brincadeira": "icones/brincadeira.png",
+    "osso": "icones/osso.png",
+    "interrompe_trabalho": "icones/interrompe_trabalho.png",
+    "novelo": "icones/novelo.png",
+    "miado": "icones/miado.png",
+    "escovacao": "icones/escovacao.png",
+    "racao_peixe": "icones/racao_peixe.png",
+    "fome": "icones/fome.png",
+    "sede": "icones/sede.png",
+    "coleira": "icones/coleira.png",
+    "sono": "icones/sono.png",
+    "aquario": "icones/aquario.png",
+    "coracao": "icones/coracao.png"
+  },
+  "props": {
+    "sem_pet": "props/sem_pet.png",
+    "cuidados_peixe": "props/cuidados_peixe.png"
+  },
+  "effects": {
+    "fumaca": {
+      "size": [
+        32,
+        32
+      ],
+      "frames": [
+        "efeitos/fumaca/00.png",
+        "efeitos/fumaca/01.png",
+        "efeitos/fumaca/02.png",
+        "efeitos/fumaca/03.png"
+      ],
+      "durations_ms": [
+        180,
+        180,
+        200,
+        240
+      ],
+      "loop": true
+    },
+    "coracao": {
+      "size": [
+        32,
+        32
+      ],
+      "frames": [
+        "efeitos/coracao/00.png",
+        "efeitos/coracao/01.png",
+        "efeitos/coracao/02.png",
+        "efeitos/coracao/03.png"
+      ],
+      "durations_ms": [
+        100,
+        120,
+        150,
+        180
+      ],
+      "loop": false
+    },
+    "brilho": {
+      "size": [
+        24,
+        24
+      ],
+      "frames": [
+        "efeitos/brilho/00.png",
+        "efeitos/brilho/01.png",
+        "efeitos/brilho/02.png",
+        "efeitos/brilho/03.png"
+      ],
+      "durations_ms": [
+        350,
+        180,
+        120,
+        180
+      ],
+      "loop": true
+    }
+  },
+  "poses": {
+    "geometries": {
+      "m_medio_media_camiseta": {
+        "sexo": "m",
+        "fisico": "medio",
+        "altura": "media",
+        "roupa": "camiseta",
+        "scale_source": 0.4348958333333333,
+        "frames": {
+          "aproximar": {
+            "texture": "poses/m_medio_media_camiseta/aproximar/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/aproximar/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/aproximar/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/aproximar/calca_mapa.png"
+            },
+            "bbox": [
+              42,
+              110,
+              158,
+              244
+            ],
+            "neck": [
+              94,
+              115
+            ],
+            "hand_candidate": [
+              148,
+              138
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "cao_alto_00": {
+            "texture": "poses/m_medio_media_camiseta/cao_alto_00/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/cao_alto_00/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/cao_alto_00/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/cao_alto_00/calca_mapa.png"
+            },
+            "bbox": [
+              33,
+              126,
+              160,
+              244
+            ],
+            "neck": [
+              88,
+              131
+            ],
+            "hand_candidate": [
+              150,
+              142
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "cao_alto_01": {
+            "texture": "poses/m_medio_media_camiseta/cao_alto_01/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/cao_alto_01/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/cao_alto_01/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/cao_alto_01/calca_mapa.png"
+            },
+            "bbox": [
+              32,
+              129,
+              155,
+              244
+            ],
+            "neck": [
+              84,
+              134
+            ],
+            "hand_candidate": [
+              147,
+              161
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "baixo_00": {
+            "texture": "poses/m_medio_media_camiseta/baixo_00/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/baixo_00/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/baixo_00/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/baixo_00/calca_mapa.png"
+            },
+            "bbox": [
+              31,
+              130,
+              145,
+              244
+            ],
+            "neck": [
+              82,
+              135
+            ],
+            "hand_candidate": [
+              137,
+              192
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "baixo_01": {
+            "texture": "poses/m_medio_media_camiseta/baixo_01/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/baixo_01/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/baixo_01/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/baixo_01/calca_mapa.png"
+            },
+            "bbox": [
+              32,
+              133,
+              143,
+              244
+            ],
+            "neck": [
+              85,
+              138
+            ],
+            "hand_candidate": [
+              134,
+              198
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "aquario_00": {
+            "texture": "poses/m_medio_media_camiseta/aquario_00/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/aquario_00/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/aquario_00/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/aquario_00/calca_mapa.png"
+            },
+            "bbox": [
+              31,
+              77,
+              104,
+              244
+            ],
+            "neck": [
+              67,
+              82
+            ],
+            "hand_candidate": [
+              64,
+              137
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": "poses/m_medio_media_camiseta/aquario_00/maos_frente.png"
+          },
+          "aquario_01": {
+            "texture": "poses/m_medio_media_camiseta/aquario_01/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/aquario_01/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/aquario_01/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/aquario_01/calca_mapa.png"
+            },
+            "bbox": [
+              23,
+              76,
+              97,
+              244
+            ],
+            "neck": [
+              60,
+              81
+            ],
+            "hand_candidate": [
+              58,
+              127
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": "poses/m_medio_media_camiseta/aquario_01/maos_frente.png"
+          },
+          "retornar": {
+            "texture": "poses/m_medio_media_camiseta/retornar/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/retornar/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/retornar/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/retornar/calca_mapa.png"
+            },
+            "bbox": [
+              39,
+              110,
+              120,
+              244
+            ],
+            "neck": [
+              90,
+              115
+            ],
+            "hand_candidate": null,
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "medio_00": {
+            "texture": "poses/m_medio_media_camiseta/medio_00/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/medio_00/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/medio_00/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/medio_00/calca_mapa.png"
+            },
+            "bbox": [
+              32,
+              128,
+              150,
+              244
+            ],
+            "neck": [
+              84,
+              133
+            ],
+            "hand_candidate": [
+              140,
+              159
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "medio_01": {
+            "texture": "poses/m_medio_media_camiseta/medio_01/base.png",
+            "mapas": {
+              "pele": "poses/m_medio_media_camiseta/medio_01/pele_mapa.png",
+              "roupa": "poses/m_medio_media_camiseta/medio_01/roupa_mapa.png",
+              "calca": "poses/m_medio_media_camiseta/medio_01/calca_mapa.png"
+            },
+            "bbox": [
+              32,
+              128,
+              151,
+              244
+            ],
+            "neck": [
+              84,
+              133
+            ],
+            "hand_candidate": [
+              142,
+              166
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          }
+        },
+        "status": "candidato_pintada",
+        "canvas": [
+          176,
+          256
+        ]
+      },
+      "f_medio_media_camiseta": {
+        "sexo": "f",
+        "fisico": "medio",
+        "altura": "media",
+        "roupa": "camiseta",
+        "scale_source": 0.4473684210526316,
+        "frames": {
+          "aproximar": {
+            "texture": "poses/f_medio_media_camiseta/aproximar/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/aproximar/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/aproximar/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/aproximar/calca_mapa.png"
+            },
+            "bbox": [
+              31,
+              114,
+              138,
+              244
+            ],
+            "neck": [
+              79,
+              119
+            ],
+            "hand_candidate": [
+              130,
+              147
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "cao_alto_00": {
+            "texture": "poses/f_medio_media_camiseta/cao_alto_00/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/cao_alto_00/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/cao_alto_00/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/cao_alto_00/calca_mapa.png"
+            },
+            "bbox": [
+              29,
+              133,
+              161,
+              244
+            ],
+            "neck": [
+              83,
+              138
+            ],
+            "hand_candidate": [
+              153,
+              147
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "cao_alto_01": {
+            "texture": "poses/f_medio_media_camiseta/cao_alto_01/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/cao_alto_01/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/cao_alto_01/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/cao_alto_01/calca_mapa.png"
+            },
+            "bbox": [
+              29,
+              137,
+              160,
+              244
+            ],
+            "neck": [
+              80,
+              142
+            ],
+            "hand_candidate": [
+              152,
+              161
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "baixo_00": {
+            "texture": "poses/f_medio_media_camiseta/baixo_00/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/baixo_00/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/baixo_00/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/baixo_00/calca_mapa.png"
+            },
+            "bbox": [
+              28,
+              138,
+              142,
+              244
+            ],
+            "neck": [
+              80,
+              143
+            ],
+            "hand_candidate": [
+              134,
+              208
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "baixo_01": {
+            "texture": "poses/f_medio_media_camiseta/baixo_01/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/baixo_01/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/baixo_01/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/baixo_01/calca_mapa.png"
+            },
+            "bbox": [
+              29,
+              138,
+              141,
+              244
+            ],
+            "neck": [
+              80,
+              143
+            ],
+            "hand_candidate": [
+              134,
+              213
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "aquario_00": {
+            "texture": "poses/f_medio_media_camiseta/aquario_00/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/aquario_00/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/aquario_00/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/aquario_00/calca_mapa.png"
+            },
+            "bbox": [
+              34,
+              74,
+              94,
+              244
+            ],
+            "neck": [
+              61,
+              79
+            ],
+            "hand_candidate": [
+              59,
+              131
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": "poses/f_medio_media_camiseta/aquario_00/maos_frente.png"
+          },
+          "aquario_01": {
+            "texture": "poses/f_medio_media_camiseta/aquario_01/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/aquario_01/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/aquario_01/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/aquario_01/calca_mapa.png"
+            },
+            "bbox": [
+              30,
+              74,
+              90,
+              244
+            ],
+            "neck": [
+              60,
+              79
+            ],
+            "hand_candidate": [
+              54,
+              122
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": "poses/f_medio_media_camiseta/aquario_01/maos_frente.png"
+          },
+          "retornar": {
+            "texture": "poses/f_medio_media_camiseta/retornar/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/retornar/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/retornar/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/retornar/calca_mapa.png"
+            },
+            "bbox": [
+              34,
+              103,
+              106,
+              244
+            ],
+            "neck": [
+              80,
+              108
+            ],
+            "hand_candidate": null,
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "medio_00": {
+            "texture": "poses/f_medio_media_camiseta/medio_00/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/medio_00/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/medio_00/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/medio_00/calca_mapa.png"
+            },
+            "bbox": [
+              32,
+              134,
+              144,
+              244
+            ],
+            "neck": [
+              79,
+              139
+            ],
+            "hand_candidate": [
+              136,
+              165
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          },
+          "medio_01": {
+            "texture": "poses/f_medio_media_camiseta/medio_01/base.png",
+            "mapas": {
+              "pele": "poses/f_medio_media_camiseta/medio_01/pele_mapa.png",
+              "roupa": "poses/f_medio_media_camiseta/medio_01/roupa_mapa.png",
+              "calca": "poses/f_medio_media_camiseta/medio_01/calca_mapa.png"
+            },
+            "bbox": [
+              31,
+              134,
+              142,
+              244
+            ],
+            "neck": [
+              78,
+              139
+            ],
+            "hand_candidate": [
+              134,
+              173
+            ],
+            "feet": [
+              64,
+              244
+            ],
+            "maos_frente": null
+          }
+        },
+        "status": "candidato_pintada",
+        "canvas": [
+          176,
+          256
+        ]
+      }
+    },
+    "default_front_head_joint": {
+      "m": [
+        64,
+        77
+      ],
+      "f": [
+        61,
+        74
+      ]
+    },
+    "clips": {
+      "cao_alto": {
+        "frames": [
+          "aproximar",
+          "cao_alto_00",
+          "cao_alto_01",
+          "cao_alto_00",
+          "retornar"
+        ],
+        "durations_ms": [
+          240,
+          320,
+          220,
+          320,
+          240
+        ]
+      },
+      "medio": {
+        "frames": [
+          "aproximar",
+          "medio_00",
+          "medio_01",
+          "medio_00",
+          "retornar"
+        ],
+        "durations_ms": [
+          240,
+          320,
+          220,
+          320,
+          240
+        ]
+      },
+      "baixo": {
+        "frames": [
+          "aproximar",
+          "baixo_00",
+          "baixo_01",
+          "baixo_00",
+          "retornar"
+        ],
+        "durations_ms": [
+          240,
+          320,
+          220,
+          320,
+          240
+        ]
+      },
+      "aquario": {
+        "frames": [
+          "aquario_00",
+          "aquario_01"
+        ],
+        "durations_ms": [
+          1400,
+          1000
+        ]
+      }
+    },
+    "note": "2/72 geometrias candidatas, máscaras heurísticas de prévia, ainda não aceitas; demais sem pose. Não trocar preset nem deformar sprite."
+  },
+  "files": {
+    "cenarios/estudio.png": {
+      "sha256": "ad25afe2e718e010d389229f1e236cef9098fbf75b03042a5fd6c33f12bdcb2b",
+      "size": [
+        310,
+        341
+      ]
+    },
+    "cenarios/fundo.png": {
+      "sha256": "5908f4cb81e15140ad54838d6399a74dc79589863ea33ca2ff8aef96cd47371c",
+      "size": [
+        844,
+        390
+      ]
+    },
+    "efeitos/brilho/00.png": {
+      "sha256": "a8a852280fe2ea2b7400a6e089aa87c9a3bcae9278e523dd4464ee2a53e9dfa4",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "efeitos/brilho/01.png": {
+      "sha256": "06b26d6cf5d87a3eabed5705d86dde65fecc894dc55036cc757c91fd1ecac114",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "efeitos/brilho/02.png": {
+      "sha256": "739ae868cc70d3fec3f041b2342f99e52b526ce74599ee2ed469c65169f3be35",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "efeitos/brilho/03.png": {
+      "sha256": "cc3107483a548e488c8d750ec869af399733aedd6eba771a713fdad52e6b7bfa",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "efeitos/coracao/00.png": {
+      "sha256": "e866d64bfa6a2ca2f9d3191072860f446b7769d64bb1ac57bbe35ff582e03b9d",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/coracao/01.png": {
+      "sha256": "0c53114b439ada6a22e7aab0c85abdb6e7529603135bb420fcf75331ca1cdc83",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/coracao/02.png": {
+      "sha256": "2e2984481c5515ff67208e470c5177c5487aff37ae5f9a8c11d739bf382d3640",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/coracao/03.png": {
+      "sha256": "3b4d15464b4c2df1555f182c43d07abd4c130b40ae4d0e9a7050d0537eca5598",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/fumaca/00.png": {
+      "sha256": "09dc85475b302da323d1e41d341744eca8a9b4f66a790a6600f25876e95bf9fb",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/fumaca/01.png": {
+      "sha256": "5ef37503411f3f9b3791d5dbe90a662181cc40c8018c8110351da62e95ff2fa0",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/fumaca/02.png": {
+      "sha256": "be74c5ac7396e97f06fa504da8a2df31a143843971f3b85fd0a9ee28996ae4ee",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "efeitos/fumaca/03.png": {
+      "sha256": "25f9f86e3dc1317032d9cd9f7a6e79eb877423465366504d1daf75bfc8e514c0",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/aquario.png": {
+      "sha256": "cf829dce399ef37d397fcfe95e1cc5a8d495a5560e9f397978b18a77340ab385",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/brincadeira.png": {
+      "sha256": "273d922539290331f62b1e9e677e5c71d799c11f9f7689969f5d4d0747c6df9f",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/carinho.png": {
+      "sha256": "8b552b86a1ce41839efeddd198ab5980739d3ff80ab80f6218a058a141be2913",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/coleira.png": {
+      "sha256": "dafdd790513511a2d3ffddc27093485bd40cc748e3849757a9bc3cd66df81084",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/comunicacao.png": {
+      "sha256": "2f8301ed4822a4ebbc2232b83cb5576b166e0888c6fbd8c6e540bc09d1a5c96f",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/coracao.png": {
+      "sha256": "b23eea7b3429cafad4148b5c71b9a2b84cb79949fe63d9fa7f66025adabdf21f",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/criatividade.png": {
+      "sha256": "4d67999eca3da16907b5977b2269e7af35ad1077b33042fed78c9edc3f1f115d",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/escovacao.png": {
+      "sha256": "a875691e406b7d09e699d26fb7d178d1644b5e531d9c88c3221ee8a753a5f30d",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/foco.png": {
+      "sha256": "9a56c993456fcd477f8931cb13408ce3e88305941076d729019445bdd6834db8",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/fome.png": {
+      "sha256": "c647f0a33bc498c5b0444d43441ac9cd456647915b22cfa0530c573dd27a50d1",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/interrompe_trabalho.png": {
+      "sha256": "d5e3f62d3d99e36cc355011705e3414e5e94c55c5acdd10b82a5fd146b4516b3",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/logica.png": {
+      "sha256": "b72d929a2cfb7a38c108bd577bfe6fd6cac4978ba1ac030f66b8d9cc440a0593",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/miado.png": {
+      "sha256": "4dd9bf66a7853ccc84fe2f474ac6f74be59d37764689a576ba11d3eb7d7080d4",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/negociacao.png": {
+      "sha256": "abccdd831af566ba393e08c1a2732c5b76acd1951e02807545224ad78a01cc53",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/networking.png": {
+      "sha256": "fbc06e8eb6fa1b1e72e30e1d110f826bec8b02adbd5dbc151db31b69dc3eed08",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/novelo.png": {
+      "sha256": "4447faa9a512d0f5115dfdcdd53d135756a01a950a17c57869f8939121b29575",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/organizacao.png": {
+      "sha256": "1bc45ce56841d85306950957ba44afd96cff5b471991b585829f5c559ba0916d",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/osso.png": {
+      "sha256": "a2407b8859a49891008e838e5bfb0bafb478766fd9c123c6e68521edf42cc1ee",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/paciencia.png": {
+      "sha256": "3d9a988540c1172fd4c6e5b35d9637511633b9b7fc60a1f9dc2035227674b691",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/passeio.png": {
+      "sha256": "ac0989f5e623b393fe35396fd276364826c3438e592368e8d2aa0ce102a55c23",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/racao_peixe.png": {
+      "sha256": "cac7d9a53f89c4e37741160a6ae83b62f1af6061a9df67149cdcc7d693af0d83",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/resiliencia.png": {
+      "sha256": "b50778a2dc6d9aae8eafd96ef47394d003639a3f276c6ecbe892ee063a760d6e",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/sede.png": {
+      "sha256": "b9a4b0f3032e279366aca06a64c744bb5060cbf4625a1987748a959fdb4d0bcc",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "icones/sono.png": {
+      "sha256": "0bd640a41d4700ded54dfda1c98a9a864808405de28ea7a8403b3beef6532291",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "origens/autodidata.png": {
+      "sha256": "5476ab788500d811e0530d526af06b2b3049ea2c8f9c6fe192be92e005d78973",
+      "size": [
+        216,
+        140
+      ]
+    },
+    "origens/bootcamp.png": {
+      "sha256": "c344c1a1fb803652d56a94ab3e10584e1f8dd9ebe838054fa6b24b61825b9eb2",
+      "size": [
+        216,
+        140
+      ]
+    },
+    "origens/faculdade.png": {
+      "sha256": "70f2627b231fc2a4d2207091d30e4142b8ac8f40895c5385bb09ee2ecd945d80",
+      "size": [
+        216,
+        140
+      ]
+    },
+    "poses/f_medio_media_camiseta/aproximar/base.png": {
+      "sha256": "bfe81d5867939d00ba075857dcd5addfbe1c10882ec46877b04d082b8602983e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aproximar/calca_mapa.png": {
+      "sha256": "fe0471ffc7b2373e5e3cb64d940e25d81a0eac141508992ae89b7984b7700e19",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aproximar/pele_mapa.png": {
+      "sha256": "79ee7fd70a43f85210d15aafd57a604f74d285f4bc08c3ca50366f4b391ac870",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aproximar/roupa_mapa.png": {
+      "sha256": "03183be034ef14f09eeea4694d7265c45e4c24519e30b7946ea8d7d2e3321782",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_00/base.png": {
+      "sha256": "6590a7ac0c7a9282e3d06b3c6aded6fb0ab06de5026df8d87a8bd02aec16af1b",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_00/calca_mapa.png": {
+      "sha256": "12e32f24a66f2e5043f2d534d2dc7b0451b502a3d8d452229d4c702532851741",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_00/maos_frente.png": {
+      "sha256": "62fe4e4141c626006498d3df506e7756effffb8a76567ca75dd758ac4ba5c7d6",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_00/pele_mapa.png": {
+      "sha256": "4291207f730156db43769d69cd3c05cbdc252e7bd26f9b85ec54728808dc6069",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_00/roupa_mapa.png": {
+      "sha256": "9f5969cfaace9050bef7fc1664503a3d8b976520964395af05f6801c8fee7b6a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_01/base.png": {
+      "sha256": "de23bd83835f8b9c445d266379048d002448924a7e46efd2af8be0ec70e75def",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_01/calca_mapa.png": {
+      "sha256": "a585f011f21a4f7e5c19541476fd707430463c05d45c33aa571efa7be78c0d91",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_01/maos_frente.png": {
+      "sha256": "f7eaa3ac524cfd31902ce2841c742df342ae4267422bc418517d410adb5ee4b0",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_01/pele_mapa.png": {
+      "sha256": "ca30faf4a962dd83cdaaa1d76e0f668ab5d1fbb736d00c6a73fe40b25a1ccfea",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/aquario_01/roupa_mapa.png": {
+      "sha256": "9d0969507e98fb13c9aedf50ce58d85893bcfc1b02e3a40ced98cd207eb4d6e8",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_00/base.png": {
+      "sha256": "4c91fd3719e907b0954eb7e59f1ed5a30416fbe79f333ebd93127088a3fcafe3",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_00/calca_mapa.png": {
+      "sha256": "fed29145d029db47f1ba940cb89052b11aee6823633e465a70092a523ce9d4af",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_00/pele_mapa.png": {
+      "sha256": "d80af30300af4e6a943864f3311b05c21f955d47aa40ed36e6ca7230ee275ddf",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_00/roupa_mapa.png": {
+      "sha256": "0144c1b550a9fcf1631c743237b6d585ac35f1de7116f6c505bbc079d9ee519a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_01/base.png": {
+      "sha256": "624bc715c52fc051a54c0b90d8e411560d3428f9bf7c560a5c7f940927a61e21",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_01/calca_mapa.png": {
+      "sha256": "fd0c620e1aa76993788bfec016e767d3f4f698174df4c63f3b6223abc00f9e2b",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_01/pele_mapa.png": {
+      "sha256": "69080f991dac7086f4ef48c11e1c942cc017349ee18463fa5642bd94de0facf6",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/baixo_01/roupa_mapa.png": {
+      "sha256": "aab236ab9dff7db46459f650ad33581387c4415743bd3c6c32098856cf1c0446",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_00/base.png": {
+      "sha256": "c281bf4e18a2838c630aab87c73bdda2db823b5b604085a3e419aaa21a345c6b",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_00/calca_mapa.png": {
+      "sha256": "ac2a10bf588694bbd7a8862e27e339cf6adfb42a9824b1f58edb9d39eafb86a3",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_00/pele_mapa.png": {
+      "sha256": "5fb76fde969a42b522695057ece72fa92536b372a814f9ae4dac4c10c2545e65",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_00/roupa_mapa.png": {
+      "sha256": "d1d96e4a69ee831980e30199fd91f006804bbc966a6c58035c040b60acd0e6b9",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_01/base.png": {
+      "sha256": "2de74d69e3deddf4bf242172851db4db6c2b7b198298e244168447d88ec96cbe",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_01/calca_mapa.png": {
+      "sha256": "d2db74b26b02391ece420c9ded9e1788e302eeecf4b68e3f1123f6658fcb0bb2",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_01/pele_mapa.png": {
+      "sha256": "47ab30a00888b4623bf335a4ca330381f74a72c9be633b3a78564b3fd70ec3a7",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/cao_alto_01/roupa_mapa.png": {
+      "sha256": "786e13e0f7f84dd88496fc19c458b0727b0e2410b422a0a51806750632a39e82",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_00/base.png": {
+      "sha256": "c01a6ecd9699cab21b0b976e0c6581f8ef1207664961685599afce78657c8d9e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_00/calca_mapa.png": {
+      "sha256": "54ce6079a963af771b15671aa6e2a8aa88275f46247d0da17f15c9e279593890",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_00/pele_mapa.png": {
+      "sha256": "2f7e238bc2dbaf90ff37b673bc08bba9de641901f96be2c204f7ed36dd49e877",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_00/roupa_mapa.png": {
+      "sha256": "a6399ce44e0960669ea7ae24bcdf2a0d74876f5ef8f49c95c00f155d63bae1a0",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_01/base.png": {
+      "sha256": "e6f12f6b1ccf7f3ccd3ea3144af01ea23663204366b3cc4e69f52ce380912acc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_01/calca_mapa.png": {
+      "sha256": "91aebf7f8c0c7894e0842b701d60e60258dd647b583b36a3b22319c3585f436d",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_01/pele_mapa.png": {
+      "sha256": "3d72fcc2cd83f78e4af66eb16aa7e446c2110da7a5024b0618f48cff6216c04e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/medio_01/roupa_mapa.png": {
+      "sha256": "b2f25fa76c498db19406e4e43b4498b7ac64684b9391622bf1d8144d39defa85",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/retornar/base.png": {
+      "sha256": "c40349c3265c33ead77ca59e7e30e8dcf032982f9fa12aca3a2daace46ed4cb9",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/retornar/calca_mapa.png": {
+      "sha256": "ed5508006837bdbb0121e40e7c9ce21a4fe1a02845fb3238b46ea7cfefd9f277",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/retornar/pele_mapa.png": {
+      "sha256": "b561599be96d67b9378313db25ec3513e26b973d9d37e47acc4afbc3a9e53e51",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/f_medio_media_camiseta/retornar/roupa_mapa.png": {
+      "sha256": "7017cbeb21cba9b821fcf5225de2f6520407c8d6315224594083ea2dca259f35",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aproximar/base.png": {
+      "sha256": "523b14fce119e8949b16684260a22599c8e3f9f5eac83f93b9fe73bd0144d81a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aproximar/calca_mapa.png": {
+      "sha256": "db0f7190086ae50f5bd39fc1193d6c0d1124604db0003e84679d98f1cb281d5a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aproximar/pele_mapa.png": {
+      "sha256": "656d4424db94cc8a02da093a08803a65bf6a27ef90c79e5778b336d73a8e400e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aproximar/roupa_mapa.png": {
+      "sha256": "404d2c64d84aa75f97f67d471303073415b20d8dd2dbd0fae9de6887674f0f0e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_00/base.png": {
+      "sha256": "17c9449c9e07b5bb6c6f9b8afa324aa8ec37a1c364aa37a31a39884d45b64b0a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_00/calca_mapa.png": {
+      "sha256": "c8ba0b187301e849f591da34ad0c13d3f0732128679cfb357a2d2abf6541ed3c",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_00/maos_frente.png": {
+      "sha256": "068acff90fe790cc92dfcd6f59bda3927c840cfaf2141952f2c76e4ac66eb715",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_00/pele_mapa.png": {
+      "sha256": "4ce9e34ac3cde4ee562998ccfb8c2a9f6eb25795dafd6b2a1540d0dd59ad04e5",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_00/roupa_mapa.png": {
+      "sha256": "2bb1a2115519a7389218fb31dc656f40fe0f1019f5edbfcf6cc89327452a2173",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_01/base.png": {
+      "sha256": "00a6b5c5818b8094daeb944e225f59dc17619c8f0eecc6785c61d474dce803ed",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_01/calca_mapa.png": {
+      "sha256": "4e8b588253fa3096e03ec03aadb290961f939aaf7c72070dfe2121671021ca9a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_01/maos_frente.png": {
+      "sha256": "dcbd599f68434c06b2fe64d53cbef6df91bb602229ef26679b0220a631997fbc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_01/pele_mapa.png": {
+      "sha256": "1c03ef30750628a836747a8ab6f11b75cc0108879ead24bb485a502c668acebc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/aquario_01/roupa_mapa.png": {
+      "sha256": "7f5d0e8a841bb5ff36f325a31d7934597bbaeeaf85613d12fd3abfdf84b1bf8f",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_00/base.png": {
+      "sha256": "dfe7cbd534f181024f487c5377117aa9f123bc63c4619443b0987445de2cee80",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_00/calca_mapa.png": {
+      "sha256": "4b417d89eb9e1b54cb4750211b60451cc7a3f63b79b7e48fef010f47d41dd67f",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_00/pele_mapa.png": {
+      "sha256": "014f6fb91c69cb9b13e4110677541579192266e0df482fda4ee9952dd2737490",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_00/roupa_mapa.png": {
+      "sha256": "ef3eebcf5bbb4ce6c5a8963a8886a57aa99715e34f1f50894e22be3c15096090",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_01/base.png": {
+      "sha256": "697383b42ea560221341c97ab2071fc2d8cc49775051056bd212eeb2ea580226",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_01/calca_mapa.png": {
+      "sha256": "6d50befa352ebde74cd27aa0dcdfd6760102a3829b81eee4411e66a85457a4c0",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_01/pele_mapa.png": {
+      "sha256": "b7e3b702287704d3bafc866a28515879cc1ce5635ced7c21dbe974a513a6913d",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/baixo_01/roupa_mapa.png": {
+      "sha256": "7ed9aa291544973b3238c4e1eca5c43ba2e6d8a3dcf20454703d73a2a6f9e12f",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_00/base.png": {
+      "sha256": "f2360c1de77222133dada75738ecb1c701c9362098a7817293c805242db65920",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_00/calca_mapa.png": {
+      "sha256": "068637fc0ca39c73d004189a94f6b7843879548909e85b835ac1cbc32ac27edf",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_00/pele_mapa.png": {
+      "sha256": "4d3192d5e5b2805825cfe1619e88fc9968c26a5bd0bde0a4eae13ef4e747943d",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_00/roupa_mapa.png": {
+      "sha256": "2413f822cff1637ef13855d76437dddafb41812234c6df212ab8c63fed8b99f3",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_01/base.png": {
+      "sha256": "47c0a8506570b47cf8a3b1c5caa3a9e9d830e853b080289025fe98358d6e06cc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_01/calca_mapa.png": {
+      "sha256": "42bb987fc07e3a81869adb8119c5304c6e23573d0a6982d7202b7666973390cc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_01/pele_mapa.png": {
+      "sha256": "61f9cfea7e84187dd236a4f5c4f7e46cc26f8789749f965907cd362ffa177cb8",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/cao_alto_01/roupa_mapa.png": {
+      "sha256": "45bfe0fc67e65e20d0aca6819c776ff09afc268ddd93af0ba1c49f689afc924a",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_00/base.png": {
+      "sha256": "6344f3fde19265cafbcc2b6a9517ac887ca897297d8337cdb5d58ff3f56765cc",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_00/calca_mapa.png": {
+      "sha256": "c0ae05eb9b775cfd1a1533ab398cee36d34cd7ca4b7c067dc8bdcc4a3d399a1e",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_00/pele_mapa.png": {
+      "sha256": "2afa1a07026f55c0df1a51d2d4f92bf7a326668147006204385c9276b1938894",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_00/roupa_mapa.png": {
+      "sha256": "8c1cc5e8090900dd54a996f05364426e00cffa839ded799b722010cfdb7d69c2",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_01/base.png": {
+      "sha256": "7ad5e2fcf66d8452dccb099d713529ef106783b9e86de5b8551411e2747ff20f",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_01/calca_mapa.png": {
+      "sha256": "69e3d80d43375cf529cf9f1055edb52f99742208c8234cc3c39657b12fc861a3",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_01/pele_mapa.png": {
+      "sha256": "37dab1b5f882f5caf329e9acf586cb1f90c65086b30d8f0dedaa9e429a65f60c",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/medio_01/roupa_mapa.png": {
+      "sha256": "f810cf2ec392e8be5a2f0bb3b43a381c0fa5752954b7605e9aecd0206ddf3b7c",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/retornar/base.png": {
+      "sha256": "742bf04bf0309f3c28756208111c3d9cb2d15e855edc0cfa7a1e3cf25dc38f7f",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/retornar/calca_mapa.png": {
+      "sha256": "e556acb72cf6bda7bcf26168755c9c0a2c2a3cc31766b136fb4d1c0de1ccce78",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/retornar/pele_mapa.png": {
+      "sha256": "876fa5cdc56836d3baeb130039c33b7eba49f6fc86af4fb6bf6cb2e4cdd0d8ab",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "poses/m_medio_media_camiseta/retornar/roupa_mapa.png": {
+      "sha256": "221550466058bcbd19f9d9eef7a7296cd2704b539b9f555b3869e5bb1a2379f4",
+      "size": [
+        176,
+        256
+      ]
+    },
+    "props/cuidados_peixe.png": {
+      "sha256": "e4cd824bea67d327b6c41e4eaeb4cefe58a1863e889671c500887968b2f94a58",
+      "size": [
+        180,
+        108
+      ]
+    },
+    "props/sem_pet.png": {
+      "sha256": "2ce69c1396df6b83814c3e0cde203a46488f9ccf5c7df74245c93d34319b7fe5",
+      "size": [
+        180,
+        108
+      ]
+    },
+    "regioes/amazonas.png": {
+      "sha256": "c4fff7c0d81d1af6aefbf1b9ef815ef758274db40ece3498a7168ffe7ab8a878",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/america_latina_generica.png": {
+      "sha256": "d14b4bbdc6dc9cd8c518758a71e3cecb6a61e5f4bcd544ecc62dd079fb5f1fc4",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/bahia.png": {
+      "sha256": "660dfe61166503d8062f74b75ec59c661998923836f3339e36ee73eb11181a06",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/ceara.png": {
+      "sha256": "8ca6fe8591ba3ca808c773d800df561ac51f32d36e8bb2909299988aff0c83bb",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/distrito_federal.png": {
+      "sha256": "7c803da366274307402930b95e43dfa4699ee9e5c142ee4ac8e8f476bb3cf289",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/eua_generico.png": {
+      "sha256": "2d5d950dd82364e6522af82742851267c15a25fe4c835394a65a404e234d3906",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/europa_generica.png": {
+      "sha256": "80dcdf7c107a8053cdff5a506d917affbcd8231ee60e2091c191935b8a21eb3c",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/global_generico.png": {
+      "sha256": "33bf20d32d05ef82302c4c6d99e8524b084cc47a02e4ebdb0a0e97d0e16e1d20",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/minas_gerais.png": {
+      "sha256": "66f3d7a166c6b21514132b969fd39268ebbdab5b65cf425909881287688daaa8",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/paraiba.png": {
+      "sha256": "8eaaf610ba068e1639eb26ff56f3bc13cc4125b157ee5ceda4029ac9b20c1f1c",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/parana.png": {
+      "sha256": "18a7388a9a6d81cfb302f062d352384c41e204223c3f62fec2e20a3adf5082e2",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/pernambuco.png": {
+      "sha256": "a3d0b76091ecefa053e1affdcc644e69e12c7e69ffe4d13e07dcfca0c179e8e1",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/rio_de_janeiro.png": {
+      "sha256": "33ba339dc833eee6bc66d4c092944bfb27b3d13237fc86923a934c02a2854c98",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/rio_grande_do_sul.png": {
+      "sha256": "6e44da58ad937c6af276317e0e7fdf110e8990e78c07580f5d575acb03821e23",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/santa_catarina.png": {
+      "sha256": "47eb4c2a68fd6b85dda9c88e386699ad804f2371a8f081bb10554099ebb025f1",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "regioes/sao_paulo.png": {
+      "sha256": "a695acc8cd8c96f722773b9927d93384941280f552b35204d83fe60ab05e8a5f",
+      "size": [
+        216,
+        100
+      ]
+    },
+    "ui/botao_desabilitado.png": {
+      "sha256": "99e93702fbc508c4239afcade18e85c23ade2dae45a74819df48249d0ec86026",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/botao_normal.png": {
+      "sha256": "d9a1682b6fd31cf376e061e3817713da768805a99aa82332f7fbbab37d983a82",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/botao_selecionado.png": {
+      "sha256": "bf5d03b17fce357b0a3259779ad3720d45a3a51db1a9d3a3ff7372c82fe7a1f0",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/campo.png": {
+      "sha256": "87e7d59f7a5d80c7d029ca1fbcd1ffec319ccccc531602dfafb482386fb8faeb",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/campo_erro.png": {
+      "sha256": "4a87a688760c3ca986f4a6c0b9892269afb3b73ba5ca7adb2fc34acbf971bcf7",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/cartao.png": {
+      "sha256": "a83a16e47a5644e4db6f66eb62c1f5e2df627ff9ba297ef7668ace2a7cb45273",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/etapa_concluida.png": {
+      "sha256": "dd5798f762b2fc9c94e8fb45dc580e9617890ffb025f20744da8a20e392a19f8",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/etapa_pendente.png": {
+      "sha256": "bf1e4dd929e4894b6ad0d8bd40b4222a13020999e36527a98347ab470931d6de",
+      "size": [
+        96,
+        40
+      ]
+    },
+    "ui/painel.png": {
+      "sha256": "c748bbd2b59a6bc1632bd395cfc2a6f9570d5d93b2796768b050d754778b9990",
+      "size": [
+        96,
+        48
+      ]
+    }
+  }
+}

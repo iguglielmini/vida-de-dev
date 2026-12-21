@@ -7,8 +7,10 @@ signal evento(nome: String)
 
 var state: GameState
 var rodando := false   # o relógio só anda quando uma cena de jogo liga isso
+var pet_dormindo := false # estado visual da casa; não entra no save
 var teste_candidatura := "" # candidatura do teste técnico que vai ser feito agora
 var entrevista_candidatura := "" # candidatura da entrevista que vai acontecer agora
+var chegada_pendente := false # cinematográfica da quitinete; não entra no save
 
 var _minutos_acumulados := 0.0
 var _saindo := false
@@ -29,6 +31,7 @@ func novo_jogo() -> void:
 func comecar_partida(escolhas: Dictionary) -> void:
 	state = Simulation.nova_partida(escolhas)
 	_minutos_acumulados = 0.0
+	chegada_pendente = true
 	salvar()
 
 
@@ -38,6 +41,7 @@ func continuar() -> bool:
 		return false
 	state = GameState.from_dict(dados)
 	_minutos_acumulados = 0.0
+	chegada_pendente = false
 	var eventos := Banco.atualizar(state)
 	if not eventos.is_empty():
 		salvar()
@@ -110,7 +114,7 @@ func _process(delta: float) -> void:
 	if minutos == 0:
 		return
 	_minutos_acumulados -= minutos
-	var eventos := Simulation.avancar_tempo(state, minutos)
+	var eventos := Simulation.avancar_tempo(state, minutos, pet_dormindo)
 	if eventos.has("trabalho_atualizado") or eventos.has("banco_atualizado"):
 		salvar()
 	_emitir(eventos)

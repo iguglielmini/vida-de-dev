@@ -18,8 +18,24 @@ Descartar save antigo foi rejeitado depois de uma candidatura sem `convite_em` q
 
 ## Consequências
 
-A versão atual é 13. Animação não entra no save, então não tem migração. Campo novo sem passo de migração é defeito.
+A versão atual é 14. Animação, rota e ação transitória do pet não entram no save. Os déficits do pet entram e têm passo de migração. Campo novo sem passo de migração é defeito.
 
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0003 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO, schema 14 |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | 0002 |
+| Critérios de aceite | Save antigo carrega pelo `migrar` sem punição retroativa |
+| Pendências | Próximo schema só com campo aprovado (ver 0015 a 0020) |
+| Compatibilidade | É a própria estratégia de compatibilidade do projeto |

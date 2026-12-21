@@ -8,6 +8,7 @@ const CAMINHO := "user://config.cfg"
 const BARRAMENTOS := ["Musica", "Efeitos"]
 
 var reduzir_movimento := false
+var caminhada_casa := true
 var volume_musica := 0.8
 var volume_efeitos := 0.8
 var tela_cheia := false
@@ -24,6 +25,7 @@ func carregar() -> void:
 	if cfg.load(CAMINHO) != OK:
 		return
 	reduzir_movimento = cfg.get_value("acessibilidade", "reduzir_movimento", reduzir_movimento)
+	caminhada_casa = cfg.get_value("acessibilidade", "caminhada_casa", caminhada_casa)
 	volume_musica = cfg.get_value("audio", "musica", volume_musica)
 	volume_efeitos = cfg.get_value("audio", "efeitos", volume_efeitos)
 	tela_cheia = cfg.get_value("tela", "cheia", tela_cheia)
@@ -32,6 +34,7 @@ func carregar() -> void:
 func salvar() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("acessibilidade", "reduzir_movimento", reduzir_movimento)
+	cfg.set_value("acessibilidade", "caminhada_casa", caminhada_casa)
 	cfg.set_value("audio", "musica", volume_musica)
 	cfg.set_value("audio", "efeitos", volume_efeitos)
 	cfg.set_value("tela", "cheia", tela_cheia)
@@ -54,6 +57,12 @@ func pode_tela_cheia() -> bool:
 
 func set_reduzir_movimento(valor: bool) -> void:
 	reduzir_movimento = valor
+	salvar()
+	mudou.emit()
+
+
+func set_caminhada_casa(valor: bool) -> void:
+	caminhada_casa = valor
 	salvar()
 	mudou.emit()
 

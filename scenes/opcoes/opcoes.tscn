@@ -4,6 +4,7 @@
 
 [node name="Opcoes" type="Control"]
 process_mode = 3
+z_index = 500
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,7 +42,7 @@ layout_mode = 0
 offset_left = 192.0
 offset_top = 40.0
 offset_right = 652.0
-offset_bottom = 350.0
+offset_bottom = 368.0
 theme_type_variation = &"Janela"
 
 [node name="Itens" type="VBoxContainer" parent="Palco/Janela"]
@@ -64,6 +65,15 @@ layout_mode = 2
 text = "Reduzir movimento"
 
 [node name="ReduzirMovimento" type="CheckButton" parent="Palco/Janela/Itens/Grade"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="RotuloCaminhada" type="Label" parent="Palco/Janela/Itens/Grade"]
+layout_mode = 2
+text = "Caminhada na casa"
+
+[node name="CaminhadaCasa" type="CheckButton" parent="Palco/Janela/Itens/Grade"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0

@@ -91,7 +91,7 @@ mouse_filter = 2
 [node name="Texto" type="Label" parent="Palco/Aviso"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.102, 0.0784, 0.1373, 1)
-text = "Bzz! 3 vagas novas pra você"
+text = "Bzz! Linkadão"
 
 [node name="Pular" type="Button" parent="Palco"]
 unique_name_in_owner = true

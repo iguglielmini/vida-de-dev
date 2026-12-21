@@ -1,6 +1,6 @@
 # Contrato visual — Pets V2
 
-Status: candidato a aprovação visual. A arte está integrada no jogo como candidato. O aceite do proprietário ainda não foi registrado. O objetivo é substituir apenas a arte simplificada dos pets existentes por pixel art refinada, no padrão dos personagens frontais e do gato da abertura aprovada.
+Status: candidato a aprovação visual. O objetivo é substituir apenas a arte simplificada dos pets existentes por pixel art refinada, no padrão dos personagens frontais e do gato da abertura aprovada.
 
 ## Catálogo
 
