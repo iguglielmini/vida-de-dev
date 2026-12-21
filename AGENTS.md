@@ -20,9 +20,21 @@ Nenhuma implementação está concluída se código e documentação divergirem.
 
 Não documente plano como pronto. Não marque uma função como concluída só porque o PNG existe. Separe produção artística, integração, teste automático e aprovação visual.
 
+## Antes de implementar: ADR e versão de destino
+
+As decisões ficam em `docs/decisions/`. Antes de começar qualquer funcionalidade:
+
+1. Leia o [ADR 0014](docs/decisions/0014-escopo-e-evolucao-do-jogo.md) (escopo V1, V2, V3 e governança).
+2. Veja a versão de destino em [docs/decisions/README-RELEASES.md](docs/decisions/README-RELEASES.md).
+3. Leia o ADR do domínio. Só implemente o que estiver CONFIRMADO, com parâmetros aprovados, numa versão aberta.
+4. V2 (rede social) e V3 (networking) não começam no MVP. Não crie campos de save, telas ou dados para elas.
+5. Decisão confirmada não é implementação concluída. Registre execução, teste e aceite visual em separado.
+
+V1, V2 e V3 são versões do produto. Pets V2, Novo Jogo V2.1, Moradias V1.2 e Caminhada V3B.1 são revisões internas de asset ou sistema.
+
 ## O jogo
 
-Simulador satírico de carreira, pixel art, celular na horizontal, Android e iOS como alvo. O jogador cria o personagem, escolhe pet, origem e região, muda para uma quitinete e usa o celular como menu de vagas, teste, entrevista, trabalho, contas e expediente. Freela e startup estão no roadmap.
+Simulador satírico de carreira, pixel art, celular na horizontal, Android e iOS como alvo. O jogador cria o personagem, escolhe pet, origem e região, muda para uma quitinete e usa o celular como menu de vagas, teste, entrevista, trabalho, contas e expediente. Freela e startup estão no backlog, sem versão definida (ADR 0014).
 
 Fins implementados: aposentadoria, burnout, AVC por estresse e falência. Regras em `core/consequencias.gd`.
 

@@ -23,3 +23,19 @@ Duas apresentações do mesmo emprego. A regra continua em `core/trabalho.gd`. A
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0010 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | 0009 |
+| Critérios de aceite | Quadro e desafio no desktop; sala nas outras fases |
+| Pendências | Nenhuma |
+| Compatibilidade | Nenhuma |

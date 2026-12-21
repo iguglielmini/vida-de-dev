@@ -78,3 +78,19 @@ Os itens ficam visíveis para qualquer pessoa ou agente que abrir o projeto. Que
 ## Status
 
 PROPOSTO. Nenhum item deste ADR foi executado como tarefa própria em 2026-12-21. Depois disso, o clique de digitação da abertura e da saída entrou no jogo. Trilha e os demais efeitos continuam pendentes.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0012 |
+| Versão de destino | Transversal |
+| Status da decisão | PROPOSTA |
+| Status de execução | PLANEJADA |
+| Aceite visual | Não se aplica |
+| Dependências | Nenhuma |
+| Critérios de aceite | Cada item em tarefa própria com teste e documentação |
+| Pendências | Todos os itens |
+| Compatibilidade | Nenhuma mudança no save |

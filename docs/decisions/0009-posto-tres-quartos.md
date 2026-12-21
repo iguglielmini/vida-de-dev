@@ -23,3 +23,19 @@ O V1 existe para dois presets. O V2A acrescenta oito presets de camiseta e reusa
 ## Status
 
 Aprovado pelo proprietário em 2026-12-19 para as 72 geometrias. Os 10 defaults do V1 e do V2A permanecem.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0009 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | APROVADO em 2026-12-19 para 72 geometrias |
+| Dependências | 0005, 0010 |
+| Critérios de aceite | Posto de costas nas 72 geometrias |
+| Pendências | Cabelo `baguncado`, `cavanhaque`, barba feminina |
+| Compatibilidade | 10 defaults antigos preservados |

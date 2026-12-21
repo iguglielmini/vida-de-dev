@@ -1,5 +1,17 @@
 # Registro
 
+## 2026-12-21 — ADRs e roadmap V1, V2 e V3
+
+Entrega só documental. Nenhum código, save, asset ou cena mudou. Candidata à revisão do proprietário.
+
+- Integrado o pacote `vida-de-dev-adr-roadmap-v1-v2-v3.zip`. Os IDs propostos 0013 a 0021 colidiam com o ADR 0013 (Linkadão V1) e foram renumerados para 0014 a 0022, sem tocar em ADR antigo.
+- ADR 0014 na raiz: escopo das versões do produto e governança. ADRs 0015 a 0020 em `docs/decisions/v1/`, 0021 em `v2/`, 0022 em `v3/`, cada pasta com índice. Novo `docs/decisions/README-RELEASES.md`.
+- O ADR "Linkadão e recrutamento" do pacote não virou ADR separado, para não duplicar o 0013. A parte nova (atributos e origem na entrevista, estágio) virou o ADR 0017.
+- Os ADRs do pacote foram conferidos contra o código: stacks atuais, dívidas de origem, constantes de recrutamento, banco de 69 perguntas sem IA e QA, desafios sem IA e QA, Linkadão e moradias já integrados. As divergências ficaram em cada ADR.
+- ADRs 0001 a 0013 ganharam uma seção final "Governança" (versão de destino, estados, dependências, critérios, pendências, compatibilidade) para seguir o modelo novo. Justificativa: o modelo exige esses campos em todos os ADRs. O texto das decisões não mudou.
+- Índice de decisões com coluna de versão, modelo e tabela de estados. AGENTS, CLAUDE, README, `docs/README.md`, roadmap e docs de gameplay apontam para os ADRs como planejamento, não como funcionalidade pronta.
+- Freela e startup passam a constar como backlog sem versão.
+
 ## 2026-12-21 — Caminhada V3B.1 para físico gordo e altura alta
 
 Aprovada pelo proprietário em 2026-12-21. O personagem do proprietário (masculino, gordo, alto, camiseta, cabelo curto, barba longa, óculos, Pintada) andava de frente, deslizando, porque só existia a caminhada do físico médio e altura média.

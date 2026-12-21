@@ -13,6 +13,7 @@ A fonte da verdade é o código em `core/`, `ui/`, `scenes/` e `autoload/`, os P
 | Godot, código e testes | [technical/development-workflow.md](technical/development-workflow.md) |
 | Áudio | [technical/audio.md](technical/audio.md) |
 | Decisões | [decisions/README.md](decisions/README.md) |
+| Versões do produto (V1, V2, V3) | [decisions/README-RELEASES.md](decisions/README-RELEASES.md) |
 | Roadmap e pendências | [roadmap/development.md](roadmap/development.md) |
 | Registro desta auditoria | [CHANGELOG.md](CHANGELOG.md) |
 

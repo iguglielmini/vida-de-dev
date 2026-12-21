@@ -23,3 +23,19 @@ App novo cabe em 548×204. Ação de jogo continua em `core/`. O celular só cha
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0004 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | PENDENTE para o celular redesenhado |
+| Dependências | 0002 |
+| Critérios de aceite | Apps abrem por cima da cena sem parar o relógio |
+| Pendências | Apps Mochila, Imóveis, Casa e AbreFácil desligados |
+| Compatibilidade | App novo entra no mesmo celular |

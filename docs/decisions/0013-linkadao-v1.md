@@ -86,3 +86,30 @@ Reverter `scenes/celular/app_vagas.gd`, `scenes/celular/celular.gd`, `scenes/cel
 ## Status
 
 PROPOSTO. Linkadão V1 candidato a aceite visual.
+
+## Alternativas consideradas
+
+Seção acrescentada em 2026-12-21; reúne alternativas já descartadas na integração, sem mudar a decisão.
+
+- **Novo motor de vagas ou contratação para o Linkadão.** Rejeitada: o gerador e o `ProcessoSeletivo` existentes continuam a fonte.
+- **Logotipos ou interface de empresas reais.** Rejeitada: identidade própria e nomes fictícios.
+- **Ativar vantagens e desvantagens como efeito mecânico já na V1 do app.** Rejeitada até a aprovação dos atributos (ADR 0015).
+- **Guardar a empresa no save com schema novo.** Rejeitada: `empresa_id` é opcional na vaga e o schema 14 continua.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0013 |
+| Versão de destino | V1 (MVP) |
+| Status da decisão | PROPOSTA |
+| Status de execução | IMPLEMENTADA como candidato |
+| Aceite visual | PENDENTE |
+| Dependências | 0004, 0017 (atributos na entrevista), 0021 (V2 social, não iniciar) |
+| Critérios de aceite | Os da seção Status deste ADR e a revisão de nomes pelo proprietário |
+| Pendências | Aceite visual, efeitos de RPG das empresas, tipos agro e agência |
+| Compatibilidade | Schema 14 intacto; `empresa_id` opcional nas vagas |
+
+O pacote `vida-de-dev-adr-roadmap-v1-v2-v3.zip` trazia um ADR "Linkadão e recrutamento" (número 0016 no pacote). Ele não virou ADR separado, para não duplicar este. O que era novo, atributos e origem na entrevista e o estágio, está no [ADR 0017](v1/0017-recrutamento-entrevista-e-estagio.md). O feed social é V2, no [ADR 0021](v2/0021-linkadao-rede-social.md).

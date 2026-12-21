@@ -2,6 +2,17 @@
 
 Estados usados aqui e em [art-production.md](art-production.md): implementado e validado, implementado parcialmente, assets produzidos com integração pendente, aguardando aprovação artística, planejado, reprovado ou substituído, bloqueado.
 
+## Versões do produto
+
+Escopo definido no [ADR 0014](../decisions/0014-escopo-e-evolucao-do-jogo.md). Mapa e situação por versão em [README-RELEASES.md](../decisions/README-RELEASES.md).
+
+- **V1 — MVP**: o que já existe mais atributos, XP e níveis ([0015](../decisions/v1/0015-progressao-origens-e-atributos.md)), financiamento ([0016](../decisions/v1/0016-financiamento-e-economia.md)), entrevista com atributos e estágio ([0017](../decisions/v1/0017-recrutamento-entrevista-e-estagio.md)), minigames de IA e QA ([0018](../decisions/v1/0018-remoto-e-minigames.md)), área de estudos ([0019](../decisions/v1/0019-estudo-e-banco-de-questoes.md)), moradias e mobília jogáveis ([0020](../decisions/v1/0020-vida-domestica-e-qualidade-visual.md)). Tudo PLANEJADO ou PARCIAL. Ordem dos lotes em [v1/README.md](../decisions/v1/README.md).
+- **V2 — rede social**: [0021](../decisions/v2/0021-linkadao-rede-social.md). Não iniciar.
+- **V3 — networking**: [0022](../decisions/v3/0022-networking-e-reputacao.md). Não iniciar.
+- **Backlog sem versão**: freela, startup, contratar pessoas, múltiplos empregos, regiões novas.
+
+Nenhum lote funcional começa sem aprovação dos parâmetros do ADR correspondente.
+
 ## Prioridade atual
 
 Em 2026-12-19 a prioridade do projeto passou a ser a evolução visual. A implementação das novas funcionalidades dos pets fica temporariamente adiada. O candidato já integrado permanece. O ADR [0011](../decisions/0011-cuidados-pets-v2.md) registra o sistema RPG de pets como PROPOSTO, sem aprovar regra nova.
@@ -46,9 +57,9 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 
 - Linkadão V1 integrado como candidato: catálogo de 60 empresas fictícias (37 jogáveis), busca, filtros, detalhe, histórico, popups e animações. Falta rodar a suíte no Mac, registrar as capturas reais e a revisão visual e de nomes do proprietário. ADR 0013 PROPOSTO. Características de RPG das empresas continuam só propostas.
 
-- Freela com contrato jogável.
-- Startup e contratação de funcionários.
-- Upgrade jogável de casa, móveis e setup. A estrutura visual candidata já existe. Compra e save ainda não entram.
+- Freela com contrato jogável. Backlog sem versão (ADR 0014).
+- Startup e contratação de funcionários. Backlog sem versão (ADR 0014).
+- Upgrade jogável de casa, móveis e setup. V1, ADR 0020. A estrutura visual candidata já existe. Compra e save ainda não entram.
 - Finais além dos quatro atuais, se o projeto quiser outros.
 - Exportação Android e iOS, com medição no aparelho. A experiência visual nesses aparelhos entra na prioridade atual.
 - Negociação de proposta.

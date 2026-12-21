@@ -185,3 +185,21 @@ Pendências que este ADR não fecha:
 ## Status
 
 PROPOSTO. Não está em uso como regra nova. O candidato já integrado permanece o comportamento atual até revisão do proprietário.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0011 |
+| Versão de destino | V1 (MVP), regras novas só após aprovação específica |
+| Status da decisão | PROPOSTA |
+| Status de execução | Candidato atual integrado; regras novas PLANEJADAS |
+| Aceite visual | PENDENTE (visual e gameplay) |
+| Dependências | 0003, 0015 (catálogo de atributos), 0020 |
+| Critérios de aceite | Os listados na seção Fases futuras |
+| Pendências | Revisar bônus contra os oito atributos do ADR 0015 |
+| Compatibilidade | Saves do schema 14 mantêm necessidades; sem punição retroativa |
+
+Relação com o roadmap: pets fazem parte do escopo da V1 ([ADR 0014](0014-escopo-e-evolucao-do-jogo.md)). Este ADR continua sendo a única decisão sobre as regras novas de pet, citado pelo [ADR 0020](v1/0020-vida-domestica-e-qualidade-visual.md) sem duplicação. As mecânicas novas seguem pendentes de aprovação.

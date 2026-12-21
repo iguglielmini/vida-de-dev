@@ -57,3 +57,5 @@ Necessidades já persistidas: fome, sede, atenção e cansaço, conforme a espé
 Também continuam proposta: balão de pensamento, painel "atender agora / agora não", cuidados com recurso, poses novas do Paper Doll, prévia animada e nome obrigatório no Novo Jogo.
 
 A implementação dessas funcionalidades está temporariamente adiada. A prioridade do projeto passou a ser visual. Qualquer volta a esse sistema deve manter `NecessidadesPet` como fonte única, reutilizar `CompositorPet` e `FiguraPersonagem`, aplicar bônus de forma idempotente e não duplicar economia, inventário, relógio, save ou atributos.
+
+Os pets fazem parte da V1 ([ADR 0014](../decisions/0014-escopo-e-evolucao-do-jogo.md)). As regras novas continuam no [ADR 0011](../decisions/0011-cuidados-pets-v2.md), PROPOSTO.

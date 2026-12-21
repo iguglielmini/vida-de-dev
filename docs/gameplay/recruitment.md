@@ -21,3 +21,7 @@ Aprovado: convite às 8h do dia seguinte. A entrevista em si está em [interview
 Há 69 perguntas de teste em `data/perguntas.json` e 15 de entrevista em `data/entrevista.json`, geradas por `tools/gerar_perguntas.py` e `tools/gerar_entrevista.py`. Não edite o JSON à mão.
 
 A cena do teste é `scenes/teste/teste_tecnico`. Título e progresso ficam em linhas separadas. Perguntas rolam. O botão Próxima fica no rodapé.
+
+## Planejado para a V1 (não implementado)
+
+Ajuste de origem na entrevista (Bootcamp −3, Autodidata −4), atributos na nota e vaga de estágio. A fórmula aguarda aprovação. Ver [ADR 0017](../decisions/v1/0017-recrutamento-entrevista-e-estagio.md). Feed social do Linkadão é V2 ([ADR 0021](../decisions/v2/0021-linkadao-rede-social.md)).

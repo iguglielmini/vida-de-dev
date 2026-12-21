@@ -23,3 +23,19 @@ A versão atual é 14. Animação, rota e ação transitória do pet não entram
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0003 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO, schema 14 |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | Não se aplica |
+| Dependências | 0002 |
+| Critérios de aceite | Save antigo carrega pelo `migrar` sem punição retroativa |
+| Pendências | Próximo schema só com campo aprovado (ver 0015 a 0020) |
+| Compatibilidade | É a própria estratégia de compatibilidade do projeto |

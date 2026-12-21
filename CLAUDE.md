@@ -12,6 +12,10 @@ Não documente plano como se estivesse pronto. Asset no disco não significa int
 
 Pacote novo entra em `_arquivo_local/pacotes/recebidos/` e, depois de integrado, em `_arquivo_local/pacotes/importados/`. Nenhum ZIP fica na raiz. Texto de integração fica em `docs/art/production/`. Prévia fica em `referencia/`. Sprite usado pelo jogo fica em `assets/`. Relatório e temporário ficam em `_arquivo_local/`. Não sobrescreva arte aprovada sem autorização.
 
+## Antes de implementar
+
+Leia o [ADR 0014](docs/decisions/0014-escopo-e-evolucao-do-jogo.md) e confira a versão de destino em [README-RELEASES.md](docs/decisions/README-RELEASES.md). Só entra código de decisão CONFIRMADA, com parâmetros aprovados, na versão aberta. V2 e V3 não começam no MVP. A prioridade visual continua valendo.
+
 ## Comandos
 
 ```bash

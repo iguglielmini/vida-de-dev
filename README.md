@@ -82,6 +82,8 @@ A prioridade atual do projeto é visual: identidade, interfaces, cenários, mob�
 
 Freela jogável, startup, contratar pessoas, upgrade de casa e de setup, trilha sonora e sprites de veículo. Também não estão no jogo a compra de ração, o estoque doméstico, os potes, o passeio com cão, a limpeza do aquário, a cama, o brinquedo, os indicadores de necessidade, os balões de pensamento, o painel de decisão e os bônus de RPG dos pets. A pose frontal de programar foi reprovada. O posto de costas aprovado cobre as 72 geometrias quando cabelo e acessórios têm arte. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Cabelo `baguncado`, `cavanhaque` e barba feminina continuam em pé. Mochila, Imóveis, Casa e AbreFácil aparecem desligados no celular.
 
+As versões do produto estão definidas no [ADR 0014](docs/decisions/0014-escopo-e-evolucao-do-jogo.md): V1 é o MVP (atributos, XP, estudo, remoto, minigames, financiamento, moradias, pets), V2 é a rede social satírica do Linkadão e V3 é networking. Atributos, XP, estudo e financiamento novo ainda não estão no jogo. Mapa por versão: [docs/decisions/README-RELEASES.md](docs/decisions/README-RELEASES.md).
+
 O roadmap está em [docs/roadmap/development.md](docs/roadmap/development.md) e [docs/roadmap/art-production.md](docs/roadmap/art-production.md).
 
 ## Desenvolvimento

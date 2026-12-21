@@ -11,3 +11,5 @@ Resposta positiva deixa os dois felizes. Resposta negativa deixa o recrutador ir
 Não existe uma cena separada de atendimento a cliente. O papel `cliente` existe nos ids de aparência, sem diálogo próprio.
 
 O convite, o horário e o prazo do link estão em [recruitment.md](recruitment.md).
+
+Planejado para a V1, não implementado: atributos e ajuste de origem na impressão, conforme [ADR 0017](../decisions/v1/0017-recrutamento-entrevista-e-estagio.md).

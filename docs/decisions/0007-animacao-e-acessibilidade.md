@@ -23,3 +23,19 @@ Caminhada e café do personagem não existem. A digitação e a pose sentada exi
 ## Status
 
 Em uso para piscar, fala e respiração.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0007 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | PENDENTE para pilotos de expressão, fala e respiração |
+| Dependências | 0005 |
+| Critérios de aceite | Reduzir movimento e pausa respeitados |
+| Pendências | Aceite visual dos pilotos |
+| Compatibilidade | Nada entra no save |

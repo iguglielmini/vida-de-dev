@@ -9,3 +9,7 @@ Energia, humor e estresse são os atributos emocionais. Energia abaixo de 30 esc
 Origem e região alteram o começo da partida: dívida, saldo e custo. Faculdade soma 5 de impressão na entrevista.
 
 Não há nível de cargo jogável além do que a vaga contratada já diz. Promoção como sistema próprio não existe. Trocar de emprego aceitando outra proposta substitui o vínculo e reinicia onboarding, preservando veículos e saldo.
+
+## Planejado para a V1 (não implementado)
+
+Oito atributos (Frontend, Backend, DevOps, IA, QA, Carisma, Humor, Energia), nível geral, XP e pontos por nível, com origem definindo nível e pontos iniciais. Nível não é senioridade. Parâmetros aguardam aprovação. Ver [ADR 0015](../decisions/v1/0015-progressao-origens-e-atributos.md). As regras acima continuam valendo até a implementação.

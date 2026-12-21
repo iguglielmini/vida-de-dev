@@ -23,3 +23,19 @@ A ordem e as âncoras vêm de `prova.json`. `Aparencia.CAMADAS` descreve o contr
 ## Status
 
 Em uso.
+
+## Governança
+
+Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#governança). A decisão acima não mudou.
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0005 |
+| Versão de destino | Transversal |
+| Status da decisão | EM USO |
+| Status de execução | IMPLEMENTADA |
+| Aceite visual | APROVADO para o que tem arte; candidatos listados em `docs/art` |
+| Dependências | 0006, 0007 |
+| Critérios de aceite | Combinação com PNG usa PaperDoll; incompleta usa fallback |
+| Pendências | Geometrias e acessórios sem arte |
+| Compatibilidade | `paper/v1/` mantido no disco |
