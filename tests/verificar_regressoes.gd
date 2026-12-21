@@ -68,11 +68,12 @@ func rodar() -> void:
 	await acomodar()
 	var app: Control = celular._app
 	var scroll: ScrollContainer = app.get("_lista_rolagem")
-	verificar(scroll.size.x <= 548, "Linkadão não cresce horizontalmente")
+	# Celular V4: a lista do Linkadão usa a área do manifesto (552 de largura), sem scroll horizontal.
+	verificar(scroll.size.x <= 552 and scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Linkadão não cresce horizontalmente")
 	var cartoes: Array = app.cartoes()
 	verificar(not cartoes.is_empty(), "Linkadão mostra cartões")
 	for cartao in cartoes:
-		verificar(cartao.size.x <= 548, "cartão cabe no celular")
+		verificar(cartao.size.x <= 552, "cartão cabe no painel")
 	await captura("linkadao")
 	game.state.emprego = {"candidatura": "pj", "empresa": "Codeify IT Services", "inicio_dia": 11, "salario": 270000, "pagamento": "dia_10"}
 	Banco.atualizar(game.state)

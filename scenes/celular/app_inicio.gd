@@ -1,11 +1,16 @@
 extends AppCelular
-## Home vertical do celular: grade 3×3, páginas e ações reais.
+## Home do smartphone V4: retrato fixo, grade 3×3, duas páginas, ícone do app aberto em ouro,
+## bloqueados em cinza, hora e bateria reais e o botão Fechar celular. Fica sempre na tela,
+## mesmo com o painel aberto. Coordenadas locais do manifesto celular_v4 (carcaça 190×354).
 
-const PASTA_ICONES := "res://assets/art/ui/celular_v3/icones/"
-const CELULA := Vector2(54, 74)
-const GRADE_ORIGEM := Vector2(2, 43)
-## [id ou "", rótulo, ícone, página, estado]
-## estado: ativo, bloqueado, planejado
+const PASTA_ICONES := "res://assets/art/ui/celular_v4/icones/"
+const CABECALHO := Rect2(14, 39, 162, 43)
+const GRADE := Rect2(14, 87, 162, 195)
+const CELULA := Vector2(54, 65)
+const PAGINACAO := Rect2(14, 287, 162, 24)
+const FECHAR := Rect2(14, 314, 162, 23)
+## [id ou "", rótulo, ícone, página, estado]. estado: ativo, bloqueado, planejado.
+## Rotas reais: vagas = Linkadão, empregos = Contratos. Estudos e Evolução não têm rota.
 const APPS := [
 	["vagas", "Linkadão", "linkadao.png", 0, "ativo"],
 	["empregos", "Contratos", "empregos.png", 0, "ativo"],
@@ -25,18 +30,22 @@ const APPS := [
 
 var _primeiro: Button
 var _pagina := 0
+var _selecionado := ""
 var _hora: Label
 var _bateria: Label
 var _grade: Control
 var _indicador: Label
+var _pontos: Label
 var _aviso_home: Label
 var _botoes: Array[Button] = []
 var _arrasto := Vector2.ZERO
 var _arrastando := false
+var _tween_aviso: Tween
 
 
 func _ready() -> void:
-	size = Vector2(166, 318)
+	size = Vector2(190, 354)
+	mouse_filter = Control.MOUSE_FILTER_PASS
 	montar()
 
 
@@ -51,70 +60,52 @@ func subtitulo() -> String:
 
 func montar() -> void:
 	_pagina = celular.pagina_home() if celular else 0
-	_hora = Label.new()
-	_hora.position = Vector2(2, 2)
-	_hora.size = Vector2(80, 18)
-	_hora.add_theme_font_size_override("font_size", 16)
-	_hora.add_theme_color_override("font_color", Paleta.PAPEL)
+	_hora = _rotulo("", Rect2(CABECALHO.position, Vector2(80, 18)), 17, TemaCelularV4.CREME)
 	add_child(_hora)
-	_bateria = Label.new()
-	_bateria.position = Vector2(84, 2)
-	_bateria.size = Vector2(80, 18)
+	_bateria = _rotulo("", Rect2(CABECALHO.position + Vector2(82, 0), Vector2(80, 18)), 17, TemaCelularV4.VERDE)
 	_bateria.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_bateria.add_theme_font_size_override("font_size", 16)
-	_bateria.add_theme_color_override("font_color", Paleta.AMARELO)
 	add_child(_bateria)
-	var marca := Label.new()
-	marca.text = "Vida de Dev"
-	marca.position = Vector2(2, 20)
-	marca.size = Vector2(162, 18)
+	var marca := _rotulo("</> Vida de Dev </>", Rect2(CABECALHO.position + Vector2(0, 21), Vector2(162, 20)), 16, TemaCelularV4.OURO)
 	marca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	marca.add_theme_font_size_override("font_size", 14)
-	marca.add_theme_color_override("font_color", Paleta.AMARELO)
 	add_child(marca)
 
 	_grade = Control.new()
-	_grade.position = GRADE_ORIGEM
-	_grade.size = Vector2(162, 222)
+	_grade.name = "Grade"
+	_grade.position = GRADE.position
+	_grade.size = GRADE.size
+	_grade.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_grade)
 
-	var rodape := Control.new()
-	rodape.position = Vector2(2, 272)
-	rodape.size = Vector2(162, 43)
-	add_child(rodape)
-	var anterior := _botao_nav("‹", Vector2(0, 0), Vector2(36, 20), _ir_pagina.bind(-1))
-	rodape.add_child(anterior)
-	_indicador = Label.new()
-	_indicador.position = Vector2(37, 0)
-	_indicador.size = Vector2(88, 20)
+	var nav := Control.new()
+	nav.name = "Paginacao"
+	nav.position = PAGINACAO.position
+	nav.size = PAGINACAO.size
+	add_child(nav)
+	nav.add_child(_botao_nav("‹", Vector2(0, 0), Vector2(34, 24), _ir_pagina.bind(-1), "Anterior"))
+	_pontos = _rotulo("", Rect2(36, -2, 90, 12), 12, TemaCelularV4.OURO)
+	_pontos.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nav.add_child(_pontos)
+	_indicador = _rotulo("", Rect2(36, 8, 90, 16), 15, TemaCelularV4.CREME)
 	_indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_indicador.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_indicador.add_theme_font_size_override("font_size", 14)
-	_indicador.add_theme_color_override("font_color", Paleta.PAPEL)
-	rodape.add_child(_indicador)
-	var proxima := _botao_nav("›", Vector2(126, 0), Vector2(36, 20), _ir_pagina.bind(1))
-	rodape.add_child(proxima)
-	var dormir := Button.new()
-	dormir.text = "Dormir"
-	dormir.position = Vector2(0, 22)
-	dormir.size = Vector2(78, 20)
-	dormir.add_theme_font_size_override("font_size", 14)
-	dormir.pressed.connect(celular.dormir)
-	rodape.add_child(dormir)
-	var fechar := Button.new()
-	fechar.text = "Fechar"
-	fechar.position = Vector2(84, 22)
-	fechar.size = Vector2(78, 20)
-	fechar.add_theme_font_size_override("font_size", 14)
-	fechar.pressed.connect(celular.fechar)
-	rodape.add_child(fechar)
+	nav.add_child(_indicador)
+	nav.add_child(_botao_nav("›", Vector2(128, 0), Vector2(34, 24), _ir_pagina.bind(1), "Proxima"))
 
-	_aviso_home = Label.new()
-	_aviso_home.position = Vector2(2, 248)
-	_aviso_home.size = Vector2(162, 22)
+	var fechar := Button.new()
+	fechar.name = "FecharCelular"
+	fechar.text = "✕ Fechar"
+	fechar.position = FECHAR.position
+	fechar.size = FECHAR.size
+	fechar.add_theme_font_size_override("font_size", 15)
+	TemaCelularV4.aplicar(fechar)
+	fechar.pressed.connect(_fechar_celular)
+	add_child(fechar)
+
+	# Aviso curto sobre a linha da marca, com fundo próprio: não cobre ícones nem rótulos.
+	_aviso_home = _rotulo("", Rect2(CABECALHO.position + Vector2(0, 21), Vector2(162, 20)), 15, TemaCelularV4.FUNDO)
 	_aviso_home.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_aviso_home.add_theme_font_size_override("font_size", 13)
-	_aviso_home.add_theme_color_override("font_color", Paleta.AMARELO)
+	_aviso_home.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_aviso_home.clip_text = true
+	_aviso_home.add_theme_stylebox_override("normal", TemaCelularV4.caixa(TemaCelularV4.OURO, TemaCelularV4.OURO, 1, 4))
 	_aviso_home.visible = false
 	add_child(_aviso_home)
 
@@ -123,14 +114,20 @@ func montar() -> void:
 
 
 func primeiro_foco() -> Control:
+	for b in _botoes:
+		if str(b.get_meta("app_id", "")) == _selecionado and _selecionado != "":
+			return b
 	return _primeiro
 
 
 func atualizar_status(s: GameState) -> void:
+	if s == null:
+		return
 	if _hora:
 		_hora.text = GameClock.formatar_hora(s.minuto)
 	if _bateria:
-		_bateria.text = "%d%%" % s.energia
+		# A bateria do aparelho é a energia do dev: mesmo número do HUD.
+		_bateria.text = "%d%% ▮" % s.energia
 
 
 func pagina() -> int:
@@ -144,13 +141,47 @@ func mostrar_pagina(p: int) -> void:
 	_montar_pagina()
 
 
-func _montar_pagina() -> void:
+## Destaca em ouro o app aberto no painel ("" sem painel). Não muda de página.
+func marcar_selecionado(id: String) -> void:
+	_selecionado = id
+	for b in _botoes:
+		_pintar(b)
+
+
+func selecionado() -> String:
+	return _selecionado
+
+
+func botoes() -> Array[Button]:
+	return _botoes
+
+
+func atualizar_badges() -> void:
+	_montar_pagina(false)
+
+
+func avisar_home(texto: String) -> void:
+	_aviso_home.text = texto
+	_aviso_home.visible = true
+	if _tween_aviso:
+		_tween_aviso.kill()
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_interval(2.5)
+	_tween_aviso.tween_callback(_aviso_home.hide)
+
+
+func _montar_pagina(focar := true) -> void:
+	var foco_id := ""
+	var dono := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	if dono != null and dono.has_meta("rotulo") and _botoes.has(dono):
+		foco_id = str(dono.get_meta("rotulo"))
 	for filho in _grade.get_children():
 		_grade.remove_child(filho)
 		filho.queue_free()
 	_botoes.clear()
 	_primeiro = null
 	_indicador.text = "%d / 2" % (_pagina + 1)
+	_pontos.text = "● ○" if _pagina == 0 else "○ ●"
 	var i := 0
 	for app in APPS:
 		if int(app[3]) != _pagina:
@@ -162,68 +193,74 @@ func _montar_pagina() -> void:
 			_primeiro = b
 		i += 1
 	_ligar_foco()
-	if _primeiro:
-		_primeiro.grab_focus()
+	if focar:
+		var alvo := primeiro_foco()
+		if foco_id != "":
+			for b in _botoes:
+				if str(b.get_meta("rotulo")) == foco_id:
+					alvo = b
+		if alvo and is_inside_tree():
+			alvo.grab_focus()
 
 
 func _bloco(app: Array, indice: int) -> Button:
 	var coluna := indice % 3
 	var linha := int(indice / 3.0)
 	var b := Button.new()
+	b.name = "App_" + (str(app[0]) if str(app[0]) != "" else str(app[1]))
 	b.position = Vector2(coluna * CELULA.x, linha * CELULA.y)
 	b.size = CELULA
 	b.flat = true
-	b.clip_contents = false
 	b.focus_mode = Control.FOCUS_ALL
 	b.tooltip_text = str(app[1])
 	b.set_meta("app_id", str(app[0]))
 	b.set_meta("estado", str(app[4]))
 	b.set_meta("rotulo", str(app[1]))
 	var icone := TextureRect.new()
+	icone.name = "Icone"
 	icone.texture = load(PASTA_ICONES + str(app[2]))
 	icone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icone.position = Vector2(5, 1)
+	icone.position = Vector2(5, 3)
 	icone.size = Vector2(44, 44)
 	icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(icone)
 	var nome := Label.new()
+	nome.name = "Nome"
 	nome.text = str(app[1])
-	nome.position = Vector2(0, 45)
-	nome.custom_minimum_size = Vector2(54, 28)
-	nome.size = Vector2(54, 28)
+	nome.position = Vector2(0, 47)
+	nome.size = Vector2(54, 16)
 	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nome.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
-	if UiTheme.FONTE_TEXTO:
-		nome.add_theme_font_override("font", UiTheme.FONTE_TEXTO)
-	nome.add_theme_font_size_override("font_size", 11)
-	nome.clip_text = false
+	nome.clip_text = true
 	nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nome)
-	_fixar_rotulo(nome)
+	nome.add_theme_font_size_override("font_size", 13)
+	_caber.call_deferred(nome, 15, 11)
 	var estado := str(app[4])
 	if estado == "ativo":
-		nome.add_theme_color_override("font_color", Paleta.PAPEL)
+		nome.add_theme_color_override("font_color", TemaCelularV4.CREME)
 		b.pressed.connect(_abrir.bind(str(app[0])))
 		var novas := _badge(str(app[0]))
 		if novas > 0:
 			var selo := Label.new()
+			selo.name = "Selo"
 			selo.text = str(novas)
-			selo.position = Vector2(34, 0)
-			selo.size = Vector2(18, 14)
+			selo.position = Vector2(36, -2)
+			selo.size = Vector2(18, 16)
 			selo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			selo.add_theme_font_size_override("font_size", 12)
-			selo.add_theme_color_override("font_color", Paleta.TINTA)
-			selo.add_theme_color_override("font_outline_color", Paleta.AMARELO)
-			selo.add_theme_constant_override("outline_size", 4)
+			selo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			selo.add_theme_font_size_override("font_size", 13)
+			selo.add_theme_color_override("font_color", TemaCelularV4.FUNDO)
+			var fundo := TemaCelularV4.caixa(TemaCelularV4.OURO, TemaCelularV4.FUNDO, 1, 8)
+			fundo.set_content_margin_all(0)
+			selo.add_theme_stylebox_override("normal", fundo)
 			selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(selo)
 	else:
-		icone.modulate = Color(0.55, 0.55, 0.58, 1)
-		nome.add_theme_color_override("font_color", Paleta.TEXTO_DESATIVADO)
-		b.pressed.connect(_indisponivel.bind(str(app[1])))
+		icone.modulate = Color(0.5, 0.5, 0.55, 1)
+		nome.add_theme_color_override("font_color", Color("#818595"))
+		b.pressed.connect(_indisponivel.bind(str(app[1]), estado))
 	b.focus_entered.connect(_pintar.bind(b))
 	b.focus_exited.connect(_pintar.bind(b))
 	b.mouse_entered.connect(_pintar.bind(b))
@@ -233,6 +270,8 @@ func _bloco(app: Array, indice: int) -> Button:
 
 
 func _badge(id: String) -> int:
+	if Game.state == null:
+		return 0
 	if id == "mensagens":
 		return ProcessoSeletivo.nao_lidas(Game.state)
 	if id == "vagas":
@@ -241,55 +280,62 @@ func _badge(id: String) -> int:
 
 
 func _abrir(id: String) -> void:
-	celular.abrir_app(id)
+	if celular:
+		celular.selecionar_app(id)
 
 
-func _indisponivel(rotulo: String) -> void:
-	_aviso_home.text = "%s indisponível." % rotulo
-	_aviso_home.visible = true
-	celular.avisar("%s indisponível." % rotulo)
+func _indisponivel(rotulo: String, estado: String) -> void:
+	var texto := "%s: em breve." % rotulo if estado == "planejado" else "%s indisponível." % rotulo
+	avisar_home(texto)
+
+
+func _fechar_celular() -> void:
+	if celular:
+		celular.fechar()
 
 
 func _ir_pagina(delta: int) -> void:
 	mostrar_pagina(_pagina + delta)
 
 
-func _botao_nav(texto: String, pos: Vector2, tam: Vector2, acao: Callable) -> Button:
+func _botao_nav(texto: String, pos: Vector2, tam: Vector2, acao: Callable, nome: String) -> Button:
 	var b := Button.new()
+	b.name = nome
 	b.text = texto
 	b.position = pos
 	b.size = tam
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 18)
+	TemaCelularV4.aplicar(b)
 	b.pressed.connect(acao)
 	return b
 
 
-func _fixar_rotulo(nome: Label) -> void:
-	nome.custom_minimum_size = Vector2(54, 28)
-	nome.size = Vector2(54, 28)
-	nome.set_deferred("size", Vector2(54, 28))
+func _rotulo(texto: String, r: Rect2, tamanho: int, cor: Color) -> Label:
+	var l := Label.new()
+	l.text = texto
+	l.position = r.position
+	l.size = r.size
+	l.add_theme_font_size_override("font_size", tamanho)
+	l.add_theme_color_override("font_color", cor)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
 
 
 func _pintar(b: Button) -> void:
-	var estilo := StyleBoxFlat.new()
-	var hover := b.is_hovered()
+	var aberto := str(b.get_meta("app_id", "")) == _selecionado and _selecionado != ""
 	var foco := b.has_focus()
-	if foco:
-		estilo.bg_color = Color(Paleta.AZUL_NOITE, 0.55)
-		estilo.border_color = Paleta.AMARELO
-		estilo.set_border_width_all(2)
+	var hover := b.is_hovered()
+	var estilo: StyleBoxFlat
+	if aberto:
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.16), TemaCelularV4.OURO, 2, 4)
+	elif foco:
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.AZUL, 0.12), TemaCelularV4.AZUL, 2, 4)
 	elif hover:
-		estilo.bg_color = Color(Paleta.AZUL_NOITE, 0.35)
-		estilo.border_color = Paleta.PAPEL
-		estilo.set_border_width_all(1)
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.12), TemaCelularV4.LILAS, 1, 4)
 	else:
-		estilo.bg_color = Color(0, 0, 0, 0)
-		estilo.border_color = Color(0, 0, 0, 0)
-		estilo.set_border_width_all(0)
-	b.add_theme_stylebox_override("normal", estilo)
-	b.add_theme_stylebox_override("hover", estilo)
-	b.add_theme_stylebox_override("pressed", estilo)
-	b.add_theme_stylebox_override("focus", estilo)
+		estilo = TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4)
+	for chave in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(chave, estilo)
 
 
 func _ligar_foco() -> void:
@@ -307,31 +353,49 @@ func _ligar_foco() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	var pos := Vector2.ZERO
+	var pressionado := false
+	var solto := false
 	if event is InputEventScreenTouch:
 		var toque := event as InputEventScreenTouch
-		if toque.pressed:
-			_arrasto = toque.position
-			_arrastando = true
-		elif _arrastando:
-			_soltar_swipe(toque.position)
-	elif event is InputEventScreenDrag and _arrastando:
-		pass
-	elif event is InputEventMouseButton:
+		pos = toque.position
+		pressionado = toque.pressed
+		solto = not toque.pressed
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		var mouse := event as InputEventMouseButton
-		if mouse.button_index == MOUSE_BUTTON_LEFT:
-			if mouse.pressed:
-				_arrasto = mouse.position
-				_arrastando = true
-			elif _arrastando:
-				_soltar_swipe(mouse.position)
+		pos = mouse.position
+		pressionado = mouse.pressed
+		solto = not mouse.pressed
+	else:
+		return
+	if pressionado:
+		_arrasto = pos
+		_arrastando = true
+	elif solto and _arrastando:
+		_soltar_swipe(pos)
 
 
 func _soltar_swipe(fim: Vector2) -> void:
 	_arrastando = false
 	var delta := fim.x - _arrasto.x
-	if absf(delta) < 40.0:
-		return
-	if absf(fim.y - _arrasto.y) > absf(delta):
+	if absf(delta) < 40.0 or absf(fim.y - _arrasto.y) > absf(delta):
 		return
 	mostrar_pagina(_pagina + (-1 if delta > 0.0 else 1))
 	accept_event()
+
+
+## Reduz a fonte do rótulo até o nome inteiro caber na célula (sem abreviar o texto).
+## Mede com a fonte que o rótulo realmente usa (tema do celular), não com a padrão.
+func _caber(rotulo: Label, maior: int, menor: int) -> void:
+	if not is_instance_valid(rotulo) or not rotulo.is_inside_tree():
+		return
+	var largura := rotulo.size.x
+	rotulo.clip_text = false
+	var tam := maior
+	while tam >= menor:
+		rotulo.add_theme_font_size_override("font_size", tam)
+		if rotulo.get_minimum_size().x <= largura or tam == menor:
+			break
+		tam -= 1
+	rotulo.clip_text = true
+	rotulo.size = Vector2(largura, rotulo.size.y)

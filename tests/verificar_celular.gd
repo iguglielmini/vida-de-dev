@@ -48,6 +48,15 @@ func _limites(app: Control) -> void:
 	_verificar(rolagem.get_global_rect().end.y <= app.get("_rodape").global_position.y, "texto não cobre botões")
 
 
+func _dentro_de(no: Node, nome: String) -> bool:
+	var pai := no.get_parent()
+	while pai != null:
+		if pai.name == nome:
+			return true
+		pai = pai.get_parent()
+	return false
+
+
 func _rodar() -> void:
 	create_timer(40.0).timeout.connect(func():
 		printerr("Verificação da interface excedeu 40 segundos.")
@@ -70,7 +79,7 @@ func _rodar() -> void:
 	_game.state = GameState.from_dict({"schema_version": 4})
 	_celular.abrir_app("vagas")
 	await _acomodar()
-	# Linkadão V1: o lado negativo e o requisito ficam no detalhe da vaga, não no cartão.
+	# Linkadão (V1 e V4): o lado negativo e o requisito ficam no detalhe da vaga, não no cartão.
 	var linkadao: Control = _celular._app
 	for vaga in _game.state.vagas:
 		linkadao.abrir_detalhe(vaga["id"])
@@ -81,7 +90,8 @@ func _rodar() -> void:
 		for rotulo in rotulos:
 			if rotulo.text == "Na prática: " + Catalogo.lado_negativo_da_vaga(vaga):
 				negativas += 1
-				_verificar(rotulo.get_theme_color("font_color") == Paleta.ROSA, "lado negativo em vermelho")
+				# Celular V4: o lado negativo fica no bloco "Pontos negativos" (borda coral), texto creme.
+				_verificar(_dentro_de(rotulo, "Negativos"), "lado negativo no bloco de negativos")
 			if str(rotulo.text) == str(vaga["requisito"]):
 				requisitos += 1
 		_verificar(negativas == 1, "cada vaga tem seu lado negativo")

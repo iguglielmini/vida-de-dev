@@ -261,6 +261,19 @@ func _abrir_celular() -> void:
 	palco.add_child(celular)
 	# Fica abaixo da pausa e do fim do dia, para eles aparecerem por cima.
 	palco.move_child(celular, _pausa.get_index())
+	# Celular V4: HUD e comandos da moradia saem de cena durante a consulta e voltam
+	# no mesmo estado ao fechar, com o foco de volta no botão do celular.
+	var hud_visivel := {}
+	for no in _hud():
+		hud_visivel[no] = no.visible
+		no.visible = false
+	var aviso_visivel := _aviso_chip.visible
+	_aviso_chip.visible = false
+	celular.fechado.connect(func() -> void:
+		for no in hud_visivel:
+			if is_instance_valid(no):
+				no.visible = hud_visivel[no]
+		_aviso_chip.visible = aviso_visivel and _aviso_chip.modulate.a > 0.0)
 	celular.fechado.connect(%Celular.grab_focus)
 	celular.fechado.connect(_atualizar_notificacoes)
 

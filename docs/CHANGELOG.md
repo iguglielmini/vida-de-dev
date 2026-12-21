@@ -1,5 +1,16 @@
 # Registro
 
+## 2026-12-21 — Celular V4 e Linkadão V4
+
+Candidato a aceite em janela real. O V3 paisagem foi reprovado pelo proprietário e ficou só para rollback. Sem mudança de economia, save (schema 14), relógio, catálogo de empresas, habilidades, personagem ou regras de recrutamento.
+
+- Pacote `vida-de-dev-celular-v4-linkadao-assets.zip` integrado de forma seletiva: `assets/art/ui/celular_v4/` (molduras, 15 ícones, 12 glifos, manifesto), tema em `ui/celular_v4/tema_celular_v4.gd`, frases em `data/linkadao/frases_candidaturas_v4.json`, referências em `referencia/celular/v4/`. A prova isolada não entrou. `tools/validar_celular_v4.py` aceita o layout do repositório.
+- Celular: telefone retrato fixo em (624,18), home sempre interativa, um painel único em (20,18,584,354) que troca de conteúdo, Esc em camadas, confirmação modal acima de tudo, reduzir movimento sem transição. Home sem Dormir (a quitinete mantém o botão).
+- Quitinete: HUD escondido durante a consulta e restaurado ao fechar, com foco no botão Celular.
+- Linkadão: Vagas, Detalhe, Candidaturas e detalhe da candidatura no mesmo painel. Candidatura com confirmação; Cancelar não muda nada; uma chamada a `Linkadao.candidatar`. Status com rótulo real e grupo visual (`StatusCandidaturaV4`): proposta não é contratado, ghosting não é rejeição, etapas fora dos grupos ficam neutras. Frase estável por hash, sem RNG da partida.
+- Testes: `tests/test_celular_v4.gd` novo; `tests/verificar_linkadao.gd` reescrito para o V4 (a versão V1 está em `referencia/linkadao/v1_rollback/`); `tests/verificar_regressoes.gd` usa a largura 552 do manifesto. Testes e captura do V3 foram para `referencia/celular/v3_rollback/tests/`, então a contagem da suíte muda. Captura: `tests/capturar_celular_v4.gd` e `tools/montar_gif_celular_v4.py`.
+- Lacuna: não há histórico de eventos da candidatura no save; o detalhe declara isso.
+
 ## 2026-12-21 — Celular V3 candidato
 
 Candidato a aceite visual. Sem mudança de save, economia ou IDs de app.

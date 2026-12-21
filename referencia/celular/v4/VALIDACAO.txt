@@ -1,0 +1,4 @@
+Validação local em Godot 4.8.stable.
+Python: 265 verificações OK; 29 PNGs, 8 rotas, 34 frases principais e 10 contextuais.
+Godot headless: 45 verificações OK.
+Sem teste com janela ou execução do jogo real. Mockups são referências ilustrativas.

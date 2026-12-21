@@ -77,3 +77,4 @@ res://ui/cinematica_chegada.gd
 res://scenes/celular/app_inicio.gd
 res://scenes/celular/celular.tscn
 res://tests/verificar_consequencias.gd
+res://tests/capturar_celular_v4.gd

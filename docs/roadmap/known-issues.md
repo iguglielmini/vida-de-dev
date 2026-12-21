@@ -26,6 +26,6 @@
 - O validador lista caminhos preparados ausentes. Isso é esperado.
 
 - O Linkadão V1 está integrado como candidato. A suíte, a verificação de interface e as capturas ainda não rodaram depois da integração. Logos são provisórios, gerados por código. Os nomes das empresas são paródia de marcas reais e precisam de revisão antes de uso comercial. Perfis QA, Suporte, Produto e Consultoria não têm stack no jogo e são ignorados ao sortear a vaga. Com o catálogo, os tipos "agro" e "agencia" não aparecem mais no feed das regiões jogáveis: nenhuma das 37 empresas tem setor ligado a agro, e as duas de agência são de regiões futuras. 23 empresas de regiões futuras não aparecem. As 12 características de RPG não têm efeito nem valores.
-- O Celular V3 está integrado como candidato. Falta o aceite visual. A pose de contato cobre só um preset e não está aprovada. Estudos e Evolução são só arte.
+- O Celular V4 está integrado como candidato a aceite em janela real. Falta o aceite visual do proprietário. Os apps além do Linkadão só foram encaixados na área segura do painel, sem redesenho. O save não guarda histórico de eventos da candidatura: o detalhe mostra só estado e datas salvas. A pose de contato com o celular continua não aprovada.
 
 Estes itens continuam abertos.

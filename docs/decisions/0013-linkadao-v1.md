@@ -113,3 +113,5 @@ Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#g
 | Compatibilidade | Schema 14 intacto; `empresa_id` opcional nas vagas |
 
 O pacote `vida-de-dev-adr-roadmap-v1-v2-v3.zip` trazia um ADR "Linkadão e recrutamento" (número 0016 no pacote). Ele não virou ADR separado, para não duplicar este. O que era novo, atributos e origem na entrevista e o estágio, está no [ADR 0017](v1/0017-recrutamento-entrevista-e-estagio.md). O feed social é V2, no [ADR 0021](v2/0021-linkadao-rede-social.md).
+
+Atualização de 2026-12-21: a apresentação do app passou ao layout V4 (painel inteiro à esquerda do telefone retrato), com confirmação de candidatura, aba Candidaturas com grupos visuais e detalhe da candidatura. A decisão deste ADR (catálogo, camadas e regras de recrutamento existentes) não mudou. Detalhe em `docs/art/production/celular-v4-integracao.md`. Aceite visual pendente.

@@ -46,7 +46,7 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 - Comportamentos autônomos dos pets V2 integrados como candidato. Déficits no schema 14. A casa ainda não autoriza comida nem água. O aceite de gameplay ainda não está registrado. Novas funcionalidades de cuidado, recurso, bônus e interação ficam adiadas. Ver ADR 0011, PROPOSTO.
 
 - Introdução de partida nova integrada como candidato (2026-12-21): Novo Jogo abre direto a quitinete jogável, chegada pela porta com a aparência real, pet, aviso do Linkadão com valores reais, relógio parado até Continuar. `scenes/mudanca` virou rollback. Sem aceite visual. ADR 0020 (V1).
-- Celular V3 integrado como candidato (2026-12-21): home vertical, apps reais em paisagem, overlay em `CanvasLayer`. IDs intactos. Pose de contato não entra. Sem aceite visual.
+- Celular V4 integrado como candidato a aceite em janela real (2026-12-21): telefone retrato fixo, painel único à esquerda, Linkadão V4 (Vagas, Detalhe, Candidaturas e detalhe da candidatura) com confirmação e status apresentados a partir do estado real. O V3 paisagem foi reprovado e ficou para rollback. Os demais apps só se adaptaram à área segura do painel. Sem aceite visual. ADR 0004 e 0013.
 
 ## Implementado parcialmente
 
