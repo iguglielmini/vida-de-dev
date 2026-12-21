@@ -57,6 +57,7 @@ var _layout: Dictionary = {}
 var _rota_pet_nav := false
 var _destino_dev := Vector2.ZERO
 var _destino_pet_chegada := Vector2.ZERO
+var _rota_do_motor := false # a rota em andamento foi pedida pelo motor (passeio, sono, pote)
 
 
 func _ready() -> void:
@@ -507,6 +508,9 @@ func _seguir_pet() -> void:
 		return
 	if _rota != null and _rota.em_rota():
 		return
+	# Só segue o dono quando está à toa: não levanta de dormir, comer ou latir para andar.
+	if _motor != null and _motor.estado != CatalogoPets.descanso(_tipo_pet, false):
+		return
 	if _pe_do_pet().distance_to(_pe_dev_logico) < 78.0:
 		return
 	if _sorteio.randf() > 0.02:
@@ -529,7 +533,7 @@ func _ligar_motor(pet: Dictionary) -> void:
 	_motor = MotorScript.new()
 	_rota = RotaScript.new()
 	_motor.configurar(_raca_pet, pet, int(_sorteio.randi()), {"rota_timeout_s": 24.0})
-	_motor.estado_mudou.connect(func(_estado: String) -> void: _aplicar_estado())
+	_motor.estado_mudou.connect(_ao_estado_motor)
 	_motor.destino_solicitado.connect(_ao_destino)
 	_motor.consumo_solicitado.connect(_ao_consumo)
 	_motor.necessidades_mudaram.connect(func(_valores: Dictionary) -> void: _gravar_necessidades())
@@ -570,6 +574,7 @@ func _ao_destino(destino: String, token: int) -> void:
 	else:
 		_rota.iniciar(token, PackedVector2Array([alvo]), velocidade)
 		_rota_pet_nav = false
+	_rota_do_motor = true
 	_andando = true
 	_deslocou_pet = false
 	_aplicar_estado()
@@ -581,6 +586,7 @@ func _ao_chegar(token: int) -> void:
 	_andando = false
 	_deslocou_pet = false
 	_rota_pet_nav = false
+	_rota_do_motor = false
 	_no_ar = false
 	_motor.chegou_destino(token, _contexto())
 	_aplicar_estado()
@@ -634,23 +640,50 @@ func _ir_pet_para(destino: Vector2) -> bool:
 	var vel := VEL_PET_GATO if _tipo_pet == "gato" else VEL_PET_CAO
 	_rota.iniciar(maxi(1, _token_dev + 50), rota, vel)
 	_rota_pet_nav = circulacao_casa
+	_rota_do_motor = false
 	_andando = true
 	return true
 
 
+## A animação segue o que o pet está fazendo de verdade na tela, não só o pedido do motor.
+## Em rota: anda (parado, com reduzir movimento). Parado com o motor em "andar": descanso.
+## Fora de rota: a ação do motor (dormir, comer, latir...). Assim ele nunca desliza deitado
+## nem atravessa a casa em pé parado.
 func _aplicar_estado() -> void:
 	if _pet == null or _motor == null:
 		return
+	_pet.tocar(acao_visual())
+
+
+func acao_visual() -> String:
+	if _motor == null:
+		return ""
 	var acao := _motor.estado
-	if acao == "":
-		return
-	if acao == "andar" and _reduzir_movimento():
-		acao = CatalogoPets.descanso(_tipo_pet, true)
-	elif acao == "andar" and not _andando and (_rota == null or not _rota.em_rota()):
-		acao = CatalogoPets.descanso(_tipo_pet, false)
-	elif acao == "andar" and not _deslocou_pet and (_rota == null or not _rota.em_rota()):
-		acao = CatalogoPets.descanso(_tipo_pet, false)
-	_pet.tocar(acao)
+	if _pet_em_rota():
+		return CatalogoPets.descanso(_tipo_pet, true) if _reduzir_movimento() else "andar"
+	if acao == "andar" or acao == "":
+		return CatalogoPets.descanso(_tipo_pet, _reduzir_movimento())
+	return acao
+
+
+func _pet_em_rota() -> bool:
+	return _rota != null and _rota.em_rota() and _tipo_pet != "peixe"
+
+
+## O motor mudou de ideia: se começou uma ação (dormir, comer, latir, carinho) ou desistiu da
+## própria rota (tempo esgotado), o pet para onde está em vez de continuar deslizando.
+## Na chegada pela porta a rota é da cena e não é interrompida.
+func _ao_estado_motor(estado: String) -> void:
+	if estado != "andar" and _pet_em_rota() and not chegada_ativa:
+		var descanso := CatalogoPets.descanso(_tipo_pet, false)
+		if estado != descanso or _rota_do_motor:
+			_rota.cancelar()
+			_rota_do_motor = false
+			_rota_pet_nav = false
+			_andando = false
+			_deslocou_pet = false
+			_no_ar = false
+	_aplicar_estado()
 
 
 func _reduzir_movimento() -> bool:

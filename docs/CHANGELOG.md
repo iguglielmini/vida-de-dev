@@ -1,5 +1,15 @@
 # Registro
 
+## 2026-12-21 — Animação do pet na casa segue o deslocamento
+
+Correção. O cachorro andava deitado ou deslizava em pé sem a passada.
+
+- Causa: a animação vinha só do estado do motor do pet. Rotas pedidas pela cena (seguir o dono, entrar pela porta) moviam o pet com o motor em "parado", "dormir" ou "latir". Quando o motor desistia da própria rota por tempo, o pet continuava andando já em "parado".
+- `Moradores.acao_visual()`: em rota, toca "andar" (descanso com reduzir movimento). Parado com o motor em "andar", toca o descanso. Fora de rota, a ação do motor.
+- Quando o motor começa uma ação (dormir, comer, latir, carinho) ou desiste da própria rota, a rota é cancelada e o pet para onde está. A chegada pela porta não é interrompida.
+- O pet só segue o dono quando está à toa.
+- Verificação nova: `tests/verificar_animacao_pet_casa.gd`.
+
 ## 2026-12-21 — Linkadão V1 candidato
 
 Candidato a aceite visual. Os testes não foram rodados nesta máquina; o proprietário roda no Mac.
