@@ -78,13 +78,13 @@ func test_pausa_nao_desloca_nem_avanca_fase() -> void:
 	igual(CatalogoCaminhadaV3A.avancar_fase(0.4, 0.0, 180.0), 0.4, "sem distância a fase fica")
 
 
-func test_arquivos_do_piloto_existem_e_a_casa_nao_anda() -> void:
+func test_arquivos_do_piloto_existem_e_a_casa_pode_andar() -> void:
 	for preset in CatalogoCaminhadaV3A.PRESETS:
 		igual(CatalogoCaminhadaV3A.ausentes(preset).size(), 0, preset + " completo")
 	var casa := FileAccess.get_file_as_string("res://scenes/casa/casa.gd")
-	verdadeiro(not casa.contains("definir_caminhada"), "casa sem caminhada")
+	verdadeiro(casa.contains("ativar_circulacao"), "casa liga circulação candidata")
 	var moradores := FileAccess.get_file_as_string("res://ui/moradores.gd")
-	verdadeiro(not moradores.contains("definir_caminhada"), "moradores sem caminhada")
+	verdadeiro(moradores.contains("definir_caminhada"), "moradores pedem a pose ao compositor único")
 	igual(CatalogoCaminhadaV3A.direcao_do_vetor(Vector2(10, 1)), "direita", "vetor lateral")
 	igual(CatalogoCaminhadaV3A.direcao_do_vetor(Vector2(-10, 1)), "esquerda", "vetor esquerda")
 	igual(CatalogoCaminhadaV3A.direcao_do_vetor(Vector2(1, 10)), "frente", "vetor frente")

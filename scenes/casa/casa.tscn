@@ -55,6 +55,13 @@ offset_bottom = 390.0
 mouse_filter = 2
 script = ExtResource("3_moradores")
 
+[node name="PisoClique" type="Control" parent="Palco"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 844.0
+offset_bottom = 390.0
+mouse_filter = 0
+
 [node name="Noite" type="ColorRect" parent="Palco"]
 unique_name_in_owner = true
 layout_mode = 0
@@ -68,6 +75,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 168.0
 offset_bottom = 60.0
+z_index = 400
 theme_type_variation = &"Chip"
 
 [node name="Itens" type="VBoxContainer" parent="Palco/ChipTempo"]
@@ -94,6 +102,7 @@ offset_left = 636.0
 offset_top = 8.0
 offset_right = 836.0
 offset_bottom = 60.0
+z_index = 400
 theme_type_variation = &"Chip"
 
 [node name="Itens" type="VBoxContainer" parent="Palco/ChipStatus"]
@@ -135,6 +144,7 @@ offset_left = 222.0
 offset_top = 66.0
 offset_right = 622.0
 offset_bottom = 96.0
+z_index = 400
 mouse_filter = 2
 theme_type_variation = &"Chip"
 
@@ -152,6 +162,7 @@ offset_left = 436.0
 offset_top = 340.0
 offset_right = 836.0
 offset_bottom = 382.0
+z_index = 400
 theme_override_constants/separation = 8
 alignment = 2
 
@@ -176,6 +187,7 @@ visible = false
 layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
+z_index = 410
 
 [node name="Escurecer" type="ColorRect" parent="Palco/Pausa"]
 layout_mode = 0
@@ -221,6 +233,7 @@ visible = false
 layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
+z_index = 410
 
 [node name="Escurecer" type="ColorRect" parent="Palco/FimDoDia"]
 layout_mode = 0

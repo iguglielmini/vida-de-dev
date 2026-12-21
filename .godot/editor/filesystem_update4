@@ -41,3 +41,11 @@ res://ui/pose_contato_novo_jogo.gd
 res://ui/tema_novo_jogo_v2.gd
 res://core/validacao_novo_jogo.gd
 res://core/catalogo_moradias_v1.gd
+res://autoload/settings.gd
+res://scenes/opcoes/opcoes.gd
+res://scenes/opcoes/opcoes.tscn
+res://tests/test_caminhada_v3a.gd
+res://ui/compositor_moradia.gd
+res://core/catalogo_porta_v3b.gd
+res://tests/test_moradia_v3b.gd
+res://tests/verificar_moradia_v3b.gd

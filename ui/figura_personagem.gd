@@ -4,7 +4,7 @@ extends Control
 ## Combinação completa usa o PaperDoll. Sem arquivo, fica o desenho provisório.
 ## A pose padrão é a frontal em pé. A respiração só troca corpo, roupa e um pixel da cabeça.
 ## O posto troca o desenho inteiro pela pose de costas. Sem rosto frontal em cima.
-## A caminhada V3A é candidata e só entra quando a aparência fecha o piloto exato.
+## A caminhada candidata só entra quando a aparência fecha um preset exato V3A ou V3B.1.
 
 var _provisorio: BonecoDev
 var _paper: PaperDoll
@@ -18,6 +18,8 @@ var _posto_ligados: Dictionary = {}
 var _caminhada_direcao := ""
 var _caminhada_quadro := 0
 var _caminhada_andando := false
+var _repouso_direcao := "frente"
+var _alcance := false
 var aparencia: Dictionary = {}
 static var _texturas_caminhada: Dictionary = {}
 
@@ -34,7 +36,7 @@ func _init() -> void:
 
 
 func _process(delta: float) -> void:
-	if _posto_quadro != "" or _caminhada_andando:
+	if _posto_quadro != "" or _caminhada_andando or _alcance or _repouso_direcao != "frente":
 		return
 	var mudou_emocao := _rosto.avancar(delta)
 	if not _paper.visible and not CatalogoPaper.combinacao_pronta(aparencia):
@@ -58,6 +60,8 @@ func definir(dados: Dictionary, sentado := false, escala_provisoria := 1) -> voi
 	_escala_provisoria = escala_provisoria
 	_posto_quadro = ""
 	_posto_ligados = {}
+	_alcance = false
+	_repouso_direcao = "frente"
 	_limpar_caminhada()
 	_aplicar()
 
@@ -84,26 +88,45 @@ func em_posto() -> bool:
 
 
 ## Pose de caminhada do piloto. Recusa aparência sem preset. Não troca a figura.
-## Parado volta ao Paper Doll frontal. Frente reusa cabeça e cabelo aprovados.
-func definir_caminhada(dados: Dictionary, direcao: String, quadro: int, andando: bool) -> bool:
+## Parado frontal volta ao Paper Doll. Frente V3A reusa cabeça e cabelo aprovados.
+func definir_caminhada(dados: Dictionary, direcao: String, quadro: int, andando: bool, direcao_repouso: String = "frente") -> bool:
 	aparencia = dados
 	_posto_quadro = ""
 	_posto_ligados = {}
+	_alcance = false
+	_repouso_direcao = direcao_repouso if direcao_repouso in CatalogoCaminhada.DIRECOES else "frente"
 	if not andando:
 		_limpar_caminhada()
 		_aplicar()
-		return CatalogoCaminhadaV3A.preset_de(dados) != ""
-	var preset := CatalogoCaminhadaV3A.preset_de(dados)
-	if preset == "" or direcao not in CatalogoCaminhadaV3A.DIRECOES:
+		return CatalogoCaminhada.preset_de(dados) != ""
+	var preset := CatalogoCaminhada.preset_de(dados)
+	if preset == "" or direcao not in CatalogoCaminhada.DIRECOES:
 		_limpar_caminhada()
 		_aplicar()
 		return false
 	_caminhada_andando = true
 	_caminhada_direcao = direcao
-	_caminhada_quadro = clampi(quadro, 0, CatalogoCaminhadaV3A.QUADROS - 1)
+	_caminhada_quadro = clampi(quadro, 0, CatalogoCaminhada.QUADROS - 1)
 	_rosto.parar_animacao()
 	_rosto.parar_respiracao()
 	return _aplicar_caminhada(preset)
+
+
+func definir_alcance(dados: Dictionary) -> bool:
+	aparencia = dados
+	_posto_quadro = ""
+	_posto_ligados = {}
+	_limpar_caminhada()
+	_repouso_direcao = "frente"
+	var preset := CatalogoCaminhada.preset_de(dados)
+	if not CatalogoCaminhada.tem_alcance(preset):
+		_alcance = false
+		_aplicar()
+		return false
+	_alcance = true
+	_rosto.parar_animacao()
+	_rosto.parar_respiracao()
+	return _aplicar_alcance()
 
 
 func em_caminhada() -> bool:
@@ -188,11 +211,20 @@ func _movimento_reduzido() -> bool:
 
 
 func _aplicar(quadro: String = "") -> void:
+	if _alcance:
+		if _aplicar_alcance():
+			return
+		_alcance = false
 	if _caminhada_andando:
-		var piloto := CatalogoCaminhadaV3A.preset_de(aparencia)
+		var piloto := CatalogoCaminhada.preset_de(aparencia)
 		if piloto != "" and _aplicar_caminhada(piloto):
 			return
 		_limpar_caminhada()
+	if not _caminhada_andando and _repouso_direcao != "frente":
+		var preset_repouso := CatalogoCaminhada.preset_de(aparencia)
+		if CatalogoCaminhada.tem_repouso_direcional(preset_repouso) and _aplicar_repouso(preset_repouso):
+			return
+		_repouso_direcao = "frente"
 	if _posto_quadro != "":
 		var preset := PostoV1.preset_de(aparencia)
 		if preset != "":
@@ -255,6 +287,34 @@ func _aplicar_caminhada(preset: String) -> bool:
 	return true
 
 
+func _aplicar_repouso(preset: String) -> bool:
+	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_repouso(_repouso_direcao), "repouso_%s" % _repouso_direcao)
+	if img.get_width() != ContratoPersonagem.largura() or img.get_height() != ContratoPersonagem.altura():
+		return false
+	_paper.visible = true
+	_provisorio.visible = false
+	_paper.aplicar_imagem(img, 1)
+	size = _paper.size
+	custom_minimum_size = size
+	_quadro_mostrado = "repouso_%s" % _repouso_direcao
+	_ar_mostrado = "base"
+	return preset != ""
+
+
+func _aplicar_alcance() -> bool:
+	var img := _imagem_arquivo(CatalogoCaminhadaV3B.relativo_alcance(), "alcance")
+	if img.get_width() != ContratoPersonagem.largura() or img.get_height() != ContratoPersonagem.altura():
+		return false
+	_paper.visible = true
+	_provisorio.visible = false
+	_paper.aplicar_imagem(img, 1)
+	size = _paper.size
+	custom_minimum_size = size
+	_quadro_mostrado = "alcance"
+	_ar_mostrado = "base"
+	return true
+
+
 func _imagem_caminhada(preset: String, direcao: String, quadro: int) -> Image:
 	var chave := "%s_%s_%d" % [preset, direcao, quadro]
 	if _texturas_caminhada.has(chave):
@@ -263,7 +323,12 @@ func _imagem_caminhada(preset: String, direcao: String, quadro: int) -> Image:
 	var w := ContratoPersonagem.largura()
 	var h := ContratoPersonagem.altura()
 	var img := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
-	if direcao == "frente":
+	if CatalogoCaminhada.familia(preset) == "v3b":
+		var sprite_v3b := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3B.relativo_direcao(direcao, quadro)))
+		if sprite_v3b.get_width() != w or sprite_v3b.get_height() != h:
+			return Image.new()
+		img.blend_rect(sprite_v3b, Rect2i(0, 0, w, h), Vector2i.ZERO)
+	elif direcao == "frente":
 		var corpo := _rgba(PaperDoll.carregar(CatalogoCaminhadaV3A.relativo_corpo(preset, quadro)))
 		if corpo.get_width() != w or corpo.get_height() != h:
 			return Image.new()
@@ -280,6 +345,15 @@ func _imagem_caminhada(preset: String, direcao: String, quadro: int) -> Image:
 		if sprite.get_width() != w or sprite.get_height() != h:
 			return Image.new()
 		img.blend_rect(sprite, Rect2i(0, 0, w, h), Vector2i.ZERO)
+	_texturas_caminhada[chave] = img
+	return img
+
+
+func _imagem_arquivo(relativo: String, chave: String) -> Image:
+	if _texturas_caminhada.has(chave):
+		var guardada: Image = _texturas_caminhada[chave]
+		return guardada
+	var img := _rgba(PaperDoll.carregar(relativo))
 	_texturas_caminhada[chave] = img
 	return img
 
@@ -312,7 +386,7 @@ var texture: Texture2D:
 func ancora_pes() -> Vector2:
 	if _posto_quadro != "":
 		return Vector2(PostoV1.ancora_pes())
-	if _caminhada_andando or _paper.visible:
+	if _caminhada_andando or _alcance or _repouso_direcao != "frente" or _paper.visible:
 		var pe := ContratoPersonagem.pes()
 		return Vector2(pe)
 	return Vector2(BonecoDev.CENTRO_X, BonecoDev.LINHA_PE) * float(_provisorio.escala)

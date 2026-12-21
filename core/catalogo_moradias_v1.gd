@@ -254,7 +254,8 @@ static func pe_personagem(moradia: String) -> Vector2:
 
 static func pe_pet(moradia: String) -> Vector2:
 	var pe := pe_personagem(moradia)
-	return Vector2(pe.x + 72.0, pe.y + 4.0)
+	# Fica acima da faixa do HUD e ainda no piso visível.
+	return Vector2(pe.x + 72.0, minf(pe.y + 4.0, 332.0))
 
 
 static func pe_peixe(_moradia: String) -> Vector2:
@@ -280,6 +281,65 @@ static func area_passeio(moradia: String) -> Rect2:
 
 static func caminho_piloto(acao: String, quadro: int) -> String:
 	return "referencia/moradias/v1/piloto_dev/%s/%02d.png" % [acao, quadro]
+
+
+static func arquivo_estrutura(moradia: String) -> String:
+	if moradia == "quitinete":
+		return CatalogoPortaV3B.ESTRUTURA
+	return str(estrutura(moradia).get("arquivo", ""))
+
+
+static func piso_retangulo(moradia: String) -> Rect2:
+	var pontos := piso_palco(moradia)
+	if pontos.size() < 4:
+		return Rect2(42, 300, 760, 62)
+	var min_x := pontos[0].x
+	var max_x := pontos[0].x
+	var min_y := pontos[0].y
+	var max_y := pontos[0].y
+	for p in pontos:
+		min_x = minf(min_x, p.x)
+		max_x = maxf(max_x, p.x)
+		min_y = minf(min_y, p.y)
+		max_y = maxf(max_y, p.y)
+	var topo := min_y + 6.0
+	var fundo := minf(max_y - 2.0, 348.0)
+	return Rect2(min_x + 18.0, topo, maxf(80.0, max_x - min_x - 48.0), maxf(28.0, fundo - topo))
+
+
+static func obstaculos_palco(moradia: String, layout: Dictionary, porta_fechada: bool) -> Array[Rect2]:
+	var saida: Array[Rect2] = []
+	var piso := piso_retangulo(moradia)
+	for peca in pecas(moradia, layout):
+		var vis := area_interacao(peca)
+		var base := vis.end.y
+		# Faixa rasa no pé do móvel: bloqueia atravessar e deixa o corredor da frente.
+		var topo := maxf(piso.position.y - 4.0, base - 12.0)
+		saida.append(Rect2(vis.position.x, topo, vis.size.x, maxf(12.0, base - topo + 2.0)))
+	saida.append(Rect2(436.0, 350.0, 400.0, 40.0))
+	if porta_fechada and moradia == "quitinete":
+		var folha := CatalogoPortaV3B.posicao_folha()
+		var tam := CatalogoPortaV3B.tamanho_folha()
+		saida.append(Rect2(folha.x - 8.0, piso.position.y, tam.x + 24.0, piso.size.y))
+	return saida
+
+
+static func ponto_porta(moradia: String) -> Vector2:
+	var sala := estrutura(moradia)
+	var pe: Array = sala.get("entrada", {}).get("pe", [945, 350])
+	var ponto := para_palco(Vector2(int(pe[0]), int(pe[1])))
+	var piso := piso_retangulo(moradia)
+	ponto.y = clampf(maxf(ponto.y, 328.0), piso.position.y + 4.0, piso.end.y - 4.0)
+	ponto.x = clampf(ponto.x, piso.position.x + 8.0, piso.end.x - 8.0)
+	return ponto
+
+
+static func ponto_dentro(moradia: String) -> Vector2:
+	var porta := ponto_porta(moradia)
+	var piso := piso_retangulo(moradia)
+	var centro := pe_personagem(moradia)
+	centro.y = minf(centro.y, 342.0)
+	return centro
 
 
 static func _vetor(valor: Variant) -> Vector2:

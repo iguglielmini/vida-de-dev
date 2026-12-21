@@ -50,6 +50,14 @@ func _ready() -> void:
 	else:
 		_moradores.canto_pet = CatalogoMoradiasV1.pe_pet("quitinete")
 	_moradores.mostrar(Game.state.personagem, Game.state.pet)
+	if Settings.caminhada_casa:
+		_moradores.ativar_circulacao(CatalogoMoradiasV1.layout_inicial())
+		if Game.chegada_pendente:
+			_moradores.iniciar_chegada()
+		else:
+			Game.chegada_pendente = false
+	var piso: Control = %PisoClique
+	piso.gui_input.connect(_ao_piso)
 	$Palco/ChipStatus.offset_bottom = 82.0
 	_saude_hud = Label.new()
 	_saude_hud.name = "SaudeHud"
@@ -92,17 +100,6 @@ func _exit_tree() -> void:
 	Game.rodando = false
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		if _pausa.visible:
-			_retomar_jogo()
-		elif has_node("Opcoes") or has_node("Palco/Celular"):
-			return # opções e celular cuidam do próprio Esc
-		elif not _fim_do_dia.visible:
-			_pausar()
-		get_viewport().set_input_as_handled()
-
-
 func _notification(what: int) -> void:
 	# No celular, ao sair do app o jogo pausa sozinho.
 	if what == NOTIFICATION_APPLICATION_PAUSED and is_node_ready() and not _fim_do_dia.visible:
@@ -122,7 +119,9 @@ func _atualizar(s: GameState) -> void:
 		$Palco/Botoes/Trabalhar.visible = not s.emprego.is_empty()
 	_moradores.definir_base(Expressoes.do_jogador(s))
 	_quarto.aplicar_estado(s)
+	_quarto.definir_quadro_porta(_moradores.porta_atual())
 	_moradores.modulate = CatalogoMoradiasV1.cor_periodo(CatalogoMoradiasV1.periodo_de(s.minuto))
+	_quarto.modulate = Color.WHITE
 
 
 func _on_evento(nome: String) -> void:
@@ -179,12 +178,14 @@ func _mostrar_fim_do_dia() -> void:
 
 
 func _dormir() -> void:
+	_moradores.cancelar_rotas()
 	_fim_do_dia.hide()
 	Game.dormir()
 	Game.rodando = not Consequencias.encerrado(Game.state)
 
 
 func _pausar() -> void:
+	_moradores.cancelar_rotas()
 	get_tree().paused = true
 	_pausa.show()
 	_retomar.grab_focus()
@@ -198,6 +199,7 @@ func _retomar_jogo() -> void:
 func _abrir_celular() -> void:
 	if has_node("Palco/Celular"):
 		return
+	_moradores.cancelar_rotas()
 	var celular = CENA_CELULAR.instantiate()
 	var palco := $Palco
 	palco.add_child(celular)
@@ -246,6 +248,35 @@ func _abrir_opcoes() -> void:
 func _salvar_e_sair() -> void:
 	Game.salvar()
 	Transicao.ir_para(CENA_MENU)
+
+
+func _ao_piso(event: InputEvent) -> void:
+	if _moradores.em_chegada():
+		if event is InputEventMouseButton and event.pressed:
+			_moradores.pular_chegada()
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_moradores.clique_piso(event.position)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch and event.pressed:
+		_moradores.clique_piso(event.position)
+		get_viewport().set_input_as_handled()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _moradores.em_chegada() and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")):
+		_moradores.pular_chegada()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if _pausa.visible:
+			_retomar_jogo()
+		elif has_node("Opcoes") or has_node("Palco/Celular"):
+			return # opções e celular cuidam do próprio Esc
+		elif not _fim_do_dia.visible:
+			_pausar()
+		get_viewport().set_input_as_handled()
 
 
 func _avisar(texto: String) -> void:

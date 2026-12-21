@@ -10,6 +10,8 @@ extends Control
 const PASSO := 0.15
 const MotorScript := preload("res://core/pets_v2/comportamento_pet_v2.gd")
 const RotaScript := preload("res://core/pets_v2/motor_rota_pet_v2.gd")
+const VEL_PET_CAO := 40.0
+const VEL_PET_GATO := 26.0
 
 var _figura: FiguraPersonagem
 var _pet: CompositorPet
@@ -28,6 +30,32 @@ var _sorteio := RandomNumberGenerator.new()
 var recursos_captura := false
 var motor_ativo := true
 
+## Casa jogável: circulação candidata. Laboratório e mudança permanecem no fluxo antigo.
+var circulacao_casa := false
+var chegada_ativa := false
+var controle_liberado := true
+var _pe_dev_logico := Vector2.ZERO
+var _rota_dev: MotorRotaPetV2
+var _nav_dev: NavegacaoPisoMoradia
+var _nav_pet: NavegacaoPisoMoradia
+var _dir_dev := "frente"
+var _fase_dev := 0.0
+var _quadro_dev := 0
+var _andando_dev := false
+var _ocioso := 0.0
+var _rotina_i := 0
+var _token_dev := 1
+var _estado_chegada := ""
+var _relogio_chegada := 0.0
+var _quadro_porta := 0
+var _aparencia: Dictionary = {}
+var _destino_jogador := false
+var _interacao_porta := false
+var _alcance := false
+var _olhando := 0.0
+var _layout: Dictionary = {}
+var _rota_pet_nav := false
+
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -35,6 +63,7 @@ func _ready() -> void:
 	_sorteio.randomize()
 	_figura = FiguraPersonagem.new()
 	add_child(_figura)
+	_rota_dev = RotaScript.new()
 	if Game.state != null:
 		mostrar(Game.state.personagem, Game.state.pet)
 	if Game.has_signal("tempo_mudou") and not Game.tempo_mudou.is_connected(_ao_tempo):
@@ -42,16 +71,20 @@ func _ready() -> void:
 
 
 func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
+	_aparencia = aparencia.duplicate(true)
 	_figura.definir(aparencia)
 	if Game.state != null:
 		_figura.definir_base(Expressoes.do_jogador(Game.state))
-	_figura.position = pe_personagem - _figura.ancora_pes()
+	_pe_dev_logico = pe_personagem
+	_colocar_dev(_pe_dev_logico)
 	_tipo_pet = "" if pet.is_empty() else str(pet["tipo"])
 	_raca_pet = "" if pet.is_empty() else str(pet["raca"])
 	_andando = false
 	_no_ar = false
 	_soltar_pet()
 	if pet.is_empty():
+		_anexar_ao_quarto()
+		_ordenar()
 		return
 	_garantir_pet()
 	_pet.visible = true
@@ -61,6 +94,130 @@ func mostrar(aparencia: Dictionary, pet: Dictionary) -> void:
 	_colocar_pet(canto_pet)
 	_ligar_motor(pet)
 	_aplicar_estado()
+	_anexar_ao_quarto()
+	_ordenar()
+
+
+func ativar_circulacao(layout: Dictionary) -> void:
+	circulacao_casa = true
+	_layout = layout.duplicate(true)
+	_montar_navegacao()
+	_pe_dev_logico = pe_personagem
+	if _nav_dev != null and not _nav_dev.livre(_pe_dev_logico, _dyn_dev()):
+		_pe_dev_logico = _nav_dev.ponto_livre_proximo(_pe_dev_logico, _dyn_dev())
+	_colocar_dev(_pe_dev_logico)
+	if _tipo_pet != "" and _tipo_pet != "peixe":
+		var pe_pet := canto_pet
+		if _nav_pet != null and not _nav_pet.livre(pe_pet, _dyn_pet()):
+			pe_pet = _nav_pet.ponto_livre_proximo(pe_pet, _dyn_pet())
+		_colocar_pet(pe_pet)
+	var limite := CatalogoCaminhada.limitacao(_aparencia)
+	if limite != "":
+		print("Moradia V3B.1: ", limite)
+
+
+func iniciar_chegada() -> void:
+	if not circulacao_casa:
+		return
+	chegada_ativa = true
+	controle_liberado = false
+	_estado_chegada = "vazia"
+	_relogio_chegada = 0.0
+	_quadro_porta = 0
+	_figura.visible = false
+	if _pet != null:
+		_pet.visible = false
+	_definir_porta(0)
+	if _reduzir_movimento():
+		pular_chegada()
+
+
+func pular_chegada() -> void:
+	if not chegada_ativa and _estado_chegada == "":
+		_encerrar_chegada()
+		return
+	_figura.visible = true
+	_pe_dev_logico = pe_personagem
+	_colocar_dev(_pe_dev_logico)
+	_figura.definir_caminhada(_aparencia, "frente", 0, false)
+	if _pet != null and _tipo_pet != "":
+		_pet.visible = true
+		if _tipo_pet == "peixe":
+			_colocar_pet(canto_pet)
+		else:
+			_colocar_pet(canto_pet)
+	_definir_porta(0)
+	_encerrar_chegada()
+
+
+func clique_piso(ponto: Vector2) -> bool:
+	if not circulacao_casa or not controle_liberado or chegada_ativa:
+		return false
+	if _quarto() != null and _quarto().retangulo_porta().has_point(ponto):
+		return interagir_porta()
+	_destino_jogador = true
+	_interacao_porta = false
+	_alcance = false
+	return ir_para(ponto)
+
+
+func interagir_porta() -> bool:
+	if not circulacao_casa or not controle_liberado:
+		return false
+	_destino_jogador = true
+	var marcador := CatalogoMoradiasV1.ponto_porta("quitinete")
+	marcador.x -= 28.0
+	if _pe_dev_logico.distance_to(marcador) <= 6.0:
+		_comecar_contato_porta()
+		return true
+	_interacao_porta = true
+	return ir_para(marcador)
+
+
+func ir_para(destino: Vector2) -> bool:
+	if not circulacao_casa:
+		return false
+	_montar_navegacao()
+	if _nav_dev == null:
+		return false
+	var alvo := destino
+	if not _nav_dev.livre(alvo, _dyn_dev()):
+		alvo = _nav_dev.ponto_livre_proximo(destino, _dyn_dev())
+	if not _nav_dev.livre(alvo, _dyn_dev()):
+		return false
+	var origem := _pe_dev_logico
+	if not _nav_dev.livre(origem, _dyn_dev()):
+		origem = _nav_dev.ponto_livre_proximo(origem, _dyn_dev())
+		_pe_dev_logico = origem
+	var rota: PackedVector2Array = _nav_dev.rota(origem, alvo, _dyn_dev())
+	if rota.is_empty():
+		return false
+	_token_dev += 1
+	_fase_dev = 0.0
+	var dir := CatalogoCaminhada.direcao_do_vetor(rota[0] - origem)
+	return _rota_dev.iniciar(_token_dev, rota, CatalogoCaminhada.velocidade(dir))
+
+
+func cancelar_rotas() -> void:
+	if _rota_dev != null:
+		_rota_dev.cancelar()
+	if _rota != null:
+		_rota.cancelar()
+	_andando_dev = false
+	_andando = false
+	_figura.definir_caminhada(_aparencia, _dir_dev, 0, false, _dir_dev if CatalogoCaminhada.tem_repouso_direcional(CatalogoCaminhada.preset_de(_aparencia)) else "frente")
+
+
+func pe_do_personagem() -> Vector2:
+	return _pe_dev_logico
+
+
+func em_chegada() -> bool:
+	return chegada_ativa
+
+
+func porta_atual() -> int:
+	return _quadro_porta
 
 
 func reagir_cuidado() -> void:
@@ -109,22 +266,33 @@ func resetar_expressao() -> void:
 
 
 func _process(delta: float) -> void:
+	if get_tree().paused:
+		return
+	if circulacao_casa:
+		_processar_casa(delta)
 	if not motor_ativo or _motor == null or _pet == null or not _pet.visible:
+		_ordenar()
 		return
 	var pausado := get_tree().paused
 	_motor.pausar(pausado)
 	if pausado:
 		return
-	if _reduzir_movimento() and _rota != null and _rota.em_rota() and _motor != null:
+	if _reduzir_movimento() and _rota != null and _rota.em_rota() and _motor != null and not circulacao_casa:
 		var token_reduzir := _motor.token_rota()
 		_rota.cancelar()
 		if token_reduzir != 0:
 			_motor.rota_falhou(token_reduzir)
 		_andando = false
 		_no_ar = false
-	if _rota != null and _rota.em_rota() and _tipo_pet != "peixe" and not _reduzir_movimento():
+	if _rota != null and _rota.em_rota() and _tipo_pet != "peixe" and (circulacao_casa or not _reduzir_movimento()):
 		var pe := _pe_do_pet()
-		var passo := _limitar_passeio(_rota.avancar(pe, delta, false))
+		var passo := _rota.avancar(pe, delta, false)
+		if not circulacao_casa:
+			passo = _limitar_passeio(passo)
+		elif circulacao_casa and _rota_pet_nav and _nav_pet != null and not _nav_pet.trecho_livre(pe, passo, _dyn_pet()):
+			_rota.cancelar()
+			_rota_pet_nav = false
+			passo = pe
 		var desloc := passo - pe
 		_deslocou_pet = desloc.length() > 0.01
 		if absf(desloc.x) > 0.01:
@@ -135,15 +303,203 @@ func _process(delta: float) -> void:
 				_tempo_passo = 0.0
 				_no_ar = not _no_ar
 		_colocar_pet(passo)
-		_andando = _deslocou_pet or (_rota != null and _rota.em_rota())
+		_andando = _deslocou_pet
 	else:
 		_deslocou_pet = false
-		_andando = _motor.estado == "andar" and not _reduzir_movimento()
+		_andando = _motor.estado == "andar" and not _reduzir_movimento() and (_rota != null and _rota.em_rota())
 		if _motor.estado != "andar":
 			_no_ar = false
+		if circulacao_casa and _motor.estado == "andar" and (_rota == null or not _rota.em_rota()):
+			_andando = false
 	_motor.atualizar(delta, _contexto())
 	_aplicar_estado()
 	Game.pet_dormindo = _motor.estado == "dormir"
+	_ordenar()
+
+
+func _processar_casa(delta: float) -> void:
+	if chegada_ativa:
+		_passo_chegada(delta)
+		return
+	if _alcance:
+		_relogio_chegada += delta
+		if _relogio_chegada > 0.30:
+			_quadro_porta = mini(6, int((_relogio_chegada - 0.30) / CatalogoPortaV3B.DURACAO_QUADRO) + 1)
+			_definir_porta(_quadro_porta)
+		if _relogio_chegada > 1.45:
+			_alcance = false
+			_estado_chegada = "fechando_interno"
+			_relogio_chegada = 0.0
+		return
+	if _estado_chegada == "fechando_interno":
+		_relogio_chegada += delta
+		_quadro_porta = maxi(0, 6 - int(_relogio_chegada / CatalogoPortaV3B.DURACAO_QUADRO))
+		_definir_porta(_quadro_porta)
+		if _quadro_porta == 0:
+			_estado_chegada = ""
+			_figura.definir_caminhada(_aparencia, "frente", 0, false)
+		return
+	_passo_dev(delta)
+	if _interacao_porta and (_rota_dev == null or not _rota_dev.em_rota()) and not _andando_dev:
+		_interacao_porta = false
+		_comecar_contato_porta()
+	if controle_liberado and not _destino_jogador and (_rota_dev == null or not _rota_dev.em_rota()) and not _andando_dev:
+		_ocioso += delta
+		if _ocioso > 1.4:
+			_ocioso = 0.0
+			_passo_rotina()
+	elif _rota_dev != null and _rota_dev.em_rota():
+		_ocioso = 0.0
+	_seguir_pet()
+
+
+func _passo_chegada(delta: float) -> void:
+	_relogio_chegada += delta
+	match _estado_chegada:
+		"vazia":
+			if _relogio_chegada > 0.45:
+				_estado_chegada = "abrindo"
+				_relogio_chegada = 0.0
+		"abrindo":
+			_quadro_porta = mini(6, int(_relogio_chegada / CatalogoPortaV3B.DURACAO_QUADRO))
+			_definir_porta(_quadro_porta)
+			if _quadro_porta >= 6 and _relogio_chegada > 7.0 * CatalogoPortaV3B.DURACAO_QUADRO:
+				_figura.visible = true
+				_montar_navegacao()
+				_estado_chegada = "entrando_dev"
+				_relogio_chegada = 0.0
+				var destino := CatalogoMoradiasV1.ponto_dentro("quitinete")
+				var pode_cruzar := CatalogoCaminhada.preset_de(_aparencia) != "" and CatalogoPortaV3B.passagem_liberada(_aparencia)
+				if pode_cruzar:
+					_pe_dev_logico = CatalogoMoradiasV1.ponto_porta("quitinete")
+					_colocar_dev(_pe_dev_logico)
+					ir_para(destino)
+				else:
+					print("Moradia V3B.1: passagem da porta não habilitada para esta aparência")
+					_pe_dev_logico = destino
+					_colocar_dev(destino)
+					_figura.definir_caminhada(_aparencia, "frente", 0, false)
+		"entrando_dev":
+			if CatalogoCaminhada.preset_de(_aparencia) != "":
+				_passo_dev(delta)
+			if _rota_dev == null or not _rota_dev.em_rota():
+				if _pet != null and _tipo_pet in ["cachorro", "gato"]:
+					_pet.visible = true
+					_colocar_pet(CatalogoMoradiasV1.ponto_porta("quitinete") + Vector2(-8, 4))
+					_estado_chegada = "entrando_pet"
+					_relogio_chegada = 0.0
+					_ir_pet_para(CatalogoMoradiasV1.ponto_dentro("quitinete") + Vector2(-36, 6))
+				else:
+					if _pet != null and _tipo_pet == "peixe":
+						_pet.visible = true
+						_colocar_pet(canto_pet)
+					_estado_chegada = "fechando"
+					_relogio_chegada = 0.0
+		"entrando_pet":
+			var vao := CatalogoMoradiasV1.ponto_porta("quitinete").x - 36.0
+			var pet_dentro := _pet == null or _pe_do_pet().x <= vao
+			if (_rota == null or not _rota.em_rota()) and pet_dentro:
+				_estado_chegada = "fechando"
+				_relogio_chegada = 0.0
+			elif (_rota == null or not _rota.em_rota()) and not pet_dentro:
+				_ir_pet_para(CatalogoMoradiasV1.ponto_dentro("quitinete") + Vector2(-28, 4))
+		"fechando":
+			_quadro_porta = maxi(0, 6 - int(_relogio_chegada / CatalogoPortaV3B.DURACAO_QUADRO))
+			_definir_porta(_quadro_porta)
+			if _quadro_porta == 0:
+				_estado_chegada = "observar"
+				_relogio_chegada = 0.0
+				_olhando = 0.0
+				_figura.definir_caminhada(_aparencia, "costas", 0, false, "costas")
+		"observar":
+			_olhando += delta
+			if _olhando > 0.45:
+				_figura.definir_caminhada(_aparencia, "esquerda", 0, false, "esquerda")
+			if _olhando > 0.90:
+				_figura.definir_caminhada(_aparencia, "direita", 0, false, "direita")
+			if _olhando > 1.35:
+				_figura.definir_caminhada(_aparencia, "frente", 0, false)
+				_encerrar_chegada()
+
+
+func _encerrar_chegada() -> void:
+	chegada_ativa = false
+	controle_liberado = true
+	_estado_chegada = ""
+	_definir_porta(0)
+	_figura.visible = true
+	if Game != null:
+		Game.chegada_pendente = false
+
+
+func _passo_dev(delta: float) -> void:
+	if _rota_dev == null or not _rota_dev.em_rota():
+		if _andando_dev:
+			_andando_dev = false
+			_figura.definir_caminhada(_aparencia, _dir_dev, 0, false, _dir_dev if CatalogoCaminhada.tem_repouso_direcional(CatalogoCaminhada.preset_de(_aparencia)) else "frente")
+		return
+	var anterior := _pe_dev_logico
+	var novo := _rota_dev.avancar(anterior, delta, false)
+	if _nav_dev != null and not _nav_dev.trecho_livre(anterior, novo, _dyn_dev()):
+		_rota_dev.cancelar()
+		_andando_dev = false
+		_figura.definir_caminhada(_aparencia, _dir_dev, 0, false)
+		return
+	_pe_dev_logico = novo
+	var v := novo - anterior
+	if v.length() > 0.001:
+		_dir_dev = CatalogoCaminhada.direcao_do_vetor(v)
+		var vel := CatalogoCaminhada.velocidade(_dir_dev)
+		_fase_dev = CatalogoCaminhada.avancar_fase(_fase_dev, v.length(), vel)
+		_quadro_dev = CatalogoCaminhada.quadro_de_fase(_fase_dev, _reduzir_movimento())
+		_andando_dev = true
+		if CatalogoCaminhada.preset_de(_aparencia) != "":
+			_figura.definir_caminhada(_aparencia, _dir_dev, _quadro_dev, true)
+		_colocar_dev(_pe_dev_logico)
+	else:
+		_andando_dev = false
+	if _rota_dev == null or not _rota_dev.em_rota():
+		_andando_dev = false
+		_figura.definir_caminhada(_aparencia, _dir_dev, 0, false, "frente")
+		_colocar_dev(_pe_dev_logico)
+
+
+func _passo_rotina() -> void:
+	var piso := CatalogoMoradiasV1.piso_retangulo("quitinete")
+	var destinos := RotinaCasaV3B.destinos(piso)
+	var atividade := RotinaCasaV3B.proxima(_rotina_i)
+	_rotina_i += 1
+	if atividade == "descansar" or atividade == "observar":
+		_figura.definir_caminhada(_aparencia, "frente", 0, false)
+		_figura.tocar_expressao("neutro", 1.2)
+		return
+	var alvo: Vector2 = destinos.get(atividade, destinos["circular"])
+	if atividade == "circular":
+		alvo = Vector2(_sorteio.randf_range(piso.position.x + 40.0, piso.end.x - 80.0), _sorteio.randf_range(piso.position.y + 10.0, piso.end.y - 8.0))
+	ir_para(alvo)
+
+
+func _seguir_pet() -> void:
+	if _pet == null or _tipo_pet not in ["cachorro", "gato"] or _reduzir_movimento():
+		return
+	if _rota != null and _rota.em_rota():
+		return
+	if _pe_do_pet().distance_to(_pe_dev_logico) < 78.0:
+		return
+	if _sorteio.randf() > 0.02:
+		return
+	var alvo := _pe_dev_logico + Vector2(-42.0 if _pe_dev_logico.x > 300.0 else 42.0, 6.0)
+	_ir_pet_para(alvo)
+
+
+func _comecar_contato_porta() -> void:
+	_dir_dev = "esquerda"
+	if CatalogoCaminhada.tem_alcance(CatalogoCaminhada.preset_de(_aparencia)):
+		_figura.definir_alcance(_aparencia)
+	else:
+		_figura.definir_caminhada(_aparencia, "esquerda", 0, false, "esquerda")
+	_alcance = true
+	_relogio_chegada = 0.0
 
 
 func _ligar_motor(pet: Dictionary) -> void:
@@ -165,17 +521,32 @@ func _ao_tempo(_state: GameState) -> void:
 
 
 func _ao_destino(destino: String, token: int) -> void:
-	if _pet == null or _tipo_pet == "peixe" or _reduzir_movimento():
+	if _pet == null or _tipo_pet == "peixe" or (_reduzir_movimento() and not circulacao_casa):
+		_motor.rota_falhou(token)
+		return
+	if chegada_ativa:
 		_motor.rota_falhou(token)
 		return
 	var pe := _pe_do_pet()
 	var alvo := _ponto_passeio() if destino == "passeio" else pe
+	if circulacao_casa:
+		alvo = _ponto_livre_pet()
 	if pe.distance_to(alvo) < 8.0:
 		_motor.chegou_destino(token, _contexto())
 		return
 	_pet.definir_olhando_direita(alvo.x >= pe.x)
-	var velocidade := 26.0 if _tipo_pet == "gato" else 40.0
-	_rota.iniciar(token, PackedVector2Array([alvo]), velocidade)
+	var velocidade := VEL_PET_GATO if _tipo_pet == "gato" else VEL_PET_CAO
+	if circulacao_casa:
+		_montar_navegacao()
+		var rota: PackedVector2Array = _nav_pet.rota(pe, alvo, _dyn_pet()) if _nav_pet != null else PackedVector2Array()
+		if rota.is_empty():
+			_motor.rota_falhou(token)
+			return
+		_rota.iniciar(token, rota, velocidade)
+		_rota_pet_nav = true
+	else:
+		_rota.iniciar(token, PackedVector2Array([alvo]), velocidade)
+		_rota_pet_nav = false
 	_andando = true
 	_deslocou_pet = false
 	_aplicar_estado()
@@ -186,6 +557,7 @@ func _ao_chegar(token: int) -> void:
 		return
 	_andando = false
 	_deslocou_pet = false
+	_rota_pet_nav = false
 	_no_ar = false
 	_motor.chegou_destino(token, _contexto())
 	_aplicar_estado()
@@ -210,6 +582,39 @@ func _ponto_passeio() -> Vector2:
 	return Vector2(_sorteio.randf_range(r.position.x, r.end.x), _sorteio.randf_range(r.position.y, r.end.y)).round()
 
 
+func _ponto_livre_pet() -> Vector2:
+	_montar_navegacao()
+	var piso := CatalogoMoradiasV1.piso_retangulo("quitinete")
+	for i in 12:
+		var cand := Vector2(_sorteio.randf_range(piso.position.x + 16.0, piso.end.x - 24.0), _sorteio.randf_range(piso.position.y + 8.0, piso.end.y - 6.0))
+		if _nav_pet != null and _nav_pet.livre(cand, _dyn_pet()) and cand.distance_to(_pe_dev_logico) > 36.0:
+			return cand
+	return _ponto_passeio()
+
+
+func _ir_pet_para(destino: Vector2) -> bool:
+	if _pet == null or _tipo_pet == "peixe" or _rota == null:
+		return false
+	_montar_navegacao()
+	var pe := _pe_do_pet()
+	var rota: PackedVector2Array = PackedVector2Array([destino])
+	if circulacao_casa and _nav_pet != null:
+		var alvo := destino
+		if not _nav_pet.livre(alvo, _dyn_pet()):
+			alvo = _nav_pet.ponto_livre_proximo(destino, _dyn_pet())
+		if not _nav_pet.livre(pe, _dyn_pet()):
+			pe = _nav_pet.ponto_livre_proximo(pe, _dyn_pet())
+			_colocar_pet(pe)
+		rota = _nav_pet.rota(pe, alvo, _dyn_pet())
+		if rota.is_empty():
+			return false
+	var vel := VEL_PET_GATO if _tipo_pet == "gato" else VEL_PET_CAO
+	_rota.iniciar(maxi(1, _token_dev + 50), rota, vel)
+	_rota_pet_nav = circulacao_casa
+	_andando = true
+	return true
+
+
 func _aplicar_estado() -> void:
 	if _pet == null or _motor == null:
 		return
@@ -219,6 +624,8 @@ func _aplicar_estado() -> void:
 	if acao == "andar" and _reduzir_movimento():
 		acao = CatalogoPets.descanso(_tipo_pet, true)
 	elif acao == "andar" and not _andando and (_rota == null or not _rota.em_rota()):
+		acao = CatalogoPets.descanso(_tipo_pet, false)
+	elif acao == "andar" and not _deslocou_pet and (_rota == null or not _rota.em_rota()):
 		acao = CatalogoPets.descanso(_tipo_pet, false)
 	_pet.tocar(acao)
 
@@ -231,6 +638,9 @@ func _reduzir_movimento() -> bool:
 
 
 func _limitar_passeio(pe: Vector2) -> Vector2:
+	if circulacao_casa:
+		var piso := CatalogoMoradiasV1.piso_retangulo("quitinete")
+		return Vector2(clampf(pe.x, piso.position.x, piso.end.x), clampf(pe.y, piso.position.y, piso.end.y))
 	var r := area_passeio
 	var y0 := minf(r.position.y, canto_pet.y)
 	var y1 := maxf(r.end.y, canto_pet.y)
@@ -285,8 +695,68 @@ func _colocar_pet(pe: Vector2) -> void:
 	if _pet == null:
 		return
 	_pe_pet_logico = pe
-	# Só o desenho arredonda. O passo seguinte parte da posição lógica.
 	_pet.position = (pe - _ancora_pet() - Vector2(0, 2 if _no_ar else 0)).round()
+	_pet.z_index = int(pe.y)
+
+
+func _colocar_dev(pe: Vector2) -> void:
+	_pe_dev_logico = pe
+	_figura.position = (pe - _figura.ancora_pes()).round()
+	_figura.z_index = int(pe.y)
+	pe_personagem = pe
+
+
+func _montar_navegacao() -> void:
+	var piso := CatalogoMoradiasV1.piso_retangulo("quitinete")
+	var fechada := _quadro_porta <= 0
+	var obst := CatalogoMoradiasV1.obstaculos_palco("quitinete", _layout if not _layout.is_empty() else CatalogoMoradiasV1.layout_inicial(), fechada)
+	_nav_dev = NavegacaoPisoMoradia.new(piso, obst, Vector2(17, 5))
+	_nav_pet = NavegacaoPisoMoradia.new(piso, obst, Vector2(12, 4))
+
+
+func _dyn_dev() -> Array[Rect2]:
+	var a: Array[Rect2] = []
+	if _pet != null and _pet.visible and _tipo_pet in ["cachorro", "gato"]:
+		a.append(Rect2(_pe_pet_logico - Vector2(13, 5), Vector2(26, 10)))
+	return a
+
+
+func _dyn_pet() -> Array[Rect2]:
+	var a: Array[Rect2] = []
+	if _figura != null and _figura.visible:
+		a.append(Rect2(_pe_dev_logico - Vector2(18, 6), Vector2(36, 12)))
+	return a
+
+
+func _quarto() -> CompositorMoradia:
+	var pai := get_parent()
+	if pai == null:
+		return null
+	return pai.get_node_or_null("Quarto") as CompositorMoradia
+
+
+func _anexar_ao_quarto() -> void:
+	var quarto := _quarto()
+	if quarto == null:
+		return
+	if _figura != null:
+		quarto.anexar_ator(_figura)
+	if _pet != null:
+		quarto.anexar_ator(_pet)
+
+
+func _definir_porta(quadro: int) -> void:
+	_quadro_porta = quadro
+	var quarto := _quarto()
+	if quarto != null:
+		quarto.definir_quadro_porta(quadro)
+
+
+func _ordenar() -> void:
+	if _figura != null:
+		_figura.z_index = int(_pe_dev_logico.y)
+	if _pet != null:
+		_pet.z_index = int(_pe_pet_logico.y)
 
 
 func _notification(what: int) -> void:

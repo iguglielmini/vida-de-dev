@@ -1,0 +1,108 @@
+{
+  "status": "candidato_nao_aprovado",
+  "canvas_estrutura": [
+    1024,
+    474
+  ],
+  "canvas_jogo": [
+    844,
+    390
+  ],
+  "batente": {
+    "posicao_fonte": [
+      864,
+      32
+    ],
+    "tamanho": [
+      138,
+      330
+    ],
+    "posicao_demo": [
+      712,
+      26
+    ],
+    "tamanho_demo": [
+      114,
+      272
+    ]
+  },
+  "folha": {
+    "posicao_demo": [
+      726,
+      41
+    ],
+    "tamanho_demo": [
+      88,
+      234
+    ],
+    "canvas": [
+      107,
+      284
+    ],
+    "ancora_dobradica_x": 105,
+    "n_quadros": 7,
+    "duracao_quadro_ms": 110,
+    "fechar": "reverter quadros"
+  },
+  "altura_livre_demo_px": 234,
+  "altura_personagem_medio_px_aprox": 227,
+  "altura_alto": "pendente de prova",
+  "arquivos": {
+    "00.png": {
+      "sha256": "b732e5b3c2d3d73f22dffe531b5d5a5fffd3479d582feeb1bf07ce13b6939ef1",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "01.png": {
+      "sha256": "9e5f26c1907944ee5ed21e51c2c2cbc3a48b4d1cf96cff6fa8424efc70ba03ad",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "02.png": {
+      "sha256": "078623a9ce54338d523dc11ccc06f030ec59f3937659c183b2add0f0e3e7c39c",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "03.png": {
+      "sha256": "43a57d7a05d8367b20f26b9476081173828628753feb2e8fec0d2eb0287f892f",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "04.png": {
+      "sha256": "b7e728c208306b74a3351ef902480ef1abd1f7b58a977159b9ac7cccf23e6882",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "05.png": {
+      "sha256": "e62f2c7e37fc6806304688d9bfbfbef19c5b0c6c58ea28fd3d8c91dc9f479603",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "06.png": {
+      "sha256": "3e603eef554050e54c23a3d2b0439f33ede16731cd33562475b4308e848df654",
+      "canvas": [
+        107,
+        284
+      ]
+    },
+    "batente.png": {
+      "sha256": "34da6557f929f9e34f9dbac2a608a613757b6c0d61232c4f92afa0a92cfd51a3",
+      "canvas": [
+        138,
+        330
+      ]
+    }
+  }
+}

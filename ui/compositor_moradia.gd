@@ -15,6 +15,12 @@ var _raiz: Control
 var _luz: Color = Color.WHITE
 var _periodo := "manha"
 var _regiao_id := ""
+var _quadro_porta := 0
+var _folha: TextureRect
+var _batente: TextureRect
+var _estrutura: TextureRect
+var _moveis: Array[TextureRect] = []
+var _atores: Array[CanvasItem] = []
 
 
 func _ready() -> void:
@@ -40,6 +46,20 @@ func configurar(nova_moradia: String, novo_layout: Dictionary, novo_grupo: Strin
 
 func aplicar_estado(s: GameState) -> void:
 	if s == null:
+		return
+	var mesmo := moradia != "" and grupo == s.regiao_grupo and lugar == s.regiao_lugar
+	if mesmo and is_inside_tree() and _raiz != null:
+		minuto = s.minuto
+		var periodo := CatalogoMoradiasV1.periodo_de(minuto)
+		var regiao := CatalogoMoradiasV1.id_regiao(grupo, lugar)
+		if periodo != _periodo or regiao != _regiao_id:
+			var quadro := _quadro_porta
+			_montar()
+			definir_quadro_porta(quadro)
+			return
+		_luz = CatalogoMoradiasV1.cor_periodo(periodo)
+		_periodo = periodo
+		_aplicar_luz()
 		return
 	configurar(moradia, layout, s.regiao_grupo, s.regiao_lugar, s.minuto)
 
@@ -68,10 +88,71 @@ func cor_atual() -> Color:
 	return _luz
 
 
+func quadro_porta() -> int:
+	return _quadro_porta
+
+
+func porta_fechada() -> bool:
+	return _quadro_porta <= 0
+
+
+func porta_aberta() -> bool:
+	return _quadro_porta >= CatalogoPortaV3B.QUADROS - 1
+
+
+func definir_quadro_porta(quadro: int) -> void:
+	_quadro_porta = clampi(quadro, 0, CatalogoPortaV3B.QUADROS - 1)
+	if _folha == null:
+		return
+	var tex := _textura(CatalogoPortaV3B.caminho_folha(_quadro_porta))
+	if tex != null:
+		_folha.texture = tex
+
+
+func retangulo_porta() -> Rect2:
+	var pos := CatalogoPortaV3B.posicao_batente()
+	return Rect2(pos, CatalogoPortaV3B.tamanho_batente())
+
+
+func anexar_ator(no: CanvasItem) -> void:
+	if no == null or _raiz == null:
+		return
+	if no.get_parent() != _raiz:
+		if no.get_parent() != null:
+			no.get_parent().remove_child(no)
+		_raiz.add_child(no)
+	if not _atores.has(no):
+		_atores.append(no)
+
+
+func _preservar_atores() -> void:
+	var vivos: Array[CanvasItem] = []
+	for ator in _atores:
+		if not is_instance_valid(ator):
+			continue
+		if ator.get_parent() != null:
+			ator.get_parent().remove_child(ator)
+		vivos.append(ator)
+	_atores = vivos
+
+
+func _repor_atores() -> void:
+	if _raiz == null:
+		return
+	for ator in _atores:
+		if is_instance_valid(ator) and ator.get_parent() != _raiz:
+			_raiz.add_child(ator)
+
+
 func _montar() -> void:
+	_preservar_atores()
 	for filho in get_children():
 		remove_child(filho)
 		filho.free()
+	_folha = null
+	_batente = null
+	_estrutura = null
+	_moveis.clear()
 	_periodo = CatalogoMoradiasV1.periodo_de(minuto)
 	_regiao_id = CatalogoMoradiasV1.id_regiao(grupo, lugar)
 	_luz = CatalogoMoradiasV1.cor_periodo(_periodo)
@@ -84,6 +165,7 @@ func _montar() -> void:
 	_montar_moveis()
 	_montar_porta()
 	_montar_guias()
+	_repor_atores()
 
 
 func _montar_estrutura() -> void:
@@ -95,7 +177,12 @@ func _montar_estrutura() -> void:
 	fundo.color = Paleta.TINTA
 	fundo.size = CatalogoMoradiasV1.PALCO
 	_raiz.add_child(fundo)
-	var tex := _textura(str(sala.get("arquivo", "")))
+	var caminho := CatalogoMoradiasV1.arquivo_estrutura(moradia)
+	if caminho == "":
+		caminho = str(sala.get("arquivo", ""))
+	var tex := _textura(caminho)
+	if tex == null:
+		tex = _textura(str(sala.get("arquivo", "")))
 	if tex == null:
 		return
 	var img := TextureRect.new()
@@ -106,6 +193,7 @@ func _montar_estrutura() -> void:
 	img.stretch_mode = TextureRect.STRETCH_SCALE
 	img.size = CatalogoMoradiasV1.PALCO
 	img.modulate = _luz
+	_estrutura = img
 	_raiz.add_child(img)
 
 
@@ -158,12 +246,48 @@ func _montar_moveis() -> void:
 		img.modulate = _luz
 		img.set_meta("slot", peca["slot"])
 		img.set_meta("id", peca["id"])
+		img.set_meta("pe_y", CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
+		img.z_index = int(CatalogoMoradiasV1.para_palco(peca["pe_fonte"]).y)
+		_moveis.append(img)
 		_raiz.add_child(img)
 
 
 func _montar_porta() -> void:
 	if moradia != "quitinete":
 		return
+	var batente_tex := _textura(CatalogoPortaV3B.caminho_batente())
+	var folha_tex := _textura(CatalogoPortaV3B.caminho_folha(_quadro_porta))
+	if batente_tex == null or folha_tex == null:
+		_montar_porta_legado()
+		return
+	var batente := TextureRect.new()
+	batente.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	batente.texture = batente_tex
+	batente.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	batente.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	batente.stretch_mode = TextureRect.STRETCH_SCALE
+	batente.position = CatalogoPortaV3B.posicao_batente()
+	batente.size = CatalogoPortaV3B.tamanho_batente()
+	batente.modulate = _luz
+	var pe_porta := int(CatalogoMoradiasV1.ponto_porta(moradia).y)
+	batente.z_index = pe_porta
+	_batente = batente
+	_raiz.add_child(batente)
+	var folha := TextureRect.new()
+	folha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	folha.texture = folha_tex
+	folha.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	folha.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	folha.stretch_mode = TextureRect.STRETCH_SCALE
+	folha.position = CatalogoPortaV3B.posicao_folha()
+	folha.size = CatalogoPortaV3B.tamanho_folha()
+	folha.modulate = _luz
+	folha.z_index = pe_porta + 1
+	_folha = folha
+	_raiz.add_child(folha)
+
+
+func _montar_porta_legado() -> void:
 	var sala := CatalogoMoradiasV1.estrutura(moradia)
 	var entrada: Dictionary = sala.get("entrada", {})
 	var vao: Array = entrada.get("vao", [0, 0, 0, 0])
@@ -205,6 +329,18 @@ func _montar_guias() -> void:
 	guia.set("ancoras", mostrar_ancoras)
 	guia.set("circulacao", mostrar_circulacao)
 	_raiz.add_child(guia)
+
+
+func _aplicar_luz() -> void:
+	if _estrutura != null:
+		_estrutura.modulate = _luz
+	if _batente != null:
+		_batente.modulate = _luz
+	if _folha != null:
+		_folha.modulate = _luz
+	for img in _moveis:
+		if is_instance_valid(img):
+			img.modulate = _luz
 
 
 func _textura(caminho: String) -> Texture2D:

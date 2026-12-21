@@ -1,0 +1,442 @@
+{
+  "geometrias_total": 72,
+  "geometrias_com_alguma_pose": 2,
+  "geometrias_sem_pose": 70,
+  "geometrias_modulares_completas": 0,
+  "aparencias_exatas_novas": 1,
+  "aparencias_exatas_v3a_preservadas": 2,
+  "geometrias": [
+    {
+      "id": "m_magro_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_magro_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": true,
+      "v3b1_aparencia_exata": true,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_medio_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_musculoso_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "m_gordo_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_magro_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": true,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_medio_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_musculoso_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_baixo_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_baixo_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_baixo_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_medio_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_medio_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_medio_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_alto_camiseta",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_alto_moletom",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    },
+    {
+      "id": "f_gordo_alto_social",
+      "v3a_pintada_curto_sem_acessorios": false,
+      "v3b1_aparencia_exata": false,
+      "completa_modular": false
+    }
+  ]
+}
