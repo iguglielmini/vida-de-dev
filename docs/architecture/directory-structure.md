@@ -5,7 +5,7 @@ core/            Regras puras e dados de partida
 autoload/        Settings, SaveSystem, UiTheme, Transicao, Game
 ui/              Peças de interface e o paper doll
 scenes/          Telas jogáveis e o Character Lab
-assets/          PNG renderizados, fontes OFL, manifests de personagem
+assets/          PNG renderizados, fontes OFL, WAV da digitação, manifests de personagem
 data/            perguntas.json e entrevista.json
 tools/           Geradores Python e validadores
 tests/           test_*.gd e verificar_*.gd
@@ -61,7 +61,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `CompositorMoradia` em `compositor_moradia.gd`, `SombraMoradia` em `sombra_moradia.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `CompositorMoradia` em `compositor_moradia.gd`, `SombraMoradia` em `sombra_moradia.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `SomDigitacao` em `som_digitacao.gd`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`.
 
 ## scenes/
 

@@ -13,7 +13,7 @@ A graça está na sátira do processo seletivo e do dia de trabalho. Os nomes de
 - Versão do projeto em `project.godot`: 0.1.0.
 - Save schema 14.
 
-Não há arquivos de áudio no repositório. Não há preset de exportação versionado.
+O primeiro áudio é o clique da digitação na abertura e na saída. Não há trilha. Não há preset de exportação versionado.
 
 ## Requisitos
 
@@ -44,7 +44,7 @@ python3 tools/validar_moradia_v3b.py
 python3 tools/validar_moradias_v12.py
 ```
 
-Em 2026-12-21, depois da correção da chegada na quitinete V1.2: 302 testes de regra, 0 falharam. O baseline imediatamente anterior era 301. `validar_moradias_v12.py` conferiu 97 verificações. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md).
+Em 2026-12-21, depois do clique de digitação: 321 testes de regra, 0 falharam. O baseline imediatamente anterior nesta árvore era 317. `validar_digitacao.py` conferiu 5 WAVs. O detalhe está em [docs/technical/testing.md](docs/technical/testing.md) e em [docs/technical/audio.md](docs/technical/audio.md).
 
 Capturas, com janela:
 
@@ -61,7 +61,7 @@ core/       Regras puras. Sem nó e sem autoload
 autoload/   Settings, SaveSystem, UiTheme, Transicao, Game
 scenes/     Telas
 ui/         Paper doll, figura, tema, expediente
-assets/     PNG, fontes e a coleção de personagem
+assets/     PNG, fontes, WAV da digitação e a coleção de personagem
 data/       Perguntas geradas
 tools/      Python. Ignorado pelo Godot
 tests/      test_*.gd e verificar_*.gd

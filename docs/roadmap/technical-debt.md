@@ -21,4 +21,4 @@ Nada disso foi refatorado na auditoria.
 
 ## Melhorias registradas em 2026-12-21
 
-O ADR [0012](../decisions/0012-melhorias-e-debito-tecnico.md) reúne os pontos de estrutura para atuar mais à frente: tirar `.godot/` do Git, reduzir o peso do repositório, fechar a fila de aceite visual, limpar versões superadas, cobrir caminhada e poses para todas as geometrias, preparar áudio e exportação, e pequenos ajustes de robustez. Status PROPOSTO, nada executado.
+O ADR [0012](../decisions/0012-melhorias-e-debito-tecnico.md) reúne os pontos de estrutura para atuar mais à frente: tirar `.godot/` do Git, reduzir o peso do repositório, fechar a fila de aceite visual, limpar versões superadas, cobrir caminhada e poses para todas as geometrias, preparar áudio e exportação, e pequenos ajustes de robustez. Status PROPOSTO. O clique de digitação da abertura e da saída entrou depois; trilha e o restante do áudio continuam pendentes.

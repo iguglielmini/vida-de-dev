@@ -11,6 +11,7 @@ A fonte da verdade é o código em `core/`, `ui/`, `scenes/` e `autoload/`, os P
 | Menu inicial | [art/menu-inicial.md](art/menu-inicial.md) |
 | Contratos das entregas | [art/production/](art/production/) |
 | Godot, código e testes | [technical/development-workflow.md](technical/development-workflow.md) |
+| Áudio | [technical/audio.md](technical/audio.md) |
 | Decisões | [decisions/README.md](decisions/README.md) |
 | Roadmap e pendências | [roadmap/development.md](roadmap/development.md) |
 | Registro desta auditoria | [CHANGELOG.md](CHANGELOG.md) |

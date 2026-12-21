@@ -40,7 +40,7 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 - Cliente existe como papel de aparência, sem cena.
 - Zlack e o convite da daily são texto, sem boca.
 - Apps Mochila, Imóveis, Casa e AbreFácil estão desenhados e desligados.
-- Barramentos de áudio existem. Não há som.
+- Barramentos de áudio existem. O clique da digitação toca na abertura e na saída. Não há trilha.
 
 ## Planejado
 

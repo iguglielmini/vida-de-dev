@@ -1,6 +1,6 @@
 # Ciclo de vida das cenas
 
-A cena principal é `scenes/abertura/abertura.tscn`.
+A cena principal é `scenes/abertura/abertura.tscn`. O terminal da abertura e o da saída (`EfeitoDesligar`) digitam o texto e tocam o clique de `SomDigitacao`.
 
 ```text
 abertura → tela inicial → novo jogo → mudança → casa

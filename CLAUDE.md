@@ -29,6 +29,7 @@ python3 tools/validar_moradias_v1.py
 python3 tools/validar_moradias_v12.py
 python3 tools/validar_caminhada_v3a.py
 python3 tools/validar_moradia_v3b.py
+python3 tools/validar_digitacao.py
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.

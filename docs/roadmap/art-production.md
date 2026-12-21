@@ -37,7 +37,7 @@ Cabelos frontais V2: 16 PNGs em `cabelos_frontais_v2/`. Longo e cacheado, mascul
 - Escritórios por tipo de empresa.
 - Sprites de veículos.
 - Objetos interativos além do celular e do desktop de interface.
-- Efeitos sonoros e trilha.
+- Trilha e efeitos além do clique de digitação da abertura e da saída.
 
 ## Planejado junto com o software
 

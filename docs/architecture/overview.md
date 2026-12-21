@@ -43,4 +43,4 @@ A regra devolve evento. A cena escolhe o rosto com `Expressoes` e desenha com `F
 
 ## O que não existe
 
-Não há servidor, banco externo, C# nem plugin de animação de esqueleto. Não há arquivos de áudio no repositório. Os barramentos `Musica` e `Efeitos` existem em `Settings`, sem trilha nem efeito sonoro associados.
+Não há servidor, banco externo, C# nem plugin de animação de esqueleto. Os barramentos `Musica` e `Efeitos` existem em `Settings`. O único som integrado é o clique da digitação na abertura e na saída, no barramento `Efeitos`. Não há trilha.

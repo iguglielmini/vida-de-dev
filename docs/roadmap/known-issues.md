@@ -4,7 +4,7 @@
 - Cartões do Linkadão: textos precisam quebrar na largura do app. Há teste de regressão para o limite.
 - `cavanhaque`, polo e blazer estão nos ids e não têm arte modular.
 - Não há cena de cliente.
-- Não há áudio.
+- O único áudio é o clique da digitação na abertura e na saída. Não há trilha, clique de botão nem som de notificação.
 - Não há preset de exportação.
 - `baguncado`, `cavanhaque` e barba feminina continuam sem pose de costas. No quadro e no desafio o desktop continua no lugar da sala.
 - Aprovação visual dos pilotos de expressão, piscar, fala e respiração não está registrada fora dos testes automáticos.

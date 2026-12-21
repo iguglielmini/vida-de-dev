@@ -10,6 +10,16 @@ Aprovada pelo proprietário em 2026-12-21. O personagem do proprietário (mascul
 - `CatalogoCaminhada.limitacao` agora diz campo a campo o que falta para a caminhada.
 - A porta continua recusando altura alta (limitação já registrada); a chegada coloca o personagem dentro e daí ele anda pela casa.
 
+## 2026-12-21 — Clique de digitação na abertura e na saída
+
+Primeiro áudio do jogo. Os dois terminais passam a clicar enquanto o texto aparece.
+
+- WAV originais em `assets/audio/digitacao/`: quatro teclas e um espaço. Gerador: `python3 tools/gerar_digitacao.py`. Validador: `python3 tools/validar_digitacao.py`.
+- `SomDigitacao` acompanha o `visible_ratio` e toca no barramento `Efeitos`.
+- Abertura e `EfeitoDesligar` usam o mesmo nó. Com reduzir movimento o texto nasce inteiro e não há clique. Pular a abertura corta o som.
+- Sem trilha e sem som no restante do jogo.
+- Suíte: 321 testes, 0 falharam. `verificar_som_digitacao.gd`: 0 falhas. Validador: 5 WAVs, saída 0.
+
 ## 2026-12-21 — Animação do pet na casa segue o deslocamento
 
 Correção. O cachorro andava deitado ou deslizava em pé sem a passada.

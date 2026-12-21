@@ -77,4 +77,4 @@ Os itens ficam visíveis para qualquer pessoa ou agente que abrir o projeto. Que
 
 ## Status
 
-PROPOSTO. Nenhum item executado em 2026-12-21.
+PROPOSTO. Nenhum item deste ADR foi executado como tarefa própria em 2026-12-21. Depois disso, o clique de digitação da abertura e da saída entrou no jogo. Trilha e os demais efeitos continuam pendentes.

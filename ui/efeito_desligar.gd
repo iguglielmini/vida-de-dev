@@ -2,6 +2,7 @@ class_name EfeitoDesligar
 extends CanvasLayer
 ## Saída do jogo: o terminal "desliga o computador" e a tela apaga como um monitor de tubo
 ## (encolhe para uma linha, depois para um ponto). Com "Reduzir movimento", só mostra o texto.
+## A digitação toca clique de tecla no barramento Efeitos.
 
 const LINHAS := [
 	["$ sudo shutdown -h now", Paleta.VERDE],
@@ -12,10 +13,15 @@ const LINHAS := [
 const TEMPO_POR_LINHA := 0.35
 const PALCO := Vector2(844, 390)
 
+var _som: SomDigitacao
+
 
 func _ready() -> void:
 	layer = 90
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_som = SomDigitacao.new()
+	_som.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_som)
 
 
 func desligar() -> void:
@@ -40,7 +46,7 @@ func desligar() -> void:
 		caixa.add_child(r)
 		rotulos.append(r)
 
-	if Settings.reduzir_movimento:
+	if _reduzir_movimento():
 		fundo.modulate.a = 1.0
 		for r in rotulos:
 			r.visible_ratio = 1.0
@@ -48,6 +54,7 @@ func desligar() -> void:
 		get_tree().quit()
 		return
 
+	_som.acompanhar(rotulos)
 	var t := create_tween()
 	t.tween_property(fundo, "modulate:a", 0.92, 0.2)
 	for r in rotulos:
@@ -55,6 +62,7 @@ func desligar() -> void:
 		t.tween_interval(0.08)
 	t.tween_interval(0.4)
 	await t.finished
+	_som.parar()
 
 	# Tira uma "foto" da tela atual para encolher como um monitor de tubo.
 	await RenderingServer.frame_post_draw
@@ -99,3 +107,8 @@ func desligar() -> void:
 	await t.finished
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
+
+
+func _reduzir_movimento() -> bool:
+	var configs := get_node_or_null("/root/Settings")
+	return configs != null and bool(configs.get("reduzir_movimento"))
