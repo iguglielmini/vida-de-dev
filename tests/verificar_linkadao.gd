@@ -121,6 +121,11 @@ func _rodar() -> void:
 		var b := _botao_home(rotulo)
 		_verificar(b != null and str(b.get_meta("app_id")) == rotas[rotulo] and str(b.get_meta("estado")) == "ativo", "rota real " + rotulo)
 	_verificar(str(_botao_home("Imóveis").get_meta("estado")) == "bloqueado", "Imóveis bloqueado")
+	for b in home.botoes():
+		var nome: Label = b.get_node("Nome")
+		var fonte: Font = nome.get_theme_font("font")
+		var largura := fonte.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nome.get_theme_font_size("font_size")).x
+		_verificar(largura <= 54.0 and nome.size.x <= 54.0, "nome %s cabe na célula sem encostar no vizinho (%.0f px)" % [nome.text, largura])
 	await _capturar("01-home-pagina-1")
 	home.mostrar_pagina(1)
 	await _acomodar()
