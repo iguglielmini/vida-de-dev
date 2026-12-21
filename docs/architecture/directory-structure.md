@@ -49,7 +49,9 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `processo_seletivo.gd` | Candidatura até entrevista |
 | `contratacao.gd` | Proposta, emprego, pagamentos |
 | `banco_perguntas.gd` | Lê `data/*.json` |
-| `gerador_vagas.gd` | Feed do Linkadão |
+| `gerador_vagas.gd` | Feed do Linkadão. Sorteia a empresa no catálogo do Linkadão |
+| `catalogo_linkadao.gd` | Lê `data/linkadao/`: empresas, integração, identidade e textos |
+| `linkadao.gd` | Oportunidade para a tela, filtros, busca, estado do botão e candidatura pelo `ProcessoSeletivo` |
 | `trabalho.gd` | Jornada, sprint, colegas |
 | `agenda_trabalho.gd` | Daily |
 | `desafios_trabalho.gd` | Minigames por especialidade |

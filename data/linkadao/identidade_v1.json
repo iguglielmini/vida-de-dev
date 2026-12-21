@@ -1,0 +1,366 @@
+{
+ "versao": "linkadao-identidade-v1",
+ "gerado_por": "tools/gerar_identidade_linkadao.py",
+ "empresas": {
+  "nubug": {
+   "cor": "5a4aa8",
+   "iniciais": "NB",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/nubug.png"
+  },
+  "ifome": {
+   "cor": "c0652a",
+   "iniciais": "IF",
+   "glifo": "sacola",
+   "logo": "res://assets/art/linkadao/logos/ifome.png"
+  },
+  "itaue": {
+   "cor": "5a4aa8",
+   "iniciais": "IU",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/itaue.png"
+  },
+  "pedrapay": {
+   "cor": "3f8f4a",
+   "iniciais": "PP",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/pedrapay.png"
+  },
+  "tudovs": {
+   "cor": "b8325a",
+   "iniciais": "TV",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/tudovs.png"
+  },
+  "vendeex": {
+   "cor": "5a4aa8",
+   "iniciais": "VE",
+   "glifo": "carrinho",
+   "logo": "res://assets/art/linkadao/logos/vendeex.png"
+  },
+  "globo-loop": {
+   "cor": "b8325a",
+   "iniciais": "GL",
+   "glifo": "play",
+   "logo": "res://assets/art/linkadao/logos/globo-loop.png"
+  },
+  "magalu-gambi": {
+   "cor": "3f6fc4",
+   "iniciais": "ML",
+   "glifo": "carrinho",
+   "logo": "res://assets/art/linkadao/logos/magalu-gambi.png"
+  },
+  "bradesbug": {
+   "cor": "e07a2a",
+   "iniciais": "BB",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/bradesbug.png"
+  },
+  "petrobyte": {
+   "cor": "2a9d8f",
+   "iniciais": "PB",
+   "glifo": "raio",
+   "logo": "res://assets/art/linkadao/logos/petrobyte.png"
+  },
+  "mercado-preso": {
+   "cor": "5a4aa8",
+   "iniciais": "MP",
+   "glifo": "carrinho",
+   "logo": "res://assets/art/linkadao/logos/mercado-preso.png"
+  },
+  "globug": {
+   "cor": "8e5bd6",
+   "iniciais": "GB",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/globug.png"
+  },
+  "rappbug": {
+   "cor": "2a9d8f",
+   "iniciais": "RB",
+   "glifo": "sacola",
+   "logo": "res://assets/art/linkadao/logos/rappbug.png"
+  },
+  "plataforma-nu-vem": {
+   "cor": "5a4aa8",
+   "iniciais": "PN",
+   "glifo": "livro",
+   "logo": "res://assets/art/linkadao/logos/plataforma-nu-vem.png"
+  },
+  "kiu-bug": {
+   "cor": "5a4aa8",
+   "iniciais": "KB",
+   "glifo": "nuvem",
+   "logo": "res://assets/art/linkadao/logos/kiu-bug.png"
+  },
+  "nota-nada": {
+   "cor": "3f8f4a",
+   "iniciais": "NN",
+   "glifo": "sacola",
+   "logo": "res://assets/art/linkadao/logos/nota-nada.png"
+  },
+  "gugol": {
+   "cor": "2a9d8f",
+   "iniciais": "GG",
+   "glifo": "lupa",
+   "logo": "res://assets/art/linkadao/logos/gugol.png"
+  },
+  "microsofre": {
+   "cor": "2a9d8f",
+   "iniciais": "MS",
+   "glifo": "nuvem",
+   "logo": "res://assets/art/linkadao/logos/microsofre.png"
+  },
+  "amazoom": {
+   "cor": "2b9a68",
+   "iniciais": "AZ",
+   "glifo": "nuvem",
+   "logo": "res://assets/art/linkadao/logos/amazoom.png"
+  },
+  "pera": {
+   "cor": "1f7a8c",
+   "iniciais": "PI",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/pera.png"
+  },
+  "metas-meta": {
+   "cor": "5a4aa8",
+   "iniciais": "MM",
+   "glifo": "balao",
+   "logo": "res://assets/art/linkadao/logos/metas-meta.png"
+  },
+  "envidiabyte": {
+   "cor": "8e5bd6",
+   "iniciais": "EB",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/envidiabyte.png"
+  },
+  "nerdflix": {
+   "cor": "c99a2e",
+   "iniciais": "NF",
+   "glifo": "play",
+   "logo": "res://assets/art/linkadao/logos/nerdflix.png"
+  },
+  "teslag": {
+   "cor": "8e5bd6",
+   "iniciais": "TL",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/teslag.png"
+  },
+  "ubug": {
+   "cor": "c99a2e",
+   "iniciais": "UB",
+   "glifo": "pino",
+   "logo": "res://assets/art/linkadao/logos/ubug.png"
+  },
+  "oraculag": {
+   "cor": "3f6fc4",
+   "iniciais": "OR",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/oraculag.png"
+  },
+  "salesforca": {
+   "cor": "8e5bd6",
+   "iniciais": "SF",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/salesforca.png"
+  },
+  "adobug": {
+   "cor": "e0475a",
+   "iniciais": "AB",
+   "glifo": "pincel",
+   "logo": "res://assets/art/linkadao/logos/adobug.png"
+  },
+  "shopifila": {
+   "cor": "1f7a8c",
+   "iniciais": "SF",
+   "glifo": "carrinho",
+   "logo": "res://assets/art/linkadao/logos/shopifila.png"
+  },
+  "blackbug": {
+   "cor": "3f6fc4",
+   "iniciais": "BB",
+   "glifo": "escudo",
+   "logo": "res://assets/art/linkadao/logos/blackbug.png"
+  },
+  "cgi-loop": {
+   "cor": "e0475a",
+   "iniciais": "CG",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/cgi-loop.png"
+  },
+  "spotifila": {
+   "cor": "e0475a",
+   "iniciais": "SF",
+   "glifo": "play",
+   "logo": "res://assets/art/linkadao/logos/spotifila.png"
+  },
+  "sapaciencia": {
+   "cor": "2b9a68",
+   "iniciais": "SA",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/sapaciencia.png"
+  },
+  "revolta": {
+   "cor": "e0475a",
+   "iniciais": "RE",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/revolta.png"
+  },
+  "ubisofre": {
+   "cor": "c99a2e",
+   "iniciais": "US",
+   "glifo": "controle",
+   "logo": "res://assets/art/linkadao/logos/ubisofre.png"
+  },
+  "bookim": {
+   "cor": "c0652a",
+   "iniciais": "BO",
+   "glifo": "pino",
+   "logo": "res://assets/art/linkadao/logos/bookim.png"
+  },
+  "santa-divida": {
+   "cor": "c99a2e",
+   "iniciais": "SD",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/santa-divida.png"
+  },
+  "asmlenta": {
+   "cor": "e07a2a",
+   "iniciais": "AS",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/asmlenta.png"
+  },
+  "siemensme": {
+   "cor": "1f7a8c",
+   "iniciais": "SM",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/siemensme.png"
+  },
+  "klarna-na": {
+   "cor": "3f6fc4",
+   "iniciais": "CN",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/klarna-na.png"
+  },
+  "sambug": {
+   "cor": "5a4aa8",
+   "iniciais": "SB",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/sambug.png"
+  },
+  "soninho": {
+   "cor": "8e5bd6",
+   "iniciais": "SO",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/soninho.png"
+  },
+  "nintendoi": {
+   "cor": "5a4aa8",
+   "iniciais": "NI",
+   "glifo": "controle",
+   "logo": "res://assets/art/linkadao/logos/nintendoi.png"
+  },
+  "tencentavos": {
+   "cor": "e07a2a",
+   "iniciais": "TC",
+   "glifo": "controle",
+   "logo": "res://assets/art/linkadao/logos/tencentavos.png"
+  },
+  "alibuga": {
+   "cor": "2b9a68",
+   "iniciais": "AB",
+   "glifo": "nuvem",
+   "logo": "res://assets/art/linkadao/logos/alibuga.png"
+  },
+  "huai-fi": {
+   "cor": "3f6fc4",
+   "iniciais": "HF",
+   "glifo": "antena",
+   "logo": "res://assets/art/linkadao/logos/huai-fi.png"
+  },
+  "infos-os": {
+   "cor": "5a4aa8",
+   "iniciais": "IS",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/infos-os.png"
+  },
+  "tata-chamados": {
+   "cor": "5a4aa8",
+   "iniciais": "TC",
+   "glifo": "prancheta",
+   "logo": "res://assets/art/linkadao/logos/tata-chamados.png"
+  },
+  "ta-sem-chip": {
+   "cor": "8e5bd6",
+   "iniciais": "TS",
+   "glifo": "chip",
+   "logo": "res://assets/art/linkadao/logos/ta-sem-chip.png"
+  },
+  "atlas-chamados": {
+   "cor": "1f7a8c",
+   "iniciais": "AC",
+   "glifo": "chave",
+   "logo": "res://assets/art/linkadao/logos/atlas-chamados.png"
+  },
+  "canvaza": {
+   "cor": "b8325a",
+   "iniciais": "CZ",
+   "glifo": "pincel",
+   "logo": "res://assets/art/linkadao/logos/canvaza.png"
+  },
+  "xeropilha": {
+   "cor": "c0652a",
+   "iniciais": "XP",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/xeropilha.png"
+  },
+  "care-em": {
+   "cor": "e07a2a",
+   "iniciais": "CE",
+   "glifo": "pino",
+   "logo": "res://assets/art/linkadao/logos/care-em.png"
+  },
+  "wix-ufa": {
+   "cor": "5a4aa8",
+   "iniciais": "WU",
+   "glifo": "pincel",
+   "logo": "res://assets/art/linkadao/logos/wix-ufa.png"
+  },
+  "check-chamado": {
+   "cor": "8e5bd6",
+   "iniciais": "CC",
+   "glifo": "escudo",
+   "logo": "res://assets/art/linkadao/logos/check-chamado.png"
+  },
+  "talabug": {
+   "cor": "c0652a",
+   "iniciais": "TB",
+   "glifo": "sacola",
+   "logo": "res://assets/art/linkadao/logos/talabug.png"
+  },
+  "jumija": {
+   "cor": "1f7a8c",
+   "iniciais": "JJ",
+   "glifo": "carrinho",
+   "logo": "res://assets/art/linkadao/logos/jumija.png"
+  },
+  "safaricom-erro": {
+   "cor": "2b9a68",
+   "iniciais": "SC",
+   "glifo": "antena",
+   "logo": "res://assets/art/linkadao/logos/safaricom-erro.png"
+  },
+  "flutteronda": {
+   "cor": "c99a2e",
+   "iniciais": "FO",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/flutteronda.png"
+  },
+  "payem-paz": {
+   "cor": "e0475a",
+   "iniciais": "PE",
+   "glifo": "moeda",
+   "logo": "res://assets/art/linkadao/logos/payem-paz.png"
+  }
+ }
+}

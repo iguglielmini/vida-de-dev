@@ -30,3 +30,14 @@ func montar() -> void:
 
 func primeiro_foco() -> Control:
 	return null
+
+
+## Logotipo do app no cabeçalho do celular, no lugar do título em texto. null usa o título.
+func marca() -> Texture2D:
+	return null
+
+
+## Esc ou voltar dentro do app (por exemplo, do detalhe para a lista).
+## Devolve true quando o app tratou; false deixa o celular voltar ao início.
+func voltar() -> bool:
+	return false

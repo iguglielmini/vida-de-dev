@@ -1,5 +1,18 @@
 # Registro
 
+## 2026-12-21 — Linkadão V1 candidato
+
+Candidato a aceite visual. Os testes não foram rodados nesta máquina; o proprietário roda no Mac.
+
+- 60 empresas fictícias do pacote `vida-de-dev-linkadao-catalogo-satira-v1` em `data/linkadao/`. 37 entram no feed das quatro regiões do jogo, 23 ficam para expansão. O mapa de inspiração fica em `referencia/linkadao/`, fora do Godot.
+- O feed sorteia a empresa do catálogo na região do jogador. A vaga ganha o campo opcional `empresa_id`. Schema continua 14, sem migração.
+- App com abas Vagas e Candidaturas, busca, seis filtros, cartão compacto, detalhe com vantagens e desvantagens, estados vazios e popups centrais.
+- Logos de 32 px, marca LINKADÃO e ícones gerados por `tools/gerar_identidade_linkadao.py`.
+- Animações: abrir e guardar o celular, entrada do app, troca lista e detalhe, seleção pulsando, indicador de vagas novas, toque nos botões e confirmação de candidatura. Todas param com reduzir movimento.
+- Esc dentro do Linkadão fecha filtros e detalhe antes de sair do app.
+- Testes novos `test_linkadao.gd`, `verificar_linkadao.gd`, `capturar_linkadao_gifs.gd`. Validador `tools/validar_linkadao.py`: 1108 verificações, 0 falhas. Validador do pacote: 485 verificações, 0 falhas.
+- ADR [0013](decisions/0013-linkadao-v1.md), PROPOSTO.
+
 ## 2026-12-21 — ADR 0012 de melhorias e débito técnico
 
 Só documentação. Nenhum código, asset ou save mudou.

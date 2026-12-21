@@ -19,6 +19,10 @@ const APPS := {
 ## [id do app ou "", nome] na ordem dos ícones do dock do aparelho.
 const DOCK := [["vagas", "Vagas"], ["empregos", "Empregos"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["saude", "Saúde"]]
 const TEMPO_AVISO := 2.5
+## Abrir e guardar o celular: o aparelho sobe da parte de baixo da tela e o fundo escurece.
+const DURACAO_ABRIR := 0.22
+const DURACAO_GUARDAR := 0.18
+const DESLOCAMENTO := 390.0
 
 @onready var _mangas: TextureRect = %Mangas
 @onready var _maos: TextureRect = %Maos
@@ -35,6 +39,9 @@ const TEMPO_AVISO := 2.5
 var _app: AppCelular
 var _app_id := ""
 var _tween_aviso: Tween
+var _marca: TextureRect
+var _popup: PopupNotificacao
+var _guardando := false
 
 
 func _ready() -> void:
@@ -48,15 +55,30 @@ func _ready() -> void:
 	Game.tempo_mudou.connect(_atualizar_status)
 	Game.evento.connect(_on_evento)
 	_aviso.hide()
+	_marca = TextureRect.new()
+	_marca.name = "MarcaApp"
+	_marca.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_marca.stretch_mode = TextureRect.STRETCH_KEEP
+	_marca.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_marca.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_marca.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_marca.visible = false
+	_titulo.get_parent().add_child(_marca)
+	_titulo.get_parent().move_child(_marca, _titulo.get_index())
 	_atualizar_status(Game.state)
 	abrir_app("inicio")
+	_animar_abertura()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().paused:
 		return # com o jogo pausado, quem responde é a tela de pausa
 	if event.is_action_pressed("ui_cancel"):
-		if _app_id != "inicio":
+		if _popup and _popup.aberto():
+			return # o popup fecha sozinho
+		if _app and _app.voltar():
+			pass # o app voltou uma tela por dentro (detalhe, filtros)
+		elif _app_id != "inicio":
 			abrir_app("inicio")
 		else:
 			fechar()
@@ -71,8 +93,7 @@ func abrir_app(id: String) -> void:
 	_app = APPS[id].new()
 	_app.celular = self
 	_conteudo.add_child(_app)
-	_titulo.text = _app.titulo()
-	_subtitulo.text = _app.subtitulo()
+	atualizar_cabecalho()
 	var foco := _app.primeiro_foco()
 	if foco:
 		foco.grab_focus()
@@ -82,6 +103,11 @@ func atualizar_cabecalho() -> void:
 	if _app:
 		_titulo.text = _app.titulo()
 		_subtitulo.text = _app.subtitulo()
+		# App com marca própria (Linkadão) mostra o logotipo no lugar do título em texto.
+		var marca: Texture2D = _app.marca()
+		_marca.texture = marca
+		_marca.visible = marca != null
+		_titulo.visible = marca == null
 
 
 func abrir_proposta(id: String) -> void:
@@ -90,8 +116,64 @@ func abrir_proposta(id: String) -> void:
 
 
 func fechar() -> void:
+	if _guardando:
+		return
+	_guardando = true
+	# Sai da cena com outro nome: quem abre o celular de novo já pode criar um novo.
+	name = "CelularGuardando"
+	set_process_unhandled_input(false)
+	if _sem_movimento():
+		_encerrar()
+		return
+	var palco: Control = $Palco
+	var t := create_tween().set_parallel()
+	t.tween_property(palco, "position:y", palco.position.y + DESLOCAMENTO, DURACAO_GUARDAR).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property($Escurecer, "modulate:a", 0.0, DURACAO_GUARDAR)
+	t.chain().tween_callback(_encerrar)
+
+
+func _encerrar() -> void:
 	fechado.emit()
 	queue_free()
+
+
+func _animar_abertura() -> void:
+	if _sem_movimento():
+		return
+	var palco: Control = $Palco
+	var destino := palco.position.y
+	palco.position.y = destino + DESLOCAMENTO
+	$Escurecer.modulate.a = 0.0
+	var t := create_tween().set_parallel()
+	t.tween_property(palco, "position:y", destino, DURACAO_ABRIR).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property($Escurecer, "modulate:a", 1.0, DURACAO_ABRIR)
+
+
+func _sem_movimento() -> bool:
+	return Settings.reduzir_movimento or DisplayServer.get_name() == "headless"
+
+
+## Popup central do celular (erros e confirmações dos apps). Fica acima de tudo no aparelho.
+func mostrar_popup(tipo: String, titulo: String, mensagem: String) -> void:
+	if _popup == null:
+		_popup = PopupNotificacao.new()
+		_popup.name = "Popup"
+		add_child(_popup)
+	var retorno := get_viewport().gui_get_focus_owner()
+	_popup.mostrar(PopupNotificacao.tipo_de(tipo), titulo, mensagem, retorno)
+	# Ao fechar, o foco volta para onde estava (o botão da vaga, por exemplo).
+	if _popup.fechado.is_connected(_devolver_foco):
+		_popup.fechado.disconnect(_devolver_foco)
+	_popup.fechado.connect(_devolver_foco.bind(retorno), CONNECT_ONE_SHOT)
+
+
+func _devolver_foco(retorno: Control) -> void:
+	if is_instance_valid(retorno) and retorno.is_inside_tree() and retorno.is_visible_in_tree():
+		retorno.grab_focus()
+
+
+func popup() -> PopupNotificacao:
+	return _popup
 
 
 func dormir() -> void:

@@ -1,0 +1,143 @@
+{
+ "versao": "linkadao-textos-v1",
+ "nota": "Todo texto satírico e de interface do Linkadão fica aqui. Os scripts de interface só leem.",
+ "popups": {
+  "candidatura_enviada": {
+   "tipo": "sucesso",
+   "titulo": "Candidatura enviada",
+   "mensagem": "Seu currículo entrou na fila. Agora começa o verdadeiro teste de paciência."
+  },
+  "candidatura_duplicada": {
+   "tipo": "alerta",
+   "titulo": "Candidatura já realizada",
+   "mensagem": "Calma, dev! Mandar o currículo duas vezes não dobra suas chances."
+  },
+  "bloqueada": {
+   "tipo": "alerta",
+   "titulo": "Ainda não dá",
+   "mensagem": "Essa empresa lembra de você. Tente de novo em %d dias."
+  },
+  "sem_resultado": {
+   "tipo": "informacao",
+   "titulo": "Nenhuma vaga encontrada",
+   "mensagem": "Até o mercado de tecnologia entrou em manutenção. Tente outros filtros."
+  },
+  "vaga_encerrada": {
+   "tipo": "erro",
+   "titulo": "Vaga encerrada",
+   "mensagem": "Essa vaga saiu do ar antes do RH terminar o café."
+  }
+ },
+ "vazio": {
+  "feed": "Nenhuma vaga hoje. O mercado tá aquecido, dizem.",
+  "filtro": "Até o mercado de tecnologia entrou em manutenção.",
+  "candidaturas": "Nenhuma candidatura ainda. O currículo segue intacto e sem leitores."
+ },
+ "abas": {
+  "vagas": "Vagas",
+  "candidaturas": "Candidaturas"
+ },
+ "busca": "Buscar cargo, empresa ou stack",
+ "filtros": {
+  "titulo": "Filtros",
+  "limpar": "Limpar",
+  "aplicar": "Ver vagas",
+  "todos": "Todos",
+  "regiao": "Região",
+  "nivel": "Senioridade",
+  "stack": "Tecnologia",
+  "modalidade": "Modalidade",
+  "contratacao": "Contratação",
+  "salario": "Salário"
+ },
+ "faixas_salario": {
+  "baixa": "Até %s",
+  "media": "%s a %s",
+  "alta": "Acima de %s",
+  "oculto": "A combinar"
+ },
+ "stacks": {
+  "front": "Front-end",
+  "back": "Back-end",
+  "mobile": "Mobile",
+  "devops": "DevOps",
+  "dados": "Dados"
+ },
+ "modalidades": {
+  "remoto": "Remoto",
+  "híbrido": "Híbrido",
+  "presencial": "Presencial"
+ },
+ "detalhe": {
+  "voltar": "Voltar",
+  "remuneracao": "Remuneração",
+  "salario_oculto": "A combinar",
+  "jornada": "Jornada",
+  "requisitos": "Requisitos",
+  "vantagens": "Vantagens",
+  "desvantagens": "Desvantagens",
+  "cultura": "Cultura",
+  "na_pratica": "Na prática: ",
+  "sua_stack": "Seu nível em %s: %d/5. Cada ponto dá mais tempo e tira alternativas erradas no teste.",
+  "teste": "Teste técnico: %d perguntas, mínimo %d%%.",
+  "mercado": "%s · %s",
+  "candidatar": "Candidatar ▶",
+  "aviso_ficcao": "Empresa fictícia. Qualquer semelhança é sátira."
+ },
+ "caracteristicas_rpg_propostas": [
+  "Remuneração",
+  "Aprendizado",
+  "Pressão",
+  "Estresse",
+  "Prestígio",
+  "Networking",
+  "Qualidade de vida",
+  "Estabilidade",
+  "Plano de carreira",
+  "Burocracia",
+  "Complexidade técnica",
+  "Dívida técnica"
+ ],
+ "estados": {
+  "candidatar": "Candidatar",
+  "candidatar_de_novo": "Candidatar de novo",
+  "sem_resposta_dica": "Sem resposta há %d dias. Clássico.",
+  "enviada": "✓ Enviada",
+  "sem_resposta": "Sem resposta há %d dias",
+  "teste": "Fazer o teste ▶",
+  "aprovada": "Aprovado! Aguarde",
+  "entrevista_aberta": "Entrar na chamada ▶",
+  "entrevista": "Entrevista %s %s",
+  "proposta": "★ Proposta!",
+  "contratada": "Seu emprego atual",
+  "bloqueada": "De novo em %d dias",
+  "encerrada": "Vaga encerrada"
+ },
+ "etapas": {
+  "enviada": "Enviada",
+  "teste": "Teste técnico",
+  "aprovada": "Aprovado no teste",
+  "entrevista": "Entrevista marcada",
+  "proposta": "Proposta na mesa",
+  "contratada": "Contratado",
+  "reprovada": "Não foi dessa vez",
+  "expirada": "Prazo do teste perdido",
+  "faltou": "Faltou na entrevista",
+  "sem_resposta": "Sumiram (ghosting)",
+  "proposta_expirada": "Proposta expirou",
+  "proposta_recusada": "Proposta recusada",
+  "encerrada": "Encerrada",
+  "demitido": "Ex-emprego"
+ },
+ "lista": {
+  "novas": "%d novas",
+  "vagas": "%d vagas",
+  "candidatos": "%d candidatos",
+  "candidatos_muitos": "100+ candidatos",
+  "postada_hoje": "Hoje",
+  "postada_ontem": "Ontem",
+  "postada_dias": "%d dias",
+  "fecha_hoje": "Fecha hoje",
+  "fecha_em": "Fecha em %d d"
+ }
+}

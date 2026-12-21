@@ -54,3 +54,9 @@ res://core/navegacao_piso_moradia.gd
 res://tests/qa_moradias_v12.gd
 res://tests/test_moradias_v12.gd
 res://tests/verificar_moradias_v12.gd
+res://core/gerador_vagas.gd
+res://scenes/celular/app_celular.gd
+res://scenes/celular/app_vagas.gd
+res://scenes/celular/celular.gd
+res://tests/verificar_celular.gd
+res://tests/test_catalogo.gd
