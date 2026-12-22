@@ -10,8 +10,8 @@ extends SceneTree
 const PASTA := "res://_arquivo_local/relatorios_validacao/celular_v4/"
 const TELEFONE := Rect2(624, 18, 190, 354)
 const PAINEL := Rect2(20, 18, 584, 354)
-const LISTA := Rect2(16, 104, 552, 196)
-const RODAPE := Rect2(16, 304, 552, 34)
+const LISTA := TemaCelularV4.PAINEL_LISTA
+const RODAPE := TemaCelularV4.PAINEL_RODAPE
 
 var _falhas: Array[String] = []
 var _game: Node
@@ -127,7 +127,8 @@ func _rodar() -> void:
 		var largura := fonte.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nome.get_theme_font_size("font_size")).x
 		var inicio := nome.position.x
 		var centro := inicio + largura / 2.0
-		_verificar(inicio >= 0.0 and inicio + largura <= 54.0 and absf(centro - 27.0) <= 1.0, "nome %s centralizado e dentro da célula (início %.1f, texto %.0f px)" % [nome.text, inicio, largura])
+		var celula: float = b.size.x
+		_verificar(inicio >= 0.0 and inicio + largura <= celula and absf(centro - celula / 2.0) <= 1.0, "nome %s centralizado e dentro da célula (início %.1f, texto %.0f px)" % [nome.text, inicio, largura])
 	await _capturar("01-home-pagina-1")
 	home.mostrar_pagina(1)
 	await _acomodar()
@@ -172,10 +173,9 @@ func _rodar() -> void:
 	var novas := GeradorVagas.novas_hoje(_game.state)
 	_verificar(app.get("_contador").text.contains(str(novas)) or novas == 0, "contador de vagas novas real")
 	for c in app.cartoes():
-		_verificar(c.size.y >= 66 and c.size.x <= LISTA.size.x, "card de vaga com altura mínima e sem estourar")
+		_verificar(c.size.y >= 58 and c.size.x <= LISTA.size.x, "card de vaga com altura mínima e sem estourar")
 		var rotulos: Array = c.find_children("*", "Label", true, false)
-		var tem_ver := rotulos.any(func(r): return r.name == "VerVaga")
-		_verificar(tem_ver, "CTA Ver vaga no card")
+		_verificar(c.find_child("VerVaga", true, false) is Button, "CTA Ver vaga no card é um botão")
 		for r in rotulos:
 			_verificar(not str(r.text).contains("concorrência") and not str(r.text).contains("%"), "sem badge inventado")
 	var cab := _palco_rect(app.get_node("Cabecalho"))
@@ -206,7 +206,7 @@ func _rodar() -> void:
 	app.abrir_detalhe(vaga_br["id"])
 	await _assentar()
 	var det: ScrollContainer = app.detalhe_rolagem()
-	_verificar(_palco_rect(det) == Rect2(PAINEL.position + Vector2(16, 46), Vector2(552, 254)), "detalhe na área rolável do manifesto (obtido %s, mínimo do corpo %s)" % [_palco_rect(det), det.get_child(0).get_combined_minimum_size() if det.get_child_count() > 0 else Vector2.ZERO])
+	_verificar(_palco_rect(det) == Rect2(PAINEL.position + TemaCelularV4.PAINEL_DETALHE.position, TemaCelularV4.PAINEL_DETALHE.size), "detalhe na área rolável do manifesto (obtido %s, mínimo do corpo %s)" % [_palco_rect(det), det.get_child(0).get_combined_minimum_size() if det.get_child_count() > 0 else Vector2.ZERO])
 	# Abrir, voltar e abrir de novo no meio da animação não deixa o detalhe deslocado.
 	app.fechar_detalhe()
 	app.abrir_detalhe(vaga_br["id"])
@@ -214,7 +214,7 @@ func _rodar() -> void:
 	app.abrir_detalhe(vaga_br["id"])
 	await _acomodar(2)
 	await create_timer(0.4).timeout
-	_verificar(_palco_rect(det) == Rect2(PAINEL.position + Vector2(16, 46), Vector2(552, 254)), "reabrir rápido não acumula deslocamento (obtido %s)" % _palco_rect(det))
+	_verificar(_palco_rect(det) == Rect2(PAINEL.position + TemaCelularV4.PAINEL_DETALHE.position, TemaCelularV4.PAINEL_DETALHE.size), "reabrir rápido não acumula deslocamento (obtido %s)" % _palco_rect(det))
 	var textos: Array = det.find_children("*", "Label", true, false).map(func(r): return str(r.text))
 	var empresa := CatalogoLinkadao.empresa(str(vaga_br.get("empresa_id", "")))
 	if not empresa.is_empty():
@@ -295,7 +295,7 @@ func _rodar() -> void:
 	app.recarregar()
 	await _acomodar(10)
 	var longo: Control = app.cartao(_game.state.vagas[1]["id"])
-	_verificar(longo.size.x <= LISTA.size.x and longo.size.y > 66, "nome extenso quebra linha e cresce em altura")
+	_verificar(longo.size.x <= LISTA.size.x and longo.size.y > 58, "nome extenso quebra linha e cresce em altura")
 	app.abrir_detalhe(_game.state.vagas[1]["id"])
 	await _acomodar(10)
 	await _assentar()
@@ -409,7 +409,7 @@ func _rodar() -> void:
 	_verificar(_celular.get_node("Camada/Overlay/Palco/Painel/ConteudoCheio").get_child_count() == 0, "painel não acumula apps")
 	_verificar(_celular.get_node("Camada/Overlay/Palco/Painel/Conteudo").get_child_count() == 1, "um app por vez")
 	var banco: Control = _app()
-	_verificar(banco.size == Vector2(548, 204), "app legado na área segura 548×204")
+	_verificar(banco.size == Vector2(536, 204), "app legado na área segura 536×204")
 	await _capturar("12-banco")
 	_celular.selecionar_app("empregos")
 	await _acomodar()

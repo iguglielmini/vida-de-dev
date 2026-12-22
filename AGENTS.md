@@ -80,6 +80,8 @@ Introdução: `godot -s tests/capturar_introducao.gd` grava os quadros em `_arqu
 
 Linkadão V4: textos do app em `data/linkadao/textos_v1.json` e frases das candidaturas em `data/linkadao/frases_candidaturas_v4.json`, nunca nos scripts de interface. `StatusCandidaturaV4` só apresenta o estado real. Ver ADR 0013.
 
+Celular V4 com entrada real e geometria contra as molduras: `godot --headless -s tests/verificar_celular_v4_interacao.gd`; com janela, `-- --escala=1 --capturas` e `-- --escala=2 --capturas --gif` gravam em `_arquivo_local/relatorios_validacao/celular_v4_correcao/`. Teste de clique usa evento real de entrada, nunca chamada direta do método.
+
 Celular V4: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as telas e `godot -s tests/capturar_celular_v4.gd` grava a casa com e sem pet e os quadros do fluxo, tudo em `_arquivo_local/relatorios_validacao/celular_v4/`. `python3 tools/montar_gif_celular_v4.py` monta o GIF. O verificador e a captura do Linkadão V1 e os do Celular V3 ficaram em `referencia/` para rollback.
 
 Resultado da suíte em 2026-12-21, depois do Celular V3 candidato: 331 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 326. Não reuse o número 331 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1, a mobília V1.2 e o Celular V3 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
@@ -104,7 +106,7 @@ flowchart LR
 - Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 14.
 - Cores só pela `Paleta`. Estilo pelo tema.
 - Cena nova: raiz em tela cheia, `Fundo`, `Palco` 844×390 com offsets −422, −195, 422, 195.
-- App do celular: no máximo 548×204.
+- App do celular: no máximo 536×204 (área segura (24,54) do painel V4).
 
 Mapa de arquivos: [docs/architecture/directory-structure.md](docs/architecture/directory-structure.md). Eventos: [docs/architecture/event-flow.md](docs/architecture/event-flow.md). Save: [docs/architecture/persistence.md](docs/architecture/persistence.md).
 

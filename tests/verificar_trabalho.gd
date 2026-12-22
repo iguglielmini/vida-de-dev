@@ -140,7 +140,7 @@ func rodar() -> void:
 	app._comprar("bicicleta")
 	verificar(game.state.veiculos.has("bicicleta"), "garagem compra bicicleta")
 	verificar(game.state.saldo == saldo - Transporte.preco(game.state, "bicicleta"), "compra debita uma vez")
-	verificar(app.get_child(0).size.x <= 548, "garagem cabe no celular")
+	verificar(app.get_child(0).size.x <= 536, "garagem cabe no celular")
 	celular.queue_free()
 	await process_frame
 	# Reduzir movimento mantém pose e cenário parados.

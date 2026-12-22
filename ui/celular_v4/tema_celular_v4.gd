@@ -10,6 +10,27 @@ const CORAL := Color("#F27F99")
 const FUNDO := Color("#0C1426")
 const CARD := Color("#172442")
 
+## Geometria do painel (584×354), medida no painel.png: o interior navy vai de x 16 a 565 e
+## de y 15 a 337, com chanfros de ~18 px nos quatro cantos (em y 22 o interior começa em
+## x 26; em y 324, em x 20). Margem horizontal de 24 px e linhas fora dos chanfros, com folga
+## mínima de 3 px até o contorno. O cabeçalho fica recuado porque cruza o chanfro superior.
+## Fonte única para Linkadão, apps legados e testes de geometria.
+const PAINEL_CABECALHO := Rect2(32, 22, 516, 22)
+const PAINEL_ABAS := Rect2(24, 50, 536, 24)
+const PAINEL_BUSCA := Rect2(24, 80, 536, 24)
+const PAINEL_LISTA := Rect2(24, 112, 536, 180)
+const PAINEL_DETALHE := Rect2(24, 50, 536, 242)
+const PAINEL_RODAPE := Rect2(24, 300, 536, 24)
+## Área dos apps legados (AppCelular.LARGURA × AppCelular.ALTURA) e o aviso logo abaixo.
+const PAINEL_LEGADO := Rect2(24, 54, 536, 204)
+const PAINEL_AVISO := Rect2(24, 266, 536, 24)
+## Botões do rodapé (Voltar e ação/Fechar painel): proporcionais à faixa de 24 px.
+const BOTAO_RODAPE := Vector2(170, 24)
+const FONTE_RODAPE := 15
+const FONTE_CONTROLE := 15
+## Ícone do glifo dentro dos botões do painel.
+const ICONE_BOTAO := 14
+
 static func caixa(fill: Color, stroke: Color, width: int = 1, corner: int = 4) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = fill
@@ -37,6 +58,16 @@ static func aplicar(botao: Button, selected: bool = false, primary: bool = false
 	for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
 		botao.add_theme_color_override(key, text)
 	botao.add_theme_color_override("font_disabled_color", Color("#818595"))
+
+## Botão do rodapé do painel: tamanho, fonte e ícone iguais em todos os apps.
+static func rodape(botao: Button, selected: bool = false, primary: bool = false) -> void:
+	aplicar(botao, selected, primary)
+	botao.custom_minimum_size = BOTAO_RODAPE
+	botao.size_flags_vertical = Control.SIZE_FILL
+	botao.add_theme_font_size_override("font_size", FONTE_RODAPE)
+	botao.add_theme_constant_override("icon_max_width", ICONE_BOTAO)
+	botao.clip_text = false
+
 
 static func criar(fonte: Font = null) -> Theme:
 	var theme := Theme.new()

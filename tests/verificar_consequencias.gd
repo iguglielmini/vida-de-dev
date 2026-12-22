@@ -71,7 +71,7 @@ func rodar() -> void:
 	await acomodar()
 	var app: Control = celular._app
 	verificar(app.titulo() == "SAÚDE", "dock abre app Saúde")
-	var area := Rect2(app.global_position, Vector2(548, 204))
+	var area := Rect2(app.global_position, Vector2(536, 204))
 	verificar(area.encloses(app.get("_rolagem").get_global_rect()), "rolagem cabe na tela do celular")
 	verificar(area.encloses(app.get("_status").get_global_rect()), "rodapé cabe na tela do celular")
 	verificar(app.get("_rolagem").get_global_rect().end.y <= app.get("_status").global_position.y, "conteúdo não cobre rodapé")

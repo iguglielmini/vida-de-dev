@@ -62,7 +62,6 @@ func montar() -> void:
 	painel.theme_type_variation = "Dica"
 	painel.position = Vector2(210, 0)
 	painel.size = Vector2(LARGURA - 210, ALTURA)
-	painel.clip_contents = true
 	add_child(painel)
 	var coluna := VBoxContainer.new()
 	coluna.add_theme_constant_override("separation", 4)

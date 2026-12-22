@@ -9,7 +9,6 @@ func subtitulo() -> String:
 	return "A call que podia ser mensagem."
 
 func montar() -> void:
-	clip_contents = true
 	Trabalho.preparar(Game.state)
 	var scroll := ScrollContainer.new()
 	scroll.size = Vector2(LARGURA, 158)

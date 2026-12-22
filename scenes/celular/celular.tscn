@@ -83,9 +83,9 @@ texture_filter = 1
 [node name="Cabecalho" type="HBoxContainer" parent="Camada/Overlay/Palco/Painel"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 568.0
+offset_left = 32.0
+offset_top = 22.0
+offset_right = 548.0
 offset_bottom = 44.0
 mouse_filter = 2
 theme_override_constants/separation = 10
@@ -95,7 +95,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.9725, 0.7373, 0.2706, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 text = "App"
 
 [node name="Subtitulo" type="Label" parent="Camada/Overlay/Palco/Painel/Cabecalho"]
@@ -111,10 +111,10 @@ clip_text = true
 [node name="Conteudo" type="Control" parent="Camada/Overlay/Palco/Painel"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 18.0
-offset_top = 64.0
-offset_right = 566.0
-offset_bottom = 268.0
+offset_left = 24.0
+offset_top = 54.0
+offset_right = 560.0
+offset_bottom = 258.0
 mouse_filter = 2
 
 [node name="ConteudoCheio" type="Control" parent="Camada/Overlay/Palco/Painel"]
@@ -127,10 +127,10 @@ mouse_filter = 2
 [node name="Aviso" type="Label" parent="Camada/Overlay/Palco/Painel"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 18.0
-offset_top = 274.0
-offset_right = 566.0
-offset_bottom = 300.0
+offset_left = 24.0
+offset_top = 266.0
+offset_right = 560.0
+offset_bottom = 290.0
 theme_override_colors/font_color = Color(0.9725, 0.7373, 0.2706, 1)
 theme_override_colors/font_outline_color = Color(0.0471, 0.0784, 0.149, 1)
 theme_override_constants/outline_size = 6
@@ -141,17 +141,17 @@ text = "Aviso"
 [node name="Rodape" type="HBoxContainer" parent="Camada/Overlay/Palco/Painel"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 16.0
-offset_top = 304.0
-offset_right = 568.0
-offset_bottom = 338.0
+offset_left = 24.0
+offset_top = 300.0
+offset_right = 560.0
+offset_bottom = 324.0
 theme_override_constants/separation = 12
 
 [node name="Voltar" type="Button" parent="Camada/Overlay/Palco/Painel/Rodape"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(170, 24)
 layout_mode = 2
-text = "‹ Voltar"
+text = "Voltar"
 
 [node name="Espaco" type="Control" parent="Camada/Overlay/Palco/Painel/Rodape"]
 layout_mode = 2
@@ -160,7 +160,7 @@ mouse_filter = 2
 
 [node name="FecharApp" type="Button" parent="Camada/Overlay/Palco/Painel/Rodape"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(170, 0)
+custom_minimum_size = Vector2(170, 24)
 layout_mode = 2
 text = "Fechar painel"
 

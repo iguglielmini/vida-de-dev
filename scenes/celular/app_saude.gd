@@ -29,7 +29,6 @@ func subtitulo() -> String:
 
 
 func montar() -> void:
-	clip_contents = true
 	Consequencias.preparar(Game.state)
 	var topo := HBoxContainer.new()
 	topo.size = Vector2(LARGURA, 28)

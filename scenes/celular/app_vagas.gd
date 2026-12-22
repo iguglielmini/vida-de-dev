@@ -1,7 +1,8 @@
 extends AppCelular
 ## Linkadão V4 (candidato a aceite em janela real). Ocupa o painel esquerdo inteiro
-## (584×354, coordenadas do manifesto celular_v4) com cabeçalho, abas, busca e filtro e
-## rodapé fixos, e um único scroll vertical por conteúdo.
+## (584×354) com cabeçalho, abas, busca e filtro e rodapé fixos, e um único scroll
+## vertical por conteúdo. As faixas vêm de TemaCelularV4.PAINEL_*, medidas no interior
+## real do painel.png (cantos chanfrados incluídos), não no retângulo do manifesto.
 ## Telas: Vagas, Detalhe da vaga, Candidaturas e Detalhe da candidatura, no mesmo painel.
 ## Regras e dados vêm de Linkadao, ProcessoSeletivo e Contratacao. Nada aqui cria
 ## candidatura fora de Linkadao.candidatar, nem histórico, nem RNG.
@@ -9,14 +10,15 @@ extends AppCelular
 const CENA_TESTE := "res://scenes/teste/teste_tecnico.tscn"
 const CENA_ENTREVISTA := "res://scenes/entrevista/entrevista.tscn"
 const PASTA_GLIFOS := "res://assets/art/ui/celular_v4/glifos/"
-const CABECALHO := Rect2(16, 12, 552, 32)
-const ABAS := Rect2(16, 46, 552, 26)
-const BUSCA := Rect2(16, 74, 552, 28)
-const LISTA := Rect2(16, 104, 552, 196)
-const DETALHE := Rect2(16, 46, 552, 254)
-const RODAPE := Rect2(16, 304, 552, 34)
-const ALTURA_CARD_VAGA := 66.0
-const ALTURA_CARD_CANDIDATURA := 58.0
+const CABECALHO := TemaCelularV4.PAINEL_CABECALHO
+const ABAS := TemaCelularV4.PAINEL_ABAS
+const BUSCA := TemaCelularV4.PAINEL_BUSCA
+const LISTA := TemaCelularV4.PAINEL_LISTA
+const DETALHE := TemaCelularV4.PAINEL_DETALHE
+const RODAPE := TemaCelularV4.PAINEL_RODAPE
+const ALTURA_CARD_VAGA := 58.0
+const ALTURA_CARD_CANDIDATURA := 54.0
+const ALTURA_CONTROLE := 24.0
 const GAP := 5
 const TODOS := "todos"
 const OUTROS := "outros"
@@ -50,6 +52,9 @@ var _acao: Button
 var _painel_filtros: PainelFiltrosLinkadao
 var _cartoes: Dictionary = {}
 var _cards_candidatura: Dictionary = {}
+## Evento do jogo chegou com o dedo/mouse apertado na lista: remontar agora apagaria o
+## card sob o ponteiro e perderia o clique. A remontagem espera o ponteiro soltar.
+var _recarga_pendente := false
 
 
 func painel_cheio() -> bool:
@@ -130,7 +135,7 @@ func _montar_cabecalho() -> void:
 	linha.add_theme_constant_override("separation", 8)
 	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(linha)
-	linha.add_child(_glifo("maleta", 28))
+	linha.add_child(_glifo("maleta", 20))
 	var marca_tex := EstiloLinkadao.textura("marca")
 	if marca_tex:
 		var m := TextureRect.new()
@@ -142,15 +147,15 @@ func _montar_cabecalho() -> void:
 		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		linha.add_child(m)
 	else:
-		linha.add_child(_rotulo("LINKADÃO", 22, TemaCelularV4.OURO))
-	linha.add_child(_rotulo("|", 22, TemaCelularV4.LILAS))
-	_contador = _rotulo("", 18, TemaCelularV4.VERDE)
+		linha.add_child(_rotulo("LINKADÃO", 18, TemaCelularV4.OURO))
+	linha.add_child(_rotulo("|", 18, TemaCelularV4.LILAS))
+	_contador = _rotulo("", 16, TemaCelularV4.VERDE)
 	_contador.name = "Contador"
 	_contador.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_contador.clip_text = true
 	_contador.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	linha.add_child(_contador)
-	linha.add_child(_rotulo("</>", 18, TemaCelularV4.LILAS))
+	linha.add_child(_rotulo("</>", 16, TemaCelularV4.LILAS))
 
 
 func _montar_abas() -> void:
@@ -172,9 +177,9 @@ func _botao_aba(texto: String, glifo: String, aba_id: String) -> Button:
 	b.text = texto
 	b.icon = _textura_glifo(glifo)
 	b.expand_icon = false
-	b.custom_minimum_size = Vector2(170, 26)
-	b.add_theme_font_size_override("font_size", 16)
-	b.add_theme_constant_override("icon_max_width", 18)
+	b.custom_minimum_size = Vector2(160, ALTURA_CONTROLE)
+	b.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
+	b.add_theme_constant_override("icon_max_width", TemaCelularV4.ICONE_BOTAO)
 	b.pressed.connect(trocar_aba.bind(aba_id))
 	return b
 
@@ -182,36 +187,43 @@ func _botao_aba(texto: String, glifo: String, aba_id: String) -> Button:
 func _montar_barra() -> void:
 	_barra = HBoxContainer.new()
 	_barra.name = "BuscaFiltro"
-	_barra.position = BUSCA.position
-	_barra.size = BUSCA.size
 	_barra.add_theme_constant_override("separation", 8)
 	add_child(_barra)
 	_campo_busca = LineEdit.new()
 	_campo_busca.name = "Busca"
 	_campo_busca.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_campo_busca.right_icon = _textura_glifo("busca")
+	# LineEdit não limita o ícone (sem icon_max_width): o glifo 32 px faria o campo crescer
+	# para 36 px. Metade exata (16 px, vizinho mais próximo) mantém o pixel art.
+	_campo_busca.right_icon = _glifo_reduzido("busca", 16)
 	_campo_busca.clear_button_enabled = true
-	_campo_busca.add_theme_font_size_override("font_size", 16)
-	_campo_busca.add_theme_constant_override("icon_max_width", 16)
+	_campo_busca.custom_minimum_size = Vector2(0, ALTURA_CONTROLE)
+	_campo_busca.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
+	_campo_busca.add_theme_constant_override("icon_max_width", TemaCelularV4.ICONE_BOTAO)
+	_campo_busca.add_theme_stylebox_override("normal", _caixa_campo(TemaCelularV4.AZUL.darkened(0.35)))
+	_campo_busca.add_theme_stylebox_override("focus", _caixa_campo(TemaCelularV4.OURO))
 	_campo_busca.text_changed.connect(_ao_digitar)
 	_barra.add_child(_campo_busca)
 	_botao_filtros = Button.new()
 	_botao_filtros.name = "Filtros"
 	_botao_filtros.icon = _textura_glifo("filtro")
-	_botao_filtros.custom_minimum_size = Vector2(150, 28)
-	_botao_filtros.add_theme_font_size_override("font_size", 16)
-	_botao_filtros.add_theme_constant_override("icon_max_width", 16)
+	_botao_filtros.custom_minimum_size = Vector2(130, ALTURA_CONTROLE)
+	_botao_filtros.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
+	_botao_filtros.add_theme_constant_override("icon_max_width", TemaCelularV4.ICONE_BOTAO)
 	TemaCelularV4.aplicar(_botao_filtros)
 	_botao_filtros.pressed.connect(abrir_filtros)
 	_barra.add_child(_botao_filtros)
 	_seletor_status = OptionButton.new()
 	_seletor_status.name = "Status"
-	_seletor_status.custom_minimum_size = Vector2(190, 28)
-	_seletor_status.add_theme_font_size_override("font_size", 16)
+	_seletor_status.custom_minimum_size = Vector2(180, ALTURA_CONTROLE)
+	_seletor_status.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
+	TemaCelularV4.aplicar(_seletor_status)
 	_seletor_status.fit_to_longest_item = false
 	_seletor_status.clip_text = true
 	_seletor_status.item_selected.connect(func(i: int): filtrar_status(str(_seletor_status.get_item_metadata(i))))
 	_barra.add_child(_seletor_status)
+	# Posição e tamanho depois dos filhos e estilos finais: um contêiner não encolhe sozinho.
+	_barra.position = BUSCA.position
+	_barra.size = BUSCA.size
 
 
 func _montar_lista() -> void:
@@ -234,7 +246,7 @@ func _montar_lista() -> void:
 	_vazio.alignment = BoxContainer.ALIGNMENT_CENTER
 	_vazio.add_theme_constant_override("separation", 10)
 	add_child(_vazio)
-	_texto_vazio = _rotulo("", 17, TemaCelularV4.CREME)
+	_texto_vazio = _rotulo("", 16, TemaCelularV4.CREME)
 	_texto_vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_texto_vazio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto_vazio.custom_minimum_size = Vector2(LISTA.size.x - 40, 0)
@@ -242,8 +254,8 @@ func _montar_lista() -> void:
 	_cta_vazio = Button.new()
 	_cta_vazio.name = "CtaVazio"
 	_cta_vazio.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_cta_vazio.custom_minimum_size = Vector2(190, 30)
-	_cta_vazio.add_theme_font_size_override("font_size", 16)
+	_cta_vazio.custom_minimum_size = Vector2(170, ALTURA_CONTROLE)
+	_cta_vazio.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
 	TemaCelularV4.aplicar(_cta_vazio, false, true)
 	_cta_vazio.pressed.connect(_ao_cta_vazio)
 	_vazio.add_child(_cta_vazio)
@@ -275,10 +287,7 @@ func _montar_rodape() -> void:
 	_voltar = Button.new()
 	_voltar.name = "Voltar"
 	_voltar.icon = _textura_glifo("voltar")
-	_voltar.custom_minimum_size = Vector2(200, 34)
-	_voltar.add_theme_font_size_override("font_size", 17)
-	_voltar.add_theme_constant_override("icon_max_width", 18)
-	TemaCelularV4.aplicar(_voltar)
+	TemaCelularV4.rodape(_voltar)
 	_voltar.pressed.connect(_ao_voltar)
 	linha.add_child(_voltar)
 	var espaco := Control.new()
@@ -287,9 +296,7 @@ func _montar_rodape() -> void:
 	linha.add_child(espaco)
 	_acao = Button.new()
 	_acao.name = "Acao"
-	_acao.custom_minimum_size = Vector2(220, 34)
-	_acao.add_theme_font_size_override("font_size", 17)
-	_acao.add_theme_constant_override("icon_max_width", 18)
+	TemaCelularV4.rodape(_acao)
 	_acao.pressed.connect(_ao_acao)
 	linha.add_child(_acao)
 
@@ -405,12 +412,45 @@ func recarregar() -> void:
 func atualizar_por_evento(_nome: String) -> void:
 	# Evento do jogo: atualiza sem fechar detalhe nem perder filtro ou posição.
 	if _modo in ["vagas", "candidaturas"]:
-		var antes := _lista_rolagem.scroll_vertical
-		recarregar()
-		_restaurar_rolagem(antes)
+		if _ponteiro_na_lista():
+			_recarga_pendente = true
+			set_process(true)
+			return
+		_recarregar_mantendo_rolagem()
 	else:
 		_atualizar_rodape()
 		atualizar_cabecalho_proprio()
+
+
+func _recarregar_mantendo_rolagem() -> void:
+	_recarga_pendente = false
+	var antes := _lista_rolagem.scroll_vertical
+	recarregar()
+	_restaurar_rolagem(antes)
+
+
+func _process(_delta: float) -> void:
+	if not _recarga_pendente:
+		set_process(false)
+		return
+	if _ponteiro_na_lista():
+		return
+	set_process(false)
+	if _modo in ["vagas", "candidaturas"]:
+		_recarregar_mantendo_rolagem()
+	else:
+		_recarga_pendente = false
+
+
+## Algum card ou botão da lista está com clique/toque em andamento.
+func _ponteiro_na_lista() -> bool:
+	for c in _lista.get_children():
+		if c is CartaoV4 and (c as CartaoV4).apertado():
+			return true
+		var ver := c.find_child("VerVaga", true, false)
+		if ver is BaseButton and (ver as BaseButton).is_pressed():
+			return true
+	return false
 
 
 func _limpar_lista() -> void:
@@ -422,6 +462,7 @@ func _limpar_lista() -> void:
 
 
 func _montar_vagas() -> void:
+	_recarga_pendente = false
 	_limpar_lista()
 	var s := Game.state
 	var vagas := Linkadao.filtrar(s, _filtros, _busca)
@@ -442,6 +483,7 @@ func _montar_vagas() -> void:
 
 
 func _montar_candidaturas() -> void:
+	_recarga_pendente = false
 	_limpar_lista()
 	var s := Game.state
 	var todas := Linkadao.candidaturas(s)
@@ -677,17 +719,17 @@ func _card_vaga(o: Dictionary, e: Dictionary) -> CartaoV4:
 	meio.add_theme_constant_override("separation", 0)
 	meio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	linha.add_child(meio)
-	meio.add_child(_rotulo(str(o["cargo"]), 18, TemaCelularV4.CREME, true))
+	meio.add_child(_rotulo(str(o["cargo"]), 17, TemaCelularV4.CREME, true))
 	var local := "%s · %s" % [str(o["empresa"]), Linkadao.nome_modalidade(str(o["modalidade"]))]
-	meio.add_child(_rotulo(local, 16, TemaCelularV4.AZUL, true))
-	meio.add_child(_rotulo("</> Stack: %s · %s" % [str(o["stack_nome"]), str(o["nivel_nome"])], 16, TemaCelularV4.CREME, true))
+	meio.add_child(_rotulo(local, 15, TemaCelularV4.AZUL, true))
+	meio.add_child(_rotulo("</> Stack: %s · %s" % [str(o["stack_nome"]), str(o["nivel_nome"])], 15, TemaCelularV4.CREME, true))
 	var direita := VBoxContainer.new()
-	direita.custom_minimum_size = Vector2(150, 0)
+	direita.custom_minimum_size = Vector2(132, 0)
 	direita.alignment = BoxContainer.ALIGNMENT_CENTER
 	direita.add_theme_constant_override("separation", 3)
 	direita.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	linha.add_child(direita)
-	var salario := _rotulo(str(o["salario_texto"]), 17, TemaCelularV4.OURO)
+	var salario := _rotulo(str(o["salario_texto"]), 16, TemaCelularV4.OURO)
 	salario.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	direita.add_child(salario)
 	var situacao := _situacao_vaga(o, e)
@@ -695,13 +737,21 @@ func _card_vaga(o: Dictionary, e: Dictionary) -> CartaoV4:
 		var chip := _chip(str(situacao["texto"]), situacao["cor"], "")
 		chip.size_flags_horizontal = Control.SIZE_SHRINK_END
 		direita.add_child(chip)
-	var ver := _rotulo("Ver vaga ›", 16, TemaCelularV4.FUNDO)
+	# Botão de verdade (antes era um Label pintado): recebe o clique/toque e abre a vaga
+	# deste card. STOP: o card não recebe o mesmo clique de novo. Sem foco próprio: o foco
+	# de teclado fica no card, que também abre com Enter.
+	var ver := Button.new()
 	ver.name = "VerVaga"
-	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	ver.custom_minimum_size = Vector2(96, 26)
+	ver.text = "Ver vaga ›"
+	ver.focus_mode = Control.FOCUS_NONE
+	ver.mouse_filter = Control.MOUSE_FILTER_STOP
+	ver.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	ver.custom_minimum_size = Vector2(88, ALTURA_CONTROLE)
 	ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ver.add_theme_stylebox_override("normal", TemaCelularV4.caixa(TemaCelularV4.OURO, TemaCelularV4.OURO, 1, 4))
+	ver.set_meta("vaga_id", str(o["id"]))
+	TemaCelularV4.aplicar(ver, false, true)
+	ver.add_theme_font_size_override("font_size", TemaCelularV4.FONTE_CONTROLE)
+	ver.pressed.connect(abrir_detalhe.bind(str(o["id"])))
 	linha.add_child(ver)
 	return card
 
@@ -731,15 +781,15 @@ func _card_candidatura(item: Dictionary, c: Dictionary) -> CartaoV4:
 	meio.add_theme_constant_override("separation", 0)
 	meio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	linha.add_child(meio)
-	meio.add_child(_rotulo(str(item["cargo"]), 18, TemaCelularV4.CREME, true))
-	meio.add_child(_rotulo(str(item["empresa"]), 16, TemaCelularV4.AZUL, true))
+	meio.add_child(_rotulo(str(item["cargo"]), 17, TemaCelularV4.CREME, true))
+	meio.add_child(_rotulo(str(item["empresa"]), 15, TemaCelularV4.AZUL, true))
 	var frase := StatusCandidaturaV4.frase(c)
 	if frase != "":
-		var f := _rotulo(frase, 16, TemaCelularV4.CREME, true)
+		var f := _rotulo(frase, 15, TemaCelularV4.CREME, true)
 		f.name = "Frase"
 		meio.add_child(f)
 	var direita := VBoxContainer.new()
-	direita.custom_minimum_size = Vector2(170, 0)
+	direita.custom_minimum_size = Vector2(160, 0)
 	direita.alignment = BoxContainer.ALIGNMENT_CENTER
 	direita.add_theme_constant_override("separation", 3)
 	direita.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -757,12 +807,12 @@ func _card_candidatura(item: Dictionary, c: Dictionary) -> CartaoV4:
 		linha_data.alignment = BoxContainer.ALIGNMENT_CENTER
 		linha_data.add_theme_constant_override("separation", 4)
 		linha_data.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		linha_data.add_child(_glifo("calendario", 16))
-		var dt := _rotulo("%s %s" % [d["rotulo"], GameClock.formatar_data_curta(int(d["dia"]))], 16, TemaCelularV4.CREME)
+		linha_data.add_child(_glifo("calendario", 14))
+		var dt := _rotulo("%s %s" % [d["rotulo"], GameClock.formatar_data_curta(int(d["dia"]))], 15, TemaCelularV4.CREME)
 		dt.name = "Data"
 		linha_data.add_child(dt)
 		direita.add_child(linha_data)
-	linha.add_child(_rotulo("›", 26, TemaCelularV4.CREME))
+	linha.add_child(_rotulo("›", 22, TemaCelularV4.CREME))
 	return card
 
 
@@ -774,6 +824,9 @@ func _card_base(altura_minima: float) -> CartaoV4:
 # ---------- Detalhe da vaga ----------
 
 func abrir_detalhe(vaga_id: String) -> void:
+	# Mesmo clique entregue duas vezes (card + botão, mouse + toque): abre uma vez só.
+	if _modo == "detalhe_vaga" and _vaga_aberta == vaga_id:
+		return
 	var v := Linkadao.vaga_aberta(Game.state, vaga_id)
 	if v.is_empty():
 		_popup("vaga_encerrada")
@@ -836,10 +889,14 @@ func _montar_corpo_vaga(o: Dictionary) -> void:
 	meio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	meio.add_theme_constant_override("separation", 0)
 	linha.add_child(meio)
-	meio.add_child(_rotulo(str(o["cargo"]), 20, TemaCelularV4.CREME, true))
+	var cargo := _rotulo(str(o["cargo"]), 18, TemaCelularV4.CREME, true)
+	cargo.name = "Cargo"
+	meio.add_child(cargo)
 	var local := "%s · %s · %s" % [str(o["empresa"]), Linkadao.nome_modalidade(str(o["modalidade"])), str(o["regiao"])]
-	meio.add_child(_rotulo(local, 16, TemaCelularV4.AZUL, true))
-	var salario := _rotulo(str(o["salario_texto"]), 20, TemaCelularV4.OURO)
+	var empresa := _rotulo(local, 15, TemaCelularV4.AZUL, true)
+	empresa.name = "EmpresaModalidade"
+	meio.add_child(empresa)
+	var salario := _rotulo(str(o["salario_texto"]), 18, TemaCelularV4.OURO)
 	salario.name = "Salario"
 	salario.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	linha.add_child(salario)
@@ -853,11 +910,19 @@ func _montar_corpo_vaga(o: Dictionary) -> void:
 	if str(o.get("escala", "")) != "":
 		chips.add_child(_chip(str(o["escala"]), TemaCelularV4.LILAS, ""))
 
+	# "Na prática: ..." é o alerta satírico da vaga (Linkadao.oportunidade junta tudo em
+	# desvantagens); aqui ele sai dos pontos negativos e vai para o bloco de alertas.
+	var prefixo_alerta := CatalogoLinkadao.texto("detalhe.na_pratica", "Na prática: ")
+	var negativos: Array = []
+	var alertas: Array = []
+	for d in o.get("desvantagens", []):
+		(alertas if str(d).begins_with(prefixo_alerta) else negativos).append(str(d))
 	var pros_contras := HBoxContainer.new()
+	pros_contras.name = "BeneficiosENegativos"
 	pros_contras.add_theme_constant_override("separation", 6)
 	_detalhe_corpo.add_child(pros_contras)
-	pros_contras.add_child(_bloco_lista("Pontos positivos", "positivo", o.get("vantagens", []), TemaCelularV4.VERDE, "◆", "Positivos"))
-	pros_contras.add_child(_bloco_lista("Pontos negativos", "negativo", o.get("desvantagens", []), TemaCelularV4.CORAL, "◆", "Negativos"))
+	pros_contras.add_child(_bloco_lista("Benefícios", "positivo", o.get("vantagens", []), TemaCelularV4.VERDE, "◆", "Beneficios"))
+	pros_contras.add_child(_bloco_lista("Pontos negativos", "negativo", negativos, TemaCelularV4.CORAL, "◆", "Negativos"))
 	var requisitos: Array = []
 	if str(o.get("requisito", "")) != "":
 		requisitos.append(str(o["requisito"]))
@@ -867,11 +932,12 @@ func _montar_corpo_vaga(o: Dictionary) -> void:
 	requisitos.append(CatalogoLinkadao.texto("detalhe.teste", "Teste técnico: %d perguntas, mínimo %d%%.") % [int(o["perguntas"]), int(o["nota_minima"])])
 	_detalhe_corpo.add_child(_bloco_lista("Requisitos", "prancheta", requisitos, TemaCelularV4.OURO, "◆", "Requisitos"))
 	if str(o.get("frase", "")) != "":
-		var frase := _rotulo("“%s”" % str(o["frase"]), 16, TemaCelularV4.CREME, true)
-		frase.name = "FraseSatirica"
-		frase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_detalhe_corpo.add_child(frase)
-	var aviso := _rotulo(CatalogoLinkadao.texto("detalhe.aviso_ficcao", "Empresa fictícia."), 15, Color("#818595"), true)
+		alertas.append("“%s”" % str(o["frase"]))
+	var bloco_alertas := _bloco_lista("Alertas", "aguardando", alertas, TemaCelularV4.LILAS, "!", "Alertas")
+	_detalhe_corpo.add_child(bloco_alertas)
+	if str(o.get("frase", "")) != "":
+		bloco_alertas.find_children("Item", "Label", true, false)[-1].name = "FraseSatirica"
+	var aviso := _rotulo(CatalogoLinkadao.texto("detalhe.aviso_ficcao", "Empresa fictícia."), 14, Color("#818595"), true)
 	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_detalhe_corpo.add_child(aviso)
 
@@ -885,11 +951,11 @@ func _bloco_lista(titulo_bloco: String, glifo: String, itens: Array, cor: Color,
 	caixa.add_child(col)
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 6)
-	cab.add_child(_glifo(glifo, 20))
-	cab.add_child(_rotulo(titulo_bloco, 18, cor))
+	cab.add_child(_glifo(glifo, 16))
+	cab.add_child(_rotulo(titulo_bloco, 16, cor))
 	col.add_child(cab)
 	if itens.is_empty():
-		col.add_child(_rotulo("Nada informado.", 15, Color("#818595"), true))
+		col.add_child(_rotulo("Nada informado.", 14, Color("#818595"), true))
 	for item in itens:
 		# Marcador e texto separados: o texto do item fica idêntico ao dado real.
 		var linha := HBoxContainer.new()
@@ -908,6 +974,8 @@ func _bloco_lista(titulo_bloco: String, glifo: String, itens: Array, cor: Color,
 # ---------- Candidaturas: detalhe ----------
 
 func abrir_candidatura(id: String) -> void:
+	if _modo == "detalhe_candidatura" and _candidatura_aberta == id:
+		return
 	var c := ProcessoSeletivo.candidatura(Game.state, id)
 	if c.is_empty():
 		return
@@ -960,8 +1028,8 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	meio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	meio.add_theme_constant_override("separation", 1)
 	linha.add_child(meio)
-	meio.add_child(_rotulo(str(c.get("cargo", "")), 20, TemaCelularV4.CREME, true))
-	meio.add_child(_rotulo(str(c.get("empresa", "")), 16, TemaCelularV4.AZUL, true))
+	meio.add_child(_rotulo(str(c.get("cargo", "")), 18, TemaCelularV4.CREME, true))
+	meio.add_child(_rotulo(str(c.get("empresa", "")), 15, TemaCelularV4.AZUL, true))
 	var chip := _chip(StatusCandidaturaV4.rotulo_etapa(etapa), StatusCandidaturaV4.cor(g), StatusCandidaturaV4.glifo(g) if g != "" else "prancheta", true)
 	chip.name = "Status"
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -969,7 +1037,7 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	var frase := StatusCandidaturaV4.frase(c)
 	if frase != "":
 		# A frase fica dentro do resumo, logo abaixo do status que ela comenta.
-		var f := _rotulo(frase, 16, TemaCelularV4.CREME, true)
+		var f := _rotulo(frase, 15, TemaCelularV4.CREME, true)
 		f.name = "Frase"
 		resumo.add_child(f)
 	var historico := StatusCandidaturaV4.historico(s, c)
@@ -988,8 +1056,8 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	notas.add_child(col_notas)
 	var condicoes: Dictionary = c.get("condicoes", {})
 	if condicoes.has("salario") and int(condicoes["salario"]) > 0:
-		col_notas.add_child(_rotulo("Salário da vaga: %s/mês" % Finance.formatar_curto(int(condicoes["salario"]), s.moeda), 16, TemaCelularV4.OURO, true))
-	var lacuna := _rotulo("O jogo guarda só o estado atual da candidatura e as datas acima.", 15, Color("#818595"), true)
+		col_notas.add_child(_rotulo("Salário da vaga: %s/mês" % Finance.formatar_curto(int(condicoes["salario"]), s.moeda), 15, TemaCelularV4.OURO, true))
+	var lacuna := _rotulo("O jogo guarda só o estado atual da candidatura e as datas acima.", 14, Color("#818595"), true)
 	lacuna.name = "Lacuna"
 	col_notas.add_child(lacuna)
 
@@ -1100,6 +1168,22 @@ func _textura_glifo(nome: String) -> Texture2D:
 	return load(caminho) if ResourceLoader.exists(caminho) else null
 
 
+## Glifo reduzido para controles que não limitam o ícone (LineEdit). Use metade exata do
+## original para o pixel art continuar nítido.
+func _glifo_reduzido(nome: String, lado: int) -> Texture2D:
+	var original := _textura_glifo(nome)
+	if original == null:
+		return null
+	var imagem := original.get_image()
+	if imagem == null:
+		return original
+	imagem = imagem.duplicate()
+	if imagem.is_compressed():
+		imagem.decompress()
+	imagem.resize(lado, lado, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(imagem)
+
+
 func _glifo(nome: String, lado := 20) -> TextureRect:
 	var t := TextureRect.new()
 	t.name = "Glifo_" + nome
@@ -1145,8 +1229,8 @@ func _chip(texto: String, cor: Color, glifo: String, cheio := false) -> PanelCon
 	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(linha)
 	if glifo != "":
-		linha.add_child(_glifo(glifo, 16))
-	var l := _rotulo(texto, 16, TemaCelularV4.FUNDO if cheio else cor)
+		linha.add_child(_glifo(glifo, 14))
+	var l := _rotulo(texto, 15, TemaCelularV4.FUNDO if cheio else cor)
 	l.name = "Texto"
 	linha.add_child(l)
 	return p
@@ -1155,6 +1239,17 @@ func _chip(texto: String, cor: Color, glifo: String, cheio := false) -> PanelCon
 func _caixa_secao(cor: Color) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := TemaCelularV4.caixa(TemaCelularV4.FUNDO, cor, 2, 4)
-	sb.set_content_margin_all(8)
+	sb.set_content_margin_all(6)
 	p.add_theme_stylebox_override("panel", sb)
 	return p
+
+
+## Fundo do campo de busca com margens que cabem em ALTURA_CONTROLE (o tema global usa
+## margens maiores e faria o LineEdit crescer além da faixa da busca).
+func _caixa_campo(borda: Color) -> StyleBoxFlat:
+	var sb := TemaCelularV4.caixa(TemaCelularV4.FUNDO, borda, 1, 4)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	return sb

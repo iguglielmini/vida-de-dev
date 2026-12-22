@@ -2,3 +2,15 @@ res://scenes/celular/app_inicio.gd
 res://scenes/celular/app_vagas.gd
 res://scenes/celular/celular.gd
 res://ui/linkadao/estilo_linkadao.gd
+res://scenes/celular/app_agenda.gd
+res://scenes/celular/app_banco.gd
+res://scenes/celular/app_celular.gd
+res://scenes/celular/app_empregos.gd
+res://scenes/celular/app_mensagens.gd
+res://scenes/celular/app_saude.gd
+res://scenes/celular/app_trabalho.gd
+res://scenes/celular/app_transporte.gd
+res://scenes/celular/celular.tscn
+res://ui/celular_v4/cartao_v4.gd
+res://ui/celular_v4/tema_celular_v4.gd
+res://tests/verificar_celular_v4_interacao.gd

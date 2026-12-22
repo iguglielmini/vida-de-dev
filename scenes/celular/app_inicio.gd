@@ -1,18 +1,31 @@
 extends AppCelular
 ## Home do smartphone V4: retrato fixo, grade 3×3, duas páginas, ícone do app aberto em ouro,
 ## bloqueados em cinza, hora e bateria reais e o botão Fechar celular. Fica sempre na tela,
-## mesmo com o painel aberto. Coordenadas locais do manifesto celular_v4 (carcaça 190×354).
+## mesmo com o painel aberto. Coordenadas locais da carcaça (190×354), medidas no interior
+## real da tela em carcaca-vertical.png: x 21..169, y 18..336, notch no topo (x 51..124 até
+## y 21, câmera x 90..101 até y 31) e cantos arredondados (a partir de y 324). O manifesto
+## antigo (x 14..176) passava da tela; tudo aqui fica a pelo menos 2 px da borda.
 
 const PASTA_ICONES := "res://assets/art/ui/celular_v4/icones/"
-const CABECALHO := Rect2(14, 39, 162, 43)
-const GRADE := Rect2(14, 87, 162, 195)
-const CELULA := Vector2(54, 65)
-const PAGINACAO := Rect2(14, 287, 162, 24)
-const FECHAR := Rect2(14, 314, 162, 23)
-## Nome do app: um tamanho só para a grade inteira. Em VT323 13 px o maior nome
-## ("Expediente") mede 52 px e cabe na célula de 54 px sem encostar no vizinho.
-const TAMANHO_NOME := 13
-const LARGURA_NOME := 54.0
+## Hora à esquerda e bateria à direita da câmera, como num celular de verdade. Altura 17:
+## o "▮" da bateria vem da fonte reserva e o rótulo mede 17 px de altura mínima.
+const HORA := Rect2(28, 24, 58, 17)
+const BATERIA := Rect2(116, 24, 46, 17)
+const TITULO := Rect2(25, 42, 140, 15)
+const GRADE := Rect2(23, 60, 144, 188)
+## Passo da grade (49×64) maior que o botão (46×60): 3 px entre colunas, 4 px entre linhas.
+const PASSO := Vector2(49, 64)
+const CELULA := Vector2(46, 60)
+const ICONE := 38.0
+const ICONE_Y := 3.0
+const NOME_Y := 44.0
+const PAGINACAO := Rect2(25, 256, 140, 22)
+const SETA := Vector2(26, 22)
+const FECHAR := Rect2(45, 290, 100, 22)
+## Nome do app: o maior tamanho entre 12 e 10 px que cabe na largura do botão (medido na
+## fonte real). Os nomes longos ("Contratos", "Mensagens", "Expediente") descem para 11.
+const TAMANHOS_NOME := [12, 11, 10]
+const LARGURA_NOME := 44.0
 ## [id ou "", rótulo, ícone, página, estado]. estado: ativo, bloqueado, planejado.
 ## Rotas reais: vagas = Linkadão, empregos = Contratos. Estudos e Evolução não têm rota.
 const APPS := [
@@ -64,52 +77,58 @@ func subtitulo() -> String:
 
 func montar() -> void:
 	_pagina = celular.pagina_home() if celular else 0
-	_hora = _rotulo("", Rect2(CABECALHO.position, Vector2(80, 18)), 17, TemaCelularV4.CREME)
+	_hora = _rotulo("", HORA, 14, TemaCelularV4.CREME)
+	_hora.name = "Hora"
 	add_child(_hora)
-	_bateria = _rotulo("", Rect2(CABECALHO.position + Vector2(82, 0), Vector2(80, 18)), 17, TemaCelularV4.VERDE)
+	_bateria = _rotulo("", BATERIA, 14, TemaCelularV4.VERDE)
+	_bateria.name = "Bateria"
 	_bateria.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_bateria)
-	var marca := _rotulo("</> Vida de Dev </>", Rect2(CABECALHO.position + Vector2(0, 21), Vector2(162, 20)), 16, TemaCelularV4.OURO)
+	var marca := _rotulo("</> Vida de Dev </>", TITULO, 14, TemaCelularV4.OURO)
+	marca.name = "Marca"
 	marca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(marca)
 
 	_grade = Control.new()
 	_grade.name = "Grade"
-	_grade.position = GRADE.position
-	_grade.size = GRADE.size
+	_encaixar(_grade, GRADE)
 	_grade.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_grade)
 
 	var nav := Control.new()
 	nav.name = "Paginacao"
-	nav.position = PAGINACAO.position
-	nav.size = PAGINACAO.size
+	_encaixar(nav, PAGINACAO)
 	add_child(nav)
-	nav.add_child(_botao_nav("‹", Vector2(0, 0), Vector2(34, 24), _ir_pagina.bind(-1), "Anterior"))
-	_pontos = _rotulo("", Rect2(36, -2, 90, 12), 12, TemaCelularV4.OURO)
-	_pontos.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nav.add_child(_botao_nav("‹", Vector2.ZERO, SETA, _ir_pagina.bind(-1), "Anterior"))
+	# Pontos e "1 / 2" lado a lado, centralizados entre as setas.
+	var meio_x := SETA.x + 4
+	var meio_w := PAGINACAO.size.x - 2 * meio_x
+	_pontos = _rotulo("", Rect2(meio_x, 4, meio_w / 2 - 2, 14), 11, TemaCelularV4.OURO)
+	_pontos.name = "Pontos"
+	_pontos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_pontos.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	nav.add_child(_pontos)
-	_indicador = _rotulo("", Rect2(36, 8, 90, 16), 15, TemaCelularV4.CREME)
-	_indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_indicador = _rotulo("", Rect2(meio_x + meio_w / 2 + 2, 4, meio_w / 2 - 2, 14), 13, TemaCelularV4.CREME)
+	_indicador.name = "Indicador"
+	_indicador.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	nav.add_child(_indicador)
-	nav.add_child(_botao_nav("›", Vector2(128, 0), Vector2(34, 24), _ir_pagina.bind(1), "Proxima"))
+	nav.add_child(_botao_nav("›", Vector2(PAGINACAO.size.x - SETA.x, 0), SETA, _ir_pagina.bind(1), "Proxima"))
 
 	var fechar := Button.new()
 	fechar.name = "FecharCelular"
 	fechar.text = "✕ Fechar"
-	fechar.position = FECHAR.position
-	fechar.size = FECHAR.size
-	fechar.add_theme_font_size_override("font_size", 16)
+	fechar.add_theme_font_size_override("font_size", 14)
 	TemaCelularV4.aplicar(fechar)
 	fechar.add_theme_stylebox_override("normal", TemaCelularV4.caixa(TemaCelularV4.FUNDO, Color("#3A3550"), 1, 6))
 	fechar.add_theme_stylebox_override("hover", TemaCelularV4.caixa(TemaCelularV4.CARD, TemaCelularV4.LILAS, 1, 6))
 	fechar.add_theme_stylebox_override("pressed", TemaCelularV4.caixa(TemaCelularV4.CARD.darkened(0.15), TemaCelularV4.OURO, 2, 6))
 	fechar.add_theme_stylebox_override("focus", TemaCelularV4.caixa(Color(0, 0, 0, 0), TemaCelularV4.AZUL, 2, 6))
 	fechar.pressed.connect(_fechar_celular)
+	_encaixar(fechar, FECHAR)
 	add_child(fechar)
 
 	# Aviso curto sobre a linha da marca, com fundo próprio: não cobre ícones nem rótulos.
-	_aviso_home = _rotulo("", Rect2(CABECALHO.position + Vector2(0, 21), Vector2(162, 20)), 15, TemaCelularV4.FUNDO)
+	_aviso_home = _rotulo("", Rect2(TITULO.position - Vector2(0, 1), TITULO.size + Vector2(0, 2)), 13, TemaCelularV4.FUNDO)
 	_aviso_home.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_aviso_home.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_aviso_home.clip_text = true
@@ -119,6 +138,7 @@ func montar() -> void:
 
 	atualizar_status(Game.state)
 	_montar_pagina()
+	_reencaixar(self)
 
 
 func primeiro_foco() -> Control:
@@ -204,6 +224,7 @@ func _montar_pagina(focar := true) -> void:
 		if _primeiro == null:
 			_primeiro = b
 		i += 1
+	_reencaixar(_grade)
 	_ligar_foco()
 	if focar:
 		var alvo := primeiro_foco()
@@ -220,22 +241,21 @@ func _bloco(app: Array, indice: int) -> Button:
 	var linha := int(indice / 3.0)
 	var b := Button.new()
 	b.name = "App_" + (str(app[0]) if str(app[0]) != "" else str(app[1]))
-	b.position = Vector2(coluna * CELULA.x, linha * CELULA.y)
-	b.size = CELULA
-	b.flat = true
+	# Não plano: botão plano não desenha "normal" nem "hover" e o app aberto perdia o realce em ouro.
+	b.flat = false
 	b.focus_mode = Control.FOCUS_ALL
 	b.tooltip_text = str(app[1])
 	b.set_meta("app_id", str(app[0]))
 	b.set_meta("estado", str(app[4]))
 	b.set_meta("rotulo", str(app[1]))
+	_encaixar(b, Rect2(Vector2(coluna * PASSO.x, linha * PASSO.y), CELULA))
 	var icone := TextureRect.new()
 	icone.name = "Icone"
 	icone.texture = load(PASTA_ICONES + str(app[2]))
 	icone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icone.position = Vector2(5, 2)
-	icone.size = Vector2(44, 44)
+	_encaixar(icone, Rect2(roundf((CELULA.x - ICONE) / 2.0), ICONE_Y, ICONE, ICONE))
 	icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(icone)
 	var nome := Label.new()
@@ -248,11 +268,16 @@ func _bloco(app: Array, indice: int) -> Button:
 	# sem depender do alinhamento nem do recorte do Label (que deslocavam o texto).
 	var fonte_nome: Font = UiTheme.FONTE_TEXTO if UiTheme.FONTE_TEXTO else ThemeDB.fallback_font
 	nome.add_theme_font_override("font", fonte_nome)
-	nome.add_theme_font_size_override("font_size", TAMANHO_NOME)
-	var largura := ceilf(fonte_nome.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANHO_NOME).x)
-	nome.position = Vector2(roundf((LARGURA_NOME - largura) / 2.0), 48)
-	nome.size = Vector2(largura, 14)
+	var tamanho: int = TAMANHOS_NOME[-1]
+	for t in TAMANHOS_NOME:
+		if ceilf(fonte_nome.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x) <= LARGURA_NOME:
+			tamanho = t
+			break
+	nome.add_theme_font_size_override("font_size", tamanho)
+	var largura := ceilf(fonte_nome.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho).x)
+	_encaixar(nome, Rect2(roundf((CELULA.x - largura) / 2.0), NOME_Y, largura, 13))
 	nome.set_meta("largura_texto", largura)
+	nome.set_meta("tamanho_fonte", tamanho)
 	b.add_child(nome)
 	var estado := str(app[4])
 	if estado == "ativo":
@@ -263,16 +288,16 @@ func _bloco(app: Array, indice: int) -> Button:
 			var selo := Label.new()
 			selo.name = "Selo"
 			selo.text = str(novas)
-			selo.position = Vector2(36, -2)
-			selo.size = Vector2(18, 16)
+			# Dentro do botão (canto superior direito do ícone): não sai da tela nem do foco.
 			selo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			selo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			selo.add_theme_font_size_override("font_size", 13)
+			selo.add_theme_font_size_override("font_size", 11)
 			selo.add_theme_color_override("font_color", TemaCelularV4.FUNDO)
 			var fundo := TemaCelularV4.caixa(TemaCelularV4.OURO, TemaCelularV4.FUNDO, 1, 8)
 			fundo.set_content_margin_all(0)
 			selo.add_theme_stylebox_override("normal", fundo)
 			selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_encaixar(selo, Rect2(CELULA.x - 17, 1, 15, 13))
 			b.add_child(selo)
 	else:
 		icone.modulate = Color(0.5, 0.5, 0.55, 1)
@@ -319,32 +344,55 @@ func _botao_nav(texto: String, pos: Vector2, tam: Vector2, acao: Callable, nome:
 	var b := Button.new()
 	b.name = nome
 	b.text = texto
-	b.position = pos
-	b.size = tam
-	b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_font_size_override("font_size", 18)
 	# Setas leves, como na referência: sem caixa; só realce no toque, mouse e foco.
-	b.add_theme_stylebox_override("normal", TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6))
-	b.add_theme_stylebox_override("hover", TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.16), Color(0, 0, 0, 0), 0, 6))
-	b.add_theme_stylebox_override("pressed", TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.2), Color(0, 0, 0, 0), 0, 6))
-	b.add_theme_stylebox_override("focus", TemaCelularV4.caixa(Color(0, 0, 0, 0), TemaCelularV4.AZUL, 2, 6))
-	b.add_theme_stylebox_override("disabled", TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6))
+	# Margem interna zero: com a margem padrão (3 px) a seta de 18 px faria o botão crescer.
+	var estilos := {
+		"normal": TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6),
+		"hover": TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.16), Color(0, 0, 0, 0), 0, 6),
+		"pressed": TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.2), Color(0, 0, 0, 0), 0, 6),
+		"focus": TemaCelularV4.caixa(Color(0, 0, 0, 0), TemaCelularV4.AZUL, 2, 6),
+		"disabled": TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6),
+	}
+	for chave in estilos:
+		var sb: StyleBoxFlat = estilos[chave]
+		sb.set_content_margin_all(0)
+		b.add_theme_stylebox_override(chave, sb)
 	for chave in ["font_color", "font_hover_color", "font_focus_color"]:
 		b.add_theme_color_override(chave, TemaCelularV4.CREME)
 	b.add_theme_color_override("font_pressed_color", TemaCelularV4.OURO)
 	b.add_theme_color_override("font_disabled_color", Color("#4A5060"))
 	b.pressed.connect(acao)
+	_encaixar(b, Rect2(pos, tam))
 	return b
 
 
 func _rotulo(texto: String, r: Rect2, tamanho: int, cor: Color) -> Label:
 	var l := Label.new()
 	l.text = texto
-	l.position = r.position
-	l.size = r.size
 	l.add_theme_font_size_override("font_size", tamanho)
 	l.add_theme_color_override("font_color", cor)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_encaixar(l, r)
 	return l
+
+
+## Guarda o retângulo de projeto e aplica. Um Control nunca fica menor que o tamanho mínimo
+## do momento em que recebeu o tamanho (fonte e estilo padrão, fora da árvore) e depois não
+## encolhe sozinho; _reencaixar() reaplica tudo já com fontes e estilos definitivos.
+func _encaixar(c: Control, r: Rect2) -> void:
+	c.set_meta("rect_projeto", r)
+	c.position = r.position
+	c.size = r.size
+
+
+func _reencaixar(raiz: Node) -> void:
+	for filho in raiz.get_children():
+		if filho is Control and filho.has_meta("rect_projeto"):
+			var r: Rect2 = filho.get_meta("rect_projeto")
+			(filho as Control).position = r.position
+			(filho as Control).size = r.size
+		_reencaixar(filho)
 
 
 func _pintar(b: Button) -> void:
@@ -379,6 +427,9 @@ func _ligar_foco() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	# Só o evento real conta (o mouse também chega como toque emulado e vice-versa).
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	var pos := Vector2.ZERO
 	var pressionado := false
 	var solto := false

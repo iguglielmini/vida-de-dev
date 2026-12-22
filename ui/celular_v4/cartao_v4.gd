@@ -60,33 +60,56 @@ func _pintar() -> void:
 	add_theme_stylebox_override("panel", estilo)
 
 
+## Clique ou toque em andamento sobre o card (o app adia remontar a lista enquanto isso).
+func apertado() -> bool:
+	return _apertado
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		pressed.emit()
 		accept_event()
 		return
+	# Com emulate_touch_from_mouse (project.godot) cada clique chega duas vezes: o mouse
+	# real e um toque emulado (device DEVICE_ID_EMULATION); com toque real, o inverso.
+	# Só o evento real conta. Antes o toque emulado sobrescrevia o início do clique com
+	# outra base de coordenadas e o card nunca emitia `pressed`.
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	var apertou := false
 	var soltou := false
-	var pos := Vector2.ZERO
+	var local := Vector2.ZERO
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		var mouse := event as InputEventMouseButton
 		apertou = mouse.pressed
 		soltou = not mouse.pressed
-		pos = mouse.global_position
+		local = mouse.position
 	elif event is InputEventScreenTouch:
 		var toque := event as InputEventScreenTouch
+		if toque.canceled:
+			_apertado = false
+			return
 		apertou = toque.pressed
 		soltou = not toque.pressed
-		pos = toque.position
+		local = toque.position
 	else:
 		return
+	# Mesma base para início e fim: posição na tela. Se a lista rolou no meio do gesto, a
+	# distância medida é a do dedo, e o arrasto vira rolagem, não clique.
+	var tela := get_global_transform_with_canvas() * local
 	if apertou:
 		_apertado = true
-		_inicio = pos
+		_inicio = tela
 	elif soltou and _apertado:
 		_apertado = false
-		# Toque que virou arrasto é rolagem, não clique.
-		if pos.distance_to(_inicio) <= ARRASTO_MAXIMO:
+		# Soltar fora do card cancela, como num botão.
+		if tela.distance_to(_inicio) <= ARRASTO_MAXIMO and Rect2(Vector2.ZERO, size).has_point(local):
 			grab_focus()
 			pressed.emit()
 			accept_event()
+
+
+func _notification(what: int) -> void:
+	# Lista escondida (abriu detalhe, trocou de aba) no meio do gesto: nada fica preso.
+	if what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		_apertado = false

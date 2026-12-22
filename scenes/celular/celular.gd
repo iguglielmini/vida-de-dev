@@ -71,17 +71,15 @@ func _ready() -> void:
 	%Voltar.pressed.connect(_voltar_rodape)
 	%FecharApp.pressed.connect(fechar_painel)
 	# Rodapé dos apps antigos igual ao do Linkadão: mesmas larguras, fonte e estilo.
-	TemaCelularV4.aplicar(%Voltar)
-	TemaCelularV4.aplicar(%FecharApp)
+	TemaCelularV4.rodape(%Voltar)
+	TemaCelularV4.rodape(%FecharApp)
 	%Voltar.text = "Voltar"
 	var glifo_voltar := "res://assets/art/ui/celular_v4/glifos/voltar.png"
 	if ResourceLoader.exists(glifo_voltar):
 		%Voltar.icon = load(glifo_voltar)
-	%Voltar.custom_minimum_size = Vector2(200, 34)
-	%FecharApp.custom_minimum_size = Vector2(220, 34)
-	for b in [%Voltar, %FecharApp]:
-		(b as Button).add_theme_font_size_override("font_size", 17)
-		(b as Button).add_theme_constant_override("icon_max_width", 18)
+	# Depois das fontes e estilos finais: um Control nunca encolhe sozinho abaixo do
+	# tamanho que já tinha, então a geometria só vale com o tamanho mínimo definitivo.
+	_aplicar_geometria_painel()
 	Game.tempo_mudou.connect(_atualizar_status)
 	Game.evento.connect(_on_evento)
 	_aviso.hide()
@@ -109,6 +107,20 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	_matar_tweens()
+
+
+## Cabeçalho, área do app legado, aviso e rodapé dentro dos limites reais do painel.png
+## (TemaCelularV4). A cena guarda os mesmos valores para o editor.
+func _aplicar_geometria_painel() -> void:
+	for par in [[_cabecalho, TemaCelularV4.PAINEL_CABECALHO], [_conteudo, TemaCelularV4.PAINEL_LEGADO],
+			[_aviso, TemaCelularV4.PAINEL_AVISO], [_rodape, TemaCelularV4.PAINEL_RODAPE]]:
+		var no: Control = par[0]
+		var r: Rect2 = par[1]
+		no.position = r.position
+		no.size = r.size
+	_titulo.add_theme_font_size_override("font_size", 18)
+	_subtitulo.add_theme_font_size_override("font_size", 15)
+	_aviso.add_theme_font_size_override("font_size", 14)
 
 
 func _tema_v4() -> Theme:

@@ -77,7 +77,7 @@ func rodar() -> void:
 	await captura("feriado")
 	verificar(celular._app._texto.text.contains("Dia do Trabalho"), "agenda informa feriado do país")
 	verificar(celular._app._entrar.disabled, "daily desativada no feriado")
-	verificar(Rect2(Vector2.ZERO, Vector2(548, 204)).encloses(Rect2(celular._app._entrar.position, celular._app._entrar.size)), "botão cabe no celular")
+	verificar(Rect2(Vector2.ZERO, Vector2(536, 204)).encloses(Rect2(celular._app._entrar.position, celular._app._entrar.size)), "botão cabe no celular")
 	celular.queue_free()
 	cena.queue_free()
 	await process_frame
