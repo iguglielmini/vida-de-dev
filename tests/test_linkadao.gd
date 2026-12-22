@@ -200,6 +200,33 @@ func test_historico_de_candidaturas() -> void:
 	verdadeiro(not str(lista[0]["salario_texto"]).is_empty(), "salário congelado na candidatura")
 
 
+func test_salario_a_combinar_so_aparece_na_proposta() -> void:
+	var s := _partida()
+	s.vagas.assign([_vaga("v1", {"salario_oculto": true}), _vaga("v2", {"empresa": "ItaUé", "empresa_id": "itaue"})])
+	Linkadao.candidatar(s, "v1")
+	Linkadao.candidatar(s, "v2")
+	var oculta := ProcessoSeletivo.situacao(s, "v1")
+	var visivel := ProcessoSeletivo.situacao(s, "v2")
+	igual(oculta["salario_oculto"], true, "candidatura lembra que o anúncio escondia o salário")
+	verdadeiro(int(oculta["condicoes"]["salario"]) > 0, "valor real continua guardado para a proposta")
+	igual(Linkadao.salario_candidatura(s, oculta), -1, "não revela durante o processo")
+	igual(Linkadao.candidaturas(s)[1]["salario_texto"], "A combinar")
+	igual(Linkadao.salario_candidatura(s, visivel), int(visivel["condicoes"]["salario"]), "anúncio com valor segue mostrando")
+	for etapa in ["teste", "aprovada", "entrevista", "reprovada"]:
+		oculta["etapa"] = etapa
+		igual(Linkadao.salario_candidatura(s, oculta), -1, "ainda escondido em " + etapa)
+	oculta["etapa"] = "entrevista"
+	ProcessoSeletivo.registrar_entrevista(s, oculta["id"], 100, 0)
+	igual(oculta["etapa"], "proposta")
+	igual(Linkadao.salario_candidatura(s, oculta), int(oculta["proposta"]["salario"]), "revelado na proposta")
+	verdadeiro(str(Linkadao.candidaturas(s)[1]["salario_texto"]).begins_with("R$"))
+	# Save antigo sem o campo: confere o anúncio; sem anúncio, não revela.
+	var antiga := {"vaga": "sumiu", "condicoes": {"salario": 320000}}
+	igual(Linkadao.salario_candidatura(s, antiga), -1)
+	antiga["vaga"] = "v2"
+	igual(Linkadao.salario_candidatura(s, antiga), 320000)
+
+
 func test_textos_centralizados() -> void:
 	for id in ["candidatura_enviada", "candidatura_duplicada", "bloqueada", "sem_resultado", "vaga_encerrada"]:
 		var p := CatalogoLinkadao.popup(id)

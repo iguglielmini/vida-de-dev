@@ -39,6 +39,10 @@ Os apps legados usam a área segura (24,54,536,204) do painel (antes 548 px, que
 
 Lacuna registrada: o save não guarda log de eventos da candidatura, só o estado atual e algumas datas. O detalhe mostra isso em vez de inventar histórico. Schema 14 intacto.
 
+### Salário "A combinar" (decisão de produto, 2026-12-22)
+
+Sátira intencional: vaga anunciada como "A combinar" segue "A combinar" durante todo o processo (enviada, teste, entrevista, reprovada etc.) e o valor só aparece quando chega a proposta e nas etapas depois dela ("Salário, revelado só na proposta: R$ X/mês"). Vaga com salário no anúncio mostra o valor normalmente. Regra única em `Linkadao.salario_candidatura` / `Linkadao.salario_oculto_na_candidatura`, usada pelo detalhe da candidatura (`SalarioCandidatura`) e por `Linkadao.candidaturas`. `ProcessoSeletivo.candidatar` grava `salario_oculto` na candidatura (campo novo e opcional, sem mudar o schema 14); o valor real continua em `condicoes` para a proposta. Save antigo sem o campo: confere o anúncio no feed e no catálogo; sem anúncio para conferir, não revela.
+
 ## Correção pós-reprovação (2026-12-21)
 
 - "Ver vaga" agora é um `Button` real (antes um `Label` dentro do card). Causa raiz do clique perdido: com `emulate_touch_from_mouse`, cada clique chega também como toque emulado; `CartaoV4` misturava a posição global do mouse com a posição local do toque e tratava o clique como arrasto. O card ignora eventos emulados, usa a mesma referência nas duas pontas e só emite `pressed` com soltura dentro do card e deslocamento ≤ 8 px.

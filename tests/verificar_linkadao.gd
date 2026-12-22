@@ -397,6 +397,32 @@ func _rodar() -> void:
 	_verificar(app.detalhe_rolagem().find_child("Lacuna", true, false) != null, "lacuna de histórico declarada")
 	_verificar(app.estado_rodape()["acao_id"] == "teste", "ação real do teste disponível")
 	await _capturar("11-detalhe-candidatura")
+	# Salário "A combinar": escondido no processo, revelado só na proposta.
+	var c_teste: Dictionary = ProcessoSeletivo.candidatura(s, id_teste)
+	var oculto_antes := bool(c_teste.get("salario_oculto", false))
+	var proposta_antes: Dictionary = c_teste.get("proposta", {})
+	c_teste["salario_oculto"] = true
+	c_teste["proposta"] = {}
+	app.voltar()
+	await _acomodar()
+	app.abrir_candidatura(id_teste)
+	await _acomodar()
+	var rot_salario: Label = app.detalhe_rolagem().find_child("SalarioCandidatura", true, false)
+	_verificar(rot_salario != null and rot_salario.text == "Salário da vaga: A combinar", "salário oculto não aparece antes da proposta")
+	c_teste["proposta"] = (c_teste["condicoes"] as Dictionary).duplicate(true)
+	app.voltar()
+	await _acomodar()
+	app.abrir_candidatura(id_teste)
+	await _acomodar()
+	rot_salario = app.detalhe_rolagem().find_child("SalarioCandidatura", true, false)
+	_verificar(rot_salario != null and rot_salario.text.begins_with("Salário, revelado só na proposta: ") and not rot_salario.text.contains("A combinar"), "salário revelado só na proposta")
+	await _capturar("11b-salario-revelado-na-proposta")
+	c_teste["salario_oculto"] = oculto_antes
+	c_teste["proposta"] = proposta_antes
+	app.voltar()
+	await _acomodar()
+	app.abrir_candidatura(id_teste)
+	await _acomodar()
 	await _tecla("ui_cancel")
 	_verificar(app.modo() == "candidaturas", "Esc volta às candidaturas")
 	await _tecla("ui_cancel")

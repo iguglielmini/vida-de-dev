@@ -125,6 +125,8 @@ static func candidatar(s: GameState, vaga: Dictionary, rng: RandomNumberGenerato
 		"dia_resultado": 0,
 		"remarcada": false,
 		"condicoes": Contratacao.condicoes_da_vaga(vaga, s.regiao_grupo, s.regiao_lugar),
+		# Anúncio "A combinar": o valor fica guardado, mas só aparece na proposta.
+		"salario_oculto": bool(vaga.get("salario_oculto", false)),
 	})
 	eventos.append("candidatura_enviada")
 	return eventos

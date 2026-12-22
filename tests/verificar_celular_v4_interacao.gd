@@ -27,6 +27,7 @@ var _checagens := 0
 var _game: Node
 var _tema
 var _status_v4
+var _financas
 var _casa: Control
 var _celular: Control
 var _mascaras := {}
@@ -527,6 +528,7 @@ func _rodar() -> void:
 	_game = root.get_node("Game")
 	_tema = load("res://ui/celular_v4/tema_celular_v4.gd")
 	_status_v4 = load("res://ui/celular_v4/status_candidatura_v4.gd")
+	_financas = load("res://core/finance.gd")
 	root.get_node("Settings").reduzir_movimento = false
 	if _janela():
 		DisplayServer.window_set_size(Vector2i(844, 390) * _escala)
@@ -776,7 +778,17 @@ func _testar_linkadao() -> void:
 		_verificar(app.filtros().is_empty() and app.cartoes().size() == _game.state.vagas.size(), "Limpar + Aplicar volta a todas as vagas")
 
 	# 6) Candidatar-se: detalhe → botão → confirmação → candidatura real, uma só.
+	# Prefere uma vaga "A combinar" visível na lista: o detalhe da candidatura deve manter o segredo.
 	var alvo: Control = app.get_node("Lista/Itens").get_child(0)
+	var lista_rect: Rect2 = (app.get_node("Lista") as Control).get_global_rect()
+	for card in app.get_node("Lista/Itens").get_children():
+		if card is Control and card.has_meta("vaga_id") and lista_rect.encloses((card as Control).get_global_rect()):
+			for v in _game.state.vagas:
+				if str(v.get("id", "")) == str(card.get_meta("vaga_id")) and bool(v.get("salario_oculto", false)):
+					alvo = card
+					break
+		if alvo != app.get_node("Lista/Itens").get_child(0):
+			break
 	var id_alvo := str(alvo.get_meta("vaga_id"))
 	var antes: int = _game.state.candidaturas.size()
 	await _clicar(alvo.find_child("VerVaga", true, false))
@@ -837,6 +849,7 @@ func _testar_linkadao() -> void:
 	_verificar(app.modo() == "detalhe_candidatura" and app.candidatura_aberta() == str(c["id"]), "toque abre o detalhe da candidatura")
 	await _verificar_painel("Linkadão detalhe da candidatura")
 	_verificar_faixas_linkadao(app, "Linkadão detalhe da candidatura")
+	_verificar_salario_candidatura(app, c)
 	await _capturar("06-linkadao-detalhe-candidatura")
 	await _clicar(app.get_node("Rodape/Voltar"))
 	_verificar(app.modo() == "candidaturas", "Voltar às candidaturas")
@@ -895,6 +908,19 @@ func _verificar_detalhe(app: Control, id: String) -> void:
 		var itens := alertas.find_children("*", "Label", true, false).map(func(l): return str(l.text))
 		_verificar(itens.any(func(t): return t.begins_with("Na prática")), "alerta satírico \"Na prática\" no bloco de alertas")
 	_verificar(str(app.get_node("Rodape/Acao").text).begins_with("Candidatar-se"), "botão Candidatar-se no rodapé")
+
+
+## Anúncio "A combinar" segue "A combinar" até a proposta; anúncio com valor mostra o valor.
+func _verificar_salario_candidatura(app: Node, c: Dictionary) -> void:
+	var rot: Label = app.detalhe_rolagem().find_child("SalarioCandidatura", true, false)
+	var texto: String = rot.text if rot else ""
+	var valor := int(c.get("condicoes", {}).get("salario", 0))
+	var valor_texto: String = _financas.formatar_curto(valor, _game.state.moeda)
+	if bool(c.get("salario_oculto", false)) and c.get("proposta", {}).is_empty():
+		_verificar(texto.ends_with("A combinar") and not texto.contains(valor_texto), "salário \"A combinar\" não é revelado antes da proposta (%s)" % texto)
+	else:
+		_verificar(texto.contains(valor_texto), "salário do anúncio aparece no detalhe da candidatura (%s)" % texto)
+	print("  vaga alvo com salário oculto: ", bool(c.get("salario_oculto", false)), " · texto: ", texto)
 
 
 func _testar_fechar() -> void:

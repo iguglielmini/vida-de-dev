@@ -1054,9 +1054,19 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	var col_notas := VBoxContainer.new()
 	col_notas.add_theme_constant_override("separation", 4)
 	notas.add_child(col_notas)
-	var condicoes: Dictionary = c.get("condicoes", {})
-	if condicoes.has("salario") and int(condicoes["salario"]) > 0:
-		col_notas.add_child(_rotulo("Salário da vaga: %s/mês" % Finance.formatar_curto(int(condicoes["salario"]), s.moeda), 15, TemaCelularV4.OURO, true))
+	# Anúncio "A combinar" só revela o valor na proposta (regra em Linkadao.salario_candidatura).
+	var valor := Linkadao.salario_candidatura(s, c)
+	var oculto := Linkadao.salario_oculto_na_candidatura(s, c)
+	var texto_salario := ""
+	if valor > 0:
+		var modelo := "Salário, revelado só na proposta: %s/mês" if oculto else "Salário da vaga: %s/mês"
+		texto_salario = modelo % Finance.formatar_curto(valor, s.moeda)
+	elif oculto:
+		texto_salario = "Salário da vaga: " + CatalogoLinkadao.texto("detalhe.salario_oculto", "A combinar")
+	if texto_salario != "":
+		var rot_salario := _rotulo(texto_salario, 15, TemaCelularV4.OURO, true)
+		rot_salario.name = "SalarioCandidatura"
+		col_notas.add_child(rot_salario)
 	var lacuna := _rotulo("O jogo guarda só o estado atual da candidatura e as datas acima.", 14, Color("#818595"), true)
 	lacuna.name = "Lacuna"
 	col_notas.add_child(lacuna)
