@@ -125,7 +125,9 @@ func _rodar() -> void:
 		var nome: Label = b.get_node("Nome")
 		var fonte: Font = nome.get_theme_font("font")
 		var largura := fonte.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nome.get_theme_font_size("font_size")).x
-		_verificar(largura <= 54.0 and nome.size.x <= 54.0, "nome %s cabe na célula sem encostar no vizinho (%.0f px)" % [nome.text, largura])
+		var inicio := nome.position.x
+		var centro := inicio + largura / 2.0
+		_verificar(inicio >= 0.0 and inicio + largura <= 54.0 and absf(centro - 27.0) <= 1.0, "nome %s centralizado e dentro da célula (início %.1f, texto %.0f px)" % [nome.text, inicio, largura])
 	await _capturar("01-home-pagina-1")
 	home.mostrar_pagina(1)
 	await _acomodar()

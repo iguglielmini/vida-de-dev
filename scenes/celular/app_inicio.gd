@@ -9,6 +9,10 @@ const GRADE := Rect2(14, 87, 162, 195)
 const CELULA := Vector2(54, 65)
 const PAGINACAO := Rect2(14, 287, 162, 24)
 const FECHAR := Rect2(14, 314, 162, 23)
+## Nome do app: um tamanho só para a grade inteira. Em VT323 13 px o maior nome
+## ("Expediente") mede 52 px e cabe na célula de 54 px sem encostar no vizinho.
+const TAMANHO_NOME := 13
+const LARGURA_NOME := 54.0
 ## [id ou "", rótulo, ícone, página, estado]. estado: ativo, bloqueado, planejado.
 ## Rotas reais: vagas = Linkadão, empregos = Contratos. Estudos e Evolução não têm rota.
 const APPS := [
@@ -95,8 +99,12 @@ func montar() -> void:
 	fechar.text = "✕ Fechar"
 	fechar.position = FECHAR.position
 	fechar.size = FECHAR.size
-	fechar.add_theme_font_size_override("font_size", 15)
+	fechar.add_theme_font_size_override("font_size", 16)
 	TemaCelularV4.aplicar(fechar)
+	fechar.add_theme_stylebox_override("normal", TemaCelularV4.caixa(TemaCelularV4.FUNDO, Color("#3A3550"), 1, 6))
+	fechar.add_theme_stylebox_override("hover", TemaCelularV4.caixa(TemaCelularV4.CARD, TemaCelularV4.LILAS, 1, 6))
+	fechar.add_theme_stylebox_override("pressed", TemaCelularV4.caixa(TemaCelularV4.CARD.darkened(0.15), TemaCelularV4.OURO, 2, 6))
+	fechar.add_theme_stylebox_override("focus", TemaCelularV4.caixa(Color(0, 0, 0, 0), TemaCelularV4.AZUL, 2, 6))
 	fechar.pressed.connect(_fechar_celular)
 	add_child(fechar)
 
@@ -135,10 +143,14 @@ func pagina() -> int:
 
 
 func mostrar_pagina(p: int) -> void:
+	var anterior := _pagina
 	_pagina = clampi(p, 0, 1)
 	if celular:
 		celular.definir_pagina_home(_pagina)
 	_montar_pagina()
+	if _pagina != anterior:
+		# Troca de página desliza alguns pixels no sentido do gesto (parada com reduzir movimento).
+		EstiloLinkadao.entrar(_grade, Vector2(10 if _pagina > anterior else -10, 0))
 
 
 ## Destaca em ouro o app aberto no painel ("" sem painel). Não muda de página.
@@ -222,21 +234,26 @@ func _bloco(app: Array, indice: int) -> Button:
 	icone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icone.position = Vector2(5, 3)
+	icone.position = Vector2(5, 2)
 	icone.size = Vector2(44, 44)
 	icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(icone)
 	var nome := Label.new()
 	nome.name = "Nome"
 	nome.text = str(app[1])
-	nome.position = Vector2(0, 47)
-	nome.size = Vector2(54, 16)
-	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nome.clip_text = true
+	nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Fonte e posição explícitas: o nome é centralizado pela medida real do texto,
+	# sem depender do alinhamento nem do recorte do Label (que deslocavam o texto).
+	var fonte_nome: Font = UiTheme.FONTE_TEXTO if UiTheme.FONTE_TEXTO else ThemeDB.fallback_font
+	nome.add_theme_font_override("font", fonte_nome)
+	nome.add_theme_font_size_override("font_size", TAMANHO_NOME)
+	var largura := ceilf(fonte_nome.get_string_size(nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANHO_NOME).x)
+	nome.position = Vector2(roundf((LARGURA_NOME - largura) / 2.0), 48)
+	nome.size = Vector2(largura, 14)
+	nome.set_meta("largura_texto", largura)
 	b.add_child(nome)
-	nome.add_theme_font_size_override("font_size", 13)
-	_caber.call_deferred(nome, 15, 11)
 	var estado := str(app[4])
 	if estado == "ativo":
 		nome.add_theme_color_override("font_color", TemaCelularV4.CREME)
@@ -304,8 +321,17 @@ func _botao_nav(texto: String, pos: Vector2, tam: Vector2, acao: Callable, nome:
 	b.text = texto
 	b.position = pos
 	b.size = tam
-	b.add_theme_font_size_override("font_size", 18)
-	TemaCelularV4.aplicar(b)
+	b.add_theme_font_size_override("font_size", 22)
+	# Setas leves, como na referência: sem caixa; só realce no toque, mouse e foco.
+	b.add_theme_stylebox_override("normal", TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6))
+	b.add_theme_stylebox_override("hover", TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.16), Color(0, 0, 0, 0), 0, 6))
+	b.add_theme_stylebox_override("pressed", TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.2), Color(0, 0, 0, 0), 0, 6))
+	b.add_theme_stylebox_override("focus", TemaCelularV4.caixa(Color(0, 0, 0, 0), TemaCelularV4.AZUL, 2, 6))
+	b.add_theme_stylebox_override("disabled", TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6))
+	for chave in ["font_color", "font_hover_color", "font_focus_color"]:
+		b.add_theme_color_override(chave, TemaCelularV4.CREME)
+	b.add_theme_color_override("font_pressed_color", TemaCelularV4.OURO)
+	b.add_theme_color_override("font_disabled_color", Color("#4A5060"))
 	b.pressed.connect(acao)
 	return b
 
@@ -327,13 +353,13 @@ func _pintar(b: Button) -> void:
 	var hover := b.is_hovered()
 	var estilo: StyleBoxFlat
 	if aberto:
-		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.16), TemaCelularV4.OURO, 2, 4)
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.OURO, 0.14), TemaCelularV4.OURO, 2, 6)
 	elif foco:
-		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.AZUL, 0.12), TemaCelularV4.AZUL, 2, 4)
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.AZUL, 0.10), TemaCelularV4.AZUL, 2, 6)
 	elif hover:
-		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.12), TemaCelularV4.LILAS, 1, 4)
+		estilo = TemaCelularV4.caixa(Color(TemaCelularV4.LILAS, 0.12), Color(0, 0, 0, 0), 0, 6)
 	else:
-		estilo = TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4)
+		estilo = TemaCelularV4.caixa(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 6)
 	for chave in ["normal", "hover", "pressed", "focus"]:
 		b.add_theme_stylebox_override(chave, estilo)
 
@@ -382,20 +408,3 @@ func _soltar_swipe(fim: Vector2) -> void:
 		return
 	mostrar_pagina(_pagina + (-1 if delta > 0.0 else 1))
 	accept_event()
-
-
-## Reduz a fonte do rótulo até o nome inteiro caber na célula (sem abreviar o texto).
-## Mede com a fonte que o rótulo realmente usa (tema do celular), não com a padrão.
-func _caber(rotulo: Label, maior: int, menor: int) -> void:
-	if not is_instance_valid(rotulo) or not rotulo.is_inside_tree():
-		return
-	var largura := rotulo.size.x
-	rotulo.clip_text = false
-	var tam := maior
-	while tam >= menor:
-		rotulo.add_theme_font_size_override("font_size", tam)
-		if rotulo.get_minimum_size().x <= largura or tam == menor:
-			break
-		tam -= 1
-	rotulo.clip_text = true
-	rotulo.size = Vector2(largura, rotulo.size.y)

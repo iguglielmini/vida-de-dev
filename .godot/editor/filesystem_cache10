@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1797877921
+::res://::1797879340
 AGENTS.md::TextFile::-1::1797878015::0::1::::<><><>0<>0<><>::
 CLAUDE.md::TextFile::-1::1797878015::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::6283398056250275211::1797259439::1797260174::1::::<><><>0<>0<>2e728bdaa080203f55c87ebfda3d2b58<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -5686,12 +5686,12 @@ abertura.tscn::PackedScene::-1::1797259546::0::1::::<><><>0<>0<><>::res://scenes
 ::res://scenes/casa/::1797272796
 casa.gd::GDScript::8560318168348225186::1797877759::0::1::::<>Control<><>0<>0<><>::
 casa.tscn::PackedScene::-1::1797856912::0::1::::<><><>0<>0<><>::res://scenes/casa/casa.gd<>res://assets/art/casa/quitinete.png<>res://assets/art/casa/quitinete_noite.png
-::res://scenes/celular/::1797877735
+::res://scenes/celular/::1797878775
 app_agenda.gd::GDScript::1354107529619513483::1797344313::0::1::::<>AppCelular<><>0<>0<><>::
 app_banco.gd::GDScript::903448768322069512::1797344138::0::1::::<>AppCelular<><>0<>0<><>::
 app_celular.gd::GDScript::1125957127472063255::1797864381::0::1::::AppCelular<>Control<><>0<>0<><>::
 app_empregos.gd::GDScript::7189251799300199481::1797386617::0::1::::<>AppCelular<><>0<>0<><>::
-app_inicio.gd::GDScript::4079118963485361003::1797878349::0::1::::<>AppCelular<><>0<>0<><>::
+app_inicio.gd::GDScript::4079118963485361003::1797879040::0::1::::<>AppCelular<><>0<>0<><>::
 app_mensagens.gd::GDScript::9084581718159231149::1797344138::0::1::::<>AppCelular<><>0<>0<><>::
 app_saude.gd::GDScript::2485163335666116096::1797345521::0::1::::<>AppCelular<><>0<>0<><>::
 app_trabalho.gd::GDScript::6971024305743913734::1797337192::0::1::::<>AppCelular<><>0<>0<><>::
@@ -5735,7 +5735,7 @@ teste_tecnico.tscn::PackedScene::-1::1797291853::0::1::::<><><>0<>0<><>::res://s
 trabalho.gd::GDScript::205833176015493795::1797869127::0::1::::<>Control<><>0<>0<><>::
 trabalho.tscn::PackedScene::-1::1797300327::0::1::::<><><>0<>0<><>::res://scenes/trabalho/trabalho.gd
 ::res://tests/::1797878031
-capturar_celular_v4.gd::GDScript::4964013119943723292::1797877897::0::1::::<>SceneTree<><>0<>0<><>::
+capturar_celular_v4.gd::GDScript::4964013119943723292::1797878771::0::1::::<>SceneTree<><>0<>0<><>::
 capturar_introducao.gd::GDScript::3253755929492406953::1797869750::0::1::::<>SceneTree<><>0<>0<><>::
 capturar_moradias_v12.gd::GDScript::6604594175348192807::1797858956::0::1::::<>SceneTree<><>0<>0<><>::
 capturar_moradia_v3b.gd::GDScript::5973457485185539320::1797857403::0::1::::<>SceneTree<><>0<>0<><>::
@@ -5796,7 +5796,7 @@ verificar_consequencias.gd::GDScript::5821574295385261707::1797872200::0::1::::<
 verificar_daily.gd::GDScript::9124317440932641273::1797347884::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_desktop.gd::GDScript::7230918606218385893::1797344171::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_introducao.gd::GDScript::8940643896646707207::1797871087::0::1::::<>SceneTree<><>0<>0<><>::
-verificar_linkadao.gd::GDScript::1475744611386410900::1797878251::0::1::::<>SceneTree<><>0<>0<><>::
+verificar_linkadao.gd::GDScript::1475744611386410900::1797879050::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_menu_inicial_v2.gd::GDScript::3559172971369826281::1797705361::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_moradias_v1.gd::GDScript::8216570011597525323::1797810192::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_moradias_v11.gd::GDScript::8727298234438491587::1797811851::0::1::::<>SceneTree<><>0<>0<><>::
@@ -5844,6 +5844,6 @@ tema_celular_v4.gd::GDScript::2421239342225420411::1797877409::0::1::::TemaCelul
 ::res://ui/linkadao/::1797865571
 cartao_oportunidade.gd::GDScript::8671112530534669443::1797864244::0::1::::CartaoOportunidade<>Button<><>0<>0<><>::
 detalhe_oportunidade.gd::GDScript::291738315160751193::1797864458::0::1::::DetalheOportunidade<>Control<><>0<>0<><>::
-estilo_linkadao.gd::GDScript::3673024017332377370::1797864621::0::1::::EstiloLinkadao<>RefCounted<><>0<>0<><>::
+estilo_linkadao.gd::GDScript::3673024017332377370::1797878994::0::1::::EstiloLinkadao<>RefCounted<><>0<>0<><>::
 linha_candidatura.gd::GDScript::4323157005500531389::1797864621::0::1::::LinhaCandidatura<>Button<><>0<>0<><>::
 painel_filtros.gd::GDScript::3415381960559780449::1797865847::0::1::::PainelFiltrosLinkadao<>PanelContainer<><>0<>0<><>::

@@ -70,10 +70,18 @@ func _ready() -> void:
 	_escurecer.gui_input.connect(_ao_toque_fora)
 	%Voltar.pressed.connect(_voltar_rodape)
 	%FecharApp.pressed.connect(fechar_painel)
+	# Rodapé dos apps antigos igual ao do Linkadão: mesmas larguras, fonte e estilo.
 	TemaCelularV4.aplicar(%Voltar)
-	TemaCelularV4.aplicar(%FecharApp, false, true)
+	TemaCelularV4.aplicar(%FecharApp)
+	%Voltar.text = "Voltar"
+	var glifo_voltar := "res://assets/art/ui/celular_v4/glifos/voltar.png"
+	if ResourceLoader.exists(glifo_voltar):
+		%Voltar.icon = load(glifo_voltar)
+	%Voltar.custom_minimum_size = Vector2(200, 34)
+	%FecharApp.custom_minimum_size = Vector2(220, 34)
 	for b in [%Voltar, %FecharApp]:
-		(b as Button).add_theme_font_size_override("font_size", 16)
+		(b as Button).add_theme_font_size_override("font_size", 17)
+		(b as Button).add_theme_constant_override("icon_max_width", 18)
 	Game.tempo_mudou.connect(_atualizar_status)
 	Game.evento.connect(_on_evento)
 	_aviso.hide()

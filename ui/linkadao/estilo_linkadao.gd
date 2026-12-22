@@ -145,9 +145,10 @@ static func pulsar(no: CanvasItem, minimo := PULSO, periodo := 0.7) -> Tween:
 ## A posição de repouso fica guardada no nó: abrir de novo no meio da animação
 ## (Enter e Esc rápidos) não acumula deslocamento.
 static func entrar(no: Control, de := Vector2(0, 6)) -> void:
-	var anterior: Variant = no.get_meta("_tween_entrar", null)
-	if anterior is Tween and (anterior as Tween).is_valid():
-		(anterior as Tween).kill()
+	if no.has_meta("_tween_entrar"):
+		var anterior: Variant = no.get_meta("_tween_entrar")
+		if anterior is Tween and (anterior as Tween).is_valid():
+			(anterior as Tween).kill()
 	var destino: Vector2 = no.get_meta("_pos_repouso", no.position)
 	no.set_meta("_pos_repouso", destino)
 	no.position = destino

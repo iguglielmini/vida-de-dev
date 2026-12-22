@@ -948,9 +948,12 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	var topo := _caixa_secao(StatusCandidaturaV4.cor(g))
 	topo.name = "Resumo"
 	_detalhe_corpo.add_child(topo)
+	var resumo := VBoxContainer.new()
+	resumo.add_theme_constant_override("separation", 6)
+	topo.add_child(resumo)
 	var linha := HBoxContainer.new()
 	linha.add_theme_constant_override("separation", 8)
-	topo.add_child(linha)
+	resumo.add_child(linha)
 	linha.add_child(_logo({"empresa_id": str(e.get("id_proposto", "")), "empresa": c.get("empresa", ""), "cor": ""}))
 	linha.add_child(_separador())
 	var meio := VBoxContainer.new()
@@ -965,19 +968,30 @@ func _montar_corpo_candidatura(c: Dictionary) -> void:
 	linha.add_child(chip)
 	var frase := StatusCandidaturaV4.frase(c)
 	if frase != "":
+		# A frase fica dentro do resumo, logo abaixo do status que ela comenta.
 		var f := _rotulo(frase, 16, TemaCelularV4.CREME, true)
 		f.name = "Frase"
-		_detalhe_corpo.add_child(f)
+		resumo.add_child(f)
 	var historico := StatusCandidaturaV4.historico(s, c)
 	var bloco := _bloco_lista("Andamento", "calendario", historico, TemaCelularV4.LILAS, "•", "Historico")
 	_detalhe_corpo.add_child(bloco)
 	# Lacuna declarada: o save não guarda um log de eventos, só o estado atual.
-	var lacuna := _rotulo("O jogo guarda só o estado atual da candidatura e as datas acima.", 15, Color("#818595"), true)
-	lacuna.name = "Lacuna"
-	_detalhe_corpo.add_child(lacuna)
+	# Notas finais com o mesmo recuo das caixas: salário guardado e a lacuna declarada.
+	var notas := MarginContainer.new()
+	notas.name = "Notas"
+	for lado in ["left", "right"]:
+		notas.add_theme_constant_override("margin_" + lado, 8)
+	notas.add_theme_constant_override("margin_top", 2)
+	_detalhe_corpo.add_child(notas)
+	var col_notas := VBoxContainer.new()
+	col_notas.add_theme_constant_override("separation", 4)
+	notas.add_child(col_notas)
 	var condicoes: Dictionary = c.get("condicoes", {})
 	if condicoes.has("salario") and int(condicoes["salario"]) > 0:
-		_detalhe_corpo.add_child(_rotulo("Salário da vaga: %s/mês" % Finance.formatar_curto(int(condicoes["salario"]), s.moeda), 15, TemaCelularV4.OURO, true))
+		col_notas.add_child(_rotulo("Salário da vaga: %s/mês" % Finance.formatar_curto(int(condicoes["salario"]), s.moeda), 16, TemaCelularV4.OURO, true))
+	var lacuna := _rotulo("O jogo guarda só o estado atual da candidatura e as datas acima.", 15, Color("#818595"), true)
+	lacuna.name = "Lacuna"
+	col_notas.add_child(lacuna)
 
 
 # ---------- Ações (recrutamento existente) ----------
