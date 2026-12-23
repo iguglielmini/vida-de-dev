@@ -105,7 +105,7 @@ func test_iluminacao_por_periodo() -> void:
 
 
 func test_save_e_economia_intactos() -> void:
-	igual(GameState.SCHEMA_VERSION, 14, "schema 14")
+	igual(GameState.SCHEMA_VERSION, 15, "schema 15 (progressão)")
 	var s := GameState.new()
 	verdadeiro(not s.to_dict().has("mobilia"), "sem campo de mobília no save")
 	verdadeiro(not s.to_dict().has("moradia"), "sem campo de moradia no save")

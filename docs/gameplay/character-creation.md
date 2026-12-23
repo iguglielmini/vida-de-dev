@@ -20,3 +20,7 @@ Mensagens atuais:
 - Região: título `Onde vamos fazer deploy?` e texto `Escolha onde sua carreira vai começar.`
 
 Os cartões mostram bônus e ônus só como proposta do ADR 0011, sem conceder ponto. A pose de contato entra só no piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Fora dessa combinação, a figura frontal permanece. Sem pose compatível, o aquário fica no cartão e não no chão do palco. As 69 geometrias sem pose de contato continuam pendentes. O popup de validação e a composição do palco são candidatos e ainda não têm aceite visual.
+
+## Depois da criação: distribuição inicial
+
+A criação não ganhou etapa nova. Os pontos da origem são distribuídos na própria quitinete, logo depois da chegada (ou de Pular), em "Defina suas habilidades". Detalhes em [career-progression.md](career-progression.md#nível-xp-e-atributos-evolução-v1-candidato).

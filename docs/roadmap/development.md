@@ -53,7 +53,8 @@ A suíte de 2026-12-19, depois da integração candidata do Novo Jogo V2, passou
 - Confiança altera a jornada e pode demitir. Não altera salário.
 - Cliente existe como papel de aparência, sem cena.
 - Zlack e o convite da daily são texto, sem boca.
-- Apps Mochila, Imóveis, Casa e AbreFácil estão desenhados e desligados.
+- Apps Mochila, Imóveis, Casa e AbreFácil estão desenhados e desligados. Estudos continua planejado.
+- Progressão Evolução V1 (ADR 0015) candidata: nível, XP, oito atributos 1–100, distribuição inicial obrigatória depois da chegada e app Evolução. Schema 15. Sem fonte de XP ligada e sem efeito de atributo em gameplay; esses vêm em lote próprio.
 - Áudio autorizado integrado: trilha do título, digitação, clique, erro, vibração, bug e ambiente do expediente.
 
 ## Planejado

@@ -33,6 +33,7 @@ func rodar() -> void:
 	game.chegada_pendente = false
 	game.rodando = false
 	root.get_node("Settings").caminhada_casa = true
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	await acomodar()
@@ -61,6 +62,7 @@ func rodar() -> void:
 
 	game.chegada_pendente = true
 	game.rodando = false
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa_chegada: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa_chegada)
 	await acomodar()

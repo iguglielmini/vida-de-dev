@@ -85,6 +85,7 @@ func rodar() -> void:
 	root.get_node("Settings").caminhada_casa = true
 	_partida()
 	var game: Node = root.get_node("Game")
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	game.rodando = false

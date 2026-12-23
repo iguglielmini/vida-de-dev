@@ -11,6 +11,7 @@ var pet_dormindo := false # estado visual da casa; não entra no save
 var teste_candidatura := "" # candidatura do teste técnico que vai ser feito agora
 var entrevista_candidatura := "" # candidatura da entrevista que vai acontecer agora
 var chegada_pendente := false # cinematográfica da quitinete; não entra no save
+var retorno_celular: Dictionary = {} # Entrevista V2: reabrir o Linkadão na volta para casa; não entra no save
 
 var _minutos_acumulados := 0.0
 var _saindo := false
@@ -32,6 +33,7 @@ func comecar_partida(escolhas: Dictionary) -> void:
 	state = Simulation.nova_partida(escolhas)
 	_minutos_acumulados = 0.0
 	chegada_pendente = true
+	retorno_celular = {}
 	salvar()
 
 
@@ -42,6 +44,7 @@ func continuar() -> bool:
 	state = GameState.from_dict(dados)
 	_minutos_acumulados = 0.0
 	chegada_pendente = false
+	retorno_celular = {}
 	var eventos := Banco.atualizar(state)
 	if not eventos.is_empty():
 		salvar()
@@ -52,6 +55,61 @@ func continuar() -> bool:
 func salvar() -> void:
 	if state != null:
 		SaveSystem.escrever(state.to_dict())
+
+
+## Como salvar(), mas diz se o arquivo foi gravado. Usado onde a falha precisa aparecer.
+func salvar_ok() -> bool:
+	return state != null and SaveSystem.escrever(state.to_dict()) == OK
+
+
+# ---------- Progressão (ADR 0015) ----------
+# A interface chama estas funções; elas chamam Progressao e só confirmam depois de gravar.
+# Se a gravação falhar, a mudança é desfeita em memória e a função devolve false: nada
+# aparece como feito sem estar no save.
+
+func atribuir_ponto(id: String, pool: String, operacao: String) -> bool:
+	if state == null:
+		return false
+	var antes := state.progressao.duplicate(true)
+	if not Progressao.atribuir(state, id, pool, operacao):
+		return false
+	if not salvar_ok():
+		state.progressao = antes
+		return false
+	_emitir(["progressao"])
+	return true
+
+
+func comecar_carreira() -> bool:
+	if state == null:
+		return false
+	var antes := state.progressao.duplicate(true)
+	if not Progressao.comecar_carreira(state):
+		return false
+	if not salvar_ok():
+		state.progressao = antes
+		return false
+	_emitir(["progressao", "carreira_comecou"])
+	return true
+
+
+## Fonte de XP do jogo. Nenhuma atividade chama isto ainda: os valores de estudo e
+## trabalho serão definidos nos ADRs 0018 e 0019. Devolve o resultado de Progressao.
+func conceder_xp(quantidade: int, evento: String) -> Dictionary:
+	if state == null:
+		return {"ok": false, "motivo": "sem_partida"}
+	var antes := state.progressao.duplicate(true)
+	var r := Progressao.conceder_xp(state, quantidade, evento)
+	if not r["ok"]:
+		return r
+	if not salvar_ok():
+		state.progressao = antes
+		return {"ok": false, "motivo": "falha_ao_salvar"}
+	var eventos: Array[String] = ["progressao"]
+	if int(r["niveis"]) > 0:
+		eventos.append("level_up")
+	_emitir(eventos)
+	return r
 
 
 func dormir() -> void:

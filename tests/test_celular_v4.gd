@@ -51,11 +51,13 @@ func test_rotas_reais_e_planejados_sem_rota() -> void:
 	for par in [["vagas", "Linkadão"], ["empregos", "Contratos"], ["trabalho", "Expediente"], ["transporte", "Garagem"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["saude", "Saúde"]]:
 		verdadeiro(inicio.contains("[\"%s\", \"%s\"" % par), "rota " + par[1])
 	verdadeiro(inicio.contains("[\"\", \"Estudos\""), "Estudos sem rota")
-	verdadeiro(inicio.contains("[\"\", \"Evolução\""), "Evolução sem rota")
+	# Lote Evolução V1: Evolução ganhou app real; Estudos continua planejado.
+	verdadeiro(inicio.contains("[\"evolucao\", \"Evolução\", \"evolucao.png\", 1, \"ativo\"]"), "Evolução com rota real")
 	verdadeiro(not inicio.contains("\"Dormir\""), "home V4 sem Dormir duplicado")
 	var celular := FileAccess.get_file_as_string("res://scenes/celular/celular.gd")
 	verdadeiro(celular.contains("\"vagas\": preload(\"res://scenes/celular/app_vagas.gd\")"), "vagas é Linkadão")
 	verdadeiro(celular.contains("\"empregos\": preload(\"res://scenes/celular/app_empregos.gd\")"), "empregos é Contratos")
+	verdadeiro(celular.contains("\"evolucao\": preload(\"res://scenes/celular/app_evolucao.gd\")"), "evolucao é o app Evolução")
 
 
 func test_rollback_v3_e_pose_de_contato_fora() -> void:

@@ -6,7 +6,7 @@ autoload/        Settings, SaveSystem, UiTheme, Transicao, Game, Som
 ui/              Peças de interface e o paper doll
 scenes/          Telas jogáveis e o Character Lab
 assets/          PNG renderizados, fontes OFL, WAV de áudio, manifests de personagem
-data/            perguntas.json e entrevista.json
+data/            perguntas.json, entrevista.json (rollback) e entrevista_v2/dialogos.json
 tools/           Geradores Python e validadores
 tests/           test_*.gd e verificar_*.gd
 docs/            Esta documentação, inclusive docs/art/production/
@@ -49,6 +49,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 | `processo_seletivo.gd` | Candidatura até entrevista |
 | `contratacao.gd` | Proposta, emprego, pagamentos |
 | `banco_perguntas.gd` | Lê `data/*.json` |
+| `dialogo_entrevista.gd` | Entrevista V2: catálogo de diálogos, validação, sessão, embaralhamento e registro pelo `ProcessoSeletivo` |
 | `gerador_vagas.gd` | Feed do Linkadão. Sorteia a empresa no catálogo do Linkadão |
 | `catalogo_linkadao.gd` | Lê `data/linkadao/`: empresas, integração, identidade e textos |
 | `linkadao.gd` | Oportunidade para a tela, filtros, busca, estado do botão e candidatura pelo `ProcessoSeletivo` |
@@ -61,7 +62,7 @@ _arquivo_local/  ZIP, backup, relatório e temporário. Tem .gdignore
 
 ## ui/
 
-`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `CompositorMoradia` em `compositor_moradia.gd`, `SombraMoradia` em `sombra_moradia.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `SomDigitacao` em `som_digitacao.gd`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`. O celular V3 desenha a home vertical e os apps em paisagem.
+`FiguraPersonagem`, `PaperDoll`, `PostoTrabalho` em `posto_trabalho.gd`, `MenuInicialArte` em `menu_inicial_arte.gd`, `ControladorExpressao`, `BonecoDev`, `RetratoDev`, `Vitrine`, `PopupNotificacao` em `popup_notificacao.gd`, `Moradores`, `CompositorPet` em `compositor_pet.gd`, `CompositorMoradia` em `compositor_moradia.gd`, `SombraMoradia` em `sombra_moradia.gd`, `AmbienteTrabalho` em `ambiente_trabalho.gd`, `ComputadorTrabalho`, `ConviteDaily`, `Paleta`, `EfeitoDesligar`, `SomDigitacao` em `som_digitacao.gd`, `CamadaRolante`. O tema vem do autoload `UiTheme`. O Novo Jogo usa o tema local `TemaNovoJogoV2`. A entrevista V2 usa `TemaEntrevistaV2` em `tema_entrevista_v2.gd`, que lê `assets/art/ui/entrevista_v2/`. O celular V3 desenha a home vertical e os apps em paisagem.
 
 ## scenes/
 

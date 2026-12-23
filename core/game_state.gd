@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 14
+const SCHEMA_VERSION := 15
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -42,6 +42,7 @@ var vagas: Array[Dictionary] = []        # feed do Linkadão, ver GeradorVagas
 var semente: int = 0                      # sorteios da partida (vagas do dia) saem daqui
 var saude: Dictionary = {}                # autocuidado, alertas de saúde/inadimplência e contadores
 var fim_de_jogo: Dictionary = {}          # vazio enquanto jogando; preenchido ao encerrar a carreira
+var progressao: Dictionary = {}           # nível, XP e oito atributos de build (ver Progressao). Vazio = sem progressão
 
 
 func to_dict() -> Dictionary:
@@ -78,6 +79,7 @@ func to_dict() -> Dictionary:
 		"semente": semente,
 		"saude": saude.duplicate(true),
 		"fim_de_jogo": fim_de_jogo.duplicate(true),
+		"progressao": progressao.duplicate(true),
 	}
 
 
@@ -125,6 +127,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.semente = int(d.get("semente", 0))
 	s.saude = _inteiros(d.get("saude", {}))
 	s.fim_de_jogo = _inteiros(d.get("fim_de_jogo", {}))
+	s.progressao = Progressao.normalizar(d.get("progressao", {}), s.origem)
 	s.extrato.assign(d.get("extrato", []))
 	s.contas.assign(d.get("contas", []))
 	s.folhas.assign(d.get("folhas", []))
@@ -289,6 +292,12 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		# v14: déficits do pet. Save antigo recebe os valores iniciais, sem punição.
 		d["pet"] = NecessidadesPet.normalizar(d.get("pet", {}))
 		versao = 14
+	if versao < 15:
+		# v15: progressão RPG (ADR 0015). Save antigo entra no nível da origem, atributos em 1,
+		# sem pontos e com a distribuição inicial dada como feita: não ganha orçamento, dívida
+		# nem revê a abertura. s.stacks, experiência e medidores ficam como estavam.
+		d["progressao"] = Progressao.migrado(str(d.get("origem", "bootcamp")))
+		versao = 15
 	d["schema_version"] = versao
 	return d
 

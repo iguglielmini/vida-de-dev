@@ -1,6 +1,7 @@
 # Pendências conhecidas
 
-- Altura dos entrevistadores atrás da mesa e opções longas da entrevista ainda pedem olho no editor. O cálculo da posição não foi revisto nesta auditoria.
+- A progressão do lote Evolução V1 é candidata a aceite visual e funcional (ADR 0015, 2026-12-22, schema 15). Falta o aceite humano. Nenhuma atividade concede XP e os oito atributos não têm efeito em entrevista, teste técnico, desafios ou medidores. `s.stacks` 0–5 e `DesafiosTrabalho.aprender` seguem como antes. Pendentes com aprovação: fontes e valores de XP (ADRs 0018 e 0019), efeitos por atributo, destino de Mobile e Dados, ajustes de origem −3/−4 na entrevista (não existem no código) e a dívida de R$ 1.000 × 60 da Faculdade (o código ainda usa R$ 300 × 24). O app Estudos continua planejado.
+- A Entrevista V2 está integrada como candidata a aceite visual e funcional (ADR 0023). Falta o aceite humano em janela real. O catálogo de diálogos cobre toda vaga stack × nível do MVP, mas não todos os temas de cada stack, e ainda não teve revisão técnica por especialista. Árvores de IA e QA ficam sem vaga. A taxa de aprovação medida (Júnior 89%, Pleno 46%, Sênior 7% com escolha aleatória) é medição; qualquer ajuste precisa de proposta antes. O teste de redimensionamento só roda com janela. Atributos e ajuste de origem na entrevista (ADR 0017) continuam planejados.
 - Cartões do Linkadão: textos precisam quebrar na largura do app. Há teste de regressão para o limite.
 - `cavanhaque`, polo e blazer estão nos ids e não têm arte modular.
 - Não há cena de cliente.

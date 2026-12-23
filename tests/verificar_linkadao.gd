@@ -133,9 +133,10 @@ func _rodar() -> void:
 	home.mostrar_pagina(1)
 	await _acomodar()
 	_verificar(home.pagina() == 1 and home.botoes().size() == 5, "página 2 com os demais ícones")
-	for rotulo in ["Estudos", "Evolução"]:
-		var b := _botao_home(rotulo)
-		_verificar(b != null and str(b.get_meta("app_id")) == "" and str(b.get_meta("estado")) == "planejado", rotulo + " sem rota inventada")
+	var estudos := _botao_home("Estudos")
+	_verificar(estudos != null and str(estudos.get_meta("app_id")) == "" and str(estudos.get_meta("estado")) == "planejado", "Estudos sem rota inventada")
+	var evolucao := _botao_home("Evolução")
+	_verificar(evolucao != null and str(evolucao.get_meta("app_id")) == "evolucao" and str(evolucao.get_meta("estado")) == "ativo", "Evolução abre o app real")
 	await _capturar("02-home-pagina-2")
 	_botao_home("Casa").pressed.emit()
 	await _acomodar()

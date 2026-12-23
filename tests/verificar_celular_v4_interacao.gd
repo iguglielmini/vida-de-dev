@@ -545,6 +545,7 @@ func _rodar() -> void:
 		RenderingServer.frame_post_draw.connect(_ao_quadro)
 	_criar_cursor()
 	_partida()
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	_casa = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(_casa)
 	await _f(20)

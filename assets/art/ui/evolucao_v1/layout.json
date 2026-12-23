@@ -1,0 +1,50 @@
+{
+  "viewport": [844,390],
+  "coordenadas": "Rect2 em pixels lógicos. Retângulos filhos locais à origem do painel; converter ao usar Containers. Os retângulos são referências, não tamanhos mínimos rígidos.",
+  "inicial": {
+    "painel": [26,18,792,354],
+    "area_util": [20,16,752,322],
+    "cabecalho": [20,16,752,30],
+    "personagem": [20,54,174,166],
+    "origem": [20,226,174,68],
+    "saldo": [204,54,568,26],
+    "grupo_hard": [204,86,280,208],
+    "grupo_pessoal": [492,86,280,208],
+    "aviso": [20,303,511,30],
+    "comecar": [541,303,231,30],
+    "grupo_interno": {
+      "titulo": [8,6,264,24],
+      "primeira_linha": [8,36,264,30],
+      "passo": 34,
+      "qtd_hard":5,
+      "qtd_pessoal":3
+    }
+  },
+  "evolucao": {
+    "painel": [20,18,584,354],
+    "telefone": [624,18,190,354],
+    "area_util": [24,20,536,314],
+    "cabecalho": [24,20,536,42],
+    "seletor": [24,68,536,28],
+    "grupo_hard": [24,102,264,184],
+    "grupo_pessoal": [296,102,264,184],
+    "aviso": [24,292,536,16],
+    "rodape": [24,312,536,22],
+    "grupo_interno": {
+      "titulo": [8,4,248,20],
+      "primeira_linha": [8,28,248,28],
+      "passo":31,
+      "qtd_hard":5,
+      "qtd_pessoal":3
+    }
+  },
+  "regras_ui": {
+    "tipografia": "VT323 existente; medir strings reais com Font atual, especialmente 100/100 e pontos acumulados",
+    "pixel_filter": "Nearest",
+    "alvo_plus_minimo": [28,26],
+    "sem_retirar": true,
+    "modal_confirmacao": "Antes de atribuir permanentemente; reutilizar confirmação atual. Sem menos/restaurar/reset/refund. Depois de confirmar, ponto debitado e persistido. Fechar não reverte ponto efetivado.",
+    "evolucao_footer": "Voltar/Fechar painel. Se o design mantiver Confirmar pontos, esse botão apenas confirma a operação selecionada; nunca dar crédito por abrir/fechar. Botões com estado real.",
+    "reuso": "Celular V4 aprovado, carcaça/painel/ícones e camada. Não sobrescrever seus assets ou mudar paginação. Inicial usa moldura nova e quitinete atual escurecida, Paper Doll real."
+  }
+}

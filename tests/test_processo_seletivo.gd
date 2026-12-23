@@ -239,7 +239,8 @@ func test_excluir_mensagem() -> void:
 
 func test_banco_da_entrevista() -> void:
 	var r := _rng()
-	var lista := BancoPerguntas.sortear_entrevista(ProcessoSeletivo.PERGUNTAS_ENTREVISTA, r)
+	# Banco comportamental da entrevista V1, guardado para rollback (a V2 usa DialogoEntrevista).
+	var lista := BancoPerguntas.sortear_entrevista(5, r)
 	igual(lista.size(), 5)
 	verdadeiro(str(lista[0]["pergunta"]).begins_with("Pra começar"))
 	verdadeiro(str(lista[-1]["pergunta"]).begins_with("Alguma pergunta"))

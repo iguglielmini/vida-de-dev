@@ -9,6 +9,8 @@ _arquivo_local/relatorios_validacao/*
 _arquivo_local/temporarios/*
 !_arquivo_local/temporarios/.gitkeep
 
+_arquivo_local/*
+
 # Pacote solto na raiz não entra no repositório.
 /*.zip
 /*.tar

@@ -103,7 +103,7 @@ func test_save_anterior_preserva_ids_e_nome() -> void:
 	igual(s.pet["tipo"], "peixe")
 	igual(s.pet["raca"], "peixe")
 	igual(s.pet["nome"], "Nemo")
-	igual(GameState.SCHEMA_VERSION, 14, "schema com necessidades")
+	igual(GameState.SCHEMA_VERSION, 15, "schema com necessidades e progressão")
 	verdadeiro(s.pet.has("necessidades"), "save antigo ganha déficits")
 	igual(s.pet["raca"], "peixe")
 	var de_volta := GameState.from_dict(s.to_dict())

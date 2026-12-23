@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "idioma": "pt-BR",
+  "escopo": "piloto editorial, não catálogo completo",
+  "especializacoes": [
+    "front",
+    "backend",
+    "devops",
+    "ia",
+    "qa",
+    "comportamental"
+  ],
+  "min_impressao": -3,
+  "max_impressao": 5,
+  "entrevistas": [
+    {
+      "id": "backend_incidente",
+      "especializacao": "backend",
+      "senioridades": [
+        "pleno",
+        "senior"
+      ],
+      "perfil": "tech_lead",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "O banco atingiu CPU de 95% após o deploy. O p95 dobrou, mas a fila ainda está estável. Qual seu primeiro passo?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Verificaria métricas por query e mudanças do deploy, com rollback preparado.",
+              "impressao": 5,
+              "reacao": "Boa. O dashboard não é só decoração.",
+              "proximo": "diagnostico"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Reverteria o deploy e investigaria com o serviço estabilizado.",
+              "impressao": 4,
+              "reacao": "Pragmático. E se o rollback afetar o esquema?",
+              "proximo": "rollback"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Escalaria a instância temporariamente para ganhar tempo.",
+              "impressao": 2,
+              "reacao": "Comprar tempo custa dinheiro, mas pode ajudar.",
+              "proximo": "diagnostico"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Ativaria cache nas leituras quentes antes de analisar a versão.",
+              "impressao": -1,
+              "reacao": "Pode mitigar, mas precisamos garantir consistência.",
+              "proximo": "diagnostico"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "fala": "Uma consulta nova faz varredura em uma tabela grande. O índice aumenta custo das escritas. O que você propõe?",
+          "opcoes": [
+            {
+              "id": "diagnostico_1",
+              "texto": "Validar o plano com dados representativos e comparar índice, reescrita e custo de escrita.",
+              "impressao": 5,
+              "reacao": "Agora sim, decisão baseada em evidência.",
+              "proximo": null
+            },
+            {
+              "id": "diagnostico_2",
+              "texto": "Criar índice parcial com base no padrão das consultas e medir.",
+              "impressao": 4,
+              "reacao": "Bom candidato, se o predicado for estável.",
+              "proximo": null
+            },
+            {
+              "id": "diagnostico_3",
+              "texto": "Cachear por cinco minutos, medindo taxa de acerto.",
+              "impressao": 1,
+              "reacao": "Depende da tolerância a dados desatualizados.",
+              "proximo": null
+            },
+            {
+              "id": "diagnostico_4",
+              "texto": "Criar índices individuais nas colunas filtradas, priorizando a redução imediata de leituras.",
+              "impressao": -3,
+              "reacao": "O banco pediu férias.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "rollback",
+          "fala": "A migração adicionou coluna obrigatória e a versão antiga escreve sem ela. Como voltar com segurança?",
+          "opcoes": [
+            {
+              "id": "rollback_1",
+              "texto": "Testar rollback compatível ou hotfix; aplicar estratégia expand/contract na próxima.",
+              "impressao": 5,
+              "reacao": "Boa, sem destruir dados para salvar o deploy.",
+              "proximo": null
+            },
+            {
+              "id": "rollback_2",
+              "texto": "Tornar a coluna temporariamente nullable com validação e reconciliar depois.",
+              "impressao": 3,
+              "reacao": "Pode ser válido com cuidado.",
+              "proximo": null
+            },
+            {
+              "id": "rollback_3",
+              "texto": "Manter versão nova e desviar tráfego da operação afetada.",
+              "impressao": 2,
+              "reacao": "Mitigação útil, mas depende da rota.",
+              "proximo": null
+            },
+            {
+              "id": "rollback_4",
+              "texto": "Restaurar o último snapshot disponível e reabrir a aplicação enquanto a conciliação ocorre em segundo plano.",
+              "impressao": -3,
+              "reacao": "Isso compra um incidente maior.",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front_estado",
+      "especializacao": "front",
+      "senioridades": [
+        "junior",
+        "pleno"
+      ],
+      "perfil": "tech_lead",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "A busca de produtos pisca resultados antigos quando alguém digita rápido. Qual a primeira correção?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Usaria debounce para reduzir chamadas e mediria a experiência.",
+              "impressao": 2,
+              "reacao": "Menos chamadas, mas respostas ainda podem inverter.",
+              "proximo": "corrida"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Cancelaria requisições anteriores e descartaria respostas fora de ordem.",
+              "impressao": 5,
+              "reacao": "Boa. Sem briga de promises.",
+              "proximo": "corrida"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Manteria cache por termo e mostraria o estado de carregamento.",
+              "impressao": 3,
+              "reacao": "Melhora percepção se a chave estiver correta.",
+              "proximo": "cache"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Enfileiraria a consulta mais recente até a requisição atual terminar, para evitar concorrência.",
+              "impressao": -2,
+              "reacao": "A UX foi fazer um café.",
+              "proximo": "cache"
+            }
+          ]
+        },
+        {
+          "id": "corrida",
+          "fala": "A busca pode demorar pouco, falhar ou responder fora de ordem mesmo com cancelamento. Como garantir o resultado certo?",
+          "opcoes": [
+            {
+              "id": "corrida_1",
+              "texto": "Associar uma identidade à consulta e só aplicar a resposta da consulta atual.",
+              "impressao": 5,
+              "reacao": "Isso protege o estado.",
+              "proximo": null
+            },
+            {
+              "id": "corrida_2",
+              "texto": "Usar uma biblioteca de queries com chave por termo e comportamento de cancelamento.",
+              "impressao": 4,
+              "reacao": "Ótimo se estiver bem configurada.",
+              "proximo": null
+            },
+            {
+              "id": "corrida_3",
+              "texto": "Ignorar o cancelamento e usar debounce mais longo.",
+              "impressao": 0,
+              "reacao": "Ainda não resolve a corrida.",
+              "proximo": null
+            },
+            {
+              "id": "corrida_4",
+              "texto": "Serializar as requisições no componente e processar cada resposta, mantendo o feedback de carregamento.",
+              "impressao": -3,
+              "reacao": "O usuário digitou React e recebeu COBOL.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "cache",
+          "fala": "Um produto muda de preço; o cache ainda mostra o preço antigo. Como tratar?",
+          "opcoes": [
+            {
+              "id": "cache_1",
+              "texto": "Definir validade coerente, invalidar nas mutações e reconciliar preço no checkout.",
+              "impressao": 5,
+              "reacao": "Boa separação entre catálogo e preço final.",
+              "proximo": null
+            },
+            {
+              "id": "cache_2",
+              "texto": "Revalidar quando a tela ganha foco.",
+              "impressao": 3,
+              "reacao": "Ajuda em parte.",
+              "proximo": null
+            },
+            {
+              "id": "cache_3",
+              "texto": "Reduzir o TTL global a poucos segundos.",
+              "impressao": 1,
+              "reacao": "Pode aumentar carga sem garantir consistência.",
+              "proximo": null
+            },
+            {
+              "id": "cache_4",
+              "texto": "Fixar o preço da sessão a partir do cache e deixar o serviço de pagamentos validar o valor final.",
+              "impressao": -3,
+              "reacao": "O financeiro entrou na call.",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops_canary",
+      "especializacao": "devops",
+      "senioridades": [
+        "senior"
+      ],
+      "perfil": "arquiteto",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "Um canário com 5% de tráfego tem p95 15% maior, mas sem erros. O SLO tem folga. A diretoria quer promover. Você faria o quê?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Investigaria a distribuição por rota e coorte, mantendo canário até entender a regressão.",
+              "impressao": 5,
+              "reacao": "A pressa não é métrica de observabilidade.",
+              "proximo": "metricas"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Promoveria em etapas pequenas com guardrails e rollback automático.",
+              "impressao": 4,
+              "reacao": "Válido se os guardrails cobrirem a diferença.",
+              "proximo": "guardrails"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Manteria o canário até ter uma janela representativa de tráfego.",
+              "impressao": 3,
+              "reacao": "Prudente, mas cuidado com a janela inútil.",
+              "proximo": "metricas"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Promoveria tudo por não haver erros nem violação atual do SLO.",
+              "impressao": -1,
+              "reacao": "A ausência de alerta não garante saúde.",
+              "proximo": "guardrails"
+            }
+          ]
+        },
+        {
+          "id": "metricas",
+          "fala": "A regressão só aparece para clientes com payloads grandes. O que mede?",
+          "opcoes": [
+            {
+              "id": "metricas_1",
+              "texto": "Latência por tamanho de payload, rota, saturação de recursos e comparação com controle.",
+              "impressao": 5,
+              "reacao": "Agora temos uma hipótese mensurável.",
+              "proximo": null
+            },
+            {
+              "id": "metricas_2",
+              "texto": "Percentis e CPU agregados com comparação de versão.",
+              "impressao": 2,
+              "reacao": "A agregação pode esconder o segmento.",
+              "proximo": null
+            },
+            {
+              "id": "metricas_3",
+              "texto": "Aumentar o tamanho da amostra sem segmentar.",
+              "impressao": 1,
+              "reacao": "Amostra maior, mesma cegueira.",
+              "proximo": null
+            },
+            {
+              "id": "metricas_4",
+              "texto": "Usar a taxa de erros e o throughput como critério principal, já que o SLO global está saudável.",
+              "impressao": -3,
+              "reacao": "O tempo de resposta também importa.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "guardrails",
+          "fala": "O banco tem migração irreversível e o deploy precisará de rollback rápido. Qual estratégia?",
+          "opcoes": [
+            {
+              "id": "guardrails_1",
+              "texto": "Separar migração em fases compatíveis, testar rollback do app e estabelecer critérios de parada.",
+              "impressao": 5,
+              "reacao": "Boa: rollback não é viagem no tempo.",
+              "proximo": null
+            },
+            {
+              "id": "guardrails_2",
+              "texto": "Fazer feature flag e desativar o comportamento novo quando necessário.",
+              "impressao": 3,
+              "reacao": "Ajuda se esquema e código forem compatíveis.",
+              "proximo": null
+            },
+            {
+              "id": "guardrails_3",
+              "texto": "Aumentar o timeout dos health checks.",
+              "impressao": -1,
+              "reacao": "Não torna a migração reversível.",
+              "proximo": null
+            },
+            {
+              "id": "guardrails_4",
+              "texto": "Criar snapshot antes do deploy e usar sua restauração como procedimento principal de rollback.",
+              "impressao": -3,
+              "reacao": "E as escritas entre snapshot e incidente?",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia_rag",
+      "especializacao": "ia",
+      "senioridades": [
+        "pleno",
+        "senior"
+      ],
+      "perfil": "tech_lead",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "O RAG acerta perguntas simples, mas inventa detalhes quando o contexto é insuficiente. Qual sua prioridade?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Avaliar retrieval e respostas com conjunto rotulado; definir abstinência quando falta evidência.",
+              "impressao": 5,
+              "reacao": "Boa. A IA não precisa fingir que leu o livro.",
+              "proximo": "retrieval"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Melhorar o prompt para exigir citações e limitar a resposta ao contexto.",
+              "impressao": 3,
+              "reacao": "Ajuda, mas não garante que os trechos sustentem a resposta.",
+              "proximo": "resposta"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Aumentar o top-k de documentos recuperados.",
+              "impressao": 1,
+              "reacao": "Talvez mais contexto, talvez mais ruído.",
+              "proximo": "retrieval"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Trocar por um modelo maior mantendo a recuperação atual.",
+              "impressao": -1,
+              "reacao": "Pode mascarar a falha de retrieval.",
+              "proximo": "resposta"
+            }
+          ]
+        },
+        {
+          "id": "retrieval",
+          "fala": "A busca top-k recupera muitos trechos parecidos de uma única fonte. Como testar uma melhoria?",
+          "opcoes": [
+            {
+              "id": "retrieval_1",
+              "texto": "Medir recall e precisão por pergunta e comparar diversificação, reranking e chunking.",
+              "impressao": 5,
+              "reacao": "Experimento com métrica, não hype.",
+              "proximo": null
+            },
+            {
+              "id": "retrieval_2",
+              "texto": "Adicionar reranker e medir custo e latência.",
+              "impressao": 4,
+              "reacao": "Boa hipótese.",
+              "proximo": null
+            },
+            {
+              "id": "retrieval_3",
+              "texto": "Aumentar chunk até caber o documento inteiro.",
+              "impressao": 0,
+              "reacao": "Pode ajudar em casos, mas traz ruído.",
+              "proximo": null
+            },
+            {
+              "id": "retrieval_4",
+              "texto": "Manter uma lista prioritária de fontes, dando preferência fixa a elas independentemente do tipo de pergunta.",
+              "impressao": -3,
+              "reacao": "Não escala nem mede o sistema.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "fala": "O modelo cita trechos corretos, mas a conclusão não está sustentada. Como tratar?",
+          "opcoes": [
+            {
+              "id": "resposta_1",
+              "texto": "Avaliar suporte de cada afirmação, calibrar abstinência e retornar evidências verificáveis.",
+              "impressao": 5,
+              "reacao": "Citação decorativa não vale.",
+              "proximo": null
+            },
+            {
+              "id": "resposta_2",
+              "texto": "Limitar tamanho da resposta e pedir uma justificativa ancorada.",
+              "impressao": 2,
+              "reacao": "Pode reduzir afirmações, mas não valida suporte.",
+              "proximo": null
+            },
+            {
+              "id": "resposta_3",
+              "texto": "Ajustar temperatura e repetir as perguntas.",
+              "impressao": 1,
+              "reacao": "Pode revelar variância, não resolve fundamentação.",
+              "proximo": null
+            },
+            {
+              "id": "resposta_4",
+              "texto": "Confiar na avaliação automática da presença de citações como critério principal de qualidade.",
+              "impressao": -3,
+              "reacao": "A transparência pediu demissão.",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa_regressao",
+      "especializacao": "qa",
+      "senioridades": [
+        "estagiario",
+        "junior"
+      ],
+      "perfil": "qa_lead",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "Você tem uma hora para testar checkout antes do release. O pagamento e o cupom mudaram. Como prioriza?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Teste de fluxo principal e falhas de pagamento/cupom com foco no risco financeiro.",
+              "impressao": 5,
+              "reacao": "O QA não é oráculo, mas prioriza risco.",
+              "proximo": "pagamento"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Rodaria a automação existente e investigaria falhas relevantes.",
+              "impressao": 3,
+              "reacao": "Bom, mas a automação cobre o código novo?",
+              "proximo": "cobertura"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Exploraria principalmente os cenários que sofreram alterações.",
+              "impressao": 4,
+              "reacao": "Boa ideia; inclua as integrações críticas.",
+              "proximo": "cobertura"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Distribuiria o tempo igualmente entre todas as telas.",
+              "impressao": -1,
+              "reacao": "O risco não é distribuído igualmente.",
+              "proximo": "pagamento"
+            }
+          ]
+        },
+        {
+          "id": "pagamento",
+          "fala": "O cliente clica duas vezes em Pagar e a tela fica carregando. O que valida?",
+          "opcoes": [
+            {
+              "id": "pagamento_1",
+              "texto": "Verificar se só houve uma cobrança, estado do pedido e recuperação de erro.",
+              "impressao": 5,
+              "reacao": "Excelente. O dinheiro importa.",
+              "proximo": null
+            },
+            {
+              "id": "pagamento_2",
+              "texto": "Verificar botão desabilitado e resposta visual.",
+              "impressao": 2,
+              "reacao": "É importante, mas não suficiente.",
+              "proximo": null
+            },
+            {
+              "id": "pagamento_3",
+              "texto": "Reproduzir uma vez e comparar logs.",
+              "impressao": 3,
+              "reacao": "Boa investigação, amplie o cenário.",
+              "proximo": null
+            },
+            {
+              "id": "pagamento_4",
+              "texto": "Validar o estado do pedido e a mensagem no front, deixando a conciliação de cobranças para a rotina financeira.",
+              "impressao": -3,
+              "reacao": "O cartão do cliente discorda.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "cobertura",
+          "fala": "O teste automatizado passa, mas não há caso de cupom expirado. O que faz?",
+          "opcoes": [
+            {
+              "id": "cobertura_1",
+              "texto": "Criar caso de fronteira com data controlada e verificar valor final e mensagem.",
+              "impressao": 5,
+              "reacao": "Verificável e reprodutível.",
+              "proximo": null
+            },
+            {
+              "id": "cobertura_2",
+              "texto": "Testar manualmente e registrar evidência para automatizar depois.",
+              "impressao": 4,
+              "reacao": "Ótimo dentro da restrição de tempo.",
+              "proximo": null
+            },
+            {
+              "id": "cobertura_3",
+              "texto": "Testar apenas cupom válido, já coberto.",
+              "impressao": 0,
+              "reacao": "Não aumenta a cobertura do risco.",
+              "proximo": null
+            },
+            {
+              "id": "cobertura_4",
+              "texto": "Aprovar a partir do teste de cupom válido e revisar os critérios de expiração após o lançamento.",
+              "impressao": -3,
+              "reacao": "QA foi promovido a gerador de incidentes.",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comportamental_prazo",
+      "especializacao": "comportamental",
+      "senioridades": [
+        "estagiario",
+        "junior",
+        "pleno",
+        "senior"
+      ],
+      "perfil": "rh",
+      "inicio": "inicio",
+      "nos": [
+        {
+          "id": "inicio",
+          "fala": "Uma entrega está atrasada e o PO quer uma previsão antes de entender o tamanho do problema. Como responde?",
+          "opcoes": [
+            {
+              "id": "inicio_1",
+              "texto": "Informaria o risco, explicaria as incertezas e proporia um novo checkpoint curto.",
+              "impressao": 5,
+              "reacao": "Transparência. Uma espécie ameaçada.",
+              "proximo": "negociacao"
+            },
+            {
+              "id": "inicio_2",
+              "texto": "Pediria tempo para investigar e retornaria com opções de prazo e escopo.",
+              "impressao": 4,
+              "reacao": "Bom, combine quando dará retorno.",
+              "proximo": "negociacao"
+            },
+            {
+              "id": "inicio_3",
+              "texto": "Daria faixa aproximada com as premissas que conheço hoje.",
+              "impressao": 3,
+              "reacao": "Pode ajudar se for explicitamente provisória.",
+              "proximo": "pressao"
+            },
+            {
+              "id": "inicio_4",
+              "texto": "Aceitaria o prazo original e tentaria compensar com horas extras.",
+              "impressao": -2,
+              "reacao": "O boleto bate ponto, mas você não deveria viver no trabalho.",
+              "proximo": "pressao"
+            }
+          ]
+        },
+        {
+          "id": "negociacao",
+          "fala": "O PO aceita diminuir escopo, mas não sabe o que tirar. Como decide?",
+          "opcoes": [
+            {
+              "id": "negociacao_1",
+              "texto": "Identificar valor, dependências e riscos com o time, negociando um recorte útil.",
+              "impressao": 5,
+              "reacao": "Boa decisão colaborativa.",
+              "proximo": null
+            },
+            {
+              "id": "negociacao_2",
+              "texto": "Entregar primeiro o fluxo principal sem funcionalidades acessórias.",
+              "impressao": 4,
+              "reacao": "Bom recorte se for validado.",
+              "proximo": null
+            },
+            {
+              "id": "negociacao_3",
+              "texto": "Retirar as tarefas que levam mais tempo.",
+              "impressao": 1,
+              "reacao": "Tempo não é o único critério.",
+              "proximo": null
+            },
+            {
+              "id": "negociacao_4",
+              "texto": "Manter o escopo, concentrando revisão e testes apenas nas tarefas que o time julga mais complexas.",
+              "impressao": -3,
+              "reacao": "O bug vem de brinde.",
+              "proximo": null
+            }
+          ]
+        },
+        {
+          "id": "pressao",
+          "fala": "Seu gestor pede uma data única para levar ao cliente. Ainda há dependência externa. O que faz?",
+          "opcoes": [
+            {
+              "id": "pressao_1",
+              "texto": "Dar previsão condicionada, explicitar risco e combinar nova confirmação.",
+              "impressao": 5,
+              "reacao": "Compromisso honesto.",
+              "proximo": null
+            },
+            {
+              "id": "pressao_2",
+              "texto": "Propor uma entrega parcial independente para ter data concreta.",
+              "impressao": 4,
+              "reacao": "Boa redução de risco.",
+              "proximo": null
+            },
+            {
+              "id": "pressao_3",
+              "texto": "Adicionar uma margem arbitrária grande.",
+              "impressao": 0,
+              "reacao": "Uma margem sem premissa não serve muito.",
+              "proximo": null
+            },
+            {
+              "id": "pressao_4",
+              "texto": "Transmitir a data mais otimista informada pelo fornecedor, assumindo que a integração será imediata.",
+              "impressao": -3,
+              "reacao": "O futuro não aceitou a reunião.",
+              "proximo": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

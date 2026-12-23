@@ -30,7 +30,7 @@ const PENALIDADE_REMARCOU := 10
 const NERVOSO_INICIAL := 25
 const NERVOSO_CANSADO := 50
 const NERVOSO_LIMITE := 80           # nervoso acima disso tira 10 de impressão no fim
-const PERGUNTAS_ENTREVISTA := 5
+const PERGUNTAS_ENTREVISTA := 7          # Entrevista V2 (ADR 0023): 2 comportamentais + 2 técnicas + 2 da segunda árvore + 1 de fechamento
 
 ## Etapas em que não dá para se candidatar de novo à mesma vaga.
 const ATIVAS := ["enviada", "teste", "aprovada", "entrevista", "proposta"]

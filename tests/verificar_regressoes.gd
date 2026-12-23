@@ -124,6 +124,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42})
 	game.rodando = false
 	game.chegada_pendente = false
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	await acomodar()

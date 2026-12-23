@@ -19,6 +19,7 @@ const APPS := {
 	"transporte": preload("res://scenes/celular/app_transporte.gd"),
 	"banco": preload("res://scenes/celular/app_banco.gd"),
 	"saude": preload("res://scenes/celular/app_saude.gd"),
+	"evolucao": preload("res://scenes/celular/app_evolucao.gd"),
 }
 const RECT_PAINEL := Rect2(20, 18, 584, 354)
 const RECT_TELEFONE := Rect2(624, 18, 190, 354)

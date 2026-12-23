@@ -14,6 +14,10 @@ O popup candidato de validação acrescentou testes de mensagem, origem, região
 
 A correção candidata das âncoras do palco acrescentou `test_ancoras_palco_novo_jogo.gd`. A suíte passou a 272 testes, 0 falharam. `verificar_novo_jogo_v2.gd`, `verificar_pets_v2.gd` e `verificar_regressoes.gd`: 0 falhas. Capturas em `/tmp/palco-novo-jogo-*.png`. GIFs de fumaça, respiração e pet em `_arquivo_local/relatorios_validacao/palco_novo_jogo/`. O aceite visual não foi registrado.
 
+O lote Evolução V1 (2026-12-22) acrescentou `test_progressao.gd` (13 testes de domínio) e `verificar_evolucao.gd` (distribuição inicial e app Evolução com cliques e toques reais; `-- --capturas` em 844×390 e 1688×780). Suíte: 370 testes, 0 falharam (baseline 357). Os verificadores que abrem a casa jogável concluem a distribuição pelo domínio real com `tests/apoio_progressao.gd`. GIF: `tests/gravar_evolucao_v1.gd` (Movie Maker) e `tools/video/montar_gif_evolucao_v1.sh`.
+
+A Entrevista V2 candidata (2026-12-22) acrescentou `test_dialogo_entrevista.gd` e `verificar_entrevista_v2.gd`. A suíte passou a 357 testes, 0 falharam (antes 336 nesta árvore). `verificar_entrevista_v2.gd`: 1393 checagens, 0 falhas, headless e com janela em 1× e 2×. O aceite visual não foi registrado.
+
 Baseline imediatamente anterior, na mesma árvore, antes de editar os comportamentos: 233 testes, 0 falharam.
 
 | Comando | Resultado |
@@ -34,6 +38,7 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 | `godot --headless -s tools/verificar_assets_pets_v2_completo.gd` | 76 estados, 195 entradas, 0 falhas |
 | `godot --headless -s tests/verificar_menu_inicial_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_regressoes.gd` | 0 falhas |
+| `godot --headless -s tests/verificar_entrevista_v2.gd` | 1393 checagens, 0 falhas (2026-12-22) |
 | `python3 tools/validar_paper.py` | 544 sprites, obrigatórios 27/27, saída 0 |
 | `python3 tools/validar_pets_v2.py` | 18 PNGs, 9 pares, saída 0 |
 | `python3 tools/validar_pets_v2_anim.py` | 183 PNGs, 76 estados, saída 0 |

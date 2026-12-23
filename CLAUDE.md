@@ -36,6 +36,8 @@ python3 tools/validar_moradia_v3b.py
 python3 tools/validar_digitacao.py
 python3 tools/validar_audio.py
 python3 tools/validar_celular_v4.py
+python3 tools/validar_evolucao_v1.py
+godot --headless -s tests/verificar_evolucao.gd
 ```
 
 Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída em `/tmp/`.
@@ -72,7 +74,7 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - O menu inicial V2 está integrado como candidato em `scenes/menu/tela_inicial.tscn`. Não declare aceite visual antes da revisão. A arte antiga do parallax fica em `assets/art/abertura/` para rollback.
 - Os pets V2 estão integrados como candidato. `CatalogoPets` mapeia a raça real para a arte. O id do peixe no save continua `peixe`. Os PNG antigos ficam em `assets/art/pets/` para rollback. Não declare aceite visual antes da revisão.
 - As animações de pets V2 estão integradas como candidato em `assets/art/pets/v2_anim/`. `CompositorPet` anima a casa, a mudança e a prévia do Novo Jogo V2. O rollback estático V2 permanece em `assets/art/pets/v2/`. Não declare aceite visual antes da revisão.
-- Os comportamentos autônomos dos pets V2 estão integrados como candidato. `NecessidadesPet` grava os déficits no schema 14. A casa não autoriza comida nem água enquanto não houver regra de estoque. Não declare aceite de gameplay antes da revisão.
+- Os comportamentos autônomos dos pets V2 estão integrados como candidato. `NecessidadesPet` grava os déficits no save (schema 14 em diante; hoje 15). A casa não autoriza comida nem água enquanto não houver regra de estoque. Não declare aceite de gameplay antes da revisão.
 - O ADR 0011 está PROPOSTO. Não implemente funcionalidade nova de pet nesta prioridade. Não crie segunda fonte de verdade, atributo paralelo, nem duplique economia, inventário, relógio, save ou `CompositorPet`. Os bônus propostos não existem em `s.stacks`. A prioridade atual é a evolução visual do jogo.
 - O Novo Jogo V2.1 é candidato. O contato experimental vale só para o piloto `m_musculoso_alto_moletom` com Pug, Laranja ou peixe. Não use o piloto como substituto das outras geometrias. Não declare aceite visual antes da revisão.
 - O popup de validação do Novo Jogo é candidato. `PopupNotificacao` apresenta o erro. `ValidacaoNovoJogo` decide o bloqueio. Sem pet não pede nome do animal. Não declare aceite visual antes da revisão.
@@ -83,6 +85,8 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`. Saída 
 - A mobília V1.2 é candidata. A quitinete inicial usa cama horizontal e estação em 3/4. Upgrade, apartamento e casa continuam no V1. A chegada espera o personagem e o pet saírem do vão. Não declare aceite visual antes da revisão.
 - A introdução de partida nova é candidata. Novo Jogo abre direto a quitinete, e `CinematicaChegada` acompanha a chegada de `Moradores` com relógio parado. `scenes/mudanca` é rollback. Aparência sem caminhada ou sem passagem entra por corte curto. Teste: `godot --headless -s tests/verificar_introducao.gd`.
 - O Celular V4 é candidato a aceite em janela real. Telefone retrato fixo à direita e um painel único à esquerda; nada gira para paisagem. `vagas` é Linkadão. `empregos` é Contratos. Overlay em `CanvasLayer`. Linkadão V4 no painel inteiro, candidatura com confirmação e status apenas apresentados (`StatusCandidaturaV4`). V3 só para rollback em `referencia/celular/v3_rollback/`. Pose de contato não entra enquanto `pose_aprovada` for falso. Não declare aceite visual antes da revisão.
+- A progressão do lote Evolução V1 é candidata (ADR 0015, schema 15). `Progressao` é a única fonte de XP e pontos; a interface chama `Game.atribuir_ponto`, que só confirma depois de gravar. Distribuição inicial obrigatória depois da chegada (`GateHabilidades`, z 405, abaixo da pausa) e app Evolução na página 2 do celular. `s.stacks` 0–5 segue intacto com os consumidores atuais. Nenhuma fonte de XP e nenhum efeito de atributo estão ligados. Estudos continua planejado. Não declare aceite antes da revisão.
+- A Entrevista V2 é candidata a aceite visual e funcional (ADR 0023). Videochamada em notebook, 7 respostas com delta de −3 a +5, diálogos em `data/entrevista_v2/dialogos.json`, motor `DialogoEntrevista`. Aprovado vira proposta, não contrato. Sem campo novo no save. Rollback em `referencia/entrevista_v2/rollback_v1/`. Não declare aceite antes da revisão.
 
 ## Fluxo
 

@@ -1,0 +1,22 @@
+{
+  "versao": 1,
+  "estado": "candidato: reconciliar ADR 0014 atual; não substituir domínio",
+  "nivel": {"min": 1, "max": 100, "xp_por_transicao": "nivel_atual * 100", "xp_total_maximo": 495000, "pontos_tecnicos_por_level": 1, "pontos_livres_por_level": 1},
+  "habilidade": {"min": 1, "max": 100, "redistribuicao": false},
+  "origens": {
+    "faculdade": {"level_inicial": 5, "pontos_livres":10, "divida": "ADR 0015: 60 parcelas R$ 1000"},
+    "bootcamp": {"level_inicial": 2, "pontos_livres":4, "ajuste_entrevista":-3},
+    "autodidata": {"level_inicial": 1, "pontos_livres":4, "ajuste_entrevista":-4}
+  },
+  "atributos": [
+    {"id":"front","nome":"Front-end","grupo":"tecnico","icone":"front"},
+    {"id":"back","nome":"Back-end","grupo":"tecnico","icone":"backend"},
+    {"id":"devops","nome":"DevOps","grupo":"tecnico","icone":"devops"},
+    {"id":"ia","nome":"IA","grupo":"tecnico","icone":"ia"},
+    {"id":"qa","nome":"QA","grupo":"tecnico","icone":"qa"},
+    {"id":"carisma","nome":"Carisma","grupo":"pessoal","icone":"carisma"},
+    {"id":"humor_permanente","nome":"Humor","grupo":"pessoal","icone":"humor"},
+    {"id":"energia_permanente","nome":"Energia","grupo":"pessoal","icone":"energia"}
+  ],
+  "observacoes": ["IDs conceituais: adaptar ao contrato atual", "Level 2 Bootcamp, 1 Autodidata, fórmula XP e pools vieram da proposta ADR 0014/contexto aceito; verificar revisão atual.", "XP de estudo/trabalho e efeitos gameplay não possuem valores novos autorizados aqui.", "Não converter Mobile ou Dados em IA ou QA; preservar legado."]
+}

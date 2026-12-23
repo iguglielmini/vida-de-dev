@@ -1,0 +1,272 @@
+{
+  "notebook": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/notebook.png",
+    "tamanho": [
+      844,
+      390
+    ],
+    "tipo": "texture"
+  },
+  "painel": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/painel.png",
+    "tamanho": [
+      64,
+      40
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "caixa_dialogo": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/caixa_dialogo.png",
+    "tamanho": [
+      64,
+      40
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "videomoldura": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/videomoldura.png",
+    "tamanho": [
+      64,
+      40
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_normal": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_normal.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_hover": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_hover.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_pressionado": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_pressionado.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_desabilitado": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_desabilitado.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_acao": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_acao.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_acao_hover": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_acao_hover.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_acao_pressionado": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_acao_pressionado.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "botao_encerrar": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/botao_encerrar.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "foco": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/foco.png",
+    "tamanho": [
+      64,
+      28
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "barra_trilho": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/barra_trilho.png",
+    "tamanho": [
+      40,
+      12
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "barra_impressao": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/barra_impressao.png",
+    "tamanho": [
+      16,
+      8
+    ],
+    "tipo": "fill"
+  },
+  "barra_nervoso": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/barra_nervoso.png",
+    "tamanho": [
+      16,
+      8
+    ],
+    "tipo": "fill"
+  },
+  "icone_microfone": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_microfone.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_camera": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_camera.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_encerrar": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_encerrar.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_notebook": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_notebook.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_microfone_off": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_microfone_off.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_camera_off": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_camera_off.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_ao_vivo": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_ao_vivo.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  },
+  "icone_voltar": {
+    "arquivo": "assets/art/ui/entrevista_v2/ui/icone_voltar.png",
+    "tamanho": [
+      24,
+      24
+    ],
+    "tipo": "icone"
+  }
+}

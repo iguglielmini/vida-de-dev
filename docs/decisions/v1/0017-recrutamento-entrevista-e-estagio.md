@@ -9,7 +9,7 @@
 | Aceite visual | Não se aplica até haver tela |
 | Data | 2026-12-21 |
 | Origem | Pacote, onde era o ADR 0016 "Linkadão e recrutamento". Reduzido aqui para não duplicar o ADR [0013](../0013-linkadao-v1.md). |
-| Relacionados | [0013](../0013-linkadao-v1.md), [0015](0015-progressao-origens-e-atributos.md), [0018](0018-remoto-e-minigames.md) |
+| Relacionados | [0013](../0013-linkadao-v1.md), [0015](0015-progressao-origens-e-atributos.md), [0018](0018-remoto-e-minigames.md), [0023](0023-entrevista-v2-dialogos.md) (formato da entrevista por diálogos; não aplica esta fórmula) |
 
 ## Contexto
 

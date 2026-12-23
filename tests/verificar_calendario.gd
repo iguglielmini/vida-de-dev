@@ -39,6 +39,7 @@ func rodar() -> void:
 	verificar(game.continuar(), "carrega v10")
 	verificar(game.state.saldo == 150000, "não antecipa salário")
 	verificar(game.state.folhas[0]["dia_saldo"] == 41, "preserva promessa de 10 fevereiro")
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	cena = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(cena)
 	current_scene = cena

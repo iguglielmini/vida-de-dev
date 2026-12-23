@@ -27,7 +27,7 @@ const FECHAR := Rect2(45, 290, 100, 22)
 const TAMANHOS_NOME := [12, 11, 10]
 const LARGURA_NOME := 44.0
 ## [id ou "", rótulo, ícone, página, estado]. estado: ativo, bloqueado, planejado.
-## Rotas reais: vagas = Linkadão, empregos = Contratos. Estudos e Evolução não têm rota.
+## Rotas reais: vagas = Linkadão, empregos = Contratos, evolucao = Evolução. Estudos ainda não tem rota.
 const APPS := [
 	["vagas", "Linkadão", "linkadao.png", 0, "ativo"],
 	["empregos", "Contratos", "empregos.png", 0, "ativo"],
@@ -42,7 +42,7 @@ const APPS := [
 	["mochila", "Mochila", "mochila.png", 1, "bloqueado"],
 	["startup", "AbreFácil", "startup.png", 1, "bloqueado"],
 	["", "Estudos", "estudos.png", 1, "planejado"],
-	["", "Evolução", "evolucao.png", 1, "planejado"],
+	["evolucao", "Evolução", "evolucao.png", 1, "ativo"],
 ]
 
 var _primeiro: Button
@@ -52,7 +52,6 @@ var _hora: Label
 var _bateria: Label
 var _grade: Control
 var _indicador: Label
-var _pontos: Label
 var _aviso_home: Label
 var _botoes: Array[Button] = []
 var _arrasto := Vector2.ZERO
@@ -100,16 +99,11 @@ func montar() -> void:
 	_encaixar(nav, PAGINACAO)
 	add_child(nav)
 	nav.add_child(_botao_nav("‹", Vector2.ZERO, SETA, _ir_pagina.bind(-1), "Anterior"))
-	# Pontos e "1 / 2" lado a lado, centralizados entre as setas.
 	var meio_x := SETA.x + 4
 	var meio_w := PAGINACAO.size.x - 2 * meio_x
-	_pontos = _rotulo("", Rect2(meio_x, 4, meio_w / 2 - 2, 14), 11, TemaCelularV4.OURO)
-	_pontos.name = "Pontos"
-	_pontos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_pontos.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	nav.add_child(_pontos)
-	_indicador = _rotulo("", Rect2(meio_x + meio_w / 2 + 2, 4, meio_w / 2 - 2, 14), 13, TemaCelularV4.CREME)
+	_indicador = _rotulo("", Rect2(meio_x, 4, meio_w, 14), 13, TemaCelularV4.CREME)
 	_indicador.name = "Indicador"
+	_indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_indicador.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	nav.add_child(_indicador)
 	nav.add_child(_botao_nav("›", Vector2(PAGINACAO.size.x - SETA.x, 0), SETA, _ir_pagina.bind(1), "Proxima"))
@@ -213,7 +207,6 @@ func _montar_pagina(focar := true) -> void:
 	_botoes.clear()
 	_primeiro = null
 	_indicador.text = "%d / 2" % (_pagina + 1)
-	_pontos.text = "● ○" if _pagina == 0 else "○ ●"
 	var i := 0
 	for app in APPS:
 		if int(app[3]) != _pagina:

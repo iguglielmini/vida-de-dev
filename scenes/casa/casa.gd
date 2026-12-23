@@ -26,6 +26,8 @@ var _tween_aviso: Tween
 var _tween_vibrar: Tween
 var _saude_hud: Label
 var _intro: CinematicaChegada
+var _gate: GateHabilidades # distribuição inicial de pontos (ADR 0015); bloqueia o jogo enquanto aberta
+var _aviso_depois_do_gate := false
 
 
 func _ready() -> void:
@@ -95,9 +97,32 @@ func _ready() -> void:
 	Settings.mudou.connect(_atualizar_notificacoes)
 	_atualizar_notificacoes()
 	if introducao:
+		Game.retorno_celular = {}
 		_comecar_introducao()
 		return
+	# Partida salva no meio da distribuição volta direto para ela, sem repetir a chegada.
+	if Progressao.gate_pendente(Game.state):
+		_abrir_gate(false)
+		return
 	_liberar_relogio()
+	_retornar_ao_celular()
+
+
+## Entrevista V2: "Voltar ao Linkadão" reabre o celular no app e na aba pedidos.
+## A variável é transitória (não entra no save) e é consumida aqui, uma vez.
+func _retornar_ao_celular() -> void:
+	var retorno: Dictionary = Game.retorno_celular
+	Game.retorno_celular = {}
+	if retorno.is_empty() or _fim_do_dia.visible:
+		return
+	_abrir_celular()
+	var celular = get_node_or_null("Palco/Celular")
+	if celular == null:
+		return
+	celular.abrir_app(str(retorno.get("app", "vagas")))
+	var app = celular.app()
+	if app != null and retorno.has("aba") and app.has_method("trocar_aba"):
+		app.trocar_aba(str(retorno["aba"]))
 
 
 func _liberar_relogio() -> void:
@@ -130,6 +155,15 @@ func introducao() -> CinematicaChegada:
 
 func _ao_fim_da_introducao(pulou: bool) -> void:
 	_intro = null
+	# Concluída ou pulada, a chegada leva à distribuição inicial quando ela está pendente.
+	if Progressao.gate_pendente(Game.state):
+		_abrir_gate(pulou)
+		return
+	_liberar_casa(pulou)
+
+
+## HUD de volta, relógio liberado e foco no celular: fim da chegada ou da distribuição.
+func _liberar_casa(pulou: bool) -> void:
 	for no in _hud():
 		no.visible = true
 		if not Settings.reduzir_movimento:
@@ -143,6 +177,38 @@ func _ao_fim_da_introducao(pulou: bool) -> void:
 	_liberar_relogio()
 	if pulou:
 		_avisar("Linkadão: " + CinematicaChegada.texto_linkadao(Game.state))
+
+
+## "Defina suas habilidades" sobre a quitinete escurecida. Relógio parado, HUD fora,
+## celular, sono, piso e pausa por Esc bloqueados até "Começar carreira".
+func _abrir_gate(pulou: bool) -> void:
+	Game.rodando = false
+	_moradores.cancelar_rotas()
+	for no in _hud():
+		no.visible = false
+	_aviso_chip.hide()
+	_aviso_depois_do_gate = pulou
+	_gate = GateHabilidades.new()
+	var palco: Control = $Palco
+	palco.add_child(_gate)
+	# Abaixo da pausa e do fim do dia: a pausa do sistema continua por cima.
+	palco.move_child(_gate, _pausa.get_index())
+	_gate.concluido.connect(_ao_fim_do_gate)
+
+
+func _ao_fim_do_gate() -> void:
+	if _gate:
+		_gate.queue_free()
+	_gate = null
+	_liberar_casa(_aviso_depois_do_gate)
+
+
+func em_gate() -> bool:
+	return _gate != null
+
+
+func gate() -> GateHabilidades:
+	return _gate
 
 
 func _hud() -> Array[Control]:
@@ -197,6 +263,10 @@ func _on_evento(nome: String) -> void:
 			Game.rodando = false
 			_fechar_celular()
 			_mostrar_fim_do_dia()
+		"level_up":
+			# Um aviso só, mesmo com vários levels de uma vez; o detalhe fica no app Evolução.
+			if not has_node("Palco/Celular"):
+				_avisar("Level %d! Pontos novos no app Evolução." % Progressao.level(Game.state))
 		"conta_vencendo":
 			_avisar("Boleto não tira folga. Confira as contas no Banco.")
 		"salario_recebido":
@@ -234,6 +304,8 @@ func _mostrar_fim_do_dia() -> void:
 
 
 func _dormir() -> void:
+	if _gate != null:
+		return
 	_moradores.cancelar_rotas()
 	_fim_do_dia.hide()
 	Game.dormir()
@@ -253,7 +325,7 @@ func _retomar_jogo() -> void:
 
 
 func _abrir_celular() -> void:
-	if has_node("Palco/Celular"):
+	if has_node("Palco/Celular") or _gate != null or _intro != null:
 		return
 	_moradores.cancelar_rotas()
 	var celular = CENA_CELULAR.instantiate()
@@ -320,7 +392,7 @@ func _salvar_e_sair() -> void:
 
 
 func _ao_piso(event: InputEvent) -> void:
-	if _intro != null:
+	if _intro != null or _gate != null:
 		return
 	if _moradores.em_chegada():
 		if event is InputEventMouseButton and event.pressed:
@@ -338,6 +410,8 @@ func _ao_piso(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _intro != null:
 		return # a introdução cuida de Pular e Continuar
+	if _gate != null:
+		return # a distribuição cuida do próprio Esc (só fecha a confirmação)
 	if _moradores.em_chegada() and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")):
 		_moradores.pular_chegada()
 		get_viewport().set_input_as_handled()
@@ -353,7 +427,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _avisar(texto: String) -> void:
-	if _intro != null:
+	if _intro != null or _gate != null:
 		return
 	_aviso.text = texto
 	_aviso_chip.show()

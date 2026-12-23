@@ -1,5 +1,32 @@
 # Registro
 
+## 2026-12-22 — Home do celular sem pontos de página
+
+A paginação da home mostra só "1 / 2" entre as setas. Os pontos ao lado do indicador saíram.
+
+## 2026-12-22 — Evolução V1 candidata (progressão RPG)
+
+Candidata a aceite visual e funcional ([ADR 0015](decisions/v1/0015-progressao-origens-e-atributos.md), revisado por merge com o adendo do pacote, que o chamava de "0014"). Sem mudança de economia, entrevista, teste técnico, desafios, stacks legadas ou relógio.
+
+- Pacote `vida-de-dev-evolucao-v1-assets.zip`: só `assets/art/ui/evolucao_v1/` entra no jogo. Mockups, adendo, política candidata e validação em `referencia/evolucao/v1/`; prova isolada rodada em `_arquivo_local/temporarios/evolucao_v1_prova/` (618 checagens e 23 texturas, 0 falhas); `tools/validar_evolucao_v1.py` (350 verificações, 0 falhas). ZIP arquivado em `_arquivo_local/pacotes/importados/`.
+- Domínio `core/progressao.gd`: nível 1–100, curva 50×L×(L−1), +1 técnico e +1 livre por nível, oito atributos 1–100, ponto permanente, ID de operação sequencial contra duplo toque e replay, XP uma vez por evento. `Game.atribuir_ponto`, `comecar_carreira` e `conceder_xp` só confirmam depois de gravar.
+- Save schema 15: campo `progressao` (decisão do proprietário: separado de `s.stacks`, que continua 0–5 com os consumidores). Save do schema 14 entra no nível da origem, com 0 pontos e sem a distribuição inicial.
+- "Defina suas habilidades" (`ui/evolucao_v1/gate_habilidades.gd`) depois da chegada, concluída ou pulada, ou ao carregar um save pendente. Relógio, celular, sono, piso e Esc bloqueados. Confirmação por ponto, sem "−".
+- App Evolução (`scenes/celular/app_evolucao.gd`) na página 2 do celular; Estudos continua planejado.
+- Dívida da Faculdade mantida na regra do código (decisão do proprietário); ajustes −3/−4 de origem na entrevista não existem no código e não foram criados.
+- Testes: `test_progressao.gd` (13), `verificar_evolucao.gd`, `gravar_evolucao_v1.gd`, apoio `tests/apoio_progressao.gd` para os verificadores que abrem a casa. Asserções de schema 14 passaram a 15. Suíte: 370 testes, 0 falharam (baseline 357).
+
+## 2026-12-22 — Entrevista V2 candidata
+
+Candidata a aceite visual e funcional ([ADR 0023](decisions/v1/0023-entrevista-v2-dialogos.md)). Sem mudança de save (schema 14), economia, contrato ou Linkadão social.
+
+- Pacote `vida-de-dev-entrevista-v2-assets.zip` integrado de forma seletiva: só `assets/art/ui/entrevista_v2/` entra no jogo; mockups e documentos do pacote em `referencia/entrevista_v2/`. ZIP arquivado em `_arquivo_local/pacotes/importados/`.
+- Cena `scenes/entrevista/` reescrita como videochamada em notebook: conectando, apresentação, conversa e encerramento. Alternativas são botões reais (≥ 42 px, texto quebrável), impacto oculto até a escolha, Encerrar com confirmação. Bustos Paper Doll por âncoras. Microfone e câmera só simulados. Tema `TemaEntrevistaV2`.
+- Motor `core/dialogo_entrevista.gd` e `data/entrevista_v2/dialogos.json` (17 árvores, 188 alternativas, ids estáveis, delta −3..+5, ordem embaralhada por semente, escolha atômica por id).
+- Balanceamento escolhido pelo proprietário: 7 respostas (`PERGUNTAS_ENTREVISTA` 5 → 7), delta 1:1, nervoso derivado do delta. Davi e Caio trocam cabelo `baguncado` por `curto` para ter Paper Doll.
+- Resultado pelo `ProcessoSeletivo`: aprovado vira proposta, nunca "Contratado". "Voltar ao Linkadão" reabre o celular em Candidaturas (`Game.retorno_celular`, fora do save).
+- Testes: `tests/test_dialogo_entrevista.gd` e `tests/verificar_entrevista_v2.gd` (entrada real, capturas 1× e 2×, GIF). Suíte: 357 testes, 0 falharam. Rollback em `referencia/entrevista_v2/rollback_v1/`.
+
 ## 2026-12-21 — Celular V4 e Linkadão V4
 
 Candidato a aceite em janela real. O V3 paisagem foi reprovado pelo proprietário e ficou só para rollback. Sem mudança de economia, save (schema 14), relógio, catálogo de empresas, habilidades, personagem ou regras de recrutamento.
