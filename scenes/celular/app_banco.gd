@@ -23,19 +23,21 @@ func subtitulo() -> String:
 
 
 func montar() -> void:
-	clip_contents = true
+	# Sem clip_contents: as quatro abas dividem a largura real do app (536 px) em vez de
+	# 4×134 + espaços (548 px), que antes passava da moldura e ficava escondido pelo recorte.
 	var abas := HBoxContainer.new()
-	abas.size = Vector2(LARGURA, 28)
 	abas.add_theme_constant_override("separation", 4)
 	add_child(abas)
 	for i in ABAS.size():
 		var b := Button.new()
 		b.text = ABAS[i]
-		b.custom_minimum_size = Vector2(134, 28)
+		b.custom_minimum_size = Vector2(0, 28)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 16)
 		b.pressed.connect(_mudar_aba.bind(i))
 		abas.add_child(b)
 		_abas.append(b)
+	abas.size = Vector2(LARGURA, 28)
 	_rolagem = ScrollContainer.new()
 	_rolagem.position = Vector2(0, 34)
 	_rolagem.size = Vector2(LARGURA, 130)

@@ -46,7 +46,7 @@ Godot 4.8, GDScript, sem C#. `project.godot` versão 0.1.0. Viewport 844×390, j
 
 O áudio usa os arquivos autorizados em `assets/audio/`. `Som` toca trilha do título, ambiente do expediente, clique, erro, vibração e bug. `SomDigitacao` clica nos dois terminais. O clique Mellau (CC BY-NC) não entra. Não há `export_presets.cfg`.
 
-O celular V3 é candidato. Home vertical e apps em paisagem. IDs intactos: `vagas` é Linkadão, `empregos` é Contratos. Overlay em `CanvasLayer`. Pose de contato não entra enquanto `pose_aprovada` for falso.
+O Celular V4 é candidato a aceite em janela real (o V3 paisagem foi reprovado e ficou só para rollback em `referencia/celular/v3_rollback/`). Smartphone retrato fixo à direita (624,18,190,354), um único painel de app à esquerda (20,18,584,354), home sempre interativa, Esc em camadas (modal → app → painel → celular). IDs intactos: `vagas` é Linkadão, `empregos` é Contratos. Overlay em `CanvasLayer`. Na quitinete o HUD some durante a consulta e volta ao fechar. Pose de contato não entra enquanto `pose_aprovada` for falso. Detalhe em `docs/art/production/celular-v4-integracao.md`.
 
 ## Comandos
 
@@ -66,9 +66,8 @@ python3 tools/validar_moradias_v12.py
 python3 tools/validar_linkadao.py
 python3 tools/validar_digitacao.py
 python3 tools/validar_audio.py
-python3 tools/validar_celular_v3.py
+python3 tools/validar_celular_v4.py
 godot --headless -s tests/verificar_linkadao.gd
-godot --headless -s tests/verificar_celular_v3.gd
 godot --headless -s tests/verificar_som_digitacao.gd
 godot --headless -s tests/verificar_introducao.gd
 python3 tools/validar_caminhada_v3a.py
@@ -79,9 +78,17 @@ Capturas com janela: `godot -s tests/verificar_<nome>.gd -- --capturas`, saída 
 
 Introdução: `godot -s tests/capturar_introducao.gd` grava os quadros em `_arquivo_local/relatorios_validacao/introducao/` e `python3 tools/montar_gif_introducao.py` monta os GIFs. A introdução de partida nova é a chegada de `Moradores` na quitinete jogável com a camada `CinematicaChegada`. Não volte a usar `scenes/mudanca` nem `quitinete_vazia.png` no fluxo normal. Aparência sem caminhada ou sem passagem entra por corte curto, nunca por caminhada falsa.
 
-Linkadão V1: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as 12 telas e `godot -s tests/capturar_linkadao_gifs.gd` grava os quadros das animações, os dois em `_arquivo_local/relatorios_validacao/linkadao/`. `python3 tools/montar_gifs_linkadao.py` junta os quadros em GIFs. Textos do app ficam em `data/linkadao/textos_v1.json`, nunca nos scripts de interface. Ver ADR 0013.
+Linkadão V4: textos do app em `data/linkadao/textos_v1.json` e frases das candidaturas em `data/linkadao/frases_candidaturas_v4.json`, nunca nos scripts de interface. `StatusCandidaturaV4` só apresenta o estado real. Ver ADR 0013.
 
-Celular V3: `godot -s tests/capturar_celular_v3.gd` grava as telas em `_arquivo_local/relatorios_validacao/celular_v3/` e `python3 tools/montar_gif_celular_v3.py` monta o GIF.
+Celular V4 com entrada real e geometria contra as molduras: `godot --headless -s tests/verificar_celular_v4_interacao.gd`; com janela, `-- --escala=1 --capturas` e `-- --escala=2 --capturas --gif` gravam em `_arquivo_local/relatorios_validacao/celular_v4_correcao/`. Teste de clique usa evento real de entrada, nunca chamada direta do método.
+
+Entrevista V2 com entrada real: `godot --headless -s tests/verificar_entrevista_v2.gd`; com janela, `-- --escala=1 --capturas` e `-- --escala=2 --capturas --gif` gravam em `_arquivo_local/relatorios_validacao/entrevista_v2/`. Diálogos em `data/entrevista_v2/dialogos.json`, motor `DialogoEntrevista`, nunca texto de diálogo na cena. Fim de entrevista não é contratação: o status vem do domínio. Ver ADR 0023 e `docs/art/production/entrevista-v2-integracao.md`.
+
+Evolução V1 (distribuição inicial e app Evolução): `godot --headless -s tests/verificar_evolucao.gd`; com janela, `godot --resolution 844x390 -s tests/verificar_evolucao.gd -- --capturas` e `--resolution 1688x780` gravam em `_arquivo_local/relatorios_validacao/evolucao_v1/<resolução>/`. GIF: `godot --write-movie _arquivo_local/relatorios_validacao/evolucao_v1/fluxo.avi --fixed-fps 30 --resolution 844x390 -s tests/gravar_evolucao_v1.gd` e `bash tools/video/montar_gif_evolucao_v1.sh` (precisa de ffmpeg). Validador do pacote: `python3 tools/validar_evolucao_v1.py`. Verificadores que abrem a casa precisam concluir a distribuição com `tests/apoio_progressao.gd`.
+
+HUD e controle temporal: `godot --headless -s tests/verificar_hud_relogio.gd`. Capturas: `godot -s tests/capturar_hud_relogio.gd` e `-- --escala=2`. GIF: `python3 tools/montar_gif_hud_relogio.py`. Saída em `_arquivo_local/relatorios_validacao/hud_relogio/`.
+
+Celular V4: `godot -s tests/verificar_linkadao.gd -- --capturas` grava as telas e `godot -s tests/capturar_celular_v4.gd` grava a casa com e sem pet e os quadros do fluxo, tudo em `_arquivo_local/relatorios_validacao/celular_v4/`. `python3 tools/montar_gif_celular_v4.py` monta o GIF. O verificador e a captura do Linkadão V1 e os do Celular V3 ficaram em `referencia/` para rollback.
 
 Resultado da suíte em 2026-12-21, depois do Celular V3 candidato: 331 testes, 0 falharam. O baseline imediatamente anterior nesta árvore era 326. Não reuse o número 331 depois de criar teste. Validador do paper doll: 544 sprites, canvas 128×256, obrigatórios 27/27, saída 0. `python3 tools/validar_pets_v2.py`: 18 PNGs, saída 0. `python3 tools/validar_pets_v2_anim.py`: 183 PNGs, 76 estados, saída 0. `python3 tools/validar_pets_v2_completo.py`: 18 estáticos + 183 animados, 76 estados, 195 entradas, saída 0. `verificar_assets_pets_v2.gd`, `verificar_assets_pets_v2_completo.gd`, `verificar_comportamentos_pets_v2.gd`, `verificar_pets_v2_completo.gd`, `verificar_pets_v2_anim.gd`, `verificar_pets_v2.gd`, `verificar_moradias_v1.gd`, `verificar_moradias_v11.gd` e `verificar_regressoes.gd` passaram. `python3 tools/validar_v21b_piloto.py`: 150 verificações, saída 0. `python3 tools/validar_moradias_v1.py`: 689 verificações, saída 0. `python3 tools/validar_caminhada_v3a.py`: 209 verificações, saída 0. `python3 tools/validar_moradia_v3b.py`: 168 verificações, saída 0. `python3 tools/validar_moradias_v12.py`: 97 verificações, saída 0. `verificar_caminhada_v3a.gd`, `verificar_moradia_v3b.gd` e `verificar_moradias_v12.gd` passaram. O menu inicial V2, os pets V2 estáticos, as animações, os comportamentos autônomos, as moradias V1, a correção V1.1, o piloto de caminhada V3A, a moradia V3B.1, a mobília V1.2 e o Celular V3 estão integrados como candidato. O aceite visual e de gameplay ainda não foi registrado.
 
@@ -105,7 +112,7 @@ flowchart LR
 - Campo novo: `to_dict`, `from_dict`, passo em `migrar`, `SCHEMA_VERSION` maior. A versão atual é 14.
 - Cores só pela `Paleta`. Estilo pelo tema.
 - Cena nova: raiz em tela cheia, `Fundo`, `Palco` 844×390 com offsets −422, −195, 422, 195.
-- App do celular: no máximo 548×204.
+- App do celular: no máximo 536×204 (área segura (24,54) do painel V4).
 
 Mapa de arquivos: [docs/architecture/directory-structure.md](docs/architecture/directory-structure.md). Eventos: [docs/architecture/event-flow.md](docs/architecture/event-flow.md). Save: [docs/architecture/persistence.md](docs/architecture/persistence.md).
 
@@ -155,6 +162,7 @@ Tudo isto é visual, temporário e fora do save.
 - A correção V1.1 também é candidata. `Moradores` guarda o pé do pet em ponto flutuante e arredonda só o sprite. As caixas da quitinete apoiam no piso, à frente da geladeira, fora da porta. Os potes ficam lado a lado. Não declare aceite visual antes da revisão.
 - A moradia V3B.1 é candidata. A porta usa batente e sete quadros. A casa jogável anda nos presets V3A e no preset V3B.1 com barba longa e óculos. `CatalogoCaminhada` recusa aparência divergente e não troca a figura. Altura alta ainda não atravessa a porta. A chegada não entra no save. A chegada espera o personagem no interior e o pet em `pe_pet` antes de fechar a porta. As outras 70 geometrias esperam produção. Não declare aceite visual antes da revisão.
 - A mobília V1.2 é candidata. Na quitinete inicial, `CatalogoMoradiasV1` resolve cama, mesa, cadeira, notebook e caneca para `objetos_revisao_v12/`. Os IDs do catálogo permanecem. Notebook e caneca acompanham a mesa. Upgrade, apartamento e casa continuam no V1. Os PNG antigos ficam para rollback. A navegação da porta usa amostragem densa. Não declare aceite visual antes da revisão.
+- A HUD e o controle temporal são candidatos (ADR 0024). `Game` concentra velocidades e motivos de pausa. Pausa manual abre o modal; pausa automática congela o relógio sem esse modal. A velocidade fica em `Settings`, fora do save. Não declare aceite antes da revisão. Teste: `godot --headless -s tests/verificar_hud_relogio.gd`.
 
 [docs/art/animations.md](docs/art/animations.md)
 
@@ -178,16 +186,17 @@ Pipeline: [docs/art/asset-pipeline.md](docs/art/asset-pipeline.md).
 
 Não copie números de memória. Os valores abaixo foram lidos do código nesta auditoria. Se for mudar um número, mude o teste junto.
 
-- Dia jogável 07:00–23:00. 300 segundos reais. Dia 1 é segunda.
+- Dia jogável 07:00–23:00. No ritmo normal, 960 segundos reais (1 hora = 60 s). Rápido 1,5×. Muito rápido 3×. Dia 1 é segunda.
 - Aluguel a cada 30 dias.
 - CLT: 40% no dia 15 e o restante no dia 30. PJ: dia 10 ou quinto dia útil, conforme o contrato. Primeiro mês proporcional. Contas só são pagas à mão.
 - Teste: júnior 5 perguntas e 60%, pleno 8 e 75%, sênior 10 e 90%. Prazo até 23:00 do terceiro dia. Bloqueio de 30 dias. Ghosting vira "sem resposta" em 10 dias.
-- Entrevista às 10h do próximo dia útil. Link abre 15 minutos antes e fecha 1 hora depois. Impressão inicial 50. Faculdade soma 5. Remarcar tira 10. Nervoso 25, ou 50 se cansado. Nervoso ≥ 80 tira 10. Mínimos 55, 65 e 75.
+- Entrevista às 10h do próximo dia útil. Link abre 15 minutos antes e fecha 1 hora depois. Impressão inicial 50. Faculdade soma 5. Remarcar tira 10. Nervoso 25, ou 50 se cansado. Nervoso ≥ 80 tira 10. Mínimos 55, 65 e 75. Entrevista V2: 7 respostas, delta de −3 a +5 somado 1:1, nervoso derivado do delta (≤ 0 soma 8, 1–3 soma 2, 4–5 tira 4). A chamada gasta 60 minutos.
 - Proposta vence às 23:00 do terceiro dia. Aceitar não fecha os outros processos. Aceitar outra proposta encerra o emprego atual.
-- Daily: 45 minutos depois da entrada, janela de 30, duração de 15 minutos de jogo ao concluir. Adiar gasta 5 minutos. Falta tira 6 de confiança uma vez.
+- Daily: 45 minutos depois da entrada, janela de 30, duração de 15 minutos de jogo ao concluir. Adiar gasta 5 minutos, uma vez por daily. Não participar tira 3 de confiança. Falta tira 6 de confiança uma vez.
 - Bloco de trabalho precisa de 90 minutos livres. Sem hora extra. O relógio para às 23:00.
 - Transporte, minutos: ônibus 120, app 60, carro 45, moto 35, bicicleta 90, volta a pé 180. Cancelamento do app: 25% na primeira tentativa do trecho.
-- Habilidades 0–5. Três entregas revisadas sobem um ponto. N5 de dados libera a Claudete.
+- Habilidades 0–5. O trabalho não sobe mais stack. N5 de dados libera a Claudete.
+- Progressão (ADR 0015, candidato Evolução V1): `GameState.progressao`, schema 15. Nível 1–100, XP para o próximo = nível × 100, limiar 50×L×(L−1), máximo 495.000. Oito atributos 1–100 começando em 1. Origem: Faculdade nível 5 e 10 livres, Bootcamp 2 e 4, Autodidata 1 e 4. Cada nível dá 1 técnico (só hard skills) e 1 livre. Ponto permanente, sem respec. Save do schema 14 entra no nível da origem, 0 pontos, sem distribuição inicial. O expediente concede 50 XP por ponto de atividade concluída. Distribuição inicial pendente bloqueia o trabalho. Linkadão, teste técnico e entrevistas ainda leem `s.stacks`.
 - Aposentadoria: saldo de 120 aluguéis, sem dívida e sem conta vencida, pela ação de aposentar. Burnout e AVC exigem 3 dias nos limiares de `Consequencias`.
 
 Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
@@ -199,7 +208,7 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
 - Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa. O rollback da quitinete pintada é `quitinete_vazia.png`.
 - O V2 e os cabelos frontais estão aprovados. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Não apague o rollback em `colecao_aprovada/cabelos/`.
-- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada. Não invente Networking, Foco ou outro atributo fora de `s.stacks`.
+- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada. Não invente Networking, Foco ou outro atributo fora de `s.stacks` e dos oito de `progressao`. Não escreva em `progressao` fora de `Progressao` e de `Game.atribuir_ponto`/`comecar_carreira`/`conceder_xp`. A fonte de XP do trabalho (50 por ponto) está no ADR 0025. Não ligue efeito novo de atributo em Linkadão, teste ou entrevista sem ADR aprovado.
 
 ## Pendências
 

@@ -47,7 +47,7 @@ func montar() -> void:
 	for divida in s.dividas:
 		_cartao_largo(coluna, "Dívida: %s/mês por %d meses" % [Finance.formatar_curto(divida["parcela"], s.moeda), divida["restantes"]], "Dívida")
 
-	caixa_dica(coluna, "Cada dia dura 5 minutos. Primeiro objetivo: uma vaga de júnior antes do aluguel vencer.")
+	caixa_dica(coluna, "No ritmo normal, cada dia dura 16 minutos. Primeiro objetivo: uma vaga de júnior antes do aluguel vencer.")
 
 
 func encerrar() -> void:

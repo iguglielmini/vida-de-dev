@@ -36,7 +36,7 @@ Seção acrescentada em 2026-12-21 para seguir o modelo do [índice](README.md#g
 | Versão de destino | Transversal |
 | Status da decisão | EM USO |
 | Status de execução | IMPLEMENTADA |
-| Aceite visual | PENDENTE para o celular V3 candidato |
+| Aceite visual | PENDENTE para o Celular V4 candidato (V3 paisagem reprovado, só rollback); ver `docs/art/production/celular-v4-integracao.md` |
 | Dependências | 0002 |
 | Critérios de aceite | Apps abrem por cima da cena sem parar o relógio |
 | Pendências | Apps Mochila, Imóveis, Casa e AbreFácil desligados |

@@ -333,8 +333,7 @@ static func candidaturas(s: GameState) -> Array:
 	for i in range(s.candidaturas.size() - 1, -1, -1):
 		var c: Dictionary = s.candidaturas[i]
 		var e := empresa_da_vaga({"empresa": c.get("empresa", "")})
-		var condicoes: Dictionary = c.get("condicoes", {})
-		var valor := int(condicoes.get("salario", -1)) if condicoes.has("salario") else -1
+		var valor := salario_candidatura(s, c)
 		var ultima: bool = ProcessoSeletivo.situacao(s, str(c.get("vaga", ""))).get("id", "") == c.get("id", "")
 		lista.append({
 			"id": str(c.get("id", "")),
@@ -346,10 +345,39 @@ static func candidaturas(s: GameState) -> Array:
 			"etapa": str(c.get("etapa", "")),
 			"etapa_nome": CatalogoLinkadao.texto("etapas." + str(c.get("etapa", "")), str(c.get("etapa", ""))),
 			"dia_envio": int(c.get("dia_envio", 0)),
-			"salario_texto": Finance.formatar_curto(valor, s.moeda) + "/mês" if valor > 0 else "",
+			"salario_texto": Finance.formatar_curto(valor, s.moeda) + "/mês" if valor > 0 else (_t("detalhe.salario_oculto") if salario_oculto_na_candidatura(s, c) else ""),
 			"estado": estado(s, str(c.get("vaga", ""))) if ultima else {"texto": "", "acao": "", "destaque": false},
 		})
 	return lista
+
+
+## Salário congelado na candidatura, ou -1 enquanto não deve aparecer.
+## Sátira intencional: anúncio "A combinar" segue "A combinar" durante todo o processo
+## e o valor só é revelado quando chega a proposta (e nas etapas depois dela).
+static func salario_candidatura(s: GameState, c: Dictionary) -> int:
+	var condicoes: Dictionary = c.get("condicoes", {})
+	var valor := int(condicoes.get("salario", -1))
+	if valor <= 0:
+		return -1
+	var proposta: Dictionary = c.get("proposta", {})
+	if not proposta.is_empty():
+		return valor
+	return -1 if salario_oculto_na_candidatura(s, c) else valor
+
+
+## O anúncio escondia o salário? Save antigo sem o campo: procura o anúncio no feed
+## e no catálogo. Sem anúncio para conferir, não revela.
+static func salario_oculto_na_candidatura(s: GameState, c: Dictionary) -> bool:
+	if c.has("salario_oculto"):
+		return bool(c["salario_oculto"])
+	var id := str(c.get("vaga", ""))
+	for v in s.vagas:
+		if str(v.get("id", "")) == id:
+			return bool(v.get("salario_oculto", false))
+	var v_catalogo := Catalogo.vaga(id)
+	if not v_catalogo.is_empty():
+		return bool(v_catalogo.get("salario_oculto", false))
+	return true
 
 
 static func _t(caminho: String) -> String:

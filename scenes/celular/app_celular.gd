@@ -1,9 +1,9 @@
 class_name AppCelular
 extends Control
 ## Base dos apps do celular. Cada app monta a interface em montar(), dentro da área
-## de conteúdo da tela (548×204), e pode usar "celular" para trocar de app ou avisar.
+## de conteúdo do painel (536×204, TemaCelularV4.PAINEL_LEGADO), e pode usar "celular" para trocar de app ou avisar.
 
-const LARGURA := 548.0
+const LARGURA := 536.0
 const ALTURA := 204.0
 
 var celular: Celular

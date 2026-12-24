@@ -153,6 +153,7 @@ func _sala() -> void:
 	game.state.emprego = {"candidatura": "posto", "empresa": "Firma da Cadeira", "stack": "back", "contrato": "PJ remoto", "inicio_dia": 1, "chefe": "tito"}
 	game.state.dia = 8
 	game.state.minuto = 540
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	Trabalho.preparar(game.state)
 	var cena: Control = load("res://scenes/trabalho/trabalho.tscn").instantiate()
 	root.add_child(cena)
@@ -195,7 +196,7 @@ func _sala() -> void:
 	cena._mostrar()
 	await acomodar()
 	verificar(not cena._ambiente.mostra_posto, "daily não instala o posto")
-	verificar(cena._ambiente.visible, "sala da daily continua visível")
+	verificar(cena._videochamada.visible, "daily vira videochamada (Expediente V2, lote 3)")
 	verificar(not cena._computador.visible, "desktop some na daily")
 	await captura("sala-daily")
 

@@ -63,7 +63,7 @@ O modelo de campos e a tabela de equivalência com os sete estados pedidos estã
 
 ## Dependências
 
-Nenhuma. Os ADRs 0015 a 0022 dependem deste.
+Nenhuma. Os ADRs 0015 a 0023 dependem deste.
 
 ## Compatibilidade
 

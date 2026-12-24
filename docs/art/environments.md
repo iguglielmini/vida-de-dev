@@ -8,7 +8,7 @@
 | Introdução | Na quitinete jogável (`CinematicaChegada` + chegada de `Moradores`). `scenes/mudanca` é rollback |
 | Escritório do expediente | Integrado em `ui/ambiente_trabalho.gd`, uma sala para a jornada |
 | Home office | Mesma jornada, com retrato no monitor durante conversa |
-| Entrevista | Fundo `assets/art/entrevista/chamada.png`. A placa e a câmera do jogador são preenchidas em tempo real. O entrevistador é `FiguraPersonagem` |
+| Entrevista | Candidata V2: notebook e cenários (escritório, quitinete) em `assets/art/ui/entrevista_v2/`, bustos `FiguraPersonagem`. Rollback: `assets/art/entrevista/chamada.png` e `referencia/entrevista_v2/rollback_v1/`. Aceite visual pendente |
 | Celular | Candidato V3 em `assets/art/ui/celular_v3/`. Rollback: `assets/art/celular/`. Aceite visual pendente |
 | Pets | Candidato V2 em `assets/art/pets/v2/`. Rollback em `assets/art/pets/*.png`. Aceite visual pendente |
 | Escritórios por tipo de empresa | Só texto e regra de vaga. Não há cenário próprio de banco, startup, consultoria ou big tech |

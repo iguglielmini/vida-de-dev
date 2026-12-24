@@ -1,0 +1,1867 @@
+{
+	"schema_version": 1,
+	"idioma": "pt-BR",
+	"origem": "piloto do pacote vida-de-dev-entrevista-v2-assets.zip (6 árvores) + expansão da integração (11 árvores)",
+	"escopo": "catálogo inicial curado; não cobre todos os temas de cada stack",
+	"categorias": {
+		"tecnica": 2,
+		"comportamental": 2,
+		"fechamento": 1
+	},
+	"especializacoes": [
+		"front",
+		"backend",
+		"mobile",
+		"devops",
+		"dados",
+		"ia",
+		"qa",
+		"comportamental"
+	],
+	"min_impressao": -3,
+	"max_impressao": 5,
+	"traducoes": {
+		"aprovado": [
+			"Tradução: você passou. Agora começa a espera pela proposta.",
+			"Tradução: gostaram. O RH ainda vai achar uma planilha para preencher.",
+			"Tradução: ótimo papo. A proposta vem quando o orçamento acordar."
+		],
+		"reprovado": [
+			"Tradução: até o próximo alinhamento.",
+			"Tradução: seu currículo vai morar no banco de talentos.",
+			"Tradução: o fit cultural foi pro backlog."
+		],
+		"desligou": [
+			"Tradução: a chamada caiu, mas a anotação ficou.",
+			"Tradução: saiu antes do fim. O RH anotou com caneta."
+		]
+	},
+	"entrevistas": [
+		{
+			"id": "backend_incidente",
+			"categoria": "tecnica",
+			"especializacao": "backend",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "O banco atingiu CPU de 95% após o deploy. O p95 dobrou, mas a fila ainda está estável. Qual seu primeiro passo?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Verificaria métricas por query e mudanças do deploy, com rollback preparado.",
+							"impressao": 5,
+							"reacao": "Boa. O dashboard não é só decoração.",
+							"proximo": "diagnostico"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Reverteria o deploy e investigaria com o serviço estabilizado.",
+							"impressao": 4,
+							"reacao": "Pragmático. E se o rollback afetar o esquema?",
+							"proximo": "rollback"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Escalaria a instância temporariamente para ganhar tempo.",
+							"impressao": 2,
+							"reacao": "Comprar tempo custa dinheiro, mas pode ajudar.",
+							"proximo": "diagnostico"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Ativaria cache nas leituras quentes antes de analisar a versão.",
+							"impressao": -1,
+							"reacao": "Pode mitigar, mas precisamos garantir consistência.",
+							"proximo": "diagnostico"
+						}
+					]
+				},
+				{
+					"id": "diagnostico",
+					"fala": "Uma consulta nova faz varredura em uma tabela grande. O índice aumenta custo das escritas. O que você propõe?",
+					"opcoes": [
+						{
+							"id": "diagnostico_1",
+							"texto": "Validar o plano com dados representativos e comparar índice, reescrita e custo de escrita.",
+							"impressao": 5,
+							"reacao": "Agora sim, decisão baseada em evidência.",
+							"proximo": null
+						},
+						{
+							"id": "diagnostico_2",
+							"texto": "Criar índice parcial com base no padrão das consultas e medir.",
+							"impressao": 4,
+							"reacao": "Bom candidato, se o predicado for estável.",
+							"proximo": null
+						},
+						{
+							"id": "diagnostico_3",
+							"texto": "Cachear por cinco minutos, medindo taxa de acerto.",
+							"impressao": 1,
+							"reacao": "Depende da tolerância a dados desatualizados.",
+							"proximo": null
+						},
+						{
+							"id": "diagnostico_4",
+							"texto": "Criar índices individuais nas colunas filtradas, priorizando a redução imediata de leituras.",
+							"impressao": -3,
+							"reacao": "O banco pediu férias.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "rollback",
+					"fala": "A migração adicionou coluna obrigatória e a versão antiga escreve sem ela. Como voltar com segurança?",
+					"opcoes": [
+						{
+							"id": "rollback_1",
+							"texto": "Testar rollback compatível ou hotfix; aplicar estratégia expand/contract na próxima.",
+							"impressao": 5,
+							"reacao": "Boa, sem destruir dados para salvar o deploy.",
+							"proximo": null
+						},
+						{
+							"id": "rollback_2",
+							"texto": "Tornar a coluna temporariamente nullable com validação e reconciliar depois.",
+							"impressao": 3,
+							"reacao": "Pode ser válido com cuidado.",
+							"proximo": null
+						},
+						{
+							"id": "rollback_3",
+							"texto": "Manter versão nova e desviar tráfego da operação afetada.",
+							"impressao": 2,
+							"reacao": "Mitigação útil, mas depende da rota.",
+							"proximo": null
+						},
+						{
+							"id": "rollback_4",
+							"texto": "Restaurar o último snapshot disponível e reabrir a aplicação enquanto a conciliação ocorre em segundo plano.",
+							"impressao": -3,
+							"reacao": "Isso compra um incidente maior.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "front_estado",
+			"categoria": "tecnica",
+			"especializacao": "front",
+			"senioridades": [
+				"junior",
+				"pleno"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "A busca de produtos pisca resultados antigos quando alguém digita rápido. Qual a primeira correção?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Usaria debounce para reduzir chamadas e mediria a experiência.",
+							"impressao": 2,
+							"reacao": "Menos chamadas, mas respostas ainda podem inverter.",
+							"proximo": "corrida"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Cancelaria requisições anteriores e descartaria respostas fora de ordem.",
+							"impressao": 5,
+							"reacao": "Boa. Sem briga de promises.",
+							"proximo": "corrida"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Manteria cache por termo e mostraria o estado de carregamento.",
+							"impressao": 3,
+							"reacao": "Melhora percepção se a chave estiver correta.",
+							"proximo": "cache"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Enfileiraria a consulta mais recente até a requisição atual terminar, para evitar concorrência.",
+							"impressao": -2,
+							"reacao": "A UX foi fazer um café.",
+							"proximo": "cache"
+						}
+					]
+				},
+				{
+					"id": "corrida",
+					"fala": "A busca pode demorar pouco, falhar ou responder fora de ordem mesmo com cancelamento. Como garantir o resultado certo?",
+					"opcoes": [
+						{
+							"id": "corrida_1",
+							"texto": "Associar uma identidade à consulta e só aplicar a resposta da consulta atual.",
+							"impressao": 5,
+							"reacao": "Isso protege o estado.",
+							"proximo": null
+						},
+						{
+							"id": "corrida_2",
+							"texto": "Usar uma biblioteca de queries com chave por termo e comportamento de cancelamento.",
+							"impressao": 4,
+							"reacao": "Ótimo se estiver bem configurada.",
+							"proximo": null
+						},
+						{
+							"id": "corrida_3",
+							"texto": "Ignorar o cancelamento e usar debounce mais longo.",
+							"impressao": 0,
+							"reacao": "Ainda não resolve a corrida.",
+							"proximo": null
+						},
+						{
+							"id": "corrida_4",
+							"texto": "Serializar as requisições no componente e processar cada resposta, mantendo o feedback de carregamento.",
+							"impressao": -3,
+							"reacao": "O usuário digitou React e recebeu COBOL.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "cache",
+					"fala": "Um produto muda de preço; o cache ainda mostra o preço antigo. Como tratar?",
+					"opcoes": [
+						{
+							"id": "cache_1",
+							"texto": "Definir validade coerente, invalidar nas mutações e reconciliar preço no checkout.",
+							"impressao": 5,
+							"reacao": "Boa separação entre catálogo e preço final.",
+							"proximo": null
+						},
+						{
+							"id": "cache_2",
+							"texto": "Revalidar quando a tela ganha foco.",
+							"impressao": 3,
+							"reacao": "Ajuda em parte.",
+							"proximo": null
+						},
+						{
+							"id": "cache_3",
+							"texto": "Reduzir o TTL global a poucos segundos.",
+							"impressao": 1,
+							"reacao": "Pode aumentar carga sem garantir consistência.",
+							"proximo": null
+						},
+						{
+							"id": "cache_4",
+							"texto": "Fixar o preço da sessão a partir do cache e deixar o serviço de pagamentos validar o valor final.",
+							"impressao": -3,
+							"reacao": "O financeiro entrou na call.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "devops_canary",
+			"categoria": "tecnica",
+			"especializacao": "devops",
+			"senioridades": [
+				"senior"
+			],
+			"perfil": "arquiteto",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Um canário com 5% de tráfego tem p95 15% maior, mas sem erros. O SLO tem folga. A diretoria quer promover. Você faria o quê?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Investigaria a distribuição por rota e coorte, mantendo canário até entender a regressão.",
+							"impressao": 5,
+							"reacao": "A pressa não é métrica de observabilidade.",
+							"proximo": "metricas"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Promoveria em etapas pequenas com guardrails e rollback automático.",
+							"impressao": 4,
+							"reacao": "Válido se os guardrails cobrirem a diferença.",
+							"proximo": "guardrails"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Manteria o canário até ter uma janela representativa de tráfego.",
+							"impressao": 3,
+							"reacao": "Prudente, mas cuidado com a janela inútil.",
+							"proximo": "metricas"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Promoveria tudo por não haver erros nem violação atual do SLO.",
+							"impressao": -1,
+							"reacao": "A ausência de alerta não garante saúde.",
+							"proximo": "guardrails"
+						}
+					]
+				},
+				{
+					"id": "metricas",
+					"fala": "A regressão só aparece para clientes com payloads grandes. O que mede?",
+					"opcoes": [
+						{
+							"id": "metricas_1",
+							"texto": "Latência por tamanho de payload, rota, saturação de recursos e comparação com controle.",
+							"impressao": 5,
+							"reacao": "Agora temos uma hipótese mensurável.",
+							"proximo": null
+						},
+						{
+							"id": "metricas_2",
+							"texto": "Percentis e CPU agregados com comparação de versão.",
+							"impressao": 2,
+							"reacao": "A agregação pode esconder o segmento.",
+							"proximo": null
+						},
+						{
+							"id": "metricas_3",
+							"texto": "Aumentar o tamanho da amostra sem segmentar.",
+							"impressao": 1,
+							"reacao": "Amostra maior, mesma cegueira.",
+							"proximo": null
+						},
+						{
+							"id": "metricas_4",
+							"texto": "Usar a taxa de erros e o throughput como critério principal, já que o SLO global está saudável.",
+							"impressao": -3,
+							"reacao": "O tempo de resposta também importa.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "guardrails",
+					"fala": "O banco tem migração irreversível e o deploy precisará de rollback rápido. Qual estratégia?",
+					"opcoes": [
+						{
+							"id": "guardrails_1",
+							"texto": "Separar migração em fases compatíveis, testar rollback do app e estabelecer critérios de parada.",
+							"impressao": 5,
+							"reacao": "Boa: rollback não é viagem no tempo.",
+							"proximo": null
+						},
+						{
+							"id": "guardrails_2",
+							"texto": "Fazer feature flag e desativar o comportamento novo quando necessário.",
+							"impressao": 3,
+							"reacao": "Ajuda se esquema e código forem compatíveis.",
+							"proximo": null
+						},
+						{
+							"id": "guardrails_3",
+							"texto": "Aumentar o timeout dos health checks.",
+							"impressao": -1,
+							"reacao": "Não torna a migração reversível.",
+							"proximo": null
+						},
+						{
+							"id": "guardrails_4",
+							"texto": "Criar snapshot antes do deploy e usar sua restauração como procedimento principal de rollback.",
+							"impressao": -3,
+							"reacao": "E as escritas entre snapshot e incidente?",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ia_rag",
+			"categoria": "tecnica",
+			"especializacao": "ia",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "O RAG acerta perguntas simples, mas inventa detalhes quando o contexto é insuficiente. Qual sua prioridade?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Avaliar retrieval e respostas com conjunto rotulado; definir abstinência quando falta evidência.",
+							"impressao": 5,
+							"reacao": "Boa. A IA não precisa fingir que leu o livro.",
+							"proximo": "retrieval"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Melhorar o prompt para exigir citações e limitar a resposta ao contexto.",
+							"impressao": 3,
+							"reacao": "Ajuda, mas não garante que os trechos sustentem a resposta.",
+							"proximo": "resposta"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Aumentar o top-k de documentos recuperados.",
+							"impressao": 1,
+							"reacao": "Talvez mais contexto, talvez mais ruído.",
+							"proximo": "retrieval"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Trocar por um modelo maior mantendo a recuperação atual.",
+							"impressao": -1,
+							"reacao": "Pode mascarar a falha de retrieval.",
+							"proximo": "resposta"
+						}
+					]
+				},
+				{
+					"id": "retrieval",
+					"fala": "A busca top-k recupera muitos trechos parecidos de uma única fonte. Como testar uma melhoria?",
+					"opcoes": [
+						{
+							"id": "retrieval_1",
+							"texto": "Medir recall e precisão por pergunta e comparar diversificação, reranking e chunking.",
+							"impressao": 5,
+							"reacao": "Experimento com métrica, não hype.",
+							"proximo": null
+						},
+						{
+							"id": "retrieval_2",
+							"texto": "Adicionar reranker e medir custo e latência.",
+							"impressao": 4,
+							"reacao": "Boa hipótese.",
+							"proximo": null
+						},
+						{
+							"id": "retrieval_3",
+							"texto": "Aumentar chunk até caber o documento inteiro.",
+							"impressao": 0,
+							"reacao": "Pode ajudar em casos, mas traz ruído.",
+							"proximo": null
+						},
+						{
+							"id": "retrieval_4",
+							"texto": "Manter uma lista prioritária de fontes, dando preferência fixa a elas independentemente do tipo de pergunta.",
+							"impressao": -3,
+							"reacao": "Não escala nem mede o sistema.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "resposta",
+					"fala": "O modelo cita trechos corretos, mas a conclusão não está sustentada. Como tratar?",
+					"opcoes": [
+						{
+							"id": "resposta_1",
+							"texto": "Avaliar suporte de cada afirmação, calibrar abstinência e retornar evidências verificáveis.",
+							"impressao": 5,
+							"reacao": "Citação decorativa não vale.",
+							"proximo": null
+						},
+						{
+							"id": "resposta_2",
+							"texto": "Limitar tamanho da resposta e pedir uma justificativa ancorada.",
+							"impressao": 2,
+							"reacao": "Pode reduzir afirmações, mas não valida suporte.",
+							"proximo": null
+						},
+						{
+							"id": "resposta_3",
+							"texto": "Ajustar temperatura e repetir as perguntas.",
+							"impressao": 1,
+							"reacao": "Pode revelar variância, não resolve fundamentação.",
+							"proximo": null
+						},
+						{
+							"id": "resposta_4",
+							"texto": "Confiar na avaliação automática da presença de citações como critério principal de qualidade.",
+							"impressao": -3,
+							"reacao": "A transparência pediu demissão.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "qa_regressao",
+			"categoria": "tecnica",
+			"especializacao": "qa",
+			"senioridades": [
+				"estagiario",
+				"junior"
+			],
+			"perfil": "qa_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Você tem uma hora para testar checkout antes do release. O pagamento e o cupom mudaram. Como prioriza?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Teste de fluxo principal e falhas de pagamento/cupom com foco no risco financeiro.",
+							"impressao": 5,
+							"reacao": "O QA não é oráculo, mas prioriza risco.",
+							"proximo": "pagamento"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Rodaria a automação existente e investigaria falhas relevantes.",
+							"impressao": 3,
+							"reacao": "Bom, mas a automação cobre o código novo?",
+							"proximo": "cobertura"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Exploraria principalmente os cenários que sofreram alterações.",
+							"impressao": 4,
+							"reacao": "Boa ideia; inclua as integrações críticas.",
+							"proximo": "cobertura"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Distribuiria o tempo igualmente entre todas as telas.",
+							"impressao": -1,
+							"reacao": "O risco não é distribuído igualmente.",
+							"proximo": "pagamento"
+						}
+					]
+				},
+				{
+					"id": "pagamento",
+					"fala": "O cliente clica duas vezes em Pagar e a tela fica carregando. O que valida?",
+					"opcoes": [
+						{
+							"id": "pagamento_1",
+							"texto": "Verificar se só houve uma cobrança, estado do pedido e recuperação de erro.",
+							"impressao": 5,
+							"reacao": "Excelente. O dinheiro importa.",
+							"proximo": null
+						},
+						{
+							"id": "pagamento_2",
+							"texto": "Verificar botão desabilitado e resposta visual.",
+							"impressao": 2,
+							"reacao": "É importante, mas não suficiente.",
+							"proximo": null
+						},
+						{
+							"id": "pagamento_3",
+							"texto": "Reproduzir uma vez e comparar logs.",
+							"impressao": 3,
+							"reacao": "Boa investigação, amplie o cenário.",
+							"proximo": null
+						},
+						{
+							"id": "pagamento_4",
+							"texto": "Validar o estado do pedido e a mensagem no front, deixando a conciliação de cobranças para a rotina financeira.",
+							"impressao": -3,
+							"reacao": "O cartão do cliente discorda.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "cobertura",
+					"fala": "O teste automatizado passa, mas não há caso de cupom expirado. O que faz?",
+					"opcoes": [
+						{
+							"id": "cobertura_1",
+							"texto": "Criar caso de fronteira com data controlada e verificar valor final e mensagem.",
+							"impressao": 5,
+							"reacao": "Verificável e reprodutível.",
+							"proximo": null
+						},
+						{
+							"id": "cobertura_2",
+							"texto": "Testar manualmente e registrar evidência para automatizar depois.",
+							"impressao": 4,
+							"reacao": "Ótimo dentro da restrição de tempo.",
+							"proximo": null
+						},
+						{
+							"id": "cobertura_3",
+							"texto": "Testar apenas cupom válido, já coberto.",
+							"impressao": 0,
+							"reacao": "Não aumenta a cobertura do risco.",
+							"proximo": null
+						},
+						{
+							"id": "cobertura_4",
+							"texto": "Aprovar a partir do teste de cupom válido e revisar os critérios de expiração após o lançamento.",
+							"impressao": -3,
+							"reacao": "QA foi promovido a gerador de incidentes.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "comportamental_prazo",
+			"categoria": "comportamental",
+			"especializacao": "comportamental",
+			"senioridades": [
+				"estagiario",
+				"junior",
+				"pleno",
+				"senior"
+			],
+			"perfil": "rh",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Uma entrega está atrasada e o PO quer uma previsão antes de entender o tamanho do problema. Como responde?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Informaria o risco, explicaria as incertezas e proporia um novo checkpoint curto.",
+							"impressao": 5,
+							"reacao": "Transparência. Uma espécie ameaçada.",
+							"proximo": "negociacao"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Pediria tempo para investigar e retornaria com opções de prazo e escopo.",
+							"impressao": 4,
+							"reacao": "Bom, combine quando dará retorno.",
+							"proximo": "negociacao"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Daria faixa aproximada com as premissas que conheço hoje.",
+							"impressao": 3,
+							"reacao": "Pode ajudar se for explicitamente provisória.",
+							"proximo": "pressao"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Aceitaria o prazo original e tentaria compensar com horas extras.",
+							"impressao": -2,
+							"reacao": "O boleto bate ponto, mas você não deveria viver no trabalho.",
+							"proximo": "pressao"
+						}
+					]
+				},
+				{
+					"id": "negociacao",
+					"fala": "O PO aceita diminuir escopo, mas não sabe o que tirar. Como decide?",
+					"opcoes": [
+						{
+							"id": "negociacao_1",
+							"texto": "Identificar valor, dependências e riscos com o time, negociando um recorte útil.",
+							"impressao": 5,
+							"reacao": "Boa decisão colaborativa.",
+							"proximo": null
+						},
+						{
+							"id": "negociacao_2",
+							"texto": "Entregar primeiro o fluxo principal sem funcionalidades acessórias.",
+							"impressao": 4,
+							"reacao": "Bom recorte se for validado.",
+							"proximo": null
+						},
+						{
+							"id": "negociacao_3",
+							"texto": "Retirar as tarefas que levam mais tempo.",
+							"impressao": 1,
+							"reacao": "Tempo não é o único critério.",
+							"proximo": null
+						},
+						{
+							"id": "negociacao_4",
+							"texto": "Manter o escopo, concentrando revisão e testes apenas nas tarefas que o time julga mais complexas.",
+							"impressao": -3,
+							"reacao": "O bug vem de brinde.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "pressao",
+					"fala": "Seu gestor pede uma data única para levar ao cliente. Ainda há dependência externa. O que faz?",
+					"opcoes": [
+						{
+							"id": "pressao_1",
+							"texto": "Dar previsão condicionada, explicitar risco e combinar nova confirmação.",
+							"impressao": 5,
+							"reacao": "Compromisso honesto.",
+							"proximo": null
+						},
+						{
+							"id": "pressao_2",
+							"texto": "Propor uma entrega parcial independente para ter data concreta.",
+							"impressao": 4,
+							"reacao": "Boa redução de risco.",
+							"proximo": null
+						},
+						{
+							"id": "pressao_3",
+							"texto": "Adicionar uma margem arbitrária grande.",
+							"impressao": 0,
+							"reacao": "Uma margem sem premissa não serve muito.",
+							"proximo": null
+						},
+						{
+							"id": "pressao_4",
+							"texto": "Transmitir a data mais otimista informada pelo fornecedor, assumindo que a integração será imediata.",
+							"impressao": -3,
+							"reacao": "O futuro não aceitou a reunião.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "front_performance",
+			"categoria": "tecnica",
+			"especializacao": "front",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "A home da loja leva 6 segundos para ficar interativa num celular intermediário. O marketing jura que é o Wi-Fi do cliente. Por onde você começa?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Mediria num aparelho real com o perfil de desempenho, separando rede, JavaScript e renderização.",
+							"impressao": 5,
+							"reacao": "Medir antes de culpar o Wi-Fi. Raro por aqui.",
+							"proximo": "bundle"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Olharia o tamanho do bundle e tudo o que carrega antes da primeira interação.",
+							"impressao": 4,
+							"reacao": "Bom palpite. O bundle tem mais dependência que o time.",
+							"proximo": "bundle"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Trocaria as imagens pesadas por formatos modernos e tamanhos por tela.",
+							"impressao": 3,
+							"reacao": "Ajuda. O carrossel tem 14 banners, então ajuda bastante.",
+							"proximo": "imagens"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Pré-carregaria todas as imagens do carrossel no início, para a página aparecer completa de uma vez.",
+							"impressao": -2,
+							"reacao": "Completa, sim. Daqui a 9 segundos.",
+							"proximo": "imagens"
+						}
+					]
+				},
+				{
+					"id": "bundle",
+					"fala": "Metade do JavaScript é de um SDK de chat que só 2% das pessoas abrem. O produto diz que o chat é estratégico. O que você propõe?",
+					"opcoes": [
+						{
+							"id": "bundle_1",
+							"texto": "Carregar o chat sob demanda, no primeiro toque do botão, e medir o impacto na conversão.",
+							"impressao": 5,
+							"reacao": "Estratégico e sob demanda. Até o produto aceita.",
+							"proximo": null
+						},
+						{
+							"id": "bundle_2",
+							"texto": "Adiar o script do chat para depois do carregamento, sem mudar a experiência.",
+							"impressao": 3,
+							"reacao": "Melhora a primeira impressão. O chat continua pesado depois.",
+							"proximo": null
+						},
+						{
+							"id": "bundle_3",
+							"texto": "Mover o SDK do chat para um web worker, liberando a thread principal.",
+							"impressao": 0,
+							"reacao": "SDK de chat mexe na tela. O worker não alcança a tela.",
+							"proximo": null
+						},
+						{
+							"id": "bundle_4",
+							"texto": "Renderizar a página inteira no servidor, mantendo o chat como está, para o conteúdo aparecer antes.",
+							"impressao": -2,
+							"reacao": "Aparece antes. Responde ao toque depois. O usuário toca antes.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "imagens",
+					"fala": "As imagens melhoraram, mas o layout pula quando o banner promocional aparece. O que fazer?",
+					"opcoes": [
+						{
+							"id": "imagens_1",
+							"texto": "Reservar o espaço do banner com as dimensões finais antes de ele carregar.",
+							"impressao": 5,
+							"reacao": "Nada pula. O botão de comprar agradece.",
+							"proximo": null
+						},
+						{
+							"id": "imagens_2",
+							"texto": "Renderizar o banner no servidor junto com o resto da página.",
+							"impressao": 3,
+							"reacao": "Resolve se o banner não depender de quem está logado.",
+							"proximo": null
+						},
+						{
+							"id": "imagens_3",
+							"texto": "Mostrar o banner só depois do primeiro scroll.",
+							"impressao": 2,
+							"reacao": "Some o pulo. O marketing vai sentir falta do banner.",
+							"proximo": null
+						},
+						{
+							"id": "imagens_4",
+							"texto": "Exibir o banner com uma animação suave de entrada, mantendo o carregamento assíncrono para não atrasar a página.",
+							"impressao": -3,
+							"reacao": "O pulo agora tem coreografia.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "backend_api",
+			"categoria": "tecnica",
+			"especializacao": "backend",
+			"senioridades": [
+				"junior",
+				"pleno"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Nosso endpoint de pedidos às vezes cria o mesmo pedido duas vezes quando o app reenvia a requisição. Como você investigaria?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Reproduziria localmente, simulando um timeout e o reenvio do cliente.",
+							"impressao": 5,
+							"reacao": "Reproduzir primeiro. Já gostei.",
+							"proximo": "idempotencia"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Veria nos logs se as duplicatas têm o mesmo corpo e chegam com segundos de diferença.",
+							"impressao": 4,
+							"reacao": "Os logs existem para isso. Às vezes até funcionam.",
+							"proximo": "idempotencia"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Conferiria se a tabela tem restrição de unicidade adequada.",
+							"impressao": 3,
+							"reacao": "Boa. Spoiler: não tem.",
+							"proximo": "banco"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Colocaria um lock na tabela de pedidos durante a criação, para garantir que uma requisição termine antes da próxima.",
+							"impressao": -2,
+							"reacao": "Duplicata resolvida. Black Friday cancelada.",
+							"proximo": "banco"
+						}
+					]
+				},
+				{
+					"id": "idempotencia",
+					"fala": "Confirmado: o app reenvia depois do timeout. Como evitar o pedido duplicado?",
+					"opcoes": [
+						{
+							"id": "idempotencia_1",
+							"texto": "Usar uma chave de idempotência enviada pelo app e devolver o resultado da primeira requisição.",
+							"impressao": 5,
+							"reacao": "Isso. O app pode insistir à vontade.",
+							"proximo": null
+						},
+						{
+							"id": "idempotencia_2",
+							"texto": "Checar se já existe um pedido igual do mesmo usuário nos últimos minutos antes de criar.",
+							"impressao": 2,
+							"reacao": "Funciona até alguém pedir duas pizzas iguais de propósito.",
+							"proximo": null
+						},
+						{
+							"id": "idempotencia_3",
+							"texto": "Aumentar o timeout do app para diminuir os reenvios.",
+							"impressao": 0,
+							"reacao": "Menos reenvio, mesmo problema. Só que mais devagar.",
+							"proximo": null
+						},
+						{
+							"id": "idempotencia_4",
+							"texto": "Recusar o segundo pedido com erro e deixar o app tratar a mensagem.",
+							"impressao": -1,
+							"reacao": "E o app mostra 'erro' para quem pagou certo.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "banco",
+					"fala": "A tabela já tem 3 milhões de pedidos e alguns duplicados antigos. Como adicionar a restrição?",
+					"opcoes": [
+						{
+							"id": "banco_1",
+							"texto": "Tratar os duplicados antes e criar o índice único sem bloquear a tabela.",
+							"impressao": 5,
+							"reacao": "Com cuidado e sem derrubar ninguém. Contratável.",
+							"proximo": null
+						},
+						{
+							"id": "banco_2",
+							"texto": "Criar a restrição só para os registros novos, com filtro por data.",
+							"impressao": 3,
+							"reacao": "Protege daqui para frente. O passado fica com a gente.",
+							"proximo": null
+						},
+						{
+							"id": "banco_3",
+							"texto": "Deduplicar na aplicação, sem mexer no banco.",
+							"impressao": 1,
+							"reacao": "Até a segunda instância subir.",
+							"proximo": null
+						},
+						{
+							"id": "banco_4",
+							"texto": "Criar a restrição única direto na tabela e tratar as falhas de criação conforme aparecerem nos logs.",
+							"impressao": -3,
+							"reacao": "O banco travou. Os logs também.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "devops_pipeline",
+			"categoria": "tecnica",
+			"especializacao": "devops",
+			"senioridades": [
+				"junior",
+				"pleno"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "O pipeline leva 40 minutos e o time já faz merge sem esperar. Qual seu primeiro movimento?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Mediria quanto tempo cada etapa leva antes de mudar qualquer coisa.",
+							"impressao": 5,
+							"reacao": "Dados antes de opinião. Anotado.",
+							"proximo": "cache"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Ativaria cache de dependências entre as execuções.",
+							"impressao": 4,
+							"reacao": "O npm install agradece.",
+							"proximo": "cache"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Dividiria os testes em execuções paralelas.",
+							"impressao": 3,
+							"reacao": "Mais rápido. E mais divertido quando algo falha.",
+							"proximo": "flaky"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Aumentaria o tamanho das máquinas do CI, já que build lento quase sempre é falta de CPU.",
+							"impressao": -1,
+							"reacao": "O financeiro também tem um pipeline. Ele demora mais.",
+							"proximo": "flaky"
+						}
+					]
+				},
+				{
+					"id": "cache",
+					"fala": "O cache tirou 10 minutos, mas às vezes a build usa uma dependência antiga. E agora?",
+					"opcoes": [
+						{
+							"id": "cache_1",
+							"texto": "Usar como chave do cache o hash do arquivo de lock das dependências.",
+							"impressao": 5,
+							"reacao": "Mudou o lock, muda o cache. Simples.",
+							"proximo": null
+						},
+						{
+							"id": "cache_2",
+							"texto": "Separar cache de dependências e cache de build, com chaves diferentes.",
+							"impressao": 4,
+							"reacao": "Bom. Cada um com sua bagunça.",
+							"proximo": null
+						},
+						{
+							"id": "cache_3",
+							"texto": "Limpar o cache toda segunda-feira automaticamente.",
+							"impressao": 0,
+							"reacao": "E de terça a domingo a gente torce.",
+							"proximo": null
+						},
+						{
+							"id": "cache_4",
+							"texto": "Desligar o cache e aceitar os 40 minutos, que pelo menos são previsíveis.",
+							"impressao": -2,
+							"reacao": "Previsível como fila de banco.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "flaky",
+					"fala": "Agora 1 em cada 5 execuções falha num teste aleatório e o time só clica em rodar de novo. O que você faz?",
+					"opcoes": [
+						{
+							"id": "flaky_1",
+							"texto": "Listar os testes que falham, isolar os instáveis e abrir tarefa para corrigir cada um.",
+							"impressao": 5,
+							"reacao": "Finalmente alguém leu o relatório.",
+							"proximo": null
+						},
+						{
+							"id": "flaky_2",
+							"texto": "Investigar dependência de ordem e estado compartilhado entre os testes.",
+							"impressao": 4,
+							"reacao": "Normalmente é isso. Ou o fuso horário.",
+							"proximo": null
+						},
+						{
+							"id": "flaky_3",
+							"texto": "Configurar até três novas tentativas automáticas no pipeline.",
+							"impressao": 1,
+							"reacao": "O teste instável agora é instável três vezes.",
+							"proximo": null
+						},
+						{
+							"id": "flaky_4",
+							"texto": "Marcar o job instável como não obrigatório até a equipe ter tempo de olhar com calma.",
+							"impressao": -3,
+							"reacao": "A calma chega junto com o incidente.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mobile_offline",
+			"categoria": "tecnica",
+			"especializacao": "mobile",
+			"senioridades": [
+				"junior",
+				"pleno"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Nosso app de entregas perde registros quando o entregador passa por um túnel sem sinal. O que você investigaria primeiro?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Onde o registro fica guardado entre o toque no botão e a resposta da API.",
+							"impressao": 5,
+							"reacao": "Pergunta certa. A resposta é: em lugar nenhum.",
+							"proximo": "fila"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Se o app avisa quando a requisição falha.",
+							"impressao": 3,
+							"reacao": "Avisa. Em inglês. Com código de erro.",
+							"proximo": "feedback"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Se o timeout das requisições está curto demais.",
+							"impressao": 1,
+							"reacao": "Está, mas o túnel é mais comprido.",
+							"proximo": "fila"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Se o servidor está derrubando conexões lentas, já que o problema aparece em rede ruim.",
+							"impressao": -1,
+							"reacao": "O servidor nem ficou sabendo do túnel.",
+							"proximo": "feedback"
+						}
+					]
+				},
+				{
+					"id": "fila",
+					"fala": "O registro só existe em memória até a API responder. Como evitar a perda?",
+					"opcoes": [
+						{
+							"id": "fila_1",
+							"texto": "Gravar no aparelho primeiro e sincronizar por uma fila de reenvio quando a rede voltar.",
+							"impressao": 5,
+							"reacao": "Offline primeiro. O túnel perdeu o poder.",
+							"proximo": null
+						},
+						{
+							"id": "fila_2",
+							"texto": "Salvar no aparelho e enviar com um identificador único, para o servidor ignorar repetições.",
+							"impressao": 4,
+							"reacao": "Bom. Nada de entrega registrada duas vezes.",
+							"proximo": null
+						},
+						{
+							"id": "fila_3",
+							"texto": "Manter em memória e tentar de novo várias vezes enquanto o app estiver aberto.",
+							"impressao": 1,
+							"reacao": "Até o sistema fechar o app para economizar bateria.",
+							"proximo": null
+						},
+						{
+							"id": "fila_4",
+							"texto": "Desabilitar o botão de registrar enquanto não houver conexão estável.",
+							"impressao": -2,
+							"reacao": "O entregador vai registrar a entrega de cabeça.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "feedback",
+					"fala": "O entregador não sabe se a entrega foi registrada. Como mostrar isso sem atrapalhar a rota?",
+					"opcoes": [
+						{
+							"id": "feedback_1",
+							"texto": "Mostrar 'pendente de envio' em cada item e atualizar quando sincronizar.",
+							"impressao": 5,
+							"reacao": "Claro, discreto e sem susto.",
+							"proximo": null
+						},
+						{
+							"id": "feedback_2",
+							"texto": "Mostrar uma notificação quando tudo for sincronizado.",
+							"impressao": 3,
+							"reacao": "Ajuda. Se ele não silenciou as notificações. Ele silenciou.",
+							"proximo": null
+						},
+						{
+							"id": "feedback_3",
+							"texto": "Tentar de novo em segundo plano e só avisar se falhar por mais de um dia.",
+							"impressao": 0,
+							"reacao": "Um dia é bastante tempo para o cliente ligar.",
+							"proximo": null
+						},
+						{
+							"id": "feedback_4",
+							"texto": "Exibir um alerta na tela a cada falha de rede, para ele ter certeza do que aconteceu.",
+							"impressao": -2,
+							"reacao": "No túnel. Dirigindo. Com alerta. Hm.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mobile_release",
+			"categoria": "tecnica",
+			"especializacao": "mobile",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "arquiteto",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "A versão nova do app aumentou os travamentos em 3% e já chegou a metade dos usuários. O que você faz agora?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Pausar o lançamento gradual na loja e analisar os relatórios de falha por versão e aparelho.",
+							"impressao": 5,
+							"reacao": "Primeiro estancar. Depois entender.",
+							"proximo": "causa"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Desligar por flag remota a funcionalidade nova, se ela for a suspeita.",
+							"impressao": 4,
+							"reacao": "Flag remota existe. Uau. Funciona? Vamos ver.",
+							"proximo": "flags"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Publicar uma correção urgente sem pausar o lançamento, para não perder tempo.",
+							"impressao": -1,
+							"reacao": "Correção de quê, exatamente?",
+							"proximo": "causa"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Publicar uma nota na loja orientando atualizar o sistema, já que aparelhos antigos concentram os relatórios.",
+							"impressao": -3,
+							"reacao": "A loja agora tem uma nota de 1 estrela sobre a nota.",
+							"proximo": "causa"
+						}
+					]
+				},
+				{
+					"id": "causa",
+					"fala": "Os travamentos se concentram em aparelhos com pouca memória, ao abrir a câmera. Qual o próximo passo?",
+					"opcoes": [
+						{
+							"id": "causa_1",
+							"texto": "Reproduzir num aparelho equivalente e medir a memória durante a abertura da câmera.",
+							"impressao": 5,
+							"reacao": "Aparelho real. A gaveta de celulares antigos finalmente serviu.",
+							"proximo": null
+						},
+						{
+							"id": "causa_2",
+							"texto": "Reduzir a resolução da captura só nos aparelhos afetados.",
+							"impressao": 3,
+							"reacao": "Pode resolver. A foto do comprovante agradece menos.",
+							"proximo": null
+						},
+						{
+							"id": "causa_3",
+							"texto": "Capturar o erro e reabrir a tela da câmera automaticamente.",
+							"impressao": 0,
+							"reacao": "Agora trava em looping. Mais elegante, pelo menos.",
+							"proximo": null
+						},
+						{
+							"id": "causa_4",
+							"texto": "Definir um requisito mínimo de memória na loja, retirando o app dos aparelhos que concentram as falhas.",
+							"impressao": -3,
+							"reacao": "Zero travamentos. Metade dos clientes também.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "flags",
+					"fala": "A flag resolveu, mas o produto quer religar amanhã para o evento de lançamento. Como você conduz?",
+					"opcoes": [
+						{
+							"id": "flags_1",
+							"texto": "Religar para uma porcentagem pequena, monitorando falhas, com critério de volta combinado.",
+							"impressao": 5,
+							"reacao": "Evento salvo e plantão tranquilo. Quase.",
+							"proximo": null
+						},
+						{
+							"id": "flags_2",
+							"texto": "Religar só para funcionários primeiro e depois ampliar.",
+							"impressao": 4,
+							"reacao": "Os funcionários adoram ser cobaia. Mentira.",
+							"proximo": null
+						},
+						{
+							"id": "flags_3",
+							"texto": "Recusar religar até a próxima versão chegar à loja.",
+							"impressao": 1,
+							"reacao": "Seguro. O produto vai marcar uma reunião sobre isso.",
+							"proximo": null
+						},
+						{
+							"id": "flags_4",
+							"texto": "Religar para todos no horário do evento e acompanhar o painel de falhas de perto.",
+							"impressao": -1,
+							"reacao": "De perto, a queda fica em alta definição.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "dados_qualidade",
+			"categoria": "tecnica",
+			"especializacao": "dados",
+			"senioridades": [
+				"junior",
+				"pleno"
+			],
+			"perfil": "tech_lead",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "O painel de vendas de ontem mostra o dobro do faturamento. A diretoria já comemorou no chat. Por onde você começa?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Compararia o total do painel com a fonte original para achar onde o número diverge.",
+							"impressao": 5,
+							"reacao": "Alguém tinha que estragar a festa. Com método.",
+							"proximo": "join"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Verificaria se a carga de ontem rodou duas vezes.",
+							"impressao": 4,
+							"reacao": "Bom chute. Os logs dizem que sim. Duas vezes.",
+							"proximo": "carga"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Recalcularia o painel inteiro do zero.",
+							"impressao": 0,
+							"reacao": "E se o erro estiver no zero?",
+							"proximo": "carga"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Aguardaria a carga seguinte, já que divergências pontuais costumam se corrigir no reprocessamento diário.",
+							"impressao": -3,
+							"reacao": "A diretoria já gastou o bônus.",
+							"proximo": "join"
+						}
+					]
+				},
+				{
+					"id": "join",
+					"fala": "A divergência vem de um join com cupons: pedidos com dois cupons aparecem duas vezes. Como corrigir?",
+					"opcoes": [
+						{
+							"id": "join_1",
+							"texto": "Agregar os cupons por pedido antes do join e criar um teste de unicidade por pedido.",
+							"impressao": 5,
+							"reacao": "Corrige e avisa da próxima vez. Ótimo.",
+							"proximo": null
+						},
+						{
+							"id": "join_2",
+							"texto": "Tirar o join com cupons do painel de faturamento.",
+							"impressao": 2,
+							"reacao": "Resolve aqui. O time de cupons vai querer conversar.",
+							"proximo": null
+						},
+						{
+							"id": "join_3",
+							"texto": "Usar DISTINCT no resultado final da consulta.",
+							"impressao": 1,
+							"reacao": "Funciona até dois pedidos terem o mesmo valor.",
+							"proximo": null
+						},
+						{
+							"id": "join_4",
+							"texto": "Considerar só o primeiro cupom de cada pedido.",
+							"impressao": -1,
+							"reacao": "O segundo cupom ficou sem desconto. E sem explicação.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "carga",
+					"fala": "A carga rodou duas vezes depois de uma falha de rede. Como evitar que se repita?",
+					"opcoes": [
+						{
+							"id": "carga_1",
+							"texto": "Tornar a carga idempotente, substituindo a partição do dia em vez de acrescentar linhas.",
+							"impressao": 5,
+							"reacao": "Pode rodar dez vezes. Mesmo resultado.",
+							"proximo": null
+						},
+						{
+							"id": "carga_2",
+							"texto": "Registrar cada execução numa tabela de controle e impedir repetir o mesmo dia.",
+							"impressao": 4,
+							"reacao": "Bom. Burocrático, mas bom.",
+							"proximo": null
+						},
+						{
+							"id": "carga_3",
+							"texto": "Criar um alerta quando a carga rodar mais de uma vez.",
+							"impressao": 2,
+							"reacao": "Pelo menos o susto chega antes da diretoria.",
+							"proximo": null
+						},
+						{
+							"id": "carga_4",
+							"texto": "Rodar um script toda manhã que apaga as linhas duplicadas.",
+							"impressao": -1,
+							"reacao": "Toda manhã. Para sempre. Que lindo.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "dados_pipeline",
+			"categoria": "tecnica",
+			"especializacao": "dados",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "arquiteto",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Temos 200 consultas agendadas que ninguém sabe quem criou, e a conta da nuvem triplicou. Qual seu primeiro passo?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Levantar custo e frequência de cada consulta para achar as que mais pesam.",
+							"impressao": 5,
+							"reacao": "Seguir o dinheiro. Clássico.",
+							"proximo": "custo"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Mapear quais tabelas alimentam os painéis realmente usados.",
+							"impressao": 4,
+							"reacao": "Arqueologia de dados. Gosto.",
+							"proximo": "linhagem"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Migrar os agendamentos para uma ferramenta de orquestração moderna antes de mexer nas consultas.",
+							"impressao": -1,
+							"reacao": "Agora são 200 consultas caras numa ferramenta nova.",
+							"proximo": "custo"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Pausar todos os agendamentos e religar conforme as áreas forem pedindo.",
+							"impressao": -2,
+							"reacao": "O financeiro pediu. Em caixa alta.",
+							"proximo": "linhagem"
+						}
+					]
+				},
+				{
+					"id": "custo",
+					"fala": "Cinco consultas respondem por 70% do custo; todas varrem a tabela de eventos inteira. O que você propõe?",
+					"opcoes": [
+						{
+							"id": "custo_1",
+							"texto": "Particionar a tabela por data e ajustar as consultas para ler só o período necessário.",
+							"impressao": 5,
+							"reacao": "A conta da nuvem quer te mandar flores.",
+							"proximo": null
+						},
+						{
+							"id": "custo_2",
+							"texto": "Criar agregados diários e apontar as consultas para eles.",
+							"impressao": 4,
+							"reacao": "Bom. Menos dado, mesma resposta.",
+							"proximo": null
+						},
+						{
+							"id": "custo_3",
+							"texto": "Rodar as cinco consultas uma vez por semana em vez de todo dia.",
+							"impressao": 0,
+							"reacao": "Barato. O painel agora é semanal sem avisar ninguém.",
+							"proximo": null
+						},
+						{
+							"id": "custo_4",
+							"texto": "Negociar desconto por volume com o provedor, já que o uso cresceu junto com o negócio.",
+							"impressao": -3,
+							"reacao": "O negócio não cresceu. Só a conta.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "linhagem",
+					"fala": "O mapa mostra que 40% das tabelas não alimentam nada usado nos últimos 90 dias. Como agir?",
+					"opcoes": [
+						{
+							"id": "linhagem_1",
+							"texto": "Avisar os donos, arquivar por um período de carência e excluir depois.",
+							"impressao": 5,
+							"reacao": "Com aviso e volta possível. Adulto.",
+							"proximo": null
+						},
+						{
+							"id": "linhagem_2",
+							"texto": "Pausar as cargas dessas tabelas e manter os dados por enquanto.",
+							"impressao": 3,
+							"reacao": "Economiza já. O espaço fica para depois.",
+							"proximo": null
+						},
+						{
+							"id": "linhagem_3",
+							"texto": "Documentar as tabelas e manter tudo como está.",
+							"impressao": 0,
+							"reacao": "Agora temos documentação de lixo. Organizada.",
+							"proximo": null
+						},
+						{
+							"id": "linhagem_4",
+							"texto": "Excluir as tabelas sem acesso recente na próxima janela de manutenção, já que não alimentam nada.",
+							"impressao": -3,
+							"reacao": "O relatório anual usava. Uma vez por ano.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "comportamental_feedback",
+			"categoria": "comportamental",
+			"especializacao": "comportamental",
+			"senioridades": [
+				"estagiario",
+				"junior",
+				"pleno",
+				"senior"
+			],
+			"perfil": "rh",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Conta de uma vez em que você recebeu uma crítica dura sobre o seu trabalho. Pode falar, aqui somos uma família.",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Num code review, disseram que meu código era difícil de testar. Pedi exemplos e refatorei junto com a pessoa.",
+							"impressao": 5,
+							"reacao": "Aprender com review. Isso vai no relatório.",
+							"proximo": "aprendizado"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Meu gestor disse que eu comunicava pouco. Passei a mandar um resumo curto do que fiz no dia.",
+							"impressao": 4,
+							"reacao": "Comunicação. A palavra favorita do RH.",
+							"proximo": "aprendizado"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Discordei de uma crítica, mostrei meus motivos com dados e chegamos a um meio-termo.",
+							"impressao": 3,
+							"reacao": "Discordar com dados. Corajoso. Anotado.",
+							"proximo": "publico"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Sinceramente, não lembro de ter recebido uma crítica dura.",
+							"impressao": -2,
+							"reacao": "Que sorte. Ou que memória.",
+							"proximo": "publico"
+						}
+					]
+				},
+				{
+					"id": "aprendizado",
+					"fala": "E o que você faz hoje de diferente por causa disso?",
+					"opcoes": [
+						{
+							"id": "aprendizado_1",
+							"texto": "Peço opinião cedo, antes de terminar, para corrigir enquanto é barato.",
+							"impressao": 5,
+							"reacao": "Feedback cedo. Ninguém faz, todo mundo elogia.",
+							"proximo": null
+						},
+						{
+							"id": "aprendizado_2",
+							"texto": "Escrevo testes primeiro nas partes mais críticas.",
+							"impressao": 3,
+							"reacao": "Prático. O QA vai gostar de você.",
+							"proximo": null
+						},
+						{
+							"id": "aprendizado_3",
+							"texto": "Anoto os feedbacks e reviso tudo no fim de cada mês.",
+							"impressao": 2,
+							"reacao": "Organizado. Planilha, imagino.",
+							"proximo": null
+						},
+						{
+							"id": "aprendizado_4",
+							"texto": "Procuro entregar tudo bem acabado, para não dar margem a novas críticas.",
+							"impressao": -1,
+							"reacao": "Perfeccionismo. O defeito favorito de entrevista.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "publico",
+					"fala": "E se a crítica viesse em público, numa reunião com a diretoria?",
+					"opcoes": [
+						{
+							"id": "publico_1",
+							"texto": "Agradeceria, diria que vou analisar e conversaria em particular depois.",
+							"impressao": 5,
+							"reacao": "Elegante. A diretoria nem percebeu.",
+							"proximo": null
+						},
+						{
+							"id": "publico_2",
+							"texto": "Explicaria ali mesmo o contexto, de forma objetiva.",
+							"impressao": 2,
+							"reacao": "Objetivo. A diretoria percebeu.",
+							"proximo": null
+						},
+						{
+							"id": "publico_3",
+							"texto": "Ficaria quieto e resolveria sozinho, sem comentar.",
+							"impressao": 0,
+							"reacao": "Quieto é bom. Sozinho, nem sempre.",
+							"proximo": null
+						},
+						{
+							"id": "publico_4",
+							"texto": "Pediria que a pessoa mandasse os pontos por escrito, para ter registro.",
+							"impressao": -1,
+							"reacao": "Registro é bom. O tom do pedido, nem tanto.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "comportamental_conflito",
+			"categoria": "comportamental",
+			"especializacao": "comportamental",
+			"senioridades": [
+				"pleno",
+				"senior"
+			],
+			"perfil": "gestor",
+			"inicio": "inicio",
+			"nos": [
+				{
+					"id": "inicio",
+					"fala": "Duas pessoas do time discordam sobre a arquitetura e o PR já tem 87 comentários. O que você faz?",
+					"opcoes": [
+						{
+							"id": "inicio_1",
+							"texto": "Chamo as duas para uma conversa curta, listamos critérios e decidimos com base neles.",
+							"impressao": 5,
+							"reacao": "Critério. Que palavra bonita.",
+							"proximo": "decisao"
+						},
+						{
+							"id": "inicio_2",
+							"texto": "Escrevo um documento comparando as opções e peço revisão do time.",
+							"impressao": 4,
+							"reacao": "Documento. O PR número 88 agradece.",
+							"proximo": "decisao"
+						},
+						{
+							"id": "inicio_3",
+							"texto": "Dou mais alguns dias para o consenso surgir naturalmente no próprio PR.",
+							"impressao": -2,
+							"reacao": "O PR completou um mês. Fez aniversário.",
+							"proximo": "escalada"
+						},
+						{
+							"id": "inicio_4",
+							"texto": "Sigo a proposta de quem tem mais contexto do sistema, para encerrar a discussão e destravar a entrega.",
+							"impressao": -3,
+							"reacao": "Destravou a entrega. Travou duas pessoas.",
+							"proximo": "escalada"
+						}
+					]
+				},
+				{
+					"id": "decisao",
+					"fala": "A decisão saiu, mas uma das pessoas continua resistindo nas revisões. Como você age?",
+					"opcoes": [
+						{
+							"id": "decisao_1",
+							"texto": "Converso em particular, ouço o que ficou pendente e combino revisitar a decisão com dados numa data marcada.",
+							"impressao": 5,
+							"reacao": "Escutar e marcar data. Liderança de verdade.",
+							"proximo": null
+						},
+						{
+							"id": "decisao_2",
+							"texto": "Registro a decisão num documento e peço que as revisões sigam o combinado.",
+							"impressao": 3,
+							"reacao": "Combinado registrado. Agora só falta cumprir.",
+							"proximo": null
+						},
+						{
+							"id": "decisao_3",
+							"texto": "Levo o caso direto para o gestor da pessoa.",
+							"impressao": 0,
+							"reacao": "Funciona. A pessoa vai lembrar disso.",
+							"proximo": null
+						},
+						{
+							"id": "decisao_4",
+							"texto": "Tiro essa pessoa das revisões desse módulo por um tempo.",
+							"impressao": -2,
+							"reacao": "Menos atrito. Menos uma pessoa revisando.",
+							"proximo": null
+						}
+					]
+				},
+				{
+					"id": "escalada",
+					"fala": "A discussão virou indireta no canal geral e o gestor pediu para você resolver o clima. E agora?",
+					"opcoes": [
+						{
+							"id": "escalada_1",
+							"texto": "Tiro a discussão do canal público e marco uma conversa com as duas pessoas e um critério claro.",
+							"impressao": 5,
+							"reacao": "O canal geral voltou a ter só memes. Ufa.",
+							"proximo": null
+						},
+						{
+							"id": "escalada_2",
+							"texto": "Peço que cada uma mande sua proposta por escrito e decido com o time.",
+							"impressao": 3,
+							"reacao": "Organizado. Um pouco lento, mas organizado.",
+							"proximo": null
+						},
+						{
+							"id": "escalada_3",
+							"texto": "Posto no canal um lembrete das regras de convivência.",
+							"impressao": 1,
+							"reacao": "Todo mundo reagiu com emoji. Ninguém mudou nada.",
+							"proximo": null
+						},
+						{
+							"id": "escalada_4",
+							"texto": "Proponho um happy hour para todo mundo se entender.",
+							"impressao": -1,
+							"reacao": "Cultura. A arquitetura continua indefinida, mas com petisco.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fechamento_perguntas",
+			"categoria": "fechamento",
+			"especializacao": "comportamental",
+			"senioridades": [
+				"estagiario",
+				"junior",
+				"pleno",
+				"senior"
+			],
+			"perfil": "rh",
+			"inicio": "fechamento",
+			"nos": [
+				{
+					"id": "fechamento",
+					"fala": "Para fechar: alguma pergunta para a gente?",
+					"opcoes": [
+						{
+							"id": "fechamento_1",
+							"texto": "Quais são os maiores desafios do time nos próximos meses?",
+							"impressao": 5,
+							"reacao": "Ótima pergunta. Vou fingir que sei a resposta.",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_2",
+							"texto": "Como funciona a integração nas primeiras semanas?",
+							"impressao": 4,
+							"reacao": "Tem um vídeo institucional de 40 minutos. Você vai amar.",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_3",
+							"texto": "Qual é a faixa salarial e quando seria o início?",
+							"impressao": -1,
+							"reacao": "Isso a gente alinha lá na frente. Bem lá na frente.",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_4",
+							"texto": "Não, ficou tudo bem claro.",
+							"impressao": -2,
+							"reacao": "Ah. Tá bom. Claro.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fechamento_tecnico",
+			"categoria": "fechamento",
+			"especializacao": "comportamental",
+			"senioridades": [
+				"estagiario",
+				"junior",
+				"pleno",
+				"senior"
+			],
+			"perfil": "tech_lead",
+			"inicio": "fechamento",
+			"nos": [
+				{
+					"id": "fechamento",
+					"fala": "Antes de encerrar: quer perguntar alguma coisa sobre o time?",
+					"opcoes": [
+						{
+							"id": "fechamento_1",
+							"texto": "Como vocês decidem quanto de dívida técnica entra em cada ciclo?",
+							"impressao": 5,
+							"reacao": "Boa. A resposta curta é: não entra.",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_2",
+							"texto": "Qual é a stack principal e por que vocês escolheram?",
+							"impressao": 3,
+							"reacao": "Escolheram em 2017. Por que, ninguém lembra.",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_3",
+							"texto": "Quantos incidentes vocês tiveram este ano?",
+							"impressao": 2,
+							"reacao": "Contando o de agora?",
+							"proximo": null
+						},
+						{
+							"id": "fechamento_4",
+							"texto": "O trabalho remoto é garantido ou pode mudar?",
+							"impressao": -1,
+							"reacao": "Garantido até a próxima reunião de diretoria.",
+							"proximo": null
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -29,6 +29,8 @@ static func nova_partida(escolhas: Dictionary) -> GameState:
 	var origem: Dictionary = Catalogo.ORIGENS[s.origem]
 	for stack in origem["stacks"]:
 		s.stacks[stack] += origem["stacks"][stack]
+	# Orçamento da origem dado uma vez, aqui; a distribuição acontece depois da chegada.
+	s.progressao = Progressao.criar(s.origem)
 	var divida: Dictionary = origem["divida"]
 	if not divida.is_empty():
 		s.dividas.append({

@@ -18,7 +18,7 @@ Teste: júnior 5 perguntas e 60%, pleno 8 e 75%, sênior 10 e 90%. O prazo acaba
 
 Aprovado: convite às 8h do dia seguinte. A entrevista em si está em [interviews.md](interviews.md).
 
-Há 69 perguntas de teste em `data/perguntas.json` e 15 de entrevista em `data/entrevista.json`, geradas por `tools/gerar_perguntas.py` e `tools/gerar_entrevista.py`. Não edite o JSON à mão.
+Há 69 perguntas de teste em `data/perguntas.json`, geradas por `tools/gerar_perguntas.py`. Não edite esse JSON à mão. A entrevista V2 usa `data/entrevista_v2/dialogos.json` (17 árvores, 188 alternativas), validado por `DialogoEntrevista.validar` e pelos testes. As 15 perguntas antigas de `data/entrevista.json` (`tools/gerar_entrevista.py`) ficam só para rollback.
 
 A cena do teste é `scenes/teste/teste_tecnico`. Título e progresso ficam em linhas separadas. Perguntas rolam. O botão Próxima fica no rodapé.
 

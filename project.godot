@@ -25,6 +25,13 @@ UiTheme="*res://autoload/ui_theme.gd"
 Transicao="*res://autoload/transicao.gd"
 Game="*res://autoload/game.gd"
 Som="*res://autoload/som.gd"
+BeckettRuntime="*res://addons/beckett/runtime/beckett_autoload.gd"
+
+[beckett]
+
+effort_schema=2
+dock_revealed=true
+port=8771
 
 [display]
 
@@ -35,6 +42,10 @@ window/size/window_height_override=780
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/beckett/plugin.cfg")
 
 [input_devices]
 

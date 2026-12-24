@@ -19,7 +19,6 @@ func subtitulo() -> String:
 
 
 func montar() -> void:
-	clip_contents = true
 	var rolagem := ScrollContainer.new()
 	rolagem.size = Vector2(LARGURA, ALTURA)
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

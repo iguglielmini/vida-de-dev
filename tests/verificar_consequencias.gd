@@ -49,13 +49,16 @@ func rodar() -> void:
 	game.rodando = false
 
 	# 1. Casa mostra indicador de humor e estresse.
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	current_scene = casa
 	await acomodar()
 	game.rodando = false
-	var hud: Label = casa.get_node("Palco/ChipStatus/Itens/SaudeHud")
-	verificar(hud != null and hud.text.contains("Humor 50%") and hud.text.contains("Estresse 65%"), "HUD da casa mostra humor e estresse")
+	var humor: Label = casa.get_node("%HumorValor")
+	var estresse: Label = casa.get_node("%EstresseValor")
+	verificar(humor != null and humor.text.contains("50%"), "HUD da casa mostra humor")
+	verificar(estresse != null and estresse.text.contains("65%"), "HUD da casa mostra estresse")
 
 	# 2. Abre Celular e acessa app Saúde pelo dock.
 	var celular: Control = load("res://scenes/celular/celular.tscn").instantiate()
@@ -71,7 +74,7 @@ func rodar() -> void:
 	await acomodar()
 	var app: Control = celular._app
 	verificar(app.titulo() == "SAÚDE", "dock abre app Saúde")
-	var area := Rect2(app.global_position, Vector2(548, 204))
+	var area := Rect2(app.global_position, Vector2(536, 204))
 	verificar(area.encloses(app.get("_rolagem").get_global_rect()), "rolagem cabe na tela do celular")
 	verificar(area.encloses(app.get("_status").get_global_rect()), "rodapé cabe na tela do celular")
 	verificar(app.get("_rolagem").get_global_rect().end.y <= app.get("_status").global_position.y, "conteúdo não cobre rodapé")

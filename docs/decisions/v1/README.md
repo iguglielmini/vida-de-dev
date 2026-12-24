@@ -11,12 +11,12 @@ Situação conferida no código em 2026-12-21.
 | Área | Meta V1 | Situação atual | ADR |
 |---|---|---|---|
 | Personalização | Personagem, pet, nome, prévia viva | Integrado como candidato (Novo Jogo V2.1) | [0005](../0005-paper-doll.md), [0020](0020-vida-domestica-e-qualidade-visual.md) |
-| Formação | Faculdade, Bootcamp, Autodidata com nível e pontos | Origens existem com 3 pontos fixos e dívida; nível e pontos planejados | [0015](0015-progressao-origens-e-atributos.md) |
-| Atributos | Oito atributos distribuíveis | Cinco stacks legadas de 0 a 5; atributos novos planejados | [0015](0015-progressao-origens-e-atributos.md) |
-| XP e níveis | Nível geral, XP, pontos por nível | Não existe; só +1 stack a cada 3 entregas | [0015](0015-progressao-origens-e-atributos.md) |
+| Formação | Faculdade, Bootcamp, Autodidata com nível e pontos | Origens com nível e pontos livres (5/10, 2/4, 1/4) e a dívida antiga; candidato Evolução V1 | [0015](0015-progressao-origens-e-atributos.md) |
+| Atributos | Oito atributos distribuíveis | Oito atributos 1–100 em `progressao` (candidato); stacks legadas 0–5 intactas | [0015](0015-progressao-origens-e-atributos.md) |
+| XP e níveis | Nível geral, XP, pontos por nível | Curva e pontos no domínio (candidato); nenhuma fonte de XP ligada; +1 stack a cada 3 entregas segue | [0015](0015-progressao-origens-e-atributos.md) |
 | Linkadão | Vagas, filtros, detalhe, candidatura | Integrado como candidato | [0013](../0013-linkadao-v1.md) |
 | Empresas | Fictícias e satíricas | 60 no catálogo, 37 jogáveis, efeitos só narrativos | [0013](../0013-linkadao-v1.md) |
-| Teste e entrevista | Atributos e ajuste de origem | Implementados sem atributos; Faculdade +5 | [0017](0017-recrutamento-entrevista-e-estagio.md) |
+| Teste e entrevista | Atributos e ajuste de origem | Entrevista V2 por diálogos candidata (7 respostas, −3 a +5); sem atributos; Faculdade +5 | [0017](0017-recrutamento-entrevista-e-estagio.md), [0023](0023-entrevista-v2-dialogos.md) |
 | Contratação | CLT, PJ, estágio | CLT e PJ implementados; estágio planejado | [0017](0017-recrutamento-entrevista-e-estagio.md) |
 | Trabalho remoto | Jornada em casa com minigames | Regra remota e expediente implementados; posto na moradia candidato | [0018](0018-remoto-e-minigames.md) |
 | Minigames | Frontend, Backend, DevOps, IA, QA | Existem front, mobile, back, devops, dados; IA e QA planejados | [0018](0018-remoto-e-minigames.md) |
@@ -62,5 +62,8 @@ Rótulos de planejamento, não versões publicadas nem nomes de asset.
 - [0018 — Remoto e minigames](0018-remoto-e-minigames.md)
 - [0019 — Estudo e banco de questões](0019-estudo-e-banco-de-questoes.md)
 - [0020 — Vida doméstica e qualidade visual](0020-vida-domestica-e-qualidade-visual.md)
+- [0023 — Entrevista V2: videochamada e diálogos](0023-entrevista-v2-dialogos.md) (revisão da entrevista do MVP; os atributos do lote V1.4 continuam no 0017)
+- [0024 — HUD e controle temporal](0024-hud-e-controle-temporal.md)
+- [0025 — Expediente V2](0025-expediente-v2.md)
 
 ADRs anteriores que também servem à V1 e ficam na raiz: [0011 — Pets](../0011-cuidados-pets-v2.md), [0012 — Débito técnico](../0012-melhorias-e-debito-tecnico.md), [0013 — Linkadão V1](../0013-linkadao-v1.md).

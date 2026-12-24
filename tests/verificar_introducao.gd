@@ -102,6 +102,38 @@ func _avancar(casa: Control, ate: Callable, registro: Dictionary = {}) -> void:
 			await process_frame
 
 
+## Distribuição inicial (ADR 0015): aparece depois da chegada, segura o jogo e só sai
+## com todos os pontos da origem distribuídos pela interface real (+ → confirmar → Começar).
+func _concluir_gate(casa: Control, nome: String) -> void:
+	var game: Node = root.get_node("Game")
+	await acomodar(4)
+	verificar(casa.em_gate(), nome + ": distribuição inicial depois da chegada")
+	if not casa.em_gate():
+		return
+	var gate = casa.gate()
+	verificar(not game.rodando, nome + ": relógio parado na distribuição")
+	verificar(not casa.get_node("Palco/Botoes").visible and not casa.get_node("Palco/ChipTempo").visible, nome + ": HUD escondido na distribuição")
+	var minuto: int = game.state.minuto
+	game._process(2.0)
+	verificar(game.state.minuto == minuto, nome + ": relógio não anda na distribuição")
+	casa._abrir_celular()
+	await acomodar(2)
+	verificar(not casa.has_node("Palco/Celular"), nome + ": celular bloqueado na distribuição")
+	verificar(gate.botao_comecar().disabled, nome + ": Começar carreira desabilitado com pontos")
+	var guarda := 0
+	while Progressao.saldo(game.state, Progressao.POOL_LIVRES) > 0 and guarda < 20:
+		guarda += 1
+		gate.linha("back").botao().pressed.emit()
+		await acomodar(2)
+		gate.confirmacao().find_child("Confirmar", true, false).pressed.emit()
+		await acomodar(2)
+	verificar(Progressao.saldo(game.state, Progressao.POOL_LIVRES) == 0, nome + ": todos os pontos distribuídos")
+	verificar(not gate.botao_comecar().disabled, nome + ": Começar carreira liberado")
+	gate.botao_comecar().pressed.emit()
+	await acomodar(30)
+	verificar(not casa.em_gate() and not Progressao.gate_pendente(game.state), nome + ": distribuição concluída e salva")
+
+
 func _dentro_do_piso(pe: Vector2) -> bool:
 	return CatalogoMoradiasV1.piso_retangulo("quitinete").grow(2.0).has_point(pe)
 
@@ -179,6 +211,7 @@ func _caso_completo(nome: String, pet: Dictionary, personagem: Dictionary, esper
 	intro.continuar()
 	await acomodar(30)
 	verificar(not casa.em_introducao(), nome + ": camada removida")
+	await _concluir_gate(casa, nome)
 	verificar(game.rodando, nome + ": relógio liberado")
 	verificar(casa.get_node("Palco/Botoes").visible and casa.get_node("Palco/ChipTempo").visible, nome + ": HUD de volta")
 	verificar(moradores.controle_liberado, nome + ": controle liberado")
@@ -220,6 +253,7 @@ func _caso_pular(nome: String, etapa_alvo: String) -> void:
 	verificar(_dentro_do_piso(pe) and _fora_do_vao(pe), nome + ": personagem em posição válida")
 	verificar(_dentro_do_piso(moradores._pe_do_pet()) and _fora_do_vao(moradores._pe_do_pet()), nome + ": pet em posição válida")
 	verificar(moradores._figura.visible and moradores._pet.visible, nome + ": moradores visíveis")
+	await _concluir_gate(casa, nome)
 	verificar(game.rodando, nome + ": relógio liberado")
 	verificar(casa.get_node("%AvisoChip").visible and str(casa.get_node("%Aviso").text).begins_with("Linkadão"), nome + ": aviso do Linkadão no HUD depois de pular")
 	game.rodando = false
@@ -266,6 +300,7 @@ func rodar() -> void:
 	verificar(not game.rodando, "reduzir movimento: relógio parado até Continuar")
 	casa_rm.introducao().continuar()
 	await acomodar(4)
+	await _concluir_gate(casa_rm, "reduzir movimento")
 	verificar(not casa_rm.em_introducao() and game.rodando, "reduzir movimento: Continuar libera")
 	game.rodando = false
 	await _fechar(casa_rm)
@@ -282,6 +317,7 @@ func rodar() -> void:
 	verificar(casa_sc.introducao().fase() == "final", "caminhada desligada: chega ao fim")
 	casa_sc.introducao().continuar()
 	await acomodar(30)
+	await _concluir_gate(casa_sc, "caminhada desligada")
 	verificar(game.rodando and not casa_sc.em_introducao(), "caminhada desligada: jogo liberado")
 	game.rodando = false
 	await _fechar(casa_sc)
@@ -292,6 +328,8 @@ func rodar() -> void:
 	await acomodar()
 	verificar(not casa_save.em_introducao(), "save carregado: sem introdução")
 	verificar(not casa_save.get_node("%Moradores").em_chegada(), "save carregado: sem chegada")
+	# Partida salva antes de distribuir os pontos: volta direto à distribuição, sem a chegada.
+	await _concluir_gate(casa_save, "save com distribuição pendente")
 	verificar(game.rodando, "save carregado: relógio roda")
 	# Celular aberto e fechado não traz a introdução de volta.
 	casa_save._abrir_celular()
@@ -313,6 +351,9 @@ func rodar() -> void:
 	var volta := _casa()
 	await acomodar()
 	verificar(not volta.em_introducao() and not volta.get_node("%Moradores").em_chegada(), "retorno à quitinete: sem repetição")
+	# Pulou e fechou sem distribuir: ao reabrir, a distribuição continua pendente (não é ignorada).
+	verificar(volta.em_gate(), "retorno à quitinete: distribuição pendente volta")
+	await _concluir_gate(volta, "retorno à quitinete")
 	game.rodando = false
 	await _fechar(volta)
 

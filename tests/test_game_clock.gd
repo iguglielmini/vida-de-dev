@@ -1,8 +1,19 @@
 extends "res://tests/caso_de_teste.gd"
 
 
-func test_dia_tem_cinco_minutos_reais() -> void:
+func test_dia_normal_dura_dezesseis_minutos_reais() -> void:
 	igual(roundi(GameClock.MINUTOS_POR_SEGUNDO * GameClock.SEGUNDOS_REAIS_POR_DIA), GameClock.FIM_DIA - GameClock.INICIO_DIA)
+	igual(GameClock.SEGUNDOS_REAIS_POR_DIA, 960.0)
+	igual(GameClock.segundos_reais_por_hora(GameClock.VELOCIDADE_NORMAL), 60.0)
+	igual(GameClock.segundos_reais_por_hora(GameClock.VELOCIDADE_RAPIDO), 40.0)
+	igual(GameClock.segundos_reais_por_hora(GameClock.VELOCIDADE_MUITO_RAPIDO), 20.0)
+
+
+func test_velocidade_invalida_cai_no_normal() -> void:
+	igual(GameClock.velocidade_valida(""), GameClock.VELOCIDADE_NORMAL)
+	igual(GameClock.velocidade_valida("turbo"), GameClock.VELOCIDADE_NORMAL)
+	igual(GameClock.minutos_por_segundo(GameClock.VELOCIDADE_RAPIDO), 1.5)
+	igual(GameClock.minutos_por_segundo(GameClock.VELOCIDADE_MUITO_RAPIDO), 3.0)
 
 
 func test_formatar_hora() -> void:

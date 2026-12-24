@@ -4,12 +4,46 @@
 |---|---|
 | Identificador | ADR-0015 |
 | Versão de destino | V1 |
-| Status da decisão | Oito atributos e valores da Faculdade, do Bootcamp e do Autodidata marcados abaixo: CONFIRMADOS. Curva de XP, pontos por nível, limites e migração: PROPOSTOS. |
-| Status de execução | PLANEJADA. Não há XP nem nível geral no código. |
+| Status da decisão | Oito atributos, origens, curva de XP, pontos por nível, limites 1–100, permanência e migração do save: CONFIRMADOS no lote Evolução V1 (2026-12-22). Efeitos dos atributos em entrevista, trabalho e medidores, fontes e valores de XP, destino de Mobile e Dados: PENDENTES. |
+| Status de execução | CANDIDATA A ACEITE VISUAL/FUNCIONAL. Domínio, save schema 15, distribuição inicial e app Evolução implementados; nenhuma atividade concede XP ainda. |
 | Aceite visual | Não se aplica até haver tela |
-| Data | 2026-12-21 |
+| Data | 2026-12-21 (revisão 2026-12-22, lote Evolução V1) |
 | Origem | Pacote, onde era o ADR 0014 |
 | Relacionados | [0003](../0003-persistencia-versionada.md), [0014](../0014-escopo-e-evolucao-do-jogo.md), [0016](0016-financiamento-e-economia.md), [0017](0017-recrutamento-entrevista-e-estagio.md), [0018](0018-remoto-e-minigames.md), [0019](0019-estudo-e-banco-de-questoes.md) |
+
+## Revisão 2026-12-22 — lote Evolução V1
+
+Merge intencional do adendo do pacote `vida-de-dev-evolucao-v1-assets.zip`, que o chama de "ADR 0014" (numeração anterior à reconciliação; aqui é o 0015). O texto original abaixo fica como histórico; onde ele diverge, vale esta seção.
+
+### Confirmado pelo proprietário neste lote
+
+- Nível geral inteiro de 1 a 100. Oito atributos inteiros de 1 a 100, todos começando em 1. Hard skills: Front-end, Back-end, DevOps, IA, QA. Pessoais: Carisma, Humor, Energia (permanentes, separados dos medidores `s.humor` e `s.energia`).
+- Origens: Faculdade nível 5 e 10 pontos livres; Bootcamp nível 2 e 4; Autodidata nível 1 e 4.
+- XP para o próximo nível = nível atual × 100. XP acumulado para chegar ao nível L = 50 × L × (L − 1); nível 100 = 495.000 (o XP para de acumular aí). Nível inicial da origem começa no zero da faixa (Faculdade 0/500), sem pontos retroativos. XP excedente sobe vários níveis de uma vez.
+- Cada transição de nível dá +1 ponto técnico (só hard skills) e +1 livre (qualquer atributo). Saldos nunca negativos; atributo em 100 não debita; nível 100 não gera transição nova; pontos sobrando continuam utilizáveis.
+- Orçamento máximo até o nível 100: Faculdade 200, Bootcamp 200, Autodidata 202, contra 792 incrementos possíveis: especializar é obrigatório. Nenhum crédito extra autorizado.
+- Ponto atribuído é permanente. Não existe desatribuir, restaurar, reembolso nem respec. Cada ponto pede confirmação; a pré-seleção pode ser cancelada.
+- Fluxo: criação e confirmação do personagem como antes → chegada na quitinete (concluída ou pulada) → "Defina suas habilidades" sobre a quitinete escurecida, com relógio e gameplay bloqueados → "Começar carreira" só com o orçamento da origem gasto → jogo. Save salvo no meio volta à distribuição sem repetir a chegada e sem resetar pontos.
+- App Evolução: página 2 do celular, painel à esquerda. Estudos continua planejado.
+- **Armazenamento (decisão do proprietário, 2026-12-22):** campo novo `GameState.progressao` com os oito atributos. `s.stacks` (0 a 5, com Mobile e Dados) continua intacto, com todos os consumidores atuais, até um lote de efeitos aprovado. Isso substitui o item 1 da "Estratégia de migração" abaixo e reverte, de forma consciente, a alternativa antes rejeitada de um segundo dicionário: as duas coisas não são a mesma escala nem o mesmo conceito (stack de vaga legada × atributo de build), e nenhuma é convertida na outra.
+- **Save antigo (decisão do proprietário):** schema 15. Save do schema 14 entra no nível da sua origem, atributos em 1, nenhum ponto e distribuição inicial dada como feita. Não ganha orçamento, dívida nem revê a chegada. Stacks, experiência, saldo e dívidas ficam iguais.
+- **Dívida da Faculdade (decisão do proprietário):** continua a regra do código (R$ 300 × 24, escalada pela região) neste lote. A distribuição mostra a dívida real do save. A troca para R$ 1.000 × 60 ([0016](0016-financiamento-e-economia.md)) fica para o lote da economia, com a simulação de 60 meses.
+
+### Implementado (candidato)
+
+- `core/progressao.gd` (`Progressao`): única fonte de XP e alocação. Alocação com ID de operação sequencial ("op-N"): só a próxima é aceita, então duplo toque, replay e reabrir não debitam de novo. XP por ID de evento, uma vez. Nada credita ao abrir tela, carregar ou em `_ready`.
+- `Game.atribuir_ponto`, `Game.comecar_carreira`, `Game.conceder_xp`: chamam o domínio e só confirmam depois de gravar o save; se a gravação falhar, desfazem em memória e devolvem falso (a interface não mostra sucesso).
+- `ui/evolucao_v1/` (distribuição inicial, linha de atributo, tema) e `scenes/celular/app_evolucao.gd`.
+- Nenhuma atividade concede XP. `Game.conceder_xp` só é usado por testes e verificadores.
+
+### Discrepâncias registradas
+
+- O adendo trata como "atuais" os ajustes de entrevista −3 (Bootcamp) e −4 (Autodidata). O código só tem o bônus da Faculdade (`ProcessoSeletivo.impressao_inicial`). Não foram implementados: mudar a fórmula da entrevista está fora deste lote.
+- A dívida de R$ 1.000 × 60 aparece no adendo como regra em vigor; no código ainda é a antiga (ver acima).
+
+### Pendências (lote próprio, com aprovação)
+
+Efeito de cada atributo em entrevista (sem alterar os 7 deltas −3..+5, nervoso e thresholds da [0023](0023-entrevista-v2-dialogos.md)), teste técnico, desafios e medidores; fontes e valores de XP de estudo e trabalho ([0018](0018-remoto-e-minigames.md), [0019](0019-estudo-e-banco-de-questoes.md)); transição de `DesafiosTrabalho.aprender` (+1 stack a cada 3 entregas) para não pagar ponto e XP ao mesmo tempo; destino de Mobile e Dados; ajustes −3/−4 na entrevista; dívida de 60 × R$ 1.000.
 
 ## Contexto
 
@@ -104,4 +138,15 @@ Nível de Bootcamp e Autodidata, curva de XP, pontos por nível, limites, polít
 
 ## Status
 
-Decisão parcialmente CONFIRMADA; parâmetros PROPOSTOS. Execução PLANEJADA.
+Regras de progressão, armazenamento e migração CONFIRMADAS (2026-12-22). Efeitos em gameplay e fontes de XP PENDENTES. Execução CANDIDATA A ACEITE VISUAL/FUNCIONAL; não aprovada automaticamente.
+
+
+## Revisão 2026-12-24 — Expediente V2, lote 3
+
+A regra de +1 stack a cada 3 entregas foi descontinuada por decisão do proprietário. `s.stacks` fica congelado com o que cada save já tinha; o XP do trabalho (50 por ponto Fibonacci) é a única recompensa nova. Exceção aprovada: os poderes do minigame usam o maior entre a stack e o atributo correspondente ÷ 20. Teste técnico, Linkadão, entrevistas e fim de jogo continuam lendo só `s.stacks`. Detalhes em [0025](0025-expediente-v2.md).
+
+Ajustes do mesmo dia, depois da revisão do proprietário:
+
+- A distribuição inicial pendente bloqueia o expediente (`Trabalho.agir`, `pode_iniciar`, `Game.acao_trabalho` e a cena de trabalho). Sem "Começar carreira" o jogador não trabalha e não conclui atividade sem XP.
+- Adaptadores temporários do minigame, sem conversão e sem equivalência técnica: Mobile lê Front-end ÷ 20; Dados lê IA ÷ 20. Os atributos legados `mobile` e `dados` não viram atributo de Evolução, e o inverso também não.
+- Pendência arquitetural: Linkadão, teste técnico e entrevistas precisam passar a ler os atributos de Evolução num lote próprio. Não ficam eternamente dependentes das stacks congeladas. Até essa integração, continuam no comportamento legado.

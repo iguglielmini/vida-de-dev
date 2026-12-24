@@ -1,6 +1,6 @@
 # Testes
 
-Execução em 2026-12-21, Godot 4.8, nesta árvore de trabalho, depois do Celular V3 candidato. Baseline imediatamente anterior nesta árvore: 326 testes, 0 falharam.
+Execução em 2026-12-22, depois da HUD e do controle temporal candidatos: 371 testes, 0 falharam (baseline 370). `verificar_hud_relogio.gd`: 0 falhas.
 
 A tarefa seguinte só registrou o ADR 0011 e a prioridade visual. Não alterou código, asset, cena, save nem regra. A suíte foi reexecutada nessa tarefa: 243 testes, 0 falharam. `verificar_regressoes.gd`: 0 falhas.
 
@@ -13,6 +13,10 @@ A correção candidata V2.1 acrescentou `test_novo_jogo_v21.gd` e testes de ânc
 O popup candidato de validação acrescentou testes de mensagem, origem, região e ícones em `test_novo_jogo_v2.gd`. A suíte passou a 263 testes, 0 falharam. `verificar_novo_jogo_v2.gd` e `verificar_regressoes.gd`: 0 falhas. Capturas em `/tmp/popup-notificacao-*.png` e GIFs em `_arquivo_local/relatorios_validacao/popup_notificacao/`. O aceite visual não foi registrado.
 
 A correção candidata das âncoras do palco acrescentou `test_ancoras_palco_novo_jogo.gd`. A suíte passou a 272 testes, 0 falharam. `verificar_novo_jogo_v2.gd`, `verificar_pets_v2.gd` e `verificar_regressoes.gd`: 0 falhas. Capturas em `/tmp/palco-novo-jogo-*.png`. GIFs de fumaça, respiração e pet em `_arquivo_local/relatorios_validacao/palco_novo_jogo/`. O aceite visual não foi registrado.
+
+O lote Evolução V1 (2026-12-22) acrescentou `test_progressao.gd` (13 testes de domínio) e `verificar_evolucao.gd` (distribuição inicial e app Evolução com cliques e toques reais; `-- --capturas` em 844×390 e 1688×780). Suíte: 370 testes, 0 falharam (baseline 357). Os verificadores que abrem a casa jogável concluem a distribuição pelo domínio real com `tests/apoio_progressao.gd`. GIF: `tests/gravar_evolucao_v1.gd` (Movie Maker) e `tools/video/montar_gif_evolucao_v1.sh`.
+
+A Entrevista V2 candidata (2026-12-22) acrescentou `test_dialogo_entrevista.gd` e `verificar_entrevista_v2.gd`. A suíte passou a 357 testes, 0 falharam (antes 336 nesta árvore). `verificar_entrevista_v2.gd`: 1393 checagens, 0 falhas, headless e com janela em 1× e 2×. O aceite visual não foi registrado.
 
 Baseline imediatamente anterior, na mesma árvore, antes de editar os comportamentos: 233 testes, 0 falharam.
 
@@ -34,6 +38,7 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 | `godot --headless -s tools/verificar_assets_pets_v2_completo.gd` | 76 estados, 195 entradas, 0 falhas |
 | `godot --headless -s tests/verificar_menu_inicial_v2.gd` | 0 falhas |
 | `godot --headless -s tests/verificar_regressoes.gd` | 0 falhas |
+| `godot --headless -s tests/verificar_entrevista_v2.gd` | 1393 checagens, 0 falhas (2026-12-22) |
 | `python3 tools/validar_paper.py` | 544 sprites, obrigatórios 27/27, saída 0 |
 | `python3 tools/validar_pets_v2.py` | 18 PNGs, 9 pares, saída 0 |
 | `python3 tools/validar_pets_v2_anim.py` | 183 PNGs, 76 estados, saída 0 |
@@ -64,5 +69,7 @@ Baseline imediatamente anterior, na mesma árvore, antes de editar os comportame
 O validador do paper doll imprime caminhos preparados sem arquivo. Nesta execução: canvas 128×256, obrigatórios presentes 27/27, coleção aprovada com 544 sprites, saída 0. Os preparados ausentes são olhos, sobrancelhas, bocas e `bigodes/m_curto.png`. Ausência de preparado não derruba o validador.
 
 Não reuse a contagem 321 depois de adicionar um teste. Rode de novo.
+
+HUD temporal: `godot --headless -s tests/verificar_hud_relogio.gd`. Capturas com janela: `godot -s tests/capturar_hud_relogio.gd` (844×390) e `-- --escala=2` (1688×780). GIF: `python3 tools/montar_gif_hud_relogio.py`.
 
 Capturas com janela dos pets: `godot -s tests/verificar_pets_v2.gd -- --capturas`. Arquivos em `/tmp/pets-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2/`. Capturas das animações: `godot -s tests/verificar_pets_v2_anim.gd -- --capturas`. Arquivos em `/tmp/pets-v2-anim-*.png`. Cópias em `_arquivo_local/relatorios_validacao/pets_v2_anim/`. Capturas dos comportamentos: `godot -s tests/verificar_pets_v2_completo.gd -- --capturas`. Arquivos em `/tmp/pets-v2-completo-*.png`. Cópias e GIFs em `_arquivo_local/relatorios_validacao/pets_v2_completo/`. Capturas do menu: `godot -s tests/verificar_menu_inicial_v2.gd -- --capturas`. Arquivos em `/tmp/menu-inicial-v2-*.png`. Cópias em `_arquivo_local/relatorios_validacao/menu_inicial_v2/`. Capturas do popup de validação: `godot -s tests/verificar_novo_jogo_v2.gd -- --capturas`. Arquivos em `/tmp/popup-notificacao-*.png`. Quadros e GIFs: `godot -s tests/capturar_popup_notificacao.gd`. Cópias em `_arquivo_local/relatorios_validacao/popup_notificacao/`. Capturas do palco: `godot -s tests/capturar_palco_novo_jogo.gd`. Arquivos em `/tmp/palco-novo-jogo-*.png`. GIFs em `_arquivo_local/relatorios_validacao/palco_novo_jogo/`. Capturas da mobília V1.2: `godot -s tests/capturar_moradias_v12.gd`. Arquivos em `_arquivo_local/relatorios_validacao/moradias_v12/`. Capturas do Celular V3: `godot -s tests/capturar_celular_v3.gd`. Arquivos e GIF em `_arquivo_local/relatorios_validacao/celular_v3/`.

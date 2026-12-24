@@ -1,0 +1,103 @@
+{
+  "versao": 1,
+  "nota": "Expediente V2 (ADR 0025). opcoes[0] = correta, opcoes[1] = parcial (funciona, mas gera bug), opcoes[2..3] = erradas. A ordem é embaralhada no jogo. Conteúdo candidato: revisar antes do aceite.",
+  "front": {
+    "junior": [
+      {"id": "fe-jr-1", "titulo": "Botão que some no celular", "pergunta": "O botão Comprar sai da tela em 360 px. O que resolve?", "opcoes": ["Layout flexível com quebra e largura máxima de 100%", "Diminuir a fonte só no celular", "position: absolute com left fixo em 400 px", "Esconder o botão em telas pequenas"], "explicacao": "Layout fluido acompanha a tela. Encolher a fonte só adia o problema."},
+      {"id": "fe-jr-2", "titulo": "Formulário sem rótulo", "pergunta": "O formulário de cadastro só tem placeholder. Como deixar acessível?", "opcoes": ["Label ligado a cada campo e mensagem de erro associada", "Placeholder maior e mais escuro", "Tooltip só no hover", "Remover os campos opcionais"], "explicacao": "Placeholder some ao digitar; label continua lá para leitor de tela e para humanos."},
+      {"id": "fe-jr-3", "titulo": "Lista que pisca", "pergunta": "Uma lista do React re-renderiza tudo ao adicionar um item. O que falta?", "opcoes": ["key estável vinda do id do item", "key com o índice do array", "key com Math.random()", "Remover o estado e usar variável global"], "explicacao": "Índice como key quebra ao reordenar; aleatória recria tudo a cada render."}
+    ],
+    "pleno": [
+      {"id": "fe-pl-1", "titulo": "Busca que derruba a API", "pergunta": "O campo de busca chama a API a cada tecla. Como corrigir?", "opcoes": ["Debounce, cancelar a requisição anterior e cache por termo", "Debounce sem cancelar requisições antigas", "Chamar a API só no blur", "Aumentar o rate limit do servidor"], "explicacao": "Sem cancelar, a resposta antiga pode chegar depois e sobrescrever a nova."},
+      {"id": "fe-pl-2", "titulo": "Estado global para tudo", "pergunta": "Dados do servidor estão no store global e ficam velhos. Qual abordagem?", "opcoes": ["Cache de servidor com invalidação (TanStack Query) e store só para estado de UI", "Recarregar o store inteiro a cada navegação", "Guardar tudo no localStorage", "Cada componente faz fetch sem cache"], "explicacao": "Estado do servidor e estado da interface têm ciclos de vida diferentes."},
+      {"id": "fe-pl-3", "titulo": "Modal que prende o teclado", "pergunta": "Usuário de teclado não consegue sair do modal. O que implementar?", "opcoes": ["Foco no modal, trap de Tab, Esc fecha e foco volta ao gatilho", "Esc fecha, sem devolver o foco", "Clique fora fecha e pronto", "Desabilitar o Tab na página"], "explicacao": "Sem devolver o foco, quem navega por teclado se perde no topo da página."}
+    ],
+    "senior": [
+      {"id": "fe-sr-1", "titulo": "Bundle de 6 MB", "pergunta": "A primeira página carrega 6 MB de JS. Qual estratégia?", "opcoes": ["Code splitting por rota, lazy de dependências pesadas e orçamento no CI", "Minificar de novo o mesmo bundle", "Mover tudo para um CDN mais caro", "Pedir para o usuário usar Wi-Fi"], "explicacao": "Sem orçamento no CI, o bundle volta a engordar na próxima sprint."},
+      {"id": "fe-sr-2", "titulo": "Microfrontends brigando", "pergunta": "Dois microfrontends carregam versões diferentes do React. Como resolver?", "opcoes": ["Dependências compartilhadas declaradas no Module Federation com versão única", "Cada um continua com seu React isolado", "Copiar o código de um no outro", "Proibir microfrontends por decreto"], "explicacao": "Dois Reacts na mesma página quebram hooks e dobram o bundle."},
+      {"id": "fe-sr-3", "titulo": "Design system que ninguém usa", "pergunta": "Times recriam componentes em vez de usar o design system. Qual ação técnica?", "opcoes": ["Tokens versionados, componentes acessíveis com docs vivas e lint que aponta duplicação", "Documentar num PDF e mandar no e-mail", "Congelar o design system para não quebrar ninguém", "Obrigar todos a copiar o CSS do Figma"], "explicacao": "Adoção vem de componente fácil de usar e de feedback no próprio fluxo de PR."}
+    ]
+  },
+  "back": {
+    "junior": [
+      {"id": "be-jr-1", "titulo": "Senha salva em texto puro", "pergunta": "O cadastro grava a senha como veio no formulário. Como guardar?", "opcoes": ["Hash com algoritmo lento e sal (bcrypt ou Argon2)", "SHA-256 sem sal", "Base64 da senha", "Criptografia com a chave no código"], "explicacao": "Hash rápido sem sal cai em tabela pronta; Base64 nem é segurança."},
+      {"id": "be-jr-2", "titulo": "Erro 500 para tudo", "pergunta": "A API devolve 500 quando falta um campo obrigatório. O certo é:", "opcoes": ["Validar a entrada e devolver 400 com o campo inválido", "Devolver 200 com mensagem de erro no corpo", "Devolver 500 com stack trace", "Ignorar o campo e salvar nulo"], "explicacao": "Erro do cliente é 4xx. Stack trace em produção é presente para atacante."},
+      {"id": "be-jr-3", "titulo": "Consulta que lista o banco", "pergunta": "GET /pedidos devolve todos os 2 milhões de registros. Como ajustar?", "opcoes": ["Paginação com limite máximo e ordenação estável", "Limite fixo de 50 sem página seguinte", "Deixar o front filtrar", "Aumentar o timeout para 5 minutos"], "explicacao": "Limite sem próxima página esconde dados; sem ordenação estável a página repete itens."}
+    ],
+    "pleno": [
+      {"id": "be-pl-1", "titulo": "Pagamento em dobro", "pergunta": "O cliente clica duas vezes e a cobrança duplica. Qual solução?", "opcoes": ["Chave de idempotência persistida junto com a transação", "Desabilitar o botão no front", "Cache em memória da última chamada", "Cobrar e estornar se duplicar"], "explicacao": "Botão desabilitado não segura retentativa de rede; cache em memória some no restart."},
+      {"id": "be-pl-2", "titulo": "N+1 no relatório", "pergunta": "O relatório faz uma consulta por cliente. Como otimizar?", "opcoes": ["Carregar em lote com join ou IN e índice na chave", "Cache de 5 minutos por consulta individual", "Rodar o relatório de madrugada", "Trocar o banco por planilha"], "explicacao": "Cache individual ainda faz N viagens no primeiro acesso."},
+      {"id": "be-pl-3", "titulo": "Fila que perde mensagens", "pergunta": "O consumidor confirma a mensagem antes de processar. Qual ajuste?", "opcoes": ["Confirmar após processar, com retentativa limitada e DLQ", "Confirmar depois, com retentativa infinita", "Processar duas vezes para garantir", "Desligar a fila e chamar direto"], "explicacao": "Retentativa infinita trava a fila numa mensagem envenenada."}
+    ],
+    "senior": [
+      {"id": "be-sr-1", "titulo": "Saga sem compensação", "pergunta": "Pedido, estoque e pagamento em serviços diferentes ficam inconsistentes. Qual padrão?", "opcoes": ["Saga com passos compensatórios e outbox para publicar eventos", "Transação distribuída com lock global", "Chamar os três em sequência e torcer", "Juntar tudo num monólito na sexta"], "explicacao": "Outbox garante que o evento sai junto com a mudança no banco."},
+      {"id": "be-sr-2", "titulo": "Migração sem janela", "pergunta": "Renomear uma coluna sem derrubar a API em produção. Como?", "opcoes": ["Expandir e contrair: nova coluna, escrita dupla, backfill, troca de leitura, remoção", "Renomear direto e reiniciar a API rápido", "Criar a coluna nova e apagar a velha no mesmo deploy", "Pedir para os usuários não usarem por uma hora"], "explicacao": "Apagar no mesmo deploy quebra instâncias antigas que ainda estão rodando."},
+      {"id": "be-sr-3", "titulo": "Cache que serve dado errado", "pergunta": "Depois de atualizar o preço, o cache mostra o antigo por horas. Qual estratégia?", "opcoes": ["Invalidar pela chave do recurso na escrita, com TTL curto de segurança", "Só diminuir o TTL para 1 minuto", "Desligar o cache", "Limpar o cache inteiro a cada escrita"], "explicacao": "TTL curto ainda serve dado errado por um tempo; limpar tudo derruba o banco."}
+    ]
+  },
+  "mobile": {
+    "junior": [
+      {"id": "mb-jr-1", "titulo": "Toque que erra o botão", "pergunta": "Usuários reclamam que não acertam o ícone de fechar. O que fazer?", "opcoes": ["Área de toque de pelo menos 44 a 48 px, mesmo com ícone menor", "Aumentar só o ícone", "Exigir toque duplo", "Mover o ícone para o canto extremo"], "explicacao": "Área de toque é diferente do tamanho do desenho."},
+      {"id": "mb-jr-2", "titulo": "Teclado cobre o botão", "pergunta": "Ao abrir o teclado, o botão Entrar fica escondido. Solução:", "opcoes": ["Rolagem com área segura que se ajusta ao teclado", "Botão fixo no topo da tela", "Fechar o teclado automaticamente", "Diminuir o formulário"], "explicacao": "A tela precisa reagir ao teclado em vez de lutar contra ele."},
+      {"id": "mb-jr-3", "titulo": "Lista que trava", "pergunta": "Uma lista com 2 mil itens trava ao rolar. O que usar?", "opcoes": ["Lista virtualizada que renderiza só os itens visíveis", "ScrollView com todos os itens", "Paginação a cada 10 itens com botão", "Imagens menores e mesma lista"], "explicacao": "Renderizar 2 mil itens ao mesmo tempo come memória do aparelho."}
+    ],
+    "pleno": [
+      {"id": "mb-pl-1", "titulo": "App offline que perde dados", "pergunta": "O usuário salva sem internet e perde o registro. Qual abordagem?", "opcoes": ["Fila local persistida com sincronização e resolução de conflito", "Guardar em memória até voltar a rede", "Mostrar erro e pedir para tentar depois", "Salvar direto no servidor com timeout maior"], "explicacao": "Memória some quando o sistema mata o app em segundo plano."},
+      {"id": "mb-pl-2", "titulo": "Token no AsyncStorage", "pergunta": "O token de acesso está em armazenamento comum. Onde guardar?", "opcoes": ["Keychain ou Keystore, com token curto e refresh", "AsyncStorage com Base64", "Variável global do app", "No nome do usuário"], "explicacao": "Armazenamento comum é legível em aparelho comprometido."},
+      {"id": "mb-pl-3", "titulo": "Push que chega duplicado", "pergunta": "Notificações chegam duas vezes depois de reinstalar. Qual causa provável e correção?", "opcoes": ["Token antigo ainda registrado: atualizar o token por aparelho e remover o anterior", "Desligar notificações de quem reinstala", "Mandar todas as notificações em dobro e filtrar no app", "Trocar de provedor de push"], "explicacao": "O servidor precisa saber qual token substitui qual."}
+    ],
+    "senior": [
+      {"id": "mb-sr-1", "titulo": "Release que quebra 10% dos usuários", "pergunta": "Uma versão nova trava em parte dos aparelhos. Como reduzir o risco nas próximas?", "opcoes": ["Rollout gradual, monitoramento de crash por versão e feature flag para desligar", "Publicar para 100% e corrigir rápido", "Testar só no aparelho do time", "Bloquear aparelhos antigos"], "explicacao": "Rollout gradual limita quantos usuários veem o problema."},
+      {"id": "mb-sr-2", "titulo": "App lento na abertura", "pergunta": "O app leva 6 s para abrir. Onde atacar?", "opcoes": ["Medir o tempo de inicialização e adiar o que não é da primeira tela", "Splash maior para distrair", "Carregar todas as telas antes", "Remover o logo da splash"], "explicacao": "Sem medir, a otimização é chute."},
+      {"id": "mb-sr-3", "titulo": "Código compartilhado web e mobile", "pergunta": "Regras de negócio estão duplicadas no web e no app. O que propor?", "opcoes": ["Pacote compartilhado de domínio, sem UI, com testes próprios", "Copiar o código a cada mudança", "Reescrever o app como site", "Deixar cada time com sua regra"], "explicacao": "Regra de negócio sem UI pode ser compartilhada; tela não."}
+    ]
+  },
+  "devops": {
+    "junior": [
+      {"id": "do-jr-1", "titulo": "Deploy que ninguém sabe desfazer", "pergunta": "O deploy de sexta quebrou e não há rollback. O que montar?", "opcoes": ["Pipeline com build versionado e rollback para a versão anterior", "Backup manual do servidor antes do deploy", "Deploy só às segundas", "Editar o código direto no servidor"], "explicacao": "Artefato versionado permite voltar sem refazer nada."},
+      {"id": "do-jr-2", "titulo": "Senha no repositório", "pergunta": "A senha do banco está no .env versionado. O que fazer?", "opcoes": ["Revogar a senha, tirar do Git e usar cofre de segredos", "Só apagar o arquivo no próximo commit", "Deixar o repositório privado", "Trocar o nome do arquivo"], "explicacao": "O histórico do Git guarda a senha mesmo depois de apagar o arquivo."},
+      {"id": "do-jr-3", "titulo": "Servidor sem alerta", "pergunta": "O disco encheu e ninguém soube. O que configurar?", "opcoes": ["Métrica de disco com alerta antes do limite e dono definido", "Olhar o servidor toda manhã", "Disco maior", "Alerta só quando chegar a 100%"], "explicacao": "Alerta em 100% avisa quando já caiu."}
+    ],
+    "pleno": [
+      {"id": "do-pl-1", "titulo": "Autoscaling com boleto infinito", "pergunta": "A carga varia e o custo explodiu. Como configurar?", "opcoes": ["Autoscaling por métrica com mínimo, máximo e alerta de custo", "Autoscaling sem limite máximo", "Máquina gigante fixa", "Desligar as métricas para economizar"], "explicacao": "Sem máximo, um pico ou um bug vira fatura."},
+      {"id": "do-pl-2", "titulo": "Imagem Docker de 3 GB", "pergunta": "A imagem demora para subir. Como reduzir?", "opcoes": ["Multi-stage build com imagem base enxuta e .dockerignore", "Comprimir a imagem final em zip", "Usar latest em tudo", "Instalar as ferramentas de build na imagem de produção"], "explicacao": "Ferramenta de build não precisa ir para produção."},
+      {"id": "do-pl-3", "titulo": "Deploy que derruba usuários", "pergunta": "Cada deploy gera um minuto fora do ar. Qual estratégia?", "opcoes": ["Rolling ou blue-green com health check antes de trocar o tráfego", "Deploy de madrugada", "Reiniciar todas as instâncias juntas mais rápido", "Avisar os usuários por e-mail"], "explicacao": "Health check impede mandar tráfego para instância que ainda não subiu."}
+    ],
+    "senior": [
+      {"id": "do-sr-1", "titulo": "Infra feita no console", "pergunta": "Ninguém sabe como o ambiente foi criado. O que implantar?", "opcoes": ["Infraestrutura como código com revisão em PR e estado remoto travado", "Print de todas as telas do console", "Um script que roda uma vez", "Só o líder mexe no console"], "explicacao": "Estado remoto com trava evita dois applies ao mesmo tempo."},
+      {"id": "do-sr-2", "titulo": "Incidente sem dono", "pergunta": "Os incidentes se repetem e ninguém aprende. Qual processo?", "opcoes": ["Plantão com runbook, SLO com error budget e pós-mortem sem culpados", "Pós-mortem para achar o culpado", "Mais alertas para todo mundo", "Proibir deploy depois de incidente"], "explicacao": "Error budget transforma confiabilidade em decisão, não em sermão."},
+      {"id": "do-sr-3", "titulo": "Permissão de administrador para todos", "pergunta": "Todos os serviços usam a mesma credencial de admin. Como corrigir?", "opcoes": ["Identidade por serviço, privilégio mínimo e credenciais de curta duração", "Trocar a senha de admin todo mês", "Uma credencial por time, ainda admin", "Esconder a credencial no código ofuscado"], "explicacao": "Privilégio mínimo limita o estrago quando uma credencial vaza."}
+    ]
+  },
+  "dados": {
+    "junior": [
+      {"id": "da-jr-1", "titulo": "Média que mente", "pergunta": "O salário médio do time parece alto por causa de um diretor. Qual medida?", "opcoes": ["Mediana, mostrando também a distribuição", "Média sem o maior valor", "Média arredondada", "Só o maior valor, para motivar"], "explicacao": "Mediana resiste a extremos; tirar um valor na mão é arbitrário."},
+      {"id": "da-jr-2", "titulo": "Planilha com datas misturadas", "pergunta": "A coluna de data tem 01/02 e 2024-02-01. O que fazer antes de analisar?", "opcoes": ["Converter para um formato único validando a origem de cada formato", "Ordenar como texto", "Apagar as linhas diferentes", "Considerar todas como dia/mês"], "explicacao": "01/02 pode ser janeiro ou fevereiro: é preciso saber a origem."},
+      {"id": "da-jr-3", "titulo": "Prompt que vira ordem", "pergunta": "O chatbot executa instruções escritas dentro de um PDF enviado pelo cliente. O que fazer?", "opcoes": ["Tratar o conteúdo do documento como dado e limitar as ferramentas", "Filtrar a palavra ignore", "Executar só se o PDF for bonito", "Dar mais permissões para o agente decidir"], "explicacao": "Texto de terceiros não ganha autoridade por estar no contexto."}
+    ],
+    "pleno": [
+      {"id": "da-pl-1", "titulo": "Acurácia de apresentação", "pergunta": "O modelo tem 99% no treino e 60% em produção. Qual a causa provável e o ajuste?", "opcoes": ["Vazamento ou sobreajuste: separar teste fora do treino e validar por período", "Treinar mais épocas no mesmo conjunto", "Mostrar só o número do treino", "Trocar a cor do gráfico"], "explicacao": "Avaliar no conjunto de treino mede memória, não generalização."},
+      {"id": "da-pl-2", "titulo": "RAG que inventa fonte", "pergunta": "O assistente responde com documentos que não existem. Como reduzir?", "opcoes": ["Recuperar trechos com metadados e exigir citação do trecho usado", "Aumentar a temperatura", "Colocar 'não invente' no prompt e só", "Usar um modelo maior sem mudar nada"], "explicacao": "Citação verificável liga a resposta a um trecho real."},
+      {"id": "da-pl-3", "titulo": "Pipeline que roda duas vezes", "pergunta": "O job diário reprocessa e duplica as linhas quando falha no meio. Qual ajuste?", "opcoes": ["Carga idempotente por partição (sobrescrever a data) com controle de execução", "Rodar de novo e apagar duplicadas na mão", "Desligar a retentativa", "Somar os dois resultados"], "explicacao": "Sobrescrever a partição torna a retentativa segura."}
+    ],
+    "senior": [
+      {"id": "da-sr-1", "titulo": "Agente com cartão corporativo", "pergunta": "O agente pode chamar APIs pagas. Qual arquitetura?", "opcoes": ["Ferramentas com escopo, limite de gasto, aprovação humana acima do limite e auditoria", "Limite de gasto sem auditoria", "Confiar no prompt de sistema", "Dar todas as chaves no contexto"], "explicacao": "Sem auditoria não há como explicar quem gastou o quê."},
+      {"id": "da-sr-2", "titulo": "Custo de tokens fora de controle", "pergunta": "A conta do modelo dobrou no mês. Por onde começar?", "opcoes": ["Medir custo por agente e por rota, cachear contexto repetido e escolher modelo por tarefa", "Trocar todos para o modelo mais barato", "Cortar o histórico pela metade sem medir", "Desligar o produto à noite"], "explicacao": "Sem medir por rota, o corte atinge o lugar errado."},
+      {"id": "da-sr-3", "titulo": "Modelo injusto por região", "pergunta": "O modelo aprova menos crédito para uma região. O que fazer?", "opcoes": ["Medir métricas por grupo, investigar variáveis substitutas e documentar a decisão", "Remover a coluna de região e pronto", "Ajustar o limiar só daquela região sem análise", "Ignorar porque a acurácia geral é boa"], "explicacao": "Remover a coluna não remove variáveis que carregam a mesma informação."}
+    ]
+  },
+  "features": {
+    "front": ["Checkout em uma página", "Painel do cliente", "Onboarding guiado", "Busca com filtros"],
+    "back": ["API de pagamentos", "Relatório financeiro", "Cadastro de parceiros", "Notificações por evento"],
+    "mobile": ["Login com biometria", "Carrinho offline", "Perfil do usuário", "Push de pedidos"],
+    "devops": ["Pipeline de deploy", "Observabilidade do checkout", "Ambiente de homologação", "Backup automatizado"],
+    "dados": ["Assistente de atendimento", "Dashboard de vendas", "Previsão de demanda", "Pipeline de ingestão"]
+  },
+  "atividades": {
+    "front": ["Layout responsivo", "Componentes do formulário", "Integração com a API", "Estados de erro e vazio", "Acessibilidade", "Testes de componente"],
+    "back": ["Modelagem de dados", "Endpoint principal", "Validação de entrada", "Autorização", "Testes de integração", "Documentação da API"],
+    "mobile": ["Telas principais", "Navegação", "Armazenamento local", "Integração com a API", "Permissões do aparelho", "Testes no aparelho"],
+    "devops": ["Script de infraestrutura", "Etapa de build", "Testes no pipeline", "Deploy em homologação", "Alertas e painéis", "Runbook"],
+    "dados": ["Coleta dos dados", "Limpeza e validação", "Modelo ou prompt", "Avaliação", "Painel de métricas", "Guarda-corpos"]
+  }
+}

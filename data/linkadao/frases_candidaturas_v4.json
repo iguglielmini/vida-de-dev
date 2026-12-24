@@ -1,0 +1,83 @@
+{
+  "versao": 4,
+  "natureza": "copy_visual; não é máquina de estados nem substitui catálogo, save ou resultado",
+  "grupos": {
+    "aguardando": {
+      "rotulo": "Aguardando análise",
+      "cor": "#F8BC45",
+      "glifo": "aguardando",
+      "frases": [
+        "Esperando o recrutador analisar com IA.",
+        "O RH está analisando seu currículo com IA.",
+        "Seu currículo está na fila de um prompt.",
+        "O RH está alinhando os alinhamentos.",
+        "Seu currículo entrou no limbo corporativo.",
+        "Ainda aguardando o retorno do retorno.",
+        "O RH está carregando... sem previsão.",
+        "Comunicação assíncrona: muito assíncrona.",
+        "O recrutador está ocupado postando sobre empatia.",
+        "O processo está em análise desde a última análise."
+      ]
+    },
+    "nao_selecionado": {
+      "rotulo": "Não selecionado",
+      "cor": "#F27F99",
+      "glifo": "rejeitado",
+      "frases": [
+        "Analisado, mas tem gente melhor.",
+        "Seu perfil é ótimo. O de outro, aparentemente, melhor.",
+        "Dessa vez o merge foi rejeitado.",
+        "Seu currículo não passou no code review do RH.",
+        "Recebemos muitas candidaturas. O clássico.",
+        "Seu perfil foi arquivado com carinho corporativo.",
+        "Não foi desta vez. O café continua.",
+        "O famoso 'banco de talentos' acaba de ganhar um registro."
+      ]
+    },
+    "proxima_etapa": {
+      "rotulo": "Próxima etapa",
+      "cor": "#72C9FF",
+      "glifo": "proxima-etapa",
+      "frases": [
+        "Você desbloqueou mais uma entrevista.",
+        "Parabéns! Mais um chefão corporativo.",
+        "Passou de fase. Ainda sem créditos finais.",
+        "O RH quer continuar a conversa. Plot twist!",
+        "Seu currículo passou pelo primeiro firewall.",
+        "Você avançou. Prepare o café.",
+        "Mais uma etapa de alinhamento estratégico.",
+        "A missão continua. Confira a próxima ação."
+      ]
+    },
+    "contratado": {
+      "rotulo": "Contratado",
+      "cor": "#63E4A8",
+      "glifo": "contratado",
+      "frases": [
+        "Seus boletos têm um patrocinador!",
+        "Finalmente, seus boletos têm um patrocinador!",
+        "O boleto já tem patrocinador.",
+        "Conquista desbloqueada: contrato assinado.",
+        "Novo emprego. Novos bugs. Nova jornada.",
+        "Você entrou no time. Que comece o primeiro deploy!",
+        "Agora a daily tem seu nome na lista.",
+        "O currículo descansou. O backlog, não."
+      ]
+    }
+  },
+  "contextuais": {
+    "enviada": ["Seu currículo foi enviado para o limbo corporativo.", "Candidatura enviada. Agora começa o suspense."],
+    "teste_tecnico": ["O teste técnico entrou no chat.", "Chegou o desafio. Respire antes de abrir a IDE."],
+    "entrevista": ["Reunião marcada. Hora de explicar o inexplicável.", "Mais uma call, desta vez com consequências."],
+    "proposta": ["A proposta chegou. Leia os detalhes antes do aceite.", "Plot twist: a empresa respondeu com uma proposta."],
+    "encerrada": ["A vaga foi encerrada. O RH segue alinhando.", "Esta missão foi retirada do quadro."]
+  },
+  "regras": [
+    "Mapear os estados REAIS existentes para os grupos de apresentação; não inventar transições.",
+    "Nunca renderizar Contratado até o aceite/contratação real; proposta não é contratação.",
+    "Use contextuais somente quando o evento estiver comprovado pelo estado real.",
+    "Seleção determinística da frase por id estável da candidatura, grupo e evento, sem consumir RNG da simulação; persistência existente prevalece.",
+    "Não mudar frase ao rolar, re-renderizar, trocar de aba ou abrir o save sem mudança real de estado.",
+    "Não usar atraso como rejeição nem atribuir motivo factual sem existir no estado real."
+  ]
+}

@@ -33,6 +33,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42})
 	game.state.dia = 8
 	game.state.emprego = {"candidatura": "daily", "empresa": "Codeify IT Services", "contrato": "PJ remoto", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	game.state.minuto = 540
 	cena = load("res://scenes/trabalho/trabalho.tscn").instantiate()
 	root.add_child(cena)

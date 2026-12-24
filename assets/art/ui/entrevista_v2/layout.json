@@ -1,0 +1,52 @@
+{
+  "versao": 2,
+  "viewport": [844, 390],
+  "area_util": [36, 24, 772, 338],
+  "coordenadas": "Rect2(x,y,w,h) em pixels lógicos; posição absoluta na tela. Filhos dentro do container local devem converter para coordenadas locais.",
+  "comum": {
+    "cabecalho": [38, 26, 768, 24],
+    "rodape": [38, 326, 768, 34],
+    "microfone": [42, 330, 42, 26],
+    "camera": [90, 330, 42, 26],
+    "encerrar": [138, 330, 42, 26],
+    "acao": [558, 330, 244, 26]
+  },
+  "introducao": {
+    "entrevistador": [38, 56, 538, 194],
+    "jogador": [584, 56, 222, 114],
+    "indicadores": [584, 178, 222, 72],
+    "dialogo": [38, 258, 768, 60]
+  },
+  "conversa": {
+    "entrevistador": [38, 56, 318, 170],
+    "jogador": [38, 234, 152, 84],
+    "indicadores": [198, 234, 158, 84],
+    "fala": [364, 56, 442, 62],
+    "respostas": [364, 126, 442, 192],
+    "altura_min_resposta": 42,
+    "separacao_respostas": 6
+  },
+  "encerramento": {
+    "entrevistador": [38, 56, 444, 194],
+    "jogador": [490, 56, 118, 116],
+    "indicadores": [616, 56, 190, 116],
+    "status": [490, 180, 316, 70],
+    "dialogo": [38, 258, 768, 60]
+  },
+  "tipografia": {
+    "fonte": "VT323 existente no jogo; Press Start 2P apenas se couber",
+    "titulos_px": 18,
+    "texto_px": 16,
+    "rotulos_px": 14,
+    "minima_px": 13,
+    "margem_interna_px": 8
+  },
+  "renderizacao": {
+    "filtro": "nearest",
+    "cenarios": "cover central via TextureRect stretch KEEP_ASPECT_COVERED e clip do tile. Não distorcer proporção.",
+    "paper_doll": "Contêiner clip_contents=true apenas no tile da webcam; enquadrar rosto e busto pela âncora de cabeça, não redimensionar cabeça/corpo separadamente; preservar aparência real.",
+    "placa_empresa": "Não gravar texto no cenário. Placa do escritório em UV aproximado [0.20,0.11,0.32,0.20]; converter após cover e ocultar se recortada. Nome sempre no cabeçalho.",
+    "barras": "TextureProgressBar ou ProgressBar real, min 0 max 100, valor único para barra e numeral.",
+    "respostas": "ScrollContainer vertical se texto exceder espaço, com quatro Botões reais, largura expandida, quebra de linha e altura mínima 42."
+  }
+}

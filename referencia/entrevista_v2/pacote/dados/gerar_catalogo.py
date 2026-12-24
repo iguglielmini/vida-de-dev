@@ -1,0 +1,62 @@
+"""Sementes editoriais: não são o banco completo nem a regra de contratação."""
+from pathlib import Path
+import json
+def node(id,q,choices):
+    return {"id":id,"fala":q,"opcoes":[{"id":f"{id}_{i+1}","texto":t,"impressao":p,"reacao":r,"proximo":n} for i,(t,p,r,n) in enumerate(choices)]}
+def graph(id,stack,niveis,perfil,root,branches):
+    return {"id":id,"especializacao":stack,"senioridades":niveis,"perfil":perfil,"inicio":root["id"],"nos":[root,*branches]}
+def opts(a,b,c,d):
+    return [a,b,c,d]
+def end(t,p,r):return (t,p,r,None)
+g=[]
+g.append(graph("backend_incidente","backend",["pleno","senior"],"tech_lead",node("inicio","O banco atingiu CPU de 95% após o deploy. O p95 dobrou, mas a fila ainda está estável. Qual seu primeiro passo?",opts(
+("Verificaria métricas por query e mudanças do deploy, com rollback preparado.",5,"Boa. O dashboard não é só decoração.","diagnostico"),
+("Reverteria o deploy e investigaria com o serviço estabilizado.",4,"Pragmático. E se o rollback afetar o esquema?","rollback"),
+("Escalaria a instância temporariamente para ganhar tempo.",2,"Comprar tempo custa dinheiro, mas pode ajudar.","diagnostico"),
+("Ativaria cache nas leituras quentes antes de analisar a versão.",-1,"Pode mitigar, mas precisamos garantir consistência.","diagnostico"))),[
+node("diagnostico","Uma consulta nova faz varredura em uma tabela grande. O índice aumenta custo das escritas. O que você propõe?",opts(end("Validar o plano com dados representativos e comparar índice, reescrita e custo de escrita.",5,"Agora sim, decisão baseada em evidência."),end("Criar índice parcial com base no padrão das consultas e medir.",4,"Bom candidato, se o predicado for estável."),end("Cachear por cinco minutos, medindo taxa de acerto.",1,"Depende da tolerância a dados desatualizados."),end("Criar índices individuais nas colunas filtradas, priorizando a redução imediata de leituras.",-3,"O banco pediu férias."))),
+node("rollback","A migração adicionou coluna obrigatória e a versão antiga escreve sem ela. Como voltar com segurança?",opts(end("Testar rollback compatível ou hotfix; aplicar estratégia expand/contract na próxima.",5,"Boa, sem destruir dados para salvar o deploy."),end("Tornar a coluna temporariamente nullable com validação e reconciliar depois.",3,"Pode ser válido com cuidado."),end("Manter versão nova e desviar tráfego da operação afetada.",2,"Mitigação útil, mas depende da rota."),end("Restaurar o último snapshot disponível e reabrir a aplicação enquanto a conciliação ocorre em segundo plano.",-3,"Isso compra um incidente maior.")))
+]))
+g.append(graph("front_estado","front",["junior","pleno"],"tech_lead",node("inicio","A busca de produtos pisca resultados antigos quando alguém digita rápido. Qual a primeira correção?",opts(
+("Usaria debounce para reduzir chamadas e mediria a experiência.",2,"Menos chamadas, mas respostas ainda podem inverter.","corrida"),
+("Cancelaria requisições anteriores e descartaria respostas fora de ordem.",5,"Boa. Sem briga de promises.","corrida"),
+("Manteria cache por termo e mostraria o estado de carregamento.",3,"Melhora percepção se a chave estiver correta.","cache"),
+("Enfileiraria a consulta mais recente até a requisição atual terminar, para evitar concorrência.",-2,"A UX foi fazer um café.","cache"))),[
+node("corrida","A busca pode demorar pouco, falhar ou responder fora de ordem mesmo com cancelamento. Como garantir o resultado certo?",opts(end("Associar uma identidade à consulta e só aplicar a resposta da consulta atual.",5,"Isso protege o estado."),end("Usar uma biblioteca de queries com chave por termo e comportamento de cancelamento.",4,"Ótimo se estiver bem configurada."),end("Ignorar o cancelamento e usar debounce mais longo.",0,"Ainda não resolve a corrida."),end("Serializar as requisições no componente e processar cada resposta, mantendo o feedback de carregamento.",-3,"O usuário digitou React e recebeu COBOL."))),
+node("cache","Um produto muda de preço; o cache ainda mostra o preço antigo. Como tratar?",opts(end("Definir validade coerente, invalidar nas mutações e reconciliar preço no checkout.",5,"Boa separação entre catálogo e preço final."),end("Revalidar quando a tela ganha foco.",3,"Ajuda em parte."),end("Reduzir o TTL global a poucos segundos.",1,"Pode aumentar carga sem garantir consistência."),end("Fixar o preço da sessão a partir do cache e deixar o serviço de pagamentos validar o valor final.",-3,"O financeiro entrou na call.")))
+]))
+g.append(graph("devops_canary","devops",["senior"],"arquiteto",node("inicio","Um canário com 5% de tráfego tem p95 15% maior, mas sem erros. O SLO tem folga. A diretoria quer promover. Você faria o quê?",opts(
+("Investigaria a distribuição por rota e coorte, mantendo canário até entender a regressão.",5,"A pressa não é métrica de observabilidade.","metricas"),
+("Promoveria em etapas pequenas com guardrails e rollback automático.",4,"Válido se os guardrails cobrirem a diferença.","guardrails"),
+("Manteria o canário até ter uma janela representativa de tráfego.",3,"Prudente, mas cuidado com a janela inútil.","metricas"),
+("Promoveria tudo por não haver erros nem violação atual do SLO.",-1,"A ausência de alerta não garante saúde.","guardrails"))),[
+node("metricas","A regressão só aparece para clientes com payloads grandes. O que mede?",opts(end("Latência por tamanho de payload, rota, saturação de recursos e comparação com controle.",5,"Agora temos uma hipótese mensurável."),end("Percentis e CPU agregados com comparação de versão.",2,"A agregação pode esconder o segmento."),end("Aumentar o tamanho da amostra sem segmentar.",1,"Amostra maior, mesma cegueira."),end("Usar a taxa de erros e o throughput como critério principal, já que o SLO global está saudável.",-3,"O tempo de resposta também importa."))),
+node("guardrails","O banco tem migração irreversível e o deploy precisará de rollback rápido. Qual estratégia?",opts(end("Separar migração em fases compatíveis, testar rollback do app e estabelecer critérios de parada.",5,"Boa: rollback não é viagem no tempo."),end("Fazer feature flag e desativar o comportamento novo quando necessário.",3,"Ajuda se esquema e código forem compatíveis."),end("Aumentar o timeout dos health checks.",-1,"Não torna a migração reversível."),end("Criar snapshot antes do deploy e usar sua restauração como procedimento principal de rollback.",-3,"E as escritas entre snapshot e incidente?")))
+]))
+g.append(graph("ia_rag","ia",["pleno","senior"],"tech_lead",node("inicio","O RAG acerta perguntas simples, mas inventa detalhes quando o contexto é insuficiente. Qual sua prioridade?",opts(
+("Avaliar retrieval e respostas com conjunto rotulado; definir abstinência quando falta evidência.",5,"Boa. A IA não precisa fingir que leu o livro.","retrieval"),
+("Melhorar o prompt para exigir citações e limitar a resposta ao contexto.",3,"Ajuda, mas não garante que os trechos sustentem a resposta.","resposta"),
+("Aumentar o top-k de documentos recuperados.",1,"Talvez mais contexto, talvez mais ruído.","retrieval"),
+("Trocar por um modelo maior mantendo a recuperação atual.",-1,"Pode mascarar a falha de retrieval.","resposta"))),[
+node("retrieval","A busca top-k recupera muitos trechos parecidos de uma única fonte. Como testar uma melhoria?",opts(end("Medir recall e precisão por pergunta e comparar diversificação, reranking e chunking.",5,"Experimento com métrica, não hype."),end("Adicionar reranker e medir custo e latência.",4,"Boa hipótese."),end("Aumentar chunk até caber o documento inteiro.",0,"Pode ajudar em casos, mas traz ruído."),end("Manter uma lista prioritária de fontes, dando preferência fixa a elas independentemente do tipo de pergunta.",-3,"Não escala nem mede o sistema."))),
+node("resposta","O modelo cita trechos corretos, mas a conclusão não está sustentada. Como tratar?",opts(end("Avaliar suporte de cada afirmação, calibrar abstinência e retornar evidências verificáveis.",5,"Citação decorativa não vale."),end("Limitar tamanho da resposta e pedir uma justificativa ancorada.",2,"Pode reduzir afirmações, mas não valida suporte."),end("Ajustar temperatura e repetir as perguntas.",1,"Pode revelar variância, não resolve fundamentação."),end("Confiar na avaliação automática da presença de citações como critério principal de qualidade.",-3,"A transparência pediu demissão.")))
+]))
+g.append(graph("qa_regressao","qa",["estagiario","junior"],"qa_lead",node("inicio","Você tem uma hora para testar checkout antes do release. O pagamento e o cupom mudaram. Como prioriza?",opts(
+("Teste de fluxo principal e falhas de pagamento/cupom com foco no risco financeiro.",5,"O QA não é oráculo, mas prioriza risco.","pagamento"),
+("Rodaria a automação existente e investigaria falhas relevantes.",3,"Bom, mas a automação cobre o código novo?","cobertura"),
+("Exploraria principalmente os cenários que sofreram alterações.",4,"Boa ideia; inclua as integrações críticas.","cobertura"),
+("Distribuiria o tempo igualmente entre todas as telas.",-1,"O risco não é distribuído igualmente.","pagamento"))),[
+node("pagamento","O cliente clica duas vezes em Pagar e a tela fica carregando. O que valida?",opts(end("Verificar se só houve uma cobrança, estado do pedido e recuperação de erro.",5,"Excelente. O dinheiro importa."),end("Verificar botão desabilitado e resposta visual.",2,"É importante, mas não suficiente."),end("Reproduzir uma vez e comparar logs.",3,"Boa investigação, amplie o cenário."),end("Validar o estado do pedido e a mensagem no front, deixando a conciliação de cobranças para a rotina financeira.",-3,"O cartão do cliente discorda."))),
+node("cobertura","O teste automatizado passa, mas não há caso de cupom expirado. O que faz?",opts(end("Criar caso de fronteira com data controlada e verificar valor final e mensagem.",5,"Verificável e reprodutível."),end("Testar manualmente e registrar evidência para automatizar depois.",4,"Ótimo dentro da restrição de tempo."),end("Testar apenas cupom válido, já coberto.",0,"Não aumenta a cobertura do risco."),end("Aprovar a partir do teste de cupom válido e revisar os critérios de expiração após o lançamento.",-3,"QA foi promovido a gerador de incidentes.")))
+]))
+g.append(graph("comportamental_prazo","comportamental",["estagiario","junior","pleno","senior"],"rh",node("inicio","Uma entrega está atrasada e o PO quer uma previsão antes de entender o tamanho do problema. Como responde?",opts(
+("Informaria o risco, explicaria as incertezas e proporia um novo checkpoint curto.",5,"Transparência. Uma espécie ameaçada.","negociacao"),
+("Pediria tempo para investigar e retornaria com opções de prazo e escopo.",4,"Bom, combine quando dará retorno.","negociacao"),
+("Daria faixa aproximada com as premissas que conheço hoje.",3,"Pode ajudar se for explicitamente provisória.","pressao"),
+("Aceitaria o prazo original e tentaria compensar com horas extras.",-2,"O boleto bate ponto, mas você não deveria viver no trabalho.","pressao"))),[
+node("negociacao","O PO aceita diminuir escopo, mas não sabe o que tirar. Como decide?",opts(end("Identificar valor, dependências e riscos com o time, negociando um recorte útil.",5,"Boa decisão colaborativa."),end("Entregar primeiro o fluxo principal sem funcionalidades acessórias.",4,"Bom recorte se for validado."),end("Retirar as tarefas que levam mais tempo.",1,"Tempo não é o único critério."),end("Manter o escopo, concentrando revisão e testes apenas nas tarefas que o time julga mais complexas.",-3,"O bug vem de brinde."))),
+node("pressao","Seu gestor pede uma data única para levar ao cliente. Ainda há dependência externa. O que faz?",opts(end("Dar previsão condicionada, explicitar risco e combinar nova confirmação.",5,"Compromisso honesto."),end("Propor uma entrega parcial independente para ter data concreta.",4,"Boa redução de risco."),end("Adicionar uma margem arbitrária grande.",0,"Uma margem sem premissa não serve muito."),end("Transmitir a data mais otimista informada pelo fornecedor, assumindo que a integração será imediata.",-3,"O futuro não aceitou a reunião.")))
+]))
+file=Path(__file__).with_name("entrevistas-piloto.json")
+file.write_text(json.dumps({"schema_version":1,"idioma":"pt-BR","escopo":"piloto editorial, não catálogo completo","especializacoes":["front","backend","devops","ia","qa","comportamental"],"min_impressao":-3,"max_impressao":5,"entrevistas":g},ensure_ascii=False,indent=2)+'\n')
+print(len(g),"árvores",sum(len(x["nos"]) for x in g),"nós")

@@ -142,8 +142,16 @@ static func pulsar(no: CanvasItem, minimo := PULSO, periodo := 0.7) -> Tween:
 
 
 ## Entrada de uma tela: desliza alguns pixels e acende. Parada com reduzir movimento.
+## A posição de repouso fica guardada no nó: abrir de novo no meio da animação
+## (Enter e Esc rápidos) não acumula deslocamento.
 static func entrar(no: Control, de := Vector2(0, 6)) -> void:
-	var destino := no.position
+	if no.has_meta("_tween_entrar"):
+		var anterior: Variant = no.get_meta("_tween_entrar")
+		if anterior is Tween and (anterior as Tween).is_valid():
+			(anterior as Tween).kill()
+	var destino: Vector2 = no.get_meta("_pos_repouso", no.position)
+	no.set_meta("_pos_repouso", destino)
+	no.position = destino
 	if not no.is_inside_tree() or sem_movimento(no):
 		no.modulate.a = 1.0
 		return
@@ -152,6 +160,7 @@ static func entrar(no: Control, de := Vector2(0, 6)) -> void:
 	var t := no.create_tween().set_parallel()
 	t.tween_property(no, "position", destino, DURACAO_TROCA).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(no, "modulate:a", 1.0, DURACAO_TROCA)
+	no.set_meta("_tween_entrar", t)
 
 
 ## Pulo de confirmação (candidatura enviada).

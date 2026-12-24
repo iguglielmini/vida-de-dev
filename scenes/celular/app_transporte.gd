@@ -10,7 +10,6 @@ func subtitulo() -> String:
 	return Finance.formatar_moeda(Game.state.saldo, Game.state.moeda)
 
 func montar() -> void:
-	clip_contents = true
 	if not Settings.reduzir_movimento:
 		modulate.a = 0.0
 		create_tween().tween_property(self, "modulate:a", 1.0, 0.18)

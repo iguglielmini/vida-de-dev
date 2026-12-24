@@ -62,6 +62,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42, "origem": "autodidata"})
 	game.state.dia = 8
 	game.state.emprego = {"candidatura": "a", "empresa": "Consultoria de Reuniões Intermináveis e Sistemas Corporativos", "contrato": "CLT remoto", "inicio_dia": 1, "salario": 270000, "pagamento": "clt"}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	game.state.minuto = 540
 	await abrir()
 	await apertar("Iniciar expediente")
@@ -73,7 +74,7 @@ func rodar() -> void:
 	verificar(game.state.trabalho["jornada"]["fase"] == "quadro", "daily abre quadro")
 	limites()
 	await captura("quadro")
-	await apertar("A fazer")
+	await apertar("T-") # Expediente V2: card com código e pontos
 	await captura("desafio")
 	var dados: Dictionary = JSON.parse_string(JSON.stringify(game.state.to_dict()))
 	game.state = GameState.from_dict(dados)
@@ -85,7 +86,7 @@ func rodar() -> void:
 	if d.has("opcoes") and d.has("correta"):
 		await apertar(str(d["opcoes"][int(d["correta"])]))
 		await apertar("Executar")
-		await apertar("Revisão")
+		await apertar("T-") # correta conclui; abre o próximo card
 		d = game.state.trabalho["jornada"].get("desafio", {})
 		if d.has("opcoes") and d.has("correta"):
 			await apertar(str(d["opcoes"][int(d["correta"])]))
@@ -98,6 +99,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42})
 	game.state.dia = 8
 	game.state.emprego = {"candidatura": "b", "empresa": "Firma Presencial", "contrato": "PJ presencial", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	game.state.minuto = 480
 	for i in 100:
 		game.state.semente = i
@@ -140,7 +142,7 @@ func rodar() -> void:
 	app._comprar("bicicleta")
 	verificar(game.state.veiculos.has("bicicleta"), "garagem compra bicicleta")
 	verificar(game.state.saldo == saldo - Transporte.preco(game.state, "bicicleta"), "compra debita uma vez")
-	verificar(app.get_child(0).size.x <= 548, "garagem cabe no celular")
+	verificar(app.get_child(0).size.x <= 536, "garagem cabe no celular")
 	celular.queue_free()
 	await process_frame
 	# Reduzir movimento mantém pose e cenário parados.

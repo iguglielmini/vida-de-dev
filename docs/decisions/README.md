@@ -22,7 +22,7 @@ Antes de implementar, leia o [ADR 0014](0014-escopo-e-evolucao-do-jogo.md) e con
 | [0012](0012-melhorias-e-debito-tecnico.md) | Melhorias e débito técnico do repositório | Transversal | PROPOSTO |
 | [0013](0013-linkadao-v1.md) | Linkadão V1: catálogo de empresas fictícias e app de vagas | V1 | PROPOSTO |
 | [0014](0014-escopo-e-evolucao-do-jogo.md) | Escopo e evolução do produto: V1, V2 e V3 | Transversal | CONFIRMADO |
-| [0015](v1/0015-progressao-origens-e-atributos.md) | Progressão RPG: origens, atributos, XP e níveis | V1 | parte CONFIRMADA, parâmetros PROPOSTOS |
+| [0015](v1/0015-progressao-origens-e-atributos.md) | Progressão RPG: origens, atributos, XP e níveis | V1 | regras CONFIRMADAS; efeitos PENDENTES; execução CANDIDATA (Evolução V1) |
 | [0016](v1/0016-financiamento-e-economia.md) | Financiamento estudantil e economia da formação | V1 | valor CONFIRMADO, operação PROPOSTA |
 | [0017](v1/0017-recrutamento-entrevista-e-estagio.md) | Recrutamento: atributos na entrevista, origem e estágio | V1 | parte CONFIRMADA, fórmula PROPOSTA |
 | [0018](v1/0018-remoto-e-minigames.md) | Trabalho remoto, minigames e senioridade | V1 | escopo CONFIRMADO, modelo PROPOSTO |
@@ -30,6 +30,9 @@ Antes de implementar, leia o [ADR 0014](0014-escopo-e-evolucao-do-jogo.md) e con
 | [0020](v1/0020-vida-domestica-e-qualidade-visual.md) | Vida doméstica: moradias, mobília, pets e visual | V1 | direção CONFIRMADA, regras PROPOSTAS |
 | [0021](v2/0021-linkadao-rede-social.md) | Linkadão social: feed satírico fictício | V2 | PLANEJADO, não iniciar |
 | [0022](v3/0022-networking-e-reputacao.md) | Networking, indicações e reputação | V3 | PLANEJADO, não iniciar |
+| [0023](v1/0023-entrevista-v2-dialogos.md) | Entrevista V2: videochamada e conversa por diálogos | V1 | CONFIRMADO, execução candidata |
+| [0024](v1/0024-hud-e-controle-temporal.md) | HUD e controle temporal | V1 | CONFIRMADO, execução candidata |
+| [0025](v1/0025-expediente-v2.md) | Expediente V2: pontualidade, sprint, daily, reuniões, XP e Agenda | V1 | parâmetros CONFIRMADOS; lote 1 candidato |
 
 ## Governança
 

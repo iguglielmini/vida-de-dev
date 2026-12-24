@@ -4,6 +4,7 @@ func partida(area: String = "back") -> GameState:
 	var s := Simulation.nova_partida({"semente": 42})
 	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "teste", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(s)
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")
 	Trabalho.agir(s, "onboarding", 0)
@@ -24,21 +25,21 @@ func test_areas_tem_quatro_alternativas_e_persistem() -> void:
 		var copia := GameState.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
 		igual(copia.trabalho["jornada"]["desafio"], d)
 
-func test_parcial_cria_bug_revisao_corrige_sem_entrega_duplicada() -> void:
+func test_parcial_conclui_e_abre_card_de_dois_bugs_sem_entrega_duplicada() -> void:
 	var s := partida()
+	var total := int(s.trabalho["sprint"]["tarefas"].size())
 	Trabalho.agir(s, "tarefa", 0)
 	var d: Dictionary = s.trabalho["jornada"]["desafio"]
 	Trabalho.agir(s, "responder", int(d["parcial"]))
 	var tarefa: Dictionary = s.trabalho["sprint"]["tarefas"][0]
-	igual(tarefa["etapa"], "revisao")
-	verdadeiro(tarefa["bug"])
-	igual(s.trabalho["sprint"]["entregas"], 0)
-	Trabalho.agir(s, "tarefa", 0)
-	d = s.trabalho["jornada"]["desafio"]
-	Trabalho.agir(s, "responder", int(d["correta"]))
 	igual(tarefa["etapa"], "concluida")
-	verdadeiro(not tarefa["bug"])
+	verdadeiro(tarefa["bug"])
+	igual(tarefa["bugs"], 2)
 	igual(s.trabalho["sprint"]["entregas"], 1)
+	igual(s.trabalho["sprint"]["tarefas"].size(), total + 1)
+	var bug: Dictionary = s.trabalho["sprint"]["tarefas"][total]
+	igual(bug["tipo"], "bug")
+	igual(bug["pontos"], 2)
 	verdadeiro(Trabalho.agir(s, "responder", 0).is_empty())
 
 func test_poderes_niveis_uso_unico_e_eliminacoes_seguras() -> void:
@@ -70,18 +71,42 @@ func test_claudete_so_dados_no_maximo_e_progressao_limitada() -> void:
 	verdadeiro(Trabalho.agir(s, "poder", 3).is_empty())
 	s.stacks["dados"] = 5
 	verdadeiro(not Trabalho.agir(s, "poder", 3).is_empty())
-	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
-	for i in 6:
-		DesafiosTrabalho.aprender(s)
+	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida")
 	igual(s.stacks["dados"], 5)
 	var outro := partida("front")
 	outro.stacks["front"] = 5
 	Trabalho.agir(outro, "tarefa", 0)
 	verdadeiro(Trabalho.agir(outro, "poder", 3).is_empty())
-	outro.stacks["front"] = 0
-	for i in 3:
-		DesafiosTrabalho.aprender(outro)
-	igual(outro.stacks["front"], 1)
+
+func test_entregas_nao_aumentam_stack_legada() -> void:
+	# Lote 3: a regra de +1 stack a cada 3 entregas foi descontinuada; o valor antigo fica.
+	var s := partida("front")
+	s.stacks["front"] = 2
+	for id in [0, 1, 2, 3]:
+		s.trabalho["jornada"]["fase"] = "quadro"
+		s.minuto = 600
+		s.energia = 100
+		Trabalho.agir(s, "tarefa", id)
+		var d: Dictionary = s.trabalho["jornada"]["desafio"]
+		Trabalho.agir(s, "responder", int(d["correta"]))
+	igual(s.stacks["front"], 2)
+
+func test_poder_do_minigame_le_o_maior_entre_stack_e_evolucao() -> void:
+	var s := partida("dados")
+	if s.progressao.is_empty():
+		s.progressao = Progressao.criar("autodidata")
+	s.stacks["dados"] = 1
+	Trabalho.agir(s, "tarefa", 0)
+	var d: Dictionary = s.trabalho["jornada"]["desafio"]
+	igual(DesafiosTrabalho.nivel(s, d), 1)
+	s.progressao["atributos"]["ia"] = 60
+	igual(DesafiosTrabalho.nivel(s, d), 3, "IA 60 ÷ 20")
+	s.progressao["atributos"]["ia"] = 100
+	igual(DesafiosTrabalho.nivel(s, d), 5)
+	s.stacks["dados"] = 4
+	s.progressao["atributos"]["ia"] = 20
+	igual(DesafiosTrabalho.nivel(s, d), 4, "stack antiga maior continua valendo")
+	igual(s.stacks["dados"], 4, "atributo não vira stack")
 
 func test_prazo_resolve_fora_da_tela_e_nao_duplica_tempo() -> void:
 	var s := partida()
@@ -104,7 +129,7 @@ func test_migracao_v9_preserva_desafio_antigo_e_etapas() -> void:
 	var migrado := GameState.from_dict(JSON.parse_string(JSON.stringify(d)))
 	igual(migrado.trabalho["sprint"]["tarefas"][0]["etapa"], "andamento")
 	Trabalho.agir(migrado, "responder", 0)
-	igual(migrado.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
+	igual(migrado.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida")
 	igual(migrado.saldo, s.saldo)
 
 func test_stack_do_contrato_e_candidatura_e_cargo_antigo() -> void:
@@ -129,8 +154,9 @@ func test_pipeline_monta_tres_etapas_preserva_fluxo_e_acumula_bug() -> void:
 	Trabalho.agir(s, "responder", int(d["parcial"]))
 	igual(d["passo"], 2)
 	Trabalho.agir(s, "responder", int(d["correta"]))
-	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
+	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida", "etapa parcial na pipeline conclui com bug")
 	verdadeiro(s.trabalho["sprint"]["tarefas"][0]["bug"])
+	igual(s.trabalho["sprint"]["tarefas"][0]["bugs"], 2)
 
 func test_pode_responder_bloco_ja_iniciado_perto_do_fim() -> void:
 	var s := partida()
@@ -139,7 +165,7 @@ func test_pode_responder_bloco_ja_iniciado_perto_do_fim() -> void:
 	var d: Dictionary = s.trabalho["jornada"]["desafio"]
 	Simulation.avancar_tempo(s, 40)
 	Trabalho.agir(s, "responder", int(d["correta"]))
-	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
+	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida")
 	igual(s.minuto, 1070)
 
 func test_tempo_extra_e_poderes_nao_recarregam_ao_salvar() -> void:

@@ -39,13 +39,22 @@ func _capturar(nome: String) -> void:
 
 
 func _limites(app: Control) -> void:
-	var area := Rect2(app.global_position, Vector2(548, 204))
+	var area := Rect2(app.global_position, Vector2(536, 204))
 	for nome in ["_acao", "_recusar", "_rodape"]:
 		var no: Control = app.get(nome)
 		_verificar(area.encloses(no.get_global_rect()), nome + " dentro do celular")
 	var rolagem: ScrollContainer = app.get("_corpo_rolagem")
 	_verificar(area.encloses(rolagem.get_global_rect()), "texto rola dentro do celular")
 	_verificar(rolagem.get_global_rect().end.y <= app.get("_rodape").global_position.y, "texto não cobre botões")
+
+
+func _dentro_de(no: Node, nome: String) -> bool:
+	var pai := no.get_parent()
+	while pai != null:
+		if pai.name == nome:
+			return true
+		pai = pai.get_parent()
+	return false
 
 
 func _rodar() -> void:
@@ -70,7 +79,7 @@ func _rodar() -> void:
 	_game.state = GameState.from_dict({"schema_version": 4})
 	_celular.abrir_app("vagas")
 	await _acomodar()
-	# Linkadão V1: o lado negativo e o requisito ficam no detalhe da vaga, não no cartão.
+	# Linkadão (V1 e V4): o lado negativo e o requisito ficam no detalhe da vaga, não no cartão.
 	var linkadao: Control = _celular._app
 	for vaga in _game.state.vagas:
 		linkadao.abrir_detalhe(vaga["id"])
@@ -81,7 +90,8 @@ func _rodar() -> void:
 		for rotulo in rotulos:
 			if rotulo.text == "Na prática: " + Catalogo.lado_negativo_da_vaga(vaga):
 				negativas += 1
-				_verificar(rotulo.get_theme_color("font_color") == Paleta.ROSA, "lado negativo em vermelho")
+				# Celular V4: o "Na prática" é alerta satírico, no bloco "Alertas" (borda lilás).
+				_verificar(_dentro_de(rotulo, "Alertas"), "lado negativo no bloco de alertas")
 			if str(rotulo.text) == str(vaga["requisito"]):
 				requisitos += 1
 		_verificar(negativas == 1, "cada vaga tem seu lado negativo")
@@ -203,7 +213,7 @@ func _verificar_abas_mensagens() -> void:
 	_verificar(app.get("_mostrar_lidas"), "nova mensagem não troca a aba")
 	_verificar(app.get("_aberta") == aberta, "nova mensagem não interrompe a leitura")
 	_verificar(app.get("_aba_nao_lidas").text == "Não lidas (2)", "nova mensagem entra em Não lidas")
-	var area := Rect2(app.global_position, Vector2(548, 204))
+	var area := Rect2(app.global_position, Vector2(536, 204))
 	for campo in ["_aba_nao_lidas", "_aba_lidas", "_rolagem_lista"]:
 		var controle: Control = app.get(campo)
 		_verificar(area.encloses(controle.get_global_rect()), campo + " cabe no celular")

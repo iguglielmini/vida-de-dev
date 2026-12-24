@@ -1,0 +1,246 @@
+{
+  "front": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/front.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "backend": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/backend.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "devops": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/devops.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "ia": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/ia.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "qa": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/qa.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "carisma": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/carisma.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "humor": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/humor.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "energia": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/energia.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "level_up": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/level_up.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "mais": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/mais.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "confirmar": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/confirmar.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "aviso": {
+    "arquivo": "assets/art/ui/evolucao_v1/icones/aviso.png",
+    "tamanho": [
+      32,
+      32
+    ],
+    "tipo": "icone"
+  },
+  "moldura_inicial": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/moldura_inicial.png",
+    "tamanho": [
+      96,
+      64
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "grupo_hard": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/grupo_hard.png",
+    "tamanho": [
+      64,
+      40
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "grupo_pessoal": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/grupo_pessoal.png",
+    "tamanho": [
+      64,
+      40
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "linha_atributo": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/linha_atributo.png",
+    "tamanho": [
+      64,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_ouro": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/botao_ouro.png",
+    "tamanho": [
+      40,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_ouro_hover": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/botao_ouro_hover.png",
+    "tamanho": [
+      40,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_ouro_pressed": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/botao_ouro_pressed.png",
+    "tamanho": [
+      40,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_neutro": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/botao_neutro.png",
+    "tamanho": [
+      40,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "botao_desabilitado": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/botao_desabilitado.png",
+    "tamanho": [
+      40,
+      32
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "trilho_xp": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/trilho_xp.png",
+    "tamanho": [
+      64,
+      14
+    ],
+    "tipo": "9patch",
+    "margens_9patch": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "preenchimento_xp": {
+    "arquivo": "assets/art/ui/evolucao_v1/componentes/preenchimento_xp.png",
+    "tamanho": [
+      12,
+      8
+    ],
+    "tipo": "icone"
+  }
+}

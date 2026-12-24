@@ -1,5 +1,97 @@
 # Registro
 
+## 2026-12-24 — Expediente V2, lote 3: daily, reuniões e XP candidatos
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md) e revisão no [0015](decisions/v1/0015-progressao-origens-e-atributos.md). Sem schema novo.
+
+- Fim do +1 stack a cada 3 entregas. Stacks antigas preservadas; poderes do minigame leem o maior entre stack e atributo ÷ 20.
+- 50 XP por ponto de atividade concluída, uma vez por card; bug e trabalho antigo não pagam. Toast de XP e de nível na área segura central (`ui/toast_progresso.gd`).
+- Daily: ações longas param na chamada, relógio parado durante a reunião, convite com empresa e participantes, opção "Não participar", minigame preservado.
+- Onboarding, daily, ausência e call do colega como videochamada no estilo da Entrevista V2 (`ui/videochamada_trabalho.gd`).
+- Ajustes após a revisão: Adiar 5 min só uma vez por daily; saldo da ação interrompida retoma depois da daily; resultado, bug e XP uma vez após save/load; distribuição inicial pendente bloqueia o expediente; adaptadores Mobile→Front-end e Dados→IA documentados, sem conversão.
+- Testes: `tests/test_expediente_lote3.gd` e `tests/verificar_expediente_lote3.gd` (novos); `test_desafios_trabalho`, `test_agenda_trabalho`, `verificar_posto_v1` e `verificar_posto_v2a` ajustados.
+
+## 2026-12-24 — Expediente V2, lote 2: quadro de sprint candidato
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md). Sem mudança de schema (15); sprint antiga é convertida ao abrir.
+
+- Sprint de 10 dias úteis com features e atividades em pontos Fibonacci (`core/quadro_sprint.gd`). A soma das atividades fecha a pontuação da feature.
+- Um desafio decide o card: correta conclui; parcial conclui e abre bug de 2 pontos; errada não conclui e abre bug de 10 pontos. Mesma regra no card de bug. Retrabalho somado à parte.
+- 45 desafios novos por stack e senioridade (`data/expediente_v2/desafios.json`); cards pares mantêm os minigames visuais antigos.
+- Quadro do desktop redesenhado: cabeçalho com empresa, sprint, feature, prazo, daily e nível; colunas com soma de pontos e rolagem própria; indicadores no rodapé.
+- Testes: `tests/test_sprint_v2.gd` (novo) e `tests/verificar_quadro_sprint.gd` (novo). `test_trabalho`, `test_desafios_trabalho` e `verificar_desktop` atualizados para a regra aprovada (correta conclui sem revisão).
+
+## 2026-12-24 — Expediente V2, lote 1: pontualidade candidata
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md). Sem mudança de save (schema 15).
+
+- Causa raiz: o relógio voltava a andar ao abrir o celular e ao entrar na cena do expediente, e o remoto só podia iniciar no minuto exato; a navegação virava atraso.
+- Janela de entrada de 30 minutos de jogo (`Trabalho.JANELA_ENTRADA`). Entrar na janela ou às 09:00 em ponto é pontual. Minuto efetivo registrado em `jornada.entrada_minuto`, uma vez.
+- Decisão de entrada congela o relógio em qualquer cena (`Trabalho.decisao_entrada_pendente`, sincronizada pela pausa automática `expediente` em `Game`). Modal global com Iniciar/Ir para o trabalho e "Agora não".
+- Remoto sem deslocamento; presencial mantém o aviso com 120 minutos e o atraso real do trajeto.
+- Testes: `tests/test_pontualidade.gd` e `tests/verificar_pontualidade.gd` (três velocidades). `verificar_hud_relogio` passou a esperar o aviso remoto às 08:30.
+
+## 2026-12-24 — HUD V1.1: redesign candidato
+
+A HUD da casa da primeira versão foi reprovada (molduras exageradas, componentes desproporcionais, indicadores cortados). Redesign pela especificação do proprietário, registrado no [ADR 0024](decisions/v1/0024-hud-e-controle-temporal.md#revisão-2026-12-24--hud-v11-redesign-visual). Sem mudança no relógio, na pausa, nas velocidades ou no save (schema 15).
+
+- Painéis leves (fundo azul-escuro, borda roxa de 1 px), sem a moldura do celular. Margens de 8 a 10 px.
+- Relógio 200×58: dia/noite, hora em dourado e data compacta com ano numa linha; Pausa, Normal, Rápido e Máximo na outra, só o ativo em dourado.
+- Indicadores 215×58: saldo verde à direita (encolhe até 14 px antes de cortar); energia, humor e estresse lado a lado com percentual e minibarra.
+- Rodapé: Celular, Dormir e Trabalhar com ícones de 16 px e 30 px de altura; selo dourado de mensagens no Celular no lugar de "Celular (n)" e da tremida.
+- `GameClock.formatar_data_compacta`, `TemaHudV1.painel_hud`/`aplicar_botao_tempo`/`aplicar_botao_rodape`/`aplicar_minibarra`, ícones `celular.png` e `trabalhar.png`.
+- Teste novo `tests/verificar_hud_v11.gd` (geometria, extremos, clique real, capturas 1× e 2×).
+
+## 2026-12-22 — HUD e controle temporal candidatos
+
+Candidata a aceite visual e funcional ([ADR 0024](decisions/v1/0024-hud-e-controle-temporal.md)). Sem campo novo no save (schema 15).
+
+- HUD da casa: dia, data, hora, ícone de dia/noite, quatro controles temporais, saldo, energia, humor e estresse com valores reais.
+- Relógio em `Game`: normal 1× (1 h = 60 s), rápido 1,5×, muito rápido 3×. Sem `Engine.time_scale`. Avanço minuto a minuto, acumulado preservado na troca de ritmo.
+- Pausa manual com modal JOGO PAUSADO. Opções voltam ao modal. Salvar e sair só depois de `salvar_ok()`.
+- Pausa automática para introdução, distribuição inicial, expediente, daily, entrevista, teste e fim do dia. Motivos centralizados em `Game`.
+- Rodapé da casa: Celular e Dormir. Pausar saiu do rodapé.
+- Preferência de velocidade em `Settings`, fora do save. Padrão: normal.
+- Testes: `test_game_clock.gd`, `verificar_hud_relogio.gd`. Suíte: 371 testes, 0 falharam (baseline 370).
+
+## 2026-12-22 — Home do celular sem pontos de página
+
+A paginação da home mostra só "1 / 2" entre as setas. Os pontos ao lado do indicador saíram.
+
+## 2026-12-22 — Evolução V1 candidata (progressão RPG)
+
+Candidata a aceite visual e funcional ([ADR 0015](decisions/v1/0015-progressao-origens-e-atributos.md), revisado por merge com o adendo do pacote, que o chamava de "0014"). Sem mudança de economia, entrevista, teste técnico, desafios, stacks legadas ou relógio.
+
+- Pacote `vida-de-dev-evolucao-v1-assets.zip`: só `assets/art/ui/evolucao_v1/` entra no jogo. Mockups, adendo, política candidata e validação em `referencia/evolucao/v1/`; prova isolada rodada em `_arquivo_local/temporarios/evolucao_v1_prova/` (618 checagens e 23 texturas, 0 falhas); `tools/validar_evolucao_v1.py` (350 verificações, 0 falhas). ZIP arquivado em `_arquivo_local/pacotes/importados/`.
+- Domínio `core/progressao.gd`: nível 1–100, curva 50×L×(L−1), +1 técnico e +1 livre por nível, oito atributos 1–100, ponto permanente, ID de operação sequencial contra duplo toque e replay, XP uma vez por evento. `Game.atribuir_ponto`, `comecar_carreira` e `conceder_xp` só confirmam depois de gravar.
+- Save schema 15: campo `progressao` (decisão do proprietário: separado de `s.stacks`, que continua 0–5 com os consumidores). Save do schema 14 entra no nível da origem, com 0 pontos e sem a distribuição inicial.
+- "Defina suas habilidades" (`ui/evolucao_v1/gate_habilidades.gd`) depois da chegada, concluída ou pulada, ou ao carregar um save pendente. Relógio, celular, sono, piso e Esc bloqueados. Confirmação por ponto, sem "−".
+- App Evolução (`scenes/celular/app_evolucao.gd`) na página 2 do celular; Estudos continua planejado.
+- Dívida da Faculdade mantida na regra do código (decisão do proprietário); ajustes −3/−4 de origem na entrevista não existem no código e não foram criados.
+- Testes: `test_progressao.gd` (13), `verificar_evolucao.gd`, `gravar_evolucao_v1.gd`, apoio `tests/apoio_progressao.gd` para os verificadores que abrem a casa. Asserções de schema 14 passaram a 15. Suíte: 370 testes, 0 falharam (baseline 357).
+
+## 2026-12-22 — Entrevista V2 candidata
+
+Candidata a aceite visual e funcional ([ADR 0023](decisions/v1/0023-entrevista-v2-dialogos.md)). Sem mudança de save (schema 14), economia, contrato ou Linkadão social.
+
+- Pacote `vida-de-dev-entrevista-v2-assets.zip` integrado de forma seletiva: só `assets/art/ui/entrevista_v2/` entra no jogo; mockups e documentos do pacote em `referencia/entrevista_v2/`. ZIP arquivado em `_arquivo_local/pacotes/importados/`.
+- Cena `scenes/entrevista/` reescrita como videochamada em notebook: conectando, apresentação, conversa e encerramento. Alternativas são botões reais (≥ 42 px, texto quebrável), impacto oculto até a escolha, Encerrar com confirmação. Bustos Paper Doll por âncoras. Microfone e câmera só simulados. Tema `TemaEntrevistaV2`.
+- Motor `core/dialogo_entrevista.gd` e `data/entrevista_v2/dialogos.json` (17 árvores, 188 alternativas, ids estáveis, delta −3..+5, ordem embaralhada por semente, escolha atômica por id).
+- Balanceamento escolhido pelo proprietário: 7 respostas (`PERGUNTAS_ENTREVISTA` 5 → 7), delta 1:1, nervoso derivado do delta. Davi e Caio trocam cabelo `baguncado` por `curto` para ter Paper Doll.
+- Resultado pelo `ProcessoSeletivo`: aprovado vira proposta, nunca "Contratado". "Voltar ao Linkadão" reabre o celular em Candidaturas (`Game.retorno_celular`, fora do save).
+- Testes: `tests/test_dialogo_entrevista.gd` e `tests/verificar_entrevista_v2.gd` (entrada real, capturas 1× e 2×, GIF). Suíte: 357 testes, 0 falharam. Rollback em `referencia/entrevista_v2/rollback_v1/`.
+
+## 2026-12-21 — Celular V4 e Linkadão V4
+
+Candidato a aceite em janela real. O V3 paisagem foi reprovado pelo proprietário e ficou só para rollback. Sem mudança de economia, save (schema 14), relógio, catálogo de empresas, habilidades, personagem ou regras de recrutamento.
+
+- Pacote `vida-de-dev-celular-v4-linkadao-assets.zip` integrado de forma seletiva: `assets/art/ui/celular_v4/` (molduras, 15 ícones, 12 glifos, manifesto), tema em `ui/celular_v4/tema_celular_v4.gd`, frases em `data/linkadao/frases_candidaturas_v4.json`, referências em `referencia/celular/v4/`. A prova isolada não entrou. `tools/validar_celular_v4.py` aceita o layout do repositório.
+- Celular: telefone retrato fixo em (624,18), home sempre interativa, um painel único em (20,18,584,354) que troca de conteúdo, Esc em camadas, confirmação modal acima de tudo, reduzir movimento sem transição. Home sem Dormir (a quitinete mantém o botão).
+- Quitinete: HUD escondido durante a consulta e restaurado ao fechar, com foco no botão Celular.
+- Linkadão: Vagas, Detalhe, Candidaturas e detalhe da candidatura no mesmo painel. Candidatura com confirmação; Cancelar não muda nada; uma chamada a `Linkadao.candidatar`. Status com rótulo real e grupo visual (`StatusCandidaturaV4`): proposta não é contratado, ghosting não é rejeição, etapas fora dos grupos ficam neutras. Frase estável por hash, sem RNG da partida.
+- Testes: `tests/test_celular_v4.gd` novo; `tests/verificar_linkadao.gd` reescrito para o V4 (a versão V1 está em `referencia/linkadao/v1_rollback/`); `tests/verificar_regressoes.gd` usa a largura 552 do manifesto. Testes e captura do V3 foram para `referencia/celular/v3_rollback/tests/`, então a contagem da suíte muda. Captura: `tests/capturar_celular_v4.gd` e `tools/montar_gif_celular_v4.py`.
+- Lacuna: não há histórico de eventos da candidatura no save; o detalhe declara isso.
+
 ## 2026-12-21 — Celular V3 candidato
 
 Candidato a aceite visual. Sem mudança de save, economia ou IDs de app.

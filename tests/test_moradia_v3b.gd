@@ -95,7 +95,7 @@ func test_porta_fechada_bloqueia_o_vao() -> void:
 
 
 func test_schema_e_economia_intactos() -> void:
-	igual(GameState.SCHEMA_VERSION, 14, "schema 14")
+	igual(GameState.SCHEMA_VERSION, 15, "schema 15 (progressão)")
 	var s := GameState.new()
 	verdadeiro(not s.to_dict().has("chegada"), "chegada fora do save")
 	verdadeiro(not s.to_dict().has("porta"), "porta fora do save")

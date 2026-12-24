@@ -1,6 +1,7 @@
 extends Control
 ## Expediente completo; interface lê o estado e envia comandos ao autoload.
 var _computador: Control
+var _videochamada: Control
 var _conteudo: VBoxContainer
 var _scroll: ScrollContainer
 var _hud: Label
@@ -18,6 +19,9 @@ func _ready() -> void:
 		Game.novo_jogo()
 	if Consequencias.encerrado(Game.state):
 		Transicao.ir_para.call_deferred("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
+		return
+	if Progressao.gate_pendente(Game.state):
+		Transicao.ir_para.call_deferred("res://scenes/casa/casa.tscn")
 		return
 	$Fundo.color = Paleta.FUNDO_TERMINAL
 	Trabalho.preparar(Game.state)
@@ -55,11 +59,19 @@ func _ready() -> void:
 	_conteudo.add_theme_constant_override("separation", 6)
 	_scroll.add_child(_conteudo)
 	_computador = load("res://ui/computador_trabalho.gd").new()
-	_computador.position = Vector2(12, 48)
-	_computador.size = Vector2(820, 286)
+	# Faixa 46–74 do palco fica reservada ao toast de XP/nível (área segura).
+	_computador.position = Vector2(12, 76)
+	_computador.size = Vector2(820, 258)
 	_computador.agir.connect(_agir)
 	$Palco.add_child(_computador)
 	$Palco.move_child(_computador, $Palco.get_children().find(_scroll))
+	# Expediente V2, lote 3: reuniões como videochamada no estilo da Entrevista V2.
+	_videochamada = load("res://ui/videochamada_trabalho.gd").new()
+	_videochamada.name = "Videochamada"
+	_videochamada.position = Vector2(12, 48)
+	_videochamada.size = Vector2(820, 286)
+	_videochamada.agir.connect(_agir)
+	$Palco.add_child(_videochamada)
 	var rodape := HBoxContainer.new()
 	rodape.position = Vector2(12, 342)
 	rodape.size = Vector2(820, 36)
@@ -74,6 +86,7 @@ func _ready() -> void:
 	Game.tempo_mudou.connect(_relogio)
 	Game.evento.connect(_evento)
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
+	# A pausa "expediente" é sincronizada pelo Game: continua enquanto a entrada não for decidida.
 	_mostrar()
 	_relogio(Game.state)
 	Som.tocar_escritorio()
@@ -83,6 +96,8 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Game.rodando = false
+	Game.retomar(Game.MOTIVO_TRABALHO)
+	Game.retomar(Game.MOTIVO_EXPEDIENTE)
 	Som.parar_escritorio()
 
 func _notification(what: int) -> void:
@@ -91,7 +106,11 @@ func _notification(what: int) -> void:
 
 func _alternar_pausa() -> void:
 	_pausado = not _pausado
-	Game.rodando = not _pausado and Game.state.minuto < GameClock.FIM_DIA
+	if _pausado:
+		Game.pausar(Game.MOTIVO_TRABALHO, Game.TIPO_MANUAL)
+	else:
+		Game.retomar(Game.MOTIVO_TRABALHO)
+	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	_pausa.text = "Retomar" if _pausado else "Pausar"
 	_mostrar()
 
@@ -133,7 +152,10 @@ func _mostrar() -> void:
 	var conversa: bool = str(j.get("fase", "")) in ["daily", "justificativa", "onboarding", "interrupcao"]
 	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
 	_computador.visible = desktop and not _pausado and not conversa
-	_ambiente.visible = not desktop or conversa
+	_videochamada.visible = conversa and not _pausado and not s.emprego.is_empty()
+	if _videochamada.visible:
+		_videochamada.atualizar()
+	_ambiente.visible = (not desktop or conversa) and not _videochamada.visible
 	_local.visible = _ambiente.visible and not bool(_ambiente.get("mostra_posto"))
 	_scroll.visible = not quadro
 	_scroll.position = Vector2(264, 56) if not desktop or conversa else Vector2(24, 86)
@@ -150,7 +172,8 @@ func _mostrar() -> void:
 	if s.emprego.is_empty():
 		_texto("Você ainda não tem emprego. Confira o Linkadão.")
 		return
-	if quadro:
+	if quadro or _videochamada.visible:
+		_scroll.visible = not quadro and not _videochamada.visible
 		return
 	var h := Trabalho.horario(s)
 	_texto("%s às %s · confiança %d/100" % [GameClock.formatar_hora(int(h["inicio"])), GameClock.formatar_hora(int(h["fim"])), int(t.get("confianca", 60))], Paleta.AZUL_FOCO)
@@ -162,16 +185,22 @@ func _mostrar() -> void:
 		return
 	match fase:
 		"pronto":
+			var abre := int(h["inicio"]) - Trabalho.JANELA_ENTRADA
 			if Trabalho.remoto(s):
 				_texto("O escritório fica a uma cadeira de distância.")
-				_acao("Iniciar expediente", "iniciar", 0, s.minuto < int(h["inicio"]))
-				if s.minuto < int(h["inicio"]):
-					_texto("Pode entrar a partir das %s." % GameClock.formatar_hora(int(h["inicio"])))
+				_acao("Iniciar expediente", "iniciar", 0, not Trabalho.pode_iniciar(s))
+				if s.minuto < abre:
+					_texto("Pode entrar a partir das %s." % GameClock.formatar_hora(abre))
+				elif s.minuto <= int(h["inicio"]):
+					_texto("Entrando agora você chega no horário (até %s)." % GameClock.formatar_hora(int(h["inicio"])), Paleta.VERDE, 17)
 			else:
 				_texto("Escolha como ir ao escritório", Paleta.AMARELO, 24)
 				_transportes(false)
 				_acao("Pedir home office: 'vou receber o técnico da internet'", "home", 0,
 					int(t.get("pedido_dia", 0)) == s.dia or s.minuto >= int(h["inicio"]))
+			if Trabalho.decisao_entrada_pendente(s):
+				_texto("Relógio parado enquanto você decide.", Paleta.CINZA_CLARO, 16)
+				_acao("Agora não (o relógio volta a correr)", "adiar_entrada")
 		"trajeto":
 			_texto("Chegada prevista: %s" % GameClock.formatar_hora(int(j["chegada"])), Paleta.VERDE, 26)
 			_texto("O relógio segue no trajeto. Você pode usar o celular ou avançar até a chegada.")
@@ -235,14 +264,15 @@ func _quadro() -> void:
 	var t := s.trabalho
 	var j: Dictionary = t["jornada"]
 	var sprint: Dictionary = t["sprint"]
-	_texto("SPRINT %d · dia útil %d/%d · %d entregas" % [int(t["sprint_numero"]), int(sprint["decorridos"]) + 1, int(sprint["dias"]), int(sprint["entregas"])], Paleta.AMARELO, 22)
+	var ind := QuadroSprint.indicadores(sprint)
+	_texto("SPRINT %d · dia útil %d/%d · %d de %d pts" % [int(t["sprint_numero"]), int(sprint["decorridos"]) + 1, int(sprint["dias"]), int(ind["concluidos"]), int(ind["esforco"])], Paleta.AMARELO, 22)
 	_texto(AgendaTrabalho.descricao(s), Paleta.AZUL_FOCO, 18)
 	if AgendaTrabalho.pode_entrar(s):
 		_acao("Entrar na daily ▶", "entrar_daily")
 	elif j.get("agenda_daily", {}).get("status", "") in ["agendada", "adiada"]:
 		_acao("Aguardar chamada da daily", "esperar_daily")
 	_texto("ATIVIDADES DO DIA · minigames de solução e revisão", Paleta.PAPEL, 18)
-	_texto("A fazer → Em andamento → Revisão → Concluído", Paleta.CINZA_CLARO, 17)
+	_texto("A fazer → Em andamento / Revisão → Concluído · errou abre bug", Paleta.CINZA_CLARO, 17)
 	var barra := HBoxContainer.new()
 	_conteudo.add_child(barra)
 	_botao(barra, "Pausa · 15 min", _agir.bind("pausa", 0)).disabled = int(j["pausas"]) >= 2
@@ -264,7 +294,7 @@ func _quadro() -> void:
 	for tarefa in sprint["tarefas"]:
 		var etapa := str(tarefa["etapa"])
 		var nomes := {"a_fazer": "A fazer", "andamento": "Em andamento", "revisao": "Revisão", "concluida": "Concluído"}
-		_acao("%s · %s" % [nomes[etapa], tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or daily_proxima or s.energia < 10)
+		_acao("%s · %s · %d pt · %s" % [nomes[etapa], str(tarefa.get("codigo", "")), int(tarefa.get("pontos", 1)), tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or daily_proxima or s.energia < 10)
 
 func _transportes(volta: bool) -> void:
 	var s := Game.state

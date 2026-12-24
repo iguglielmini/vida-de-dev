@@ -28,6 +28,8 @@ func test_adiamento_e_save_chamam_apos_cinco_minutos() -> void:
 	igual(s.trabalho["jornada"]["agenda_daily"]["status"], "adiada")
 	verdadeiro(Simulation.avancar_tempo(s, 1).has("daily_convocada"))
 	igual(s.trabalho["jornada"]["agenda_daily"]["chamadas"], 2)
+	verdadeiro(Trabalho.agir(s, "adiar_daily").is_empty(), "adiar só uma vez por daily")
+	igual(int(s.trabalho["jornada"]["agenda_daily"]["adiamentos"]), 1)
 
 func test_perde_daily_e_precisa_explicar_ao_entrar() -> void:
 	var s := partida()

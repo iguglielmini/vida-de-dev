@@ -46,6 +46,7 @@ func _partida(minuto: int) -> void:
 
 
 func _casa() -> Control:
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	return casa

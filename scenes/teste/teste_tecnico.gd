@@ -29,6 +29,10 @@ var _terminou := false
 var _botoes: Array[Button] = []
 
 
+func _exit_tree() -> void:
+	Game.retomar(Game.MOTIVO_TESTE)
+
+
 func _ready() -> void:
 	if Game.state == null:
 		Game.novo_jogo() # rodar a cena direto no editor (F6)
@@ -43,6 +47,8 @@ func _ready() -> void:
 	_vaga.text = "%s · %s" % [_candidatura["empresa"], _candidatura["cargo"]]
 	_vaga.tooltip_text = _vaga.text
 	_apresentacao()
+	Game.rodando = false
+	Game.pausar(Game.MOTIVO_TESTE, Game.TIPO_AUTOMATICA)
 
 
 func _process(delta: float) -> void:

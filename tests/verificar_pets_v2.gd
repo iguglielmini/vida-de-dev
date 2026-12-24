@@ -161,6 +161,7 @@ func rodar() -> void:
 		"regiao_grupo": "brasil",
 		"regiao_lugar": "Paraíba",
 	})
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa)
 	await acomodar()
@@ -174,6 +175,7 @@ func rodar() -> void:
 	await acomodar()
 
 	game.state.pet = {"tipo": "peixe", "raca": "peixe", "nome": "Nemo"}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(root.get_node("Game").state)
 	var casa_peixe: Control = load("res://scenes/casa/casa.tscn").instantiate()
 	root.add_child(casa_peixe)
 	await acomodar()

@@ -38,6 +38,7 @@ func rodar() -> void:
 		game.state.dia = 8
 		game.state.emprego = {"candidatura": "desktop", "empresa": "Firma da Daily Eterna", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
 		game.state.stacks[area] = 5
+		load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 		game.state.minuto = 540
 		Trabalho.agir(game.state, "iniciar")
 		Trabalho.agir(game.state, "onboarding", 0)
@@ -73,7 +74,7 @@ func rodar() -> void:
 					await apertar(str(d["opcoes"][int(d["correta"])]))
 				await captura("pipeline-montada")
 			await apertar("Executar ▶")
-			verificar(game.state.trabalho["sprint"]["tarefas"][id]["etapa"] == "revisao", "execução do minigame: " + area)
+			verificar(game.state.trabalho["sprint"]["tarefas"][id]["etapa"] == "concluida", "execução do minigame: " + area)
 		if area == "dados":
 			game.state.minuto = 600
 			game.state.trabalho["jornada"]["fase"] = "quadro"
@@ -87,7 +88,7 @@ func rodar() -> void:
 			verificar(cena._computador._executando, "execução animada em andamento")
 			await create_timer(0.8).timeout
 			game.rodando = false
-			verificar(game.state.trabalho["sprint"]["tarefas"][1]["etapa"] == "revisao", "animação conclui uma única resposta")
+			verificar(game.state.trabalho["sprint"]["tarefas"][1]["etapa"] == "concluida", "animação conclui uma única resposta")
 			root.get_node("Settings").reduzir_movimento = true
 		cena.queue_free()
 		await process_frame
