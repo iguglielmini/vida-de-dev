@@ -81,12 +81,28 @@ static func _gastar(s: GameState, minutos: int, energia: int = 0, estresse: int 
 	s.energia = clampi(s.energia - energia, 0, 100)
 	s.estresse = clampi(s.estresse + estresse, 0, 100)
 	# Expediente V2, lote 3: ação que avança o relógio não atravessa a chamada da daily.
-	# Para no minuto da convocação (o convite abre e congela o relógio); o resto da ação é perdido.
+	# Para no minuto da convocação; o saldo de duração fica em jornada.saldo_acao e retoma
+	# depois da daily, sem perder nem duplicar minutos.
 	var limite := minuto_da_chamada(s)
 	if limite >= 0 and s.minuto < limite and s.minuto + minutos > limite:
-		_nota(s, "A daily chamou no meio do caminho. O resto fica para depois.")
-		return Simulation.avancar_tempo(s, limite - s.minuto)
+		var usado := limite - s.minuto
+		var j: Dictionary = s.trabalho.get("jornada", {})
+		j["saldo_acao"] = {"minutos": minutos - usado}
+		_nota(s, "A daily chamou no meio do caminho. O resto continua depois.")
+		return Simulation.avancar_tempo(s, usado)
 	return Simulation.avancar_tempo(s, minutos)
+
+
+## Consome o saldo de uma ação interrompida pela daily. Energia e estresse já foram
+## cobrados na primeira parte; aqui só o tempo restante anda.
+static func _retomar_saldo(s: GameState) -> Array[String]:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	var saldo: Dictionary = j.get("saldo_acao", {})
+	j.erase("saldo_acao")
+	var minutos := int(saldo.get("minutos", 0))
+	if minutos <= 0:
+		return []
+	return _gastar(s, minutos)
 
 ## Minuto em que a daily agendada ou adiada vai chamar hoje, ou -1.
 static func minuto_da_chamada(s: GameState) -> int:
@@ -108,6 +124,9 @@ static func _pagar_xp(s: GameState, card: Dictionary) -> Array[String]:
 	var quantidade := XP_POR_PONTO * maxi(1, int(card.get("pontos", 1)))
 	var r := Progressao.conceder_xp(s, quantidade, evento)
 	if not r["ok"]:
+		# Evento já creditado (save/load ou replay): marca o card e não paga de novo.
+		if str(r.get("motivo", "")) == "evento_repetido":
+			card["xp_pago"] = true
 		return []
 	card["xp_pago"] = true
 	s.trabalho["ultimo_xp"] = {"xp": quantidade, "card": str(card.get("codigo", "")), "de": int(r["de"]), "para": int(r["para"]), "minuto": s.minuto, "dia": s.dia}
@@ -156,6 +175,10 @@ static func atualizar(s: GameState) -> Array[String]:
 		_entrar(s, int(horario(s)["inicio"]))
 		eventos.append("trabalho_atualizado")
 	eventos.append_array(AgendaTrabalho.atualizar(s))
+	var status_daily := str(j.get("agenda_daily", {}).get("status", ""))
+	if j.has("saldo_acao") and status_daily in ["concluida", "recusada", "faltou", "dispensada"] \
+			and str(j.get("fase", "")) != "daily":
+		eventos.append_array(_retomar_saldo(s))
 	if j.get("fase", "") == "desafio" and j.get("desafio", {}).has("prazo") and s.minuto >= int(j["desafio"]["prazo"]):
 		eventos.append_array(agir(s, "tempo_esgotado"))
 	if dia_util(s) and s.minuto >= int(horario(s)["fim"]) and not j.get("fechada", false) and j.get("fase", "") != "trajeto":
@@ -188,6 +211,8 @@ static func decisao_entrada_pendente(s: GameState) -> bool:
 
 ## Remoto pode iniciar da abertura da janela até o fim do expediente.
 static func pode_iniciar(s: GameState) -> bool:
+	if Progressao.gate_pendente(s):
+		return false
 	var j: Dictionary = s.trabalho.get("jornada", {})
 	return dia_util(s) and remoto(s) and str(j.get("fase", "")) == "pronto" and not j.get("iniciou", false) \
 		and s.minuto >= int(horario(s)["inicio"]) - JANELA_ENTRADA and s.minuto < int(horario(s)["fim"])
@@ -199,7 +224,7 @@ static func _fechar_dia(s: GameState) -> void:
 	if j.get("fechada", false):
 		return
 	var agenda: Dictionary = j.get("agenda_daily", {})
-	if agenda.get("status", "") not in ["concluida", "dispensada"]:
+	if agenda.get("status", "") not in ["concluida", "dispensada", "recusada"]:
 		s.trabalho["daily_pendente"] = true
 		s.trabalho["daily_falta_dia"] = s.dia
 		agenda["alerta"] = false
@@ -259,6 +284,8 @@ static func pode_dormir(s: GameState) -> bool:
 	return j.get("local", "casa") == "casa" and j.get("fase", "") != "trajeto"
 
 static func viajar(s: GameState, modo: String, volta: bool = false) -> Array[String]:
+	if Progressao.gate_pendente(s):
+		return []
 	preparar(s)
 	if s.emprego.is_empty() or not dia_util(s):
 		return []
@@ -302,6 +329,9 @@ static func desafio(s: GameState, id: int) -> Dictionary:
 
 static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 	if s.emprego.is_empty():
+		return []
+	# Distribuição inicial pendente bloqueia o expediente: sem carreira, sem trabalho e sem XP.
+	if Progressao.gate_pendente(s):
 		return []
 	preparar(s)
 	if acao != "tempo_esgotado":
@@ -400,12 +430,14 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		j["ajuda"] = valor == 1
 		_nota(s, str(colega(s)["fala"]) if valor == 1 else "Daily concluída. Os cinco minutinhos custaram quinze.")
 		eventos.append_array(_gastar(s, DURACAO_DAILY, 2, 2 if valor == 2 else 0))
+		eventos.append_array(_retomar_saldo(s))
 	elif acao == "tarefa" and fase == "quadro":
 		var tarefas: Array = t["sprint"]["tarefas"]
 		if valor < 0 or valor >= tarefas.size() or tarefas[valor]["etapa"] == "concluida" or s.energia < 10 or AgendaTrabalho.bloqueia_bloco(s) or s.minuto > int(horario(s)["fim"]) - 90:
 			return []
 		var tarefa: Dictionary = tarefas[valor]
 		j["desafio"] = desafio(s, valor)
+		tarefa.erase("resultado_aplicado")
 		if tarefa["etapa"] != "revisao":
 			tarefa["etapa"] = "andamento"
 		j["fase"] = "desafio"
@@ -435,6 +467,8 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			_nota(s, "O horário acabou para este bloco. A tarefa continua na próxima jornada.")
 			return ["trabalho_atualizado"]
 		var d: Dictionary = j["desafio"]
+		if d.get("aplicado", false):
+			return []
 		var tarefa: Dictionary = t["sprint"]["tarefas"][int(d["tarefa"])]
 		if d.get("tipo", "") == "pipeline" and valor >= 0:
 			d["fluxo"].append(str(d["opcoes"][valor]))
@@ -446,6 +480,7 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			valor = int(d["correta"]) if int(d["qualidade"]) == 0 else (int(d["parcial"]) if int(d["qualidade"]) == 1 else posmod(int(d["correta"]) + 2, 4))
 		var acertou := valor == int(d["correta"])
 		var parcial := valor >= 0 and valor == int(d.get("parcial", -2))
+		d["aplicado"] = true
 		if QuadroSprint.eh_v2(t["sprint"]):
 			# Expediente V2: um desafio decide o card. Correta conclui; parcial conclui com 2 bugs;
 			# errada (ou tempo esgotado) não conclui e abre 10 bugs. Bugs viram card de retrabalho.

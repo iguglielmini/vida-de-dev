@@ -75,20 +75,22 @@ func _atualizar(s: GameState) -> void:
 	_fundo.visible = true
 	_entrar.text = "Entrar na daily ▶"
 	_adiar.text = "Adiar · 5 minutos do jogo"
+	_adiar.visible = AgendaTrabalho.pode_adiar(s)
+	_adiar.disabled = not _adiar.visible
 	_recusar.visible = true
 	var chefe := Catalogo.chefe(str(s.emprego.get("chefe", "")))
 	# Expediente V2, lote 3: empresa, horário e participantes; o relógio está parado.
 	_texto.text = "%s · Daily às %s (até %s)\nNa chamada: %s (%s), %s e você.\n%s\nRelógio parado até você responder." % [
 		str(s.emprego.get("empresa", "Empresa")), GameClock.formatar_hora(int(a["hora"])), GameClock.formatar_hora(int(a["limite"])),
 		chefe["nome"], chefe["cargo"], Trabalho.colega(s)["nome"],
-		"A reunião começou. Falta você." if int(a.get("chamadas", 1)) == 1 else "Já passaram cinco minutos. Estamos esperando você, dev."]
+		"A reunião começou. Falta você." if int(a.get("chamadas", 1)) == 1 else "Já passaram cinco minutos. Estamos esperando você, dev. Adiar de novo não vale."]
 	_entrar.disabled = not AgendaTrabalho.pode_entrar(s)
 	if _entrar.disabled:
 		_texto.text += "\nChegue ao escritório para participar."
 	var chave := str([s.dia, a.get("chamadas", 0)])
 	if chave != _chave:
 		_chave = chave
-		(_adiar if _entrar.disabled else _entrar).grab_focus()
+		(_adiar if _entrar.disabled and _adiar.visible else _entrar).grab_focus()
 		if not Settings.reduzir_movimento:
 			_fundo.modulate.a = 0
 			create_tween().tween_property(_fundo, "modulate:a", 1.0, 0.15)
@@ -101,6 +103,8 @@ func _mostrar_entrada(s: GameState) -> void:
 	_modo = "entrada"
 	_fundo.visible = true
 	_recusar.visible = false
+	_adiar.visible = true
+	_adiar.disabled = false
 	if remoto:
 		_texto.text = "%s · expediente às %s\nHome office. Entrar até %s conta como pontual.\nO relógio está parado até você decidir." % [empresa, GameClock.formatar_hora(inicio), GameClock.formatar_hora(inicio)]
 		_entrar.text = "Iniciar expediente ▶"

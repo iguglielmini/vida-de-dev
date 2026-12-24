@@ -5,6 +5,7 @@ func partida(contrato: String = "CLT remoto", escala: String = "Seg a sex, 9h à
 	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "emprego1", "empresa": "Firma do Café", "contrato": contrato,
 		"escala": escala, "inicio_dia": 1, "salario": 270000, "pagamento": "clt", "chefe": ""}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(s)
 	Trabalho.preparar(s)
 	return s
 

@@ -3,6 +3,8 @@ extends RefCounted
 ## Compromisso diário persistente. Minutos são do jogo, não segundos reais.
 const ADIAMENTO := 5
 const JANELA := 30
+## Adiar 5 minutos vale uma vez por daily. A segunda chamada só aceita entrar ou recusar.
+const MAX_ADIAMENTOS := 1
 
 static func preparar(s: GameState) -> void:
 	var j: Dictionary = s.trabalho.get("jornada", {})
@@ -49,14 +51,20 @@ static func pode_entrar(s: GameState) -> bool:
 	var a: Dictionary = j.get("agenda_daily", {})
 	return Trabalho.dia_util(s) and a.get("status", "") in ["convocada", "adiada"] and s.minuto >= int(a.get("hora", 0)) and s.minuto < int(a.get("limite", 0)) and not j.get("fechada", false) and (j.get("local", "casa") == "escritorio" or (Trabalho.remoto(s) and j.get("local", "casa") == "casa"))
 
-static func adiar(s: GameState) -> Array[String]:
+static func pode_adiar(s: GameState) -> bool:
 	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
-	if a.get("status", "") != "convocada" or not a.get("alerta", false) or s.minuto >= int(a.get("limite", 0)):
+	return a.get("status", "") == "convocada" and bool(a.get("alerta", false)) \
+		and s.minuto < int(a.get("limite", 0)) and int(a.get("adiamentos", 0)) < MAX_ADIAMENTOS
+
+
+static func adiar(s: GameState) -> Array[String]:
+	if not pode_adiar(s):
 		return []
+	var a: Dictionary = s.trabalho["jornada"]["agenda_daily"]
 	a["status"] = "adiada"
 	a["alerta"] = false
 	a["proxima"] = s.minuto + ADIAMENTO
-	a["adiamentos"] = int(a["adiamentos"]) + 1
+	a["adiamentos"] = int(a.get("adiamentos", 0)) + 1
 	return ["trabalho_atualizado"]
 
 ## "Não participar": avisar que não vai é melhor que sumir. Custa menos confiança que a falta

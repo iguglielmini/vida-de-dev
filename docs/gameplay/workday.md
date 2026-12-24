@@ -6,7 +6,7 @@ Escalas explícitas 7h–16h, 8h–17h e 9h–18h são respeitadas. Texto flexí
 
 Fases incluem pronto, trajeto, aguardando, justificativa, onboarding, daily, quadro, desafio, interrupção, retorno e concluído. Em trânsito ou no escritório não dá para dormir nem aceitar outro emprego. Fechar e continuar retoma local e etapa.
 
-Onboarding pode ser pulado, com efeito na confiança. Daily, justificativa, onboarding e interrupção escondem o computador e mostram a sala, para o rosto aparecer. Quadro e desafio usam o desktop.
+Onboarding pode ser pulado, com efeito na confiança. Daily, justificativa, onboarding e interrupção usam a videochamada (`ui/videochamada_trabalho.gd`). Quadro e desafio usam o desktop. Distribuição inicial pendente impede abrir o expediente.
 
 Não há hora extra. O expediente encerra no horário. Bloco novo precisa de 90 minutos livres. Retorno tardio termina no máximo às 23:00.
 

@@ -63,6 +63,7 @@ func rodar() -> void:
 	s.dia = 8
 	s.candidaturas = [{"id": "c1", "vaga": "v-teste", "empresa": "Firma da Daily Eterna", "cargo": "Dev Back-end Pleno", "stack": "back", "nivel": "pleno", "etapa": "contratada", "dia_resultado": 1}]
 	s.emprego = {"candidatura": "c1", "empresa": "Firma da Daily Eterna", "stack": "back", "contrato": "PJ remoto", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(s)
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")
 	Trabalho.agir(s, "onboarding", 0)

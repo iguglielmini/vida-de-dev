@@ -38,6 +38,7 @@ func rodar() -> void:
 		game.state.dia = 8
 		game.state.emprego = {"candidatura": "desktop", "empresa": "Firma da Daily Eterna", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
 		game.state.stacks[area] = 5
+		load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 		game.state.minuto = 540
 		Trabalho.agir(game.state, "iniciar")
 		Trabalho.agir(game.state, "onboarding", 0)

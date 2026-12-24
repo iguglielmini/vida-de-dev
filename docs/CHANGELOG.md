@@ -1,5 +1,16 @@
 # Registro
 
+## 2026-12-24 — Expediente V2, lote 3: daily, reuniões e XP candidatos
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md) e revisão no [0015](decisions/v1/0015-progressao-origens-e-atributos.md). Sem schema novo.
+
+- Fim do +1 stack a cada 3 entregas. Stacks antigas preservadas; poderes do minigame leem o maior entre stack e atributo ÷ 20.
+- 50 XP por ponto de atividade concluída, uma vez por card; bug e trabalho antigo não pagam. Toast de XP e de nível na área segura central (`ui/toast_progresso.gd`).
+- Daily: ações longas param na chamada, relógio parado durante a reunião, convite com empresa e participantes, opção "Não participar", minigame preservado.
+- Onboarding, daily, ausência e call do colega como videochamada no estilo da Entrevista V2 (`ui/videochamada_trabalho.gd`).
+- Ajustes após a revisão: Adiar 5 min só uma vez por daily; saldo da ação interrompida retoma depois da daily; resultado, bug e XP uma vez após save/load; distribuição inicial pendente bloqueia o expediente; adaptadores Mobile→Front-end e Dados→IA documentados, sem conversão.
+- Testes: `tests/test_expediente_lote3.gd` e `tests/verificar_expediente_lote3.gd` (novos); `test_desafios_trabalho`, `test_agenda_trabalho`, `verificar_posto_v1` e `verificar_posto_v2a` ajustados.
+
 ## 2026-12-24 — Expediente V2, lote 2: quadro de sprint candidato
 
 [ADR 0025](decisions/v1/0025-expediente-v2.md). Sem mudança de schema (15); sprint antiga é convertida ao abrir.

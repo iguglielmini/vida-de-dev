@@ -20,6 +20,9 @@ func _ready() -> void:
 	if Consequencias.encerrado(Game.state):
 		Transicao.ir_para.call_deferred("res://scenes/fim_de_jogo/fim_de_jogo.tscn")
 		return
+	if Progressao.gate_pendente(Game.state):
+		Transicao.ir_para.call_deferred("res://scenes/casa/casa.tscn")
+		return
 	$Fundo.color = Paleta.FUNDO_TERMINAL
 	Trabalho.preparar(Game.state)
 	var titulo := Label.new()
@@ -56,8 +59,9 @@ func _ready() -> void:
 	_conteudo.add_theme_constant_override("separation", 6)
 	_scroll.add_child(_conteudo)
 	_computador = load("res://ui/computador_trabalho.gd").new()
-	_computador.position = Vector2(12, 48)
-	_computador.size = Vector2(820, 286)
+	# Faixa 46–74 do palco fica reservada ao toast de XP/nível (área segura).
+	_computador.position = Vector2(12, 76)
+	_computador.size = Vector2(820, 258)
 	_computador.agir.connect(_agir)
 	$Palco.add_child(_computador)
 	$Palco.move_child(_computador, $Palco.get_children().find(_scroll))

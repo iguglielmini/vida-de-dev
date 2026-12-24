@@ -84,6 +84,9 @@ static func criar(s: GameState, id: int, revisao: bool = false) -> Dictionary:
 ## Nível dos poderes do minigame (N1 a N5). Decisão do proprietário (2026-12-24): só o
 ## minigame lê também a Evolução: vale o maior entre a stack legada (congelada) e o atributo
 ## correspondente ÷ 20. Teste técnico, Linkadão e fim de jogo continuam só com s.stacks.
+## Adaptadores temporários, sem equivalência técnica e sem conversão de save:
+## Mobile lê Front-end; Dados lê IA. Linkadão, teste técnico e entrevistas ainda
+## não leem a Evolução; a integração fica pendente (ADR 0015 e 0025).
 const ATRIBUTO_DA_STACK := {"front": "front", "back": "back", "devops": "devops", "dados": "ia", "mobile": "front"}
 const ATRIBUTO_POR_NIVEL := 20
 

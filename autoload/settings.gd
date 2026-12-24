@@ -34,6 +34,12 @@ func carregar() -> void:
 
 
 func salvar() -> void:
+	# Scripts de teste (godot -s tests/...) rodam com um SceneTree próprio. Eles mexem em
+	# "Reduzir movimento" e na velocidade para medir as telas; nada disso pode ir para o
+	# config.cfg do jogador. Sem esta trava, um teste que trocava a velocidade gravava
+	# reduzir_movimento = true e o jogo perdia a abertura e a animação de desligar.
+	if _rodando_script_de_teste():
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("acessibilidade", "reduzir_movimento", reduzir_movimento)
 	cfg.set_value("acessibilidade", "caminhada_casa", caminhada_casa)
@@ -42,6 +48,11 @@ func salvar() -> void:
 	cfg.set_value("tela", "cheia", tela_cheia)
 	cfg.set_value("tempo", "velocidade", velocidade_tempo)
 	cfg.save(CAMINHO)
+
+
+func _rodando_script_de_teste() -> bool:
+	var laco := Engine.get_main_loop()
+	return laco != null and laco.get_script() != null
 
 
 func aplicar() -> void:

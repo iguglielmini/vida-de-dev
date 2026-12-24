@@ -5,7 +5,7 @@
 | Identificador | ADR-0025 |
 | Versão de destino | V1 |
 | Status da decisão | Parâmetros CONFIRMADOS pelo proprietário em 2026-12-24 (ver Decisões). |
-| Status de execução | Lote 1 (pontualidade) CANDIDATO; lotes 2, 3 e 4 PLANEJADOS. |
+| Status de execução | Lotes 1, 2 e 3 CANDIDATOS; lote 4 PLANEJADO. |
 | Aceite visual | Pendente |
 | Relacionados | [0015](0015-progressao-origens-e-atributos.md), [0018](0018-remoto-e-minigames.md), [0023](0023-entrevista-v2-dialogos.md), [0024](0024-hud-e-controle-temporal.md) |
 
@@ -80,6 +80,53 @@ Cabeçalho com data e hora (o nome da empresa já está no título da cena, logo
 - Errar repetidamente acumula bugs sem teto. É intencional (retrabalho é custo), mas pode precisar de limite se o playtest mostrar backlog impossível.
 - O texto dos 45 desafios novos é conteúdo candidato e deve ser revisado.
 
+## Lote 3 — Daily, reuniões, XP e toast de nível
+
+Decisões do proprietário em 2026-12-24: a regra antiga de +1 stack a cada 3 entregas foi descontinuada e o XP passa a ser a única fonte nova de recompensa de progressão; só o minigame lê também a Evolução.
+
+### Fim do +1 stack e consumidores de `s.stacks`
+
+`DesafiosTrabalho.aprender` foi removida. `s.stacks` não cresce mais pelo trabalho; valores já conquistados ficam no save como estão. `s.trabalho.experiencia` continua salvo, sem uso. Consumidores mapeados:
+
+| Consumidor | Lê | Depois do lote 3 |
+|---|---|---|
+| Poderes N1–N5 do minigame (`DesafiosTrabalho.nivel`) | stack da área | maior entre a stack congelada e o atributo da Evolução ÷ 20 (front→Front-end, back→Back-end, devops→DevOps, dados→IA, mobile→Front-end) |
+| Teste técnico (ajudas e tempo extra, `ProcessoSeletivo`) | stack da vaga | sem mudança neste lote; stack congelada. Integração com a Evolução é pendência arquitetural |
+| Linkadão (`stack_jogador`) | stack da vaga | sem mudança neste lote; stack congelada. Integração com a Evolução é pendência arquitetural |
+| Entrevistas | stack / impressão | sem mudança neste lote. Integração com a Evolução é pendência arquitetural |
+| Fim de jogo (soma de skills, `Consequencias`) | todas as stacks | sem mudança |
+
+Nenhum atributo é convertido em stack, e nenhuma stack em atributo ([0015](0015-progressao-origens-e-atributos.md)). Mobile não equivale a Front-end, e Dados não equivale a IA: o minigame só usa esses pares como adaptador temporário de leitura.
+
+### Adaptadores Mobile/Front-end e Dados/IA
+
+- `DesafiosTrabalho.ATRIBUTO_DA_STACK`: `mobile` → `front`, `dados` → `ia`. Só o poder do minigame lê isso.
+- Não há conversão definitiva dos valores legados. `s.stacks.mobile` e `s.stacks.dados` permanecem no save.
+- A especialização Mobile continua com desafios e vagas próprias; ler Front-end no poder não torna as duas stacks a mesma habilidade.
+
+### XP
+
+- 50 XP por ponto Fibonacci, quando uma atividade é concluída (correta ou parcial), uma vez por card (`card.xp_pago`, evento `trabalho:<candidatura>:<código>` no motor de progressão).
+- Card de bug, errada, tempo esgotado e trabalho anterior a este lote não pagam. Sem schema novo.
+- A distribuição inicial pendente bloqueia o expediente inteiro. Não há caminho jogável para concluir atividade sem receber XP.
+- `trabalho.ultimo_xp` guarda o último crédito para o aviso.
+- Resultado do desafio, geração de bug e crédito de XP acontecem uma vez: `desafio.aplicado`, `card.resultado_aplicado` e o ID do evento no motor. Save e load não repetem.
+
+### Toast
+
+`ui/toast_progresso.gd` (instalado pelo `Game`, ao lado do convite): área segura (222, 46, 400×28) no centro, abaixo da HUD da casa e do título do expediente, acima do desktop e do rodapé. Não cobre textos, indicadores nem botões. `mouse_filter` ignorado, fila sem duplicar, some em 3,2 s, sem deslizar com "Reduzir movimento". Mostra "+N XP" e "Nível N!". O aviso de nível que a casa exibia saiu para não duplicar. O desktop do expediente começa em y=76 para deixar essa faixa livre.
+
+### Daily
+
+- Ação que avança o relógio (pausa, almoço, call, cumprir restante) para no minuto da chamada da daily (`Trabalho.minuto_da_chamada`); antes ela atravessava a janela e virava falta sem o jogador ver o convite. O saldo de minutos fica em `jornada.saldo_acao` e retoma quando a daily termina, é recusada ou vira falta.
+- O relógio fica parado também durante a reunião; só a resposta consome os 15 minutos.
+- Convite com empresa, horário, participantes (gestor, colega e você) e três ações: Entrar, Adiar 5 min (uma vez por daily) e Não participar (status `recusada`, −3 de confiança, sem justificativa depois, uma vez por dia). Na segunda chamada, Adiar some.
+- Minigame aberto quando a daily chama: volta ao mesmo desafio, com prazo e início do bloco deslocados pelos 15 minutos da reunião.
+
+### Videochamadas
+
+`ui/videochamada_trabalho.gd` mostra onboarding, daily, conversa sobre ausência e a call do colega no visual da Entrevista V2 (tema, cenários, moldura, paper doll, legenda e respostas com 42 px de altura mínima). As respostas e consequências continuam nas mesmas ações de `Trabalho`; só a apresentação mudou. A sala do dev deixa de aparecer durante essas conversas.
+
 ## Pendências
 
-Transição de `DesafiosTrabalho.aprender` (+1 stack a cada 3 entregas) quando o XP entrar, para não pagar as duas recompensas; reuniões com gestor no estilo da Entrevista V2; Agenda mensal.
+Agenda mensal (lote 4; não iniciado). Revisar o texto dos 45 desafios e o custo de "Não participar". Integrar atributos de Evolução ao Linkadão, ao teste técnico e às entrevistas, no lugar da dependência permanente das stacks congeladas. Aceite visual do lote 3.

@@ -192,11 +192,11 @@ Não copie números de memória. Os valores abaixo foram lidos do código nesta 
 - Teste: júnior 5 perguntas e 60%, pleno 8 e 75%, sênior 10 e 90%. Prazo até 23:00 do terceiro dia. Bloqueio de 30 dias. Ghosting vira "sem resposta" em 10 dias.
 - Entrevista às 10h do próximo dia útil. Link abre 15 minutos antes e fecha 1 hora depois. Impressão inicial 50. Faculdade soma 5. Remarcar tira 10. Nervoso 25, ou 50 se cansado. Nervoso ≥ 80 tira 10. Mínimos 55, 65 e 75. Entrevista V2: 7 respostas, delta de −3 a +5 somado 1:1, nervoso derivado do delta (≤ 0 soma 8, 1–3 soma 2, 4–5 tira 4). A chamada gasta 60 minutos.
 - Proposta vence às 23:00 do terceiro dia. Aceitar não fecha os outros processos. Aceitar outra proposta encerra o emprego atual.
-- Daily: 45 minutos depois da entrada, janela de 30, duração de 15 minutos de jogo ao concluir. Adiar gasta 5 minutos. Falta tira 6 de confiança uma vez.
+- Daily: 45 minutos depois da entrada, janela de 30, duração de 15 minutos de jogo ao concluir. Adiar gasta 5 minutos, uma vez por daily. Não participar tira 3 de confiança. Falta tira 6 de confiança uma vez.
 - Bloco de trabalho precisa de 90 minutos livres. Sem hora extra. O relógio para às 23:00.
 - Transporte, minutos: ônibus 120, app 60, carro 45, moto 35, bicicleta 90, volta a pé 180. Cancelamento do app: 25% na primeira tentativa do trecho.
-- Habilidades 0–5. Três entregas revisadas sobem um ponto. N5 de dados libera a Claudete.
-- Progressão (ADR 0015, candidato Evolução V1): `GameState.progressao`, schema 15. Nível 1–100, XP para o próximo = nível × 100, limiar 50×L×(L−1), máximo 495.000. Oito atributos 1–100 começando em 1. Origem: Faculdade nível 5 e 10 livres, Bootcamp 2 e 4, Autodidata 1 e 4. Cada nível dá 1 técnico (só hard skills) e 1 livre. Ponto permanente, sem respec. Save do schema 14 entra no nível da origem, 0 pontos, sem distribuição inicial. Nenhuma atividade concede XP e os atributos novos não têm efeito em gameplay.
+- Habilidades 0–5. O trabalho não sobe mais stack. N5 de dados libera a Claudete.
+- Progressão (ADR 0015, candidato Evolução V1): `GameState.progressao`, schema 15. Nível 1–100, XP para o próximo = nível × 100, limiar 50×L×(L−1), máximo 495.000. Oito atributos 1–100 começando em 1. Origem: Faculdade nível 5 e 10 livres, Bootcamp 2 e 4, Autodidata 1 e 4. Cada nível dá 1 técnico (só hard skills) e 1 livre. Ponto permanente, sem respec. Save do schema 14 entra no nível da origem, 0 pontos, sem distribuição inicial. O expediente concede 50 XP por ponto de atividade concluída. Distribuição inicial pendente bloqueia o trabalho. Linkadão, teste técnico e entrevistas ainda leem `s.stacks`.
 - Aposentadoria: saldo de 120 aluguéis, sem dívida e sem conta vencida, pela ação de aposentar. Burnout e AVC exigem 3 dias nos limiares de `Consequencias`.
 
 Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
@@ -208,7 +208,7 @@ Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).
 - Não apague `BonecoDev`, `RetratoDev` nem `paper/v1/` sem uma tarefa que migre os casos incompletos.
 - Não trate `quitinete.png` e `quitinete_noite.png` como a casa atual. A cena não os usa. O rollback da quitinete pintada é `quitinete_vazia.png`.
 - O V2 e os cabelos frontais estão aprovados. Os 10 defaults do V1 e do V2A continuam nos sprites originais. Não apague o rollback em `colecao_aprovada/cabelos/`.
-- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada. Não invente Networking, Foco ou outro atributo fora de `s.stacks` e dos oito de `progressao`. Não escreva em `progressao` fora de `Progressao` e de `Game.atribuir_ponto`/`comecar_carreira`/`conceder_xp`, e não ligue fonte de XP nem efeito de atributo sem ADR aprovado.
+- Não implemente funcionalidade nova de pet enquanto a prioridade visual estiver vigente. O ADR 0011 é proposta, não regra aprovada. Não invente Networking, Foco ou outro atributo fora de `s.stacks` e dos oito de `progressao`. Não escreva em `progressao` fora de `Progressao` e de `Game.atribuir_ponto`/`comecar_carreira`/`conceder_xp`. A fonte de XP do trabalho (50 por ponto) está no ADR 0025. Não ligue efeito novo de atributo em Linkadão, teste ou entrevista sem ADR aprovado.
 
 ## Pendências
 

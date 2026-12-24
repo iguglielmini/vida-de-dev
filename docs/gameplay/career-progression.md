@@ -1,6 +1,6 @@
 # Progressão
 
-Stacks do jogador: front, back, mobile, devops e dados, de 0 a 5. Três entregas revisadas sobem um ponto na especialidade do emprego, até 5. O poder de cada nível está em [minigames.md](minigames.md). O pet não altera stack. Os bônus de RPG propostos no ADR 0011 não existem neste catálogo.
+Stacks do jogador: front, back, mobile, devops e dados, de 0 a 5. Desde o Expediente V2 lote 3 o trabalho não sobe mais stack; o valor antigo fica no save. O poder de cada nível está em [minigames.md](minigames.md). O pet não altera stack. Os bônus de RPG propostos no ADR 0011 não existem neste catálogo.
 
 Confiança começa na jornada e muda com atraso, falta, saída, daily, onboarding e entregas. Ela não muda o salário. PIP e demissão usam os limiares de `Consequencias`.
 
@@ -20,4 +20,5 @@ Regras em [ADR 0015](../decisions/v1/0015-progressao-origens-e-atributos.md). Fi
 - Ponto atribuído é permanente, com confirmação a cada um. Sem "−", restaurar ou respec.
 - Distribuição inicial: depois da chegada na quitinete (concluída ou pulada), "Defina suas habilidades" pede os pontos livres da origem (Faculdade 10 no nível 5, Bootcamp 4 no nível 2, Autodidata 4 no nível 1). O relógio e a casa ficam parados até "Começar carreira".
 - Durante o jogo, o app Evolução (celular, página 2) mostra nível, XP da faixa e saldos e distribui os pontos novos.
-- **Ainda sem efeito:** nenhuma atividade concede XP e os atributos novos não mudam entrevista, teste técnico, desafios nem medidores. As stacks legadas acima continuam valendo como antes. Save antigo entra no nível da origem, com 0 pontos e sem a distribuição inicial.
+- O trabalho concede 50 XP por ponto Fibonacci de atividade concluída, uma vez por card. Bug não paga. A distribuição inicial pendente impede começar o expediente.
+- Os atributos novos ainda não mudam entrevista, teste técnico, Linkadão nem medidores. O minigame lê o maior entre a stack congelada e o atributo correspondente ÷ 20. Save antigo entra no nível da origem, com 0 pontos e sem a distribuição inicial.

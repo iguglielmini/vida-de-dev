@@ -4,6 +4,7 @@ func partida(area: String = "back") -> GameState:
 	var s := Simulation.nova_partida({"semente": 42})
 	s.dia = 8 # Segunda-feira sem feriado.
 	s.emprego = {"candidatura": "teste", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(s)
 	s.minuto = 540
 	Trabalho.agir(s, "iniciar")
 	Trabalho.agir(s, "onboarding", 0)

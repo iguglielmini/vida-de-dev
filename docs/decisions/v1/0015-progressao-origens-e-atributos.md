@@ -139,3 +139,14 @@ Nível de Bootcamp e Autodidata, curva de XP, pontos por nível, limites, polít
 ## Status
 
 Regras de progressão, armazenamento e migração CONFIRMADAS (2026-12-22). Efeitos em gameplay e fontes de XP PENDENTES. Execução CANDIDATA A ACEITE VISUAL/FUNCIONAL; não aprovada automaticamente.
+
+
+## Revisão 2026-12-24 — Expediente V2, lote 3
+
+A regra de +1 stack a cada 3 entregas foi descontinuada por decisão do proprietário. `s.stacks` fica congelado com o que cada save já tinha; o XP do trabalho (50 por ponto Fibonacci) é a única recompensa nova. Exceção aprovada: os poderes do minigame usam o maior entre a stack e o atributo correspondente ÷ 20. Teste técnico, Linkadão, entrevistas e fim de jogo continuam lendo só `s.stacks`. Detalhes em [0025](0025-expediente-v2.md).
+
+Ajustes do mesmo dia, depois da revisão do proprietário:
+
+- A distribuição inicial pendente bloqueia o expediente (`Trabalho.agir`, `pode_iniciar`, `Game.acao_trabalho` e a cena de trabalho). Sem "Começar carreira" o jogador não trabalha e não conclui atividade sem XP.
+- Adaptadores temporários do minigame, sem conversão e sem equivalência técnica: Mobile lê Front-end ÷ 20; Dados lê IA ÷ 20. Os atributos legados `mobile` e `dados` não viram atributo de Evolução, e o inverso também não.
+- Pendência arquitetural: Linkadão, teste técnico e entrevistas precisam passar a ler os atributos de Evolução num lote próprio. Não ficam eternamente dependentes das stacks congeladas. Até essa integração, continuam no comportamento legado.

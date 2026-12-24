@@ -6,6 +6,7 @@ func partida(area: String = "back", nivel: String = "pleno") -> GameState:
 	s.dia = 8 # Segunda-feira sem feriado.
 	s.candidaturas = [{"id": "c1", "vaga": "v-teste", "empresa": "Firma do Café", "cargo": "Dev", "stack": area, "nivel": nivel, "etapa": "contratada", "dia_resultado": 1}]
 	s.emprego = {"candidatura": "c1", "empresa": "Firma do Café", "stack": area, "contrato": "PJ remoto", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(s)
 	Trabalho.preparar(s)
 	return s
 

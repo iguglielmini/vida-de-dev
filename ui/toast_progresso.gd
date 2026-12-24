@@ -1,12 +1,14 @@
 extends CanvasLayer
-## Expediente V2, lote 3 (ADR 0025): aviso de XP e de nível no canto inferior direito.
-## Não bloqueia toque (mouse_filter ignorado), fica acima do rodapé de botões das cenas
-## e some sozinho. Vários avisos seguidos entram em fila; um level múltiplo vira um aviso só.
+## Expediente V2, lote 3 (ADR 0025): aviso de XP e de nível.
+## Área segura: faixa central abaixo da HUD da casa e do título do expediente,
+## acima do quadro e do rodapé. Não cobre textos, indicadores nem botões.
+## Não bloqueia toque, entra em fila sem duplicar e some sozinho.
 ## Com "Reduzir movimento" aparece e some sem deslizar.
 const DURACAO := 3.2
-const LARGURA := 250.0
-const MARGEM_DIREITA := 12.0
-const MARGEM_INFERIOR := 52.0 # acima do rodapé de 30–36 px das cenas
+const LARGURA := 400.0
+const ALTURA_MAX := 28.0
+## Casa: chips da HUD terminam em y=66. Expediente: título termina em y=44; o desktop começa em y=76.
+const AREA_SEGURA := Rect2(222, 46, 400, 28)
 
 var _painel: PanelContainer
 var _titulo: Label
@@ -30,26 +32,26 @@ func _ready() -> void:
 	caixa.border_color = Paleta.AMARELO
 	caixa.set_border_width_all(2)
 	caixa.border_width_left = 5
-	caixa.content_margin_left = 12
+	caixa.content_margin_left = 10
 	caixa.content_margin_right = 10
-	caixa.content_margin_top = 6
-	caixa.content_margin_bottom = 6
+	caixa.content_margin_top = 2
+	caixa.content_margin_bottom = 2
 	_painel.add_theme_stylebox_override("panel", caixa)
 	raiz.add_child(_painel)
-	var linhas := VBoxContainer.new()
+	var linhas := HBoxContainer.new()
 	linhas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	linhas.add_theme_constant_override("separation", 0)
+	linhas.add_theme_constant_override("separation", 8)
 	_painel.add_child(linhas)
 	_titulo = Label.new()
 	_titulo.name = "Titulo"
-	_titulo.add_theme_font_size_override("font_size", 18)
+	_titulo.add_theme_font_size_override("font_size", 16)
 	_titulo.add_theme_color_override("font_color", Paleta.AMARELO)
 	linhas.add_child(_titulo)
 	_texto = Label.new()
 	_texto.name = "Texto"
-	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_texto.custom_minimum_size = Vector2(LARGURA - 24, 0)
-	_texto.add_theme_font_size_override("font_size", 15)
+	_texto.clip_text = true
+	_texto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_texto.add_theme_font_size_override("font_size", 14)
 	_texto.add_theme_color_override("font_color", Paleta.PAPEL)
 	linhas.add_child(_texto)
 	_painel.hide()
@@ -62,7 +64,7 @@ func _evento(nome: String) -> void:
 	if nome == "xp_ganho":
 		var x: Dictionary = s.trabalho.get("ultimo_xp", {})
 		if not x.is_empty():
-			avisar("+%d XP" % int(x["xp"]), "%s concluída. %d/%d XP no nível %d." % [str(x.get("card", "Atividade")), Progressao.xp_da_faixa(s), Progressao.xp_da_proxima(s), Progressao.level(s)])
+			avisar("+%d XP" % int(x["xp"]), "%s · %d/%d XP no nível %d." % [str(x.get("card", "Atividade")), Progressao.xp_da_faixa(s), Progressao.xp_da_proxima(s), Progressao.level(s)])
 	elif nome == "level_up":
 		avisar("Nível %d!" % Progressao.level(s), "Pontos novos no app Evolução.")
 
@@ -81,6 +83,9 @@ func visivel() -> bool:
 func painel() -> PanelContainer:
 	return _painel
 
+func area_segura() -> Rect2:
+	return AREA_SEGURA
+
 func _proximo() -> void:
 	if _fila.is_empty():
 		_mostrando = false
@@ -93,7 +98,7 @@ func _proximo() -> void:
 	_painel.show()
 	_painel.reset_size()
 	_posicionar.call_deferred()
-	var referencia := weakref(self)
+	var referencia: WeakRef = weakref(self)
 	get_tree().create_timer(DURACAO, true, false, true).timeout.connect(func():
 		var eu = referencia.get_ref()
 		if eu != null:
@@ -101,12 +106,15 @@ func _proximo() -> void:
 
 func _posicionar() -> void:
 	var tela := _painel.get_viewport_rect().size
-	_painel.size = Vector2(LARGURA, _painel.get_combined_minimum_size().y)
-	var destino := Vector2(tela.x - LARGURA - MARGEM_DIREITA, tela.y - MARGEM_INFERIOR - _painel.size.y)
+	var escala := tela.x / 844.0
+	var area := Rect2(AREA_SEGURA.position * escala, AREA_SEGURA.size * escala)
+	_painel.size = Vector2(minf(LARGURA * escala, area.size.x), minf(ALTURA_MAX * escala, area.size.y))
+	var destino := Vector2(area.position.x + (area.size.x - _painel.size.x) * 0.5, area.position.y)
 	if Settings.reduzir_movimento:
 		_painel.position = destino
+		_painel.modulate.a = 1.0
 		return
-	_painel.position = destino + Vector2(0, 16)
+	_painel.position = destino + Vector2(0, -8)
 	_painel.modulate.a = 0.0
 	var t := create_tween().set_parallel(true)
 	t.tween_property(_painel, "position", destino, 0.18)

@@ -1,6 +1,6 @@
 # Daily e reuniões
 
-`AgendaTrabalho`: a daily começa 45 minutos depois da entrada, dura 15 minutos e aceita entrada por 30 minutos. O aviso é global. Adiar consome 5 minutos de jogo, grava o novo horário e chama de novo como convocação do chefe. Não estende o limite de entrada.
+`AgendaTrabalho`: a daily começa 45 minutos depois da entrada, dura 15 minutos e aceita entrada por 30 minutos. O aviso é global. Adiar consome 5 minutos de jogo, grava o novo horário e chama de novo como convocação do chefe. Vale uma vez por daily; na segunda chamada o botão some. Não estende o limite de entrada. "Não participar" registra recusa, tira 3 de confiança e não pede justificativa. Ação longa para na chamada; o saldo de minutos retoma depois da reunião.
 
 Faltar tira 6 de confiança uma vez e exige justificativa ao entrar, inclusive no dia seguinte. Atraso de entrada também abre conversa. Transparência dá +2. Cancelamento comprovado dá +4. Desculpa sem evidência tira 3. Culpar colega tira 4. O bônus não se repete.
 

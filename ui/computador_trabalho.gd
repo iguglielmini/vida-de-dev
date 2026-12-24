@@ -90,7 +90,7 @@ func atualizar() -> void:
 		_chat = false
 	if _fase != "quadro" and is_instance_valid(_toast):
 		_toast.hide()
-	_caixa(_conteudo, Rect2(0, 0, 820, 286), Paleta.FUNDO_MENU)
+	_caixa(_conteudo, Rect2(0, 0, size.x, size.y), Paleta.FUNDO_MENU)
 	_caixa(_conteudo, Rect2(0, 0, 820, 30), Paleta.AZUL_NOITE)
 	_label(_conteudo, "DEV OS  /  %s" % ("Editor de gambiarra" if _fase == "desafio" else ("Tralha · sprint %d" % int(s.trabalho.get("sprint_numero", 1)) if _fase == "quadro" else "Zlack · sala do time")), Rect2(10, 3, 480, 24), 21, Paleta.AMARELO)
 	_botao(_conteudo, "# Zlack", Rect2(690, 2, 122, 26), func():
@@ -139,13 +139,13 @@ func _quadro() -> void:
 	var bloqueado := AgendaTrabalho.bloqueia_bloco(s) or s.energia < 10 or s.minuto > int(Trabalho.horario(s)["fim"]) - 90
 	for col in 3:
 		var x := 8 + col * 270
-		_caixa(_conteudo, Rect2(x, 78, 264, 166), Paleta.LILAS.darkened(0.35))
-		_caixa(_conteudo, Rect2(x + 1, 79, 262, 164), Paleta.AZUL_NOITE)
+		_caixa(_conteudo, Rect2(x, 78, 264, 138), Paleta.LILAS.darkened(0.35))
+		_caixa(_conteudo, Rect2(x + 1, 79, 262, 136), Paleta.AZUL_NOITE)
 		_label(_conteudo, "%s · %d pts" % [QuadroSprint.COLUNAS[col], QuadroSprint.soma_coluna(sprint, col)], Rect2(x + 8, 80, 250, 20), 15, cores[col])
 		var scroll := ScrollContainer.new()
 		scroll.name = "Coluna%d" % col
 		scroll.position = Vector2(x + 5, 101)
-		scroll.size = Vector2(254, 139)
+		scroll.size = Vector2(254, 111)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		_conteudo.add_child(scroll)
 		var lista := VBoxContainer.new()
@@ -164,13 +164,13 @@ func _quadro() -> void:
 			vazio.add_theme_font_size_override("font_size", 16)
 			vazio.add_theme_color_override("font_color", Paleta.CINZA_CLARO)
 			lista.add_child(vazio)
-	_botao(_conteudo, "Pausa · 15 min", Rect2(8, 250, 124, 32), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
-	_botao(_conteudo, "Almoço · 1h", Rect2(136, 250, 112, 32), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
-	_botao(_conteudo, "Cumprir restante", Rect2(252, 250, 150, 32), func(): agir.emit("cumprir", 0))
+	_botao(_conteudo, "Pausa · 15 min", Rect2(8, 222, 124, 32), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
+	_botao(_conteudo, "Almoço · 1h", Rect2(136, 222, 112, 32), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
+	_botao(_conteudo, "Cumprir restante", Rect2(252, 222, 150, 32), func(): agir.emit("cumprir", 0))
 	var ind := QuadroSprint.indicadores(sprint)
 	var texto_ind := "Daily primeiro; tickets depois." if AgendaTrabalho.bloqueia_bloco(s) else \
 		"Planejado %d · Retrabalho %d · Total %d\nConcluído %d · Restante %d pts" % [int(ind["planejados"]), int(ind["retrabalho"]), int(ind["esforco"]), int(ind["concluidos"]), int(ind["restantes"])]
-	var li := _label(_conteudo, texto_ind, Rect2(410, 248, 402, 36), 15, Paleta.CINZA_CLARO)
+	var li := _label(_conteudo, texto_ind, Rect2(410, 220, 402, 36), 15, Paleta.CINZA_CLARO)
 	li.name = "Indicadores"
 
 
@@ -227,8 +227,8 @@ func _chat_view() -> void:
 	_label(_conteudo, "# geral · a família que marca reunião", Rect2(16, 40, 760, 30), 23, Paleta.AZUL_FOCO)
 	_label(_conteudo, "%s: Bom dia! O verde do status entrega sprint?" % chefe["nome"], Rect2(16, 80, 780, 40), 21)
 	_label(_conteudo, "%s: %s" % [Trabalho.colega(s)["nome"], Trabalho.colega(s)["fala"]], Rect2(16, 126, 780, 42), 21)
-	_label(_conteudo, "Agenda: " + AgendaTrabalho.descricao(s), Rect2(16, 174, 780, 40), 20, Paleta.AMARELO)
-	_label(_conteudo, str(s.trabalho.get("aviso", "Nenhuma cobrança nova. Aproveite.")), Rect2(16, 222, 780, 55), 18, Paleta.VERDE)
+	_label(_conteudo, "Agenda: " + AgendaTrabalho.descricao(s), Rect2(16, 160, 780, 36), 20, Paleta.AMARELO)
+	_label(_conteudo, str(s.trabalho.get("aviso", "Nenhuma cobrança nova. Aproveite.")), Rect2(16, 198, 780, 50), 18, Paleta.VERDE)
 
 func _minigame() -> void:
 	var s := Game.state
@@ -252,12 +252,12 @@ func _minigame() -> void:
 	_tick(s)
 	_preview = Control.new()
 	_preview.position = Vector2(8, 86)
-	_preview.size = Vector2(244, 144)
+	_preview.size = Vector2(244, 118)
 	_preview.draw.connect(_desenhar_preview.bind(_preview))
 	_conteudo.add_child(_preview)
-	_label(_conteudo, "PRÉVIA · selecione e execute", Rect2(12, 232, 240, 24), 16, Paleta.AZUL_FOCO)
+	_label(_conteudo, "PRÉVIA · selecione e execute", Rect2(12, 206, 240, 22), 16, Paleta.AZUL_FOCO)
 	for i in d["opcoes"].size():
-		var b := _botao(_conteudo, str(d["opcoes"][i]), Rect2(262 + (i % 2) * 277, 86 + int(i / 2.0) * 69, 270, 63), func(): agir.emit("selecionar", i))
+		var b := _botao(_conteudo, str(d["opcoes"][i]), Rect2(262 + (i % 2) * 277, 86 + int(i / 2.0) * 58, 270, 54), func(): agir.emit("selecionar", i))
 		if str(d["opcoes"][i]).length() > 60:
 			b.add_theme_font_size_override("font_size", 14)
 		b.disabled = d.get("eliminadas", []).has(i)
@@ -266,11 +266,11 @@ func _minigame() -> void:
 	var nivel := DesafiosTrabalho.nivel(s, d)
 	var nomes := ["N1 · −erro", "N2 · +tempo", "N3 · −bug", "N5 · Claudete"]
 	for i in 4:
-		var b := _botao(_conteudo, nomes[i], Rect2(8 + i * 126, 252, 120, 34), func(): agir.emit("poder", i))
+		var b := _botao(_conteudo, nomes[i], Rect2(8 + i * 126, 222, 120, 32), func(): agir.emit("poder", i))
 		b.disabled = not d.has("poderes") or nivel < [1, 2, 3, 5][i] or d.get("poderes", []).has(i) or (i == 3 and d.get("stack", "") != "dados")
 		b.tooltip_text = "Nível %d%s. Uso único por desafio." % [[1, 2, 3, 5][i], " em Dados e IA" if i == 3 else " na especialidade"]
-	_label(_conteudo, "Skill %d/5" % nivel, Rect2(515, 260, 90, 24), 18, Paleta.VERDE)
-	_botao(_conteudo, ("Adicionar etapa ▶" if d.get("tipo", "") == "pipeline" and int(d.get("passo", 0)) < 2 else "Executar ▶"), Rect2(625, 250, 187, 34), func(): _executar(d)).disabled = int(d.get("selecao", -1)) < 0
+	_label(_conteudo, "Skill %d/5" % nivel, Rect2(515, 228, 90, 24), 18, Paleta.VERDE)
+	_botao(_conteudo, ("Adicionar etapa ▶" if d.get("tipo", "") == "pipeline" and int(d.get("passo", 0)) < 2 else "Executar ▶"), Rect2(625, 220, 187, 34), func(): _executar(d)).disabled = int(d.get("selecao", -1)) < 0
 
 func _desenhar_preview(c: Control) -> void:
 	var d: Dictionary = Game.state.trabalho.get("jornada", {}).get("desafio", {})

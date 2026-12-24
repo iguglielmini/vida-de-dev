@@ -185,8 +185,8 @@ func comecar_carreira() -> bool:
 	return true
 
 
-## Fonte de XP do jogo. Nenhuma atividade chama isto ainda: os valores de estudo e
-## trabalho serão definidos nos ADRs 0018 e 0019. Devolve o resultado de Progressao.
+## Fonte de XP auxiliar (testes e efeitos pontuais). O trabalho credita pelo domínio
+## Trabalho._pagar_xp. Estudo continua nos ADRs 0018 e 0019. Devolve o resultado de Progressao.
 func conceder_xp(quantidade: int, evento: String) -> Dictionary:
 	if state == null:
 		return {"ok": false, "motivo": "sem_partida"}
@@ -360,7 +360,7 @@ func _notification(what: int) -> void:
 
 
 func acao_trabalho(acao: String, valor: int = 0) -> bool:
-	if acao_bloqueada_pela_pausa():
+	if acao_bloqueada_pela_pausa() or (state != null and Progressao.gate_pendente(state)):
 		return false
 	var ok := _resultado_trabalho(Trabalho.agir(state, acao, valor))
 	if ok:
@@ -369,7 +369,7 @@ func acao_trabalho(acao: String, valor: int = 0) -> bool:
 
 
 func viajar(modo: String, volta: bool = false) -> bool:
-	if acao_bloqueada_pela_pausa():
+	if acao_bloqueada_pela_pausa() or (state != null and Progressao.gate_pendente(state)):
 		return false
 	var ok := _resultado_trabalho(Trabalho.viajar(state, modo, volta))
 	if ok:

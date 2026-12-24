@@ -18,19 +18,36 @@ const R_RESPOSTAS := Rect2(308, 106, 512, 180)
 var _quadros: Array[Dictionary] = []
 var _fase := ""
 
+var _cabecalho_rotulo: Label
+var _titulo := ""
+
 func _ready() -> void:
 	clip_contents = true
 	TemaEntrevistaV2.aplicar(self)
+	# Autoload pelo caminho: o teste de núcleo carrega este script sem a árvore do jogo.
+	var jogo := get_node_or_null("/root/Game")
+	if jogo != null:
+		jogo.tempo_mudou.connect(_tick)
+
+## O cabeçalho acompanha o relógio da partida (a reunião pode estar com o relógio andando).
+func _tick(s: GameState) -> void:
+	if is_instance_valid(_cabecalho_rotulo) and s != null:
+		_cabecalho_rotulo.text = "● AO VIVO · %s · %s · %s" % [_titulo, str(s.emprego.get("empresa", "Empresa")), GameClock.formatar_hora(s.minuto)]
 
 static func trata(fase: String) -> bool:
 	return fase in FASES
+
+func _jogo() -> Node:
+	return get_node_or_null("/root/Game")
+
 
 func atualizar() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
 	_quadros.clear()
-	var s := Game.state
+	var jogo := _jogo()
+	var s: GameState = jogo.state if jogo != null else null
 	if s == null:
 		return
 	var j: Dictionary = s.trabalho.get("jornada", {})
@@ -47,6 +64,7 @@ func atualizar() -> void:
 	var colega := Trabalho.colega(s)
 	var empresa := str(s.emprego.get("empresa", "Empresa"))
 	var c := conteudo(s)
+	_titulo = str(c["titulo"])
 	_cabecalho("● AO VIVO · %s · %s · %s" % [c["titulo"], empresa, GameClock.formatar_hora(s.minuto)])
 	var cenario_voce := "escritorio" if j.get("local", "casa") == "escritorio" else "quitinete"
 	if _fase == "interrupcao":
@@ -88,7 +106,7 @@ func atualizar() -> void:
 		b.custom_minimum_size = Vector2(0, 42)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var acao := str(c["acao"])
-		var valor := i
+		var valor: int = i
 		b.pressed.connect(func(): agir.emit(acao, valor))
 		lista.add_child(b)
 		if primeiro == null:
@@ -113,13 +131,32 @@ static func conteudo(s: GameState) -> Dictionary:
 				"respostas": ["Informar progresso e plano do dia", "Pedir ajuda com os impedimentos", "Dizer que está quase pronto sem olhar o ticket"]}
 		"justificativa":
 			return {"titulo": "Conversa com %s" % chefe["nome"], "acao": "justificar",
-				"fala": "%s: Você não apareceu no horário combinado. O que aconteceu?" % chefe["nome"],
+				"fala": "%s: %s" % [chefe["nome"], motivo_da_conversa(s)],
 				"respostas": ["Assumir o atraso e combinar um plano", "Explicar que o motorista cancelou a corrida", "Culpar o colega: ele não me chamou"]}
 		"interrupcao":
 			return {"titulo": "Call rapidinha", "acao": "interrupcao",
 				"fala": "%s: Uma call rapidinha? Coisa de cinco minutinhos, juro." % colega["nome"],
 				"respostas": ["Ajudar agora · 30 min", "Combinar outro horário · 5 min", "Fingir que caiu a conexão"]}
 	return {"titulo": "", "acao": "", "fala": "", "respostas": []}
+
+## A conversa existe por três motivos (Trabalho._entrar e AgendaTrabalho): atraso na entrada
+## de hoje, daily perdida hoje ou daily perdida num dia anterior. A fala diz qual foi.
+static func motivo_da_conversa(s: GameState) -> String:
+	var t := s.trabalho
+	var j: Dictionary = t.get("jornada", {})
+	var atraso := int(j.get("atraso", 0))
+	var partes: Array[String] = []
+	if t.get("daily_pendente", false):
+		var dia := int(t.get("daily_falta_dia", s.dia))
+		if dia < s.dia:
+			partes.append("No dia %s você não apareceu na daily." % GameClock.formatar_data_compacta(dia))
+		else:
+			partes.append("Você não apareceu na daily de hoje.")
+	if atraso > 0:
+		partes.append("Hoje você entrou %d min depois do horário." % atraso)
+	if partes.is_empty():
+		partes.append("Precisamos alinhar uma ausência.")
+	return " ".join(partes) + " O que aconteceu?"
 
 func respostas() -> Array[Button]:
 	var r: Array[Button] = []
@@ -137,7 +174,9 @@ func _cabecalho(texto: String) -> void:
 	l.position = R_CABECALHO.position + Vector2(4, 0)
 	l.size = R_CABECALHO.size - Vector2(8, 0)
 	l.clip_text = true
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	add_child(l)
+	_cabecalho_rotulo = l
 	var linha := ColorRect.new()
 	linha.color = Color(Paleta.LILAS, 0.5)
 	linha.position = Vector2(0, R_CABECALHO.end.y + 2)
@@ -148,7 +187,9 @@ func _cabecalho(texto: String) -> void:
 func _pauta(s: GameState) -> void:
 	var p := _caixa("Pauta", "PainelV2", R_TERCEIRO)
 	var l := _rotulo("RotuloV2")
-	l.text = "Confiança %d/100\n%s" % [int(s.trabalho.get("confianca", 60)), "Pauta: alinhamento" if _fase == "onboarding" else "Pauta: ausência"]
+	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
+	var daily := "Daily de hoje: %s" % GameClock.formatar_hora(int(a["hora"])) if a.has("hora") and str(a.get("status", "")) in ["agendada", "adiada", "convocada"] else ""
+	l.text = "Confiança %d/100\n%s\n%s" % [int(s.trabalho.get("confianca", 60)), "Pauta: alinhamento" if _fase == "onboarding" else "Pauta: ausência", daily]
 	p.add_child(l)
 
 func _quadro(nome: String, cenario: String, aparencia: Dictionary, rotulo: String, r: Rect2, expressao: String, desligada := false) -> void:
@@ -190,6 +231,7 @@ func _quadro(nome: String, cenario: String, aparencia: Dictionary, rotulo: Strin
 	raiz.add_child(etiqueta)
 	var texto := _rotulo("RotuloV2")
 	texto.text = rotulo
+	texto.autowrap_mode = TextServer.AUTOWRAP_OFF # com quebra, o nome virava uma letra por linha
 	texto.add_theme_color_override("font_color", Paleta.PAPEL)
 	etiqueta.add_child(texto)
 	etiqueta.reset_size()

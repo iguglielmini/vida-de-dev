@@ -251,6 +251,13 @@ static func criar_desafio(s: GameState, id: int) -> Dictionary:
 static func aplicar_resultado(s: GameState, id: int, resposta: String) -> Dictionary:
 	var sprint: Dictionary = s.trabalho["sprint"]
 	var card: Dictionary = sprint["tarefas"][id]
+	var vazio := {"concluiu": false, "bugs": 0, "bug_card": -1}
+	# Uma tentativa só aplica uma vez, inclusive depois de salvar e carregar.
+	if card.get("resultado_aplicado", false):
+		return vazio
+	if str(card.get("etapa", "")) == "concluida":
+		return vazio
+	card["resultado_aplicado"] = true
 	card["tentativas"] = int(card.get("tentativas", 0)) + 1
 	var r := {"concluiu": false, "bugs": 0, "bug_card": -1}
 	match resposta:
@@ -274,11 +281,18 @@ static func aplicar_resultado(s: GameState, id: int, resposta: String) -> Dictio
 
 
 static func _abrir_bug(sprint: Dictionary, origem: Dictionary, bugs: int) -> int:
+	var origem_id := int(origem.get("id", -1))
+	var tentativa := int(origem.get("tentativas", 0))
+	for existente in sprint.get("tarefas", []):
+		if str(existente.get("tipo", "")) == "bug" and int(existente.get("origem", -2)) == origem_id \
+				and int(existente.get("origem_tentativa", -1)) == tentativa:
+			return int(existente.get("id", -1))
 	var id: int = sprint["tarefas"].size()
 	sprint["tarefas"].append({
 		"id": id, "codigo": "B-%d.%02d" % [int(sprint.get("numero", 1)), id + 1], "feature": str(origem.get("feature", "")), "tipo": "bug",
 		"titulo": "Corrigir %d bug%s de %s" % [bugs, "" if bugs == 1 else "s", str(origem.get("codigo", ""))],
 		"origem": int(origem.get("id", -1)), "origem_codigo": str(origem.get("codigo", "")),
+		"origem_tentativa": int(origem.get("tentativas", 0)),
 		"pontos": bugs * PONTOS_POR_BUG, "etapa": "a_fazer", "bugs": 0, "tentativas": 0,
 		"variante": int(origem.get("variante", 0)), "bug": false,
 	})

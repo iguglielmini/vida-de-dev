@@ -8,7 +8,7 @@ O ticket vai para andamento ao ser pego, para revisão depois da solução corre
 
 Cada desafio dura 60 minutos de jogo, mais 30 com o poder de tempo. O prazo corre fora da tela. A pausa do jogo pausa o cronômetro. O tempo de decisão conta no bloco de 90 minutos.
 
-Habilidades vão de 0 a 5. N1 elimina um erro. N2 dá +30 minutos. N3 elimina um erro e a alternativa com bug. N5 de dados libera a Claudete, que responde certo. Cada poder vale uma vez por desafio. Três entregas revisadas sobem um ponto na especialidade, até 5.
+Habilidades vão de 0 a 5. N1 elimina um erro. N2 dá +30 minutos. N3 elimina um erro e a alternativa com bug. N5 de dados libera a Claudete, que responde certo. Cada poder vale uma vez por desafio. O nível lê o maior entre a stack congelada e o atributo da Evolução ÷ 20. Mobile usa Front-end e Dados usa IA só nesse adaptador; isso não converte stack nem torna as especializações equivalentes.
 
 A contratação congela a stack. Um desafio antigo mantém as alternativas até ser respondido.
 

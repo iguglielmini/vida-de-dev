@@ -62,6 +62,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42, "origem": "autodidata"})
 	game.state.dia = 8
 	game.state.emprego = {"candidatura": "a", "empresa": "Consultoria de Reuniões Intermináveis e Sistemas Corporativos", "contrato": "CLT remoto", "inicio_dia": 1, "salario": 270000, "pagamento": "clt"}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	game.state.minuto = 540
 	await abrir()
 	await apertar("Iniciar expediente")
@@ -98,6 +99,7 @@ func rodar() -> void:
 	game.state = Simulation.nova_partida({"semente": 42})
 	game.state.dia = 8
 	game.state.emprego = {"candidatura": "b", "empresa": "Firma Presencial", "contrato": "PJ presencial", "inicio_dia": 1}
+	load("res://tests/apoio_progressao.gd").concluir_distribuicao(game.state)
 	game.state.minuto = 480
 	for i in 100:
 		game.state.semente = i
