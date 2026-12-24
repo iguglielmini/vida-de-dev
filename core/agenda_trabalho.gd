@@ -26,7 +26,7 @@ static func atualizar(s: GameState) -> Array[String]:
 		return []
 	var j: Dictionary = s.trabalho["jornada"]
 	var a: Dictionary = j["agenda_daily"]
-	if a["status"] in ["concluida", "em_andamento", "dispensada", "faltou"] or j.get("fechada", false):
+	if a["status"] in ["concluida", "em_andamento", "dispensada", "faltou", "recusada"] or j.get("fechada", false):
 		return []
 	if s.minuto >= int(a["limite"]):
 		a["status"] = "faltou"
@@ -59,6 +59,21 @@ static func adiar(s: GameState) -> Array[String]:
 	a["adiamentos"] = int(a["adiamentos"]) + 1
 	return ["trabalho_atualizado"]
 
+## "Não participar": avisar que não vai é melhor que sumir. Custa menos confiança que a falta
+## e não pede justificativa no próximo expediente. Vale só com a chamada aberta.
+const CUSTO_RECUSA := 3
+
+static func recusar(s: GameState) -> Array[String]:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	var a: Dictionary = j.get("agenda_daily", {})
+	if a.get("status", "") != "convocada" or not a.get("alerta", false) or s.minuto >= int(a.get("limite", 0)):
+		return []
+	a["status"] = "recusada"
+	a["alerta"] = false
+	s.trabalho["confianca"] = maxi(0, int(s.trabalho.get("confianca", 60)) - CUSTO_RECUSA)
+	s.trabalho["aviso"] = "Você avisou que não ia à daily. O chefe respondeu com um 'ok.' (com ponto final)."
+	return ["trabalho_atualizado"]
+
 static func bloqueia_bloco(s: GameState) -> bool:
 	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
 	return a.get("status", "") in ["agendada", "convocada", "adiada"] and s.minuto + 90 >= int(a.get("hora", 0))
@@ -70,7 +85,7 @@ static func descricao(s: GameState) -> String:
 		var inicio := maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1)))
 		return "Expediente liberado a partir de %s." % GameClock.formatar_data(inicio) if s.dia < inicio else (("Feriado: %s. Sem expediente nem daily." % Feriados.nome(s.dia, Feriados.pais(s))) if not Feriados.nome(s.dia, Feriados.pais(s)).is_empty() else "Folga hoje: nenhuma daily.")
 	var a: Dictionary = s.trabalho.get("jornada", {}).get("agenda_daily", {})
-	var nomes := {"agendada": "agendada", "convocada": "chefe chamando", "adiada": "adiada", "em_andamento": "em andamento", "concluida": "concluída", "faltou": "ausência registrada", "dispensada": "dispensada hoje (save atualizado)"}
+	var nomes := {"agendada": "agendada", "convocada": "chefe chamando", "adiada": "adiada", "em_andamento": "em andamento", "concluida": "concluída", "faltou": "ausência registrada", "recusada": "você avisou que não ia", "dispensada": "dispensada hoje (save atualizado)"}
 	var texto := "Daily · %s · %s" % [GameClock.formatar_hora(int(a.get("hora", int(Trabalho.horario(s)["inicio"]) + 45))), nomes.get(a.get("status", "agendada"), "agendada")]
 	if a.get("status", "") == "adiada":
 		texto += "\nNova chamada às %s." % GameClock.formatar_hora(int(a["proxima"]))

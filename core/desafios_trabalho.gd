@@ -81,8 +81,19 @@ static func criar(s: GameState, id: int, revisao: bool = false) -> Dictionary:
 		preparar_pipeline(desafio)
 	return desafio
 
+## Nível dos poderes do minigame (N1 a N5). Decisão do proprietário (2026-12-24): só o
+## minigame lê também a Evolução: vale o maior entre a stack legada (congelada) e o atributo
+## correspondente ÷ 20. Teste técnico, Linkadão e fim de jogo continuam só com s.stacks.
+const ATRIBUTO_DA_STACK := {"front": "front", "back": "back", "devops": "devops", "dados": "ia", "mobile": "front"}
+const ATRIBUTO_POR_NIVEL := 20
+
 static func nivel(s: GameState, d: Dictionary) -> int:
-	return clampi(int(s.stacks.get(str(d.get("stack", stack(s))), 0)), 0, MAX_HABILIDADE)
+	var area := str(d.get("stack", stack(s)))
+	var legado := int(s.stacks.get(area, 0))
+	var pela_evolucao := 0
+	if Progressao.ativa(s) and ATRIBUTO_DA_STACK.has(area):
+		pela_evolucao = Progressao.valor(s, str(ATRIBUTO_DA_STACK[area])) / ATRIBUTO_POR_NIVEL
+	return clampi(maxi(legado, pela_evolucao), 0, MAX_HABILIDADE)
 
 static func poder(s: GameState, id: int) -> bool:
 	var j: Dictionary = s.trabalho.get("jornada", {})
@@ -108,13 +119,9 @@ static func poder(s: GameState, id: int) -> bool:
 			d["selecao"] = -1
 	return true
 
-static func aprender(s: GameState) -> void:
-	var area := stack(s)
-	var xp: Dictionary = s.trabalho.get("experiencia", {})
-	xp[area] = int(xp.get(area, 0)) + 1
-	if int(xp[area]) % 3 == 0:
-		s.stacks[area] = mini(MAX_HABILIDADE, int(s.stacks.get(area, 0)) + 1)
-	s.trabalho["experiencia"] = xp
+## Expediente V2, lote 3 (ADR 0025): a regra antiga de +1 stack a cada 3 entregas foi
+## descontinuada. s.stacks não cresce mais pelo trabalho; o XP é a única recompensa nova.
+## s.trabalho.experiencia fica no save como histórico, sem uso.
 
 ## Cada escolha monta um nó real do fluxo; a qualidade acumulada decide o deploy.
 static func preparar_pipeline(d: Dictionary) -> void:

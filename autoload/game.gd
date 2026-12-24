@@ -323,7 +323,13 @@ func _daily_pendente() -> bool:
 		return false
 	var j: Dictionary = state.trabalho.get("jornada", {})
 	var a: Dictionary = j.get("agenda_daily", {})
-	return bool(a.get("alerta", false)) and str(a.get("status", "")) == "convocada" and Trabalho.dia_util(state) and not bool(j.get("fechada", false))
+	if not Trabalho.dia_util(state) or bool(j.get("fechada", false)):
+		return false
+	# Expediente V2, lote 3: o relógio também fica parado durante a reunião; só a resposta
+	# da daily avança os 15 minutos combinados.
+	if str(a.get("status", "")) == "em_andamento" and str(j.get("fase", "")) == "daily":
+		return true
+	return bool(a.get("alerta", false)) and str(a.get("status", "")) == "convocada"
 
 
 func _emitir(eventos: Array[String]) -> void:
@@ -391,3 +397,6 @@ func _instalar_convites() -> void:
 	var convite: CanvasLayer = load("res://ui/convite_daily.gd").new()
 	convite.name = "ConviteDaily"
 	add_child(convite)
+	var toast: CanvasLayer = load("res://ui/toast_progresso.gd").new()
+	toast.name = "ToastProgresso"
+	add_child(toast)

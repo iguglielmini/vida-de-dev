@@ -71,17 +71,41 @@ func test_claudete_so_dados_no_maximo_e_progressao_limitada() -> void:
 	s.stacks["dados"] = 5
 	verdadeiro(not Trabalho.agir(s, "poder", 3).is_empty())
 	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida")
-	for i in 6:
-		DesafiosTrabalho.aprender(s)
 	igual(s.stacks["dados"], 5)
 	var outro := partida("front")
 	outro.stacks["front"] = 5
 	Trabalho.agir(outro, "tarefa", 0)
 	verdadeiro(Trabalho.agir(outro, "poder", 3).is_empty())
-	outro.stacks["front"] = 0
-	for i in 3:
-		DesafiosTrabalho.aprender(outro)
-	igual(outro.stacks["front"], 1)
+
+func test_entregas_nao_aumentam_stack_legada() -> void:
+	# Lote 3: a regra de +1 stack a cada 3 entregas foi descontinuada; o valor antigo fica.
+	var s := partida("front")
+	s.stacks["front"] = 2
+	for id in [0, 1, 2, 3]:
+		s.trabalho["jornada"]["fase"] = "quadro"
+		s.minuto = 600
+		s.energia = 100
+		Trabalho.agir(s, "tarefa", id)
+		var d: Dictionary = s.trabalho["jornada"]["desafio"]
+		Trabalho.agir(s, "responder", int(d["correta"]))
+	igual(s.stacks["front"], 2)
+
+func test_poder_do_minigame_le_o_maior_entre_stack_e_evolucao() -> void:
+	var s := partida("dados")
+	if s.progressao.is_empty():
+		s.progressao = Progressao.criar("autodidata")
+	s.stacks["dados"] = 1
+	Trabalho.agir(s, "tarefa", 0)
+	var d: Dictionary = s.trabalho["jornada"]["desafio"]
+	igual(DesafiosTrabalho.nivel(s, d), 1)
+	s.progressao["atributos"]["ia"] = 60
+	igual(DesafiosTrabalho.nivel(s, d), 3, "IA 60 ÷ 20")
+	s.progressao["atributos"]["ia"] = 100
+	igual(DesafiosTrabalho.nivel(s, d), 5)
+	s.stacks["dados"] = 4
+	s.progressao["atributos"]["ia"] = 20
+	igual(DesafiosTrabalho.nivel(s, d), 4, "stack antiga maior continua valendo")
+	igual(s.stacks["dados"], 4, "atributo não vira stack")
 
 func test_prazo_resolve_fora_da_tela_e_nao_duplica_tempo() -> void:
 	var s := partida()

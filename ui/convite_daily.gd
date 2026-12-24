@@ -6,6 +6,7 @@ var _fundo: Control
 var _texto: Label
 var _entrar: Button
 var _adiar: Button
+var _recusar: Button
 var _chave := ""
 var _modo := "" # "daily" ou "entrada"
 const CENA_TRABALHO := "res://scenes/trabalho/trabalho.tscn"
@@ -24,16 +25,16 @@ func _ready() -> void:
 	caixa.theme_type_variation = "Janela"
 	caixa.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	caixa.offset_left = -260
-	caixa.offset_top = -120
+	caixa.offset_top = -150
 	caixa.offset_right = 260
-	caixa.offset_bottom = 120
+	caixa.offset_bottom = 150
 	_fundo.add_child(caixa)
 	var lista := VBoxContainer.new()
 	lista.add_theme_constant_override("separation", 12)
 	caixa.add_child(lista)
 	_texto = Label.new()
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_texto.add_theme_font_size_override("font_size", 22)
+	_texto.add_theme_font_size_override("font_size", 19)
 	_texto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	lista.add_child(_texto)
 	_entrar = Button.new()
@@ -44,6 +45,11 @@ func _ready() -> void:
 	_adiar.text = "Adiar · 5 minutos do jogo"
 	_adiar.pressed.connect(_ao_adiar)
 	lista.add_child(_adiar)
+	_recusar = Button.new()
+	_recusar.name = "NaoParticipar"
+	_recusar.text = "Não participar (avisar o time)"
+	_recusar.pressed.connect(func(): Game.acao_trabalho("recusar_daily"))
+	lista.add_child(_recusar)
 	_fundo.hide()
 	Game.tempo_mudou.connect(_atualizar)
 	Game.evento.connect(func(_nome: String): _atualizar(Game.state))
@@ -69,10 +75,13 @@ func _atualizar(s: GameState) -> void:
 	_fundo.visible = true
 	_entrar.text = "Entrar na daily ▶"
 	_adiar.text = "Adiar · 5 minutos do jogo"
+	_recusar.visible = true
 	var chefe := Catalogo.chefe(str(s.emprego.get("chefe", "")))
-	_texto.text = "%s está chamando\n%s\nDaily às %s · entre até %s." % [chefe["nome"],
-		"A reunião começou. Falta você na chamada." if int(a.get("chamadas", 1)) == 1 else "Já passaram cinco minutos. Estamos esperando você, dev.",
-		GameClock.formatar_hora(int(a["hora"])), GameClock.formatar_hora(int(a["limite"]))]
+	# Expediente V2, lote 3: empresa, horário e participantes; o relógio está parado.
+	_texto.text = "%s · Daily às %s (até %s)\nNa chamada: %s (%s), %s e você.\n%s\nRelógio parado até você responder." % [
+		str(s.emprego.get("empresa", "Empresa")), GameClock.formatar_hora(int(a["hora"])), GameClock.formatar_hora(int(a["limite"])),
+		chefe["nome"], chefe["cargo"], Trabalho.colega(s)["nome"],
+		"A reunião começou. Falta você." if int(a.get("chamadas", 1)) == 1 else "Já passaram cinco minutos. Estamos esperando você, dev."]
 	_entrar.disabled = not AgendaTrabalho.pode_entrar(s)
 	if _entrar.disabled:
 		_texto.text += "\nChegue ao escritório para participar."
@@ -91,6 +100,7 @@ func _mostrar_entrada(s: GameState) -> void:
 	var empresa := str(s.emprego.get("empresa", "Empresa"))
 	_modo = "entrada"
 	_fundo.visible = true
+	_recusar.visible = false
 	if remoto:
 		_texto.text = "%s · expediente às %s\nHome office. Entrar até %s conta como pontual.\nO relógio está parado até você decidir." % [empresa, GameClock.formatar_hora(inicio), GameClock.formatar_hora(inicio)]
 		_entrar.text = "Iniciar expediente ▶"

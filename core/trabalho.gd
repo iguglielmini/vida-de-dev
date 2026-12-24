@@ -80,7 +80,41 @@ static func _confianca(s: GameState, delta: int) -> void:
 static func _gastar(s: GameState, minutos: int, energia: int = 0, estresse: int = 0) -> Array[String]:
 	s.energia = clampi(s.energia - energia, 0, 100)
 	s.estresse = clampi(s.estresse + estresse, 0, 100)
+	# Expediente V2, lote 3: ação que avança o relógio não atravessa a chamada da daily.
+	# Para no minuto da convocação (o convite abre e congela o relógio); o resto da ação é perdido.
+	var limite := minuto_da_chamada(s)
+	if limite >= 0 and s.minuto < limite and s.minuto + minutos > limite:
+		_nota(s, "A daily chamou no meio do caminho. O resto fica para depois.")
+		return Simulation.avancar_tempo(s, limite - s.minuto)
 	return Simulation.avancar_tempo(s, minutos)
+
+## Minuto em que a daily agendada ou adiada vai chamar hoje, ou -1.
+static func minuto_da_chamada(s: GameState) -> int:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	var a: Dictionary = j.get("agenda_daily", {})
+	if a.is_empty() or not dia_util(s) or j.get("fechada", false) or str(a.get("status", "")) not in ["agendada", "adiada"]:
+		return -1
+	return int(a.get("proxima", a.get("hora", -1)))
+
+const XP_POR_PONTO := 50
+const DURACAO_DAILY := 15
+
+## Concede XP de uma atividade concluída: 50 por ponto Fibonacci, uma vez por card
+## (ID de evento estável no motor de progressão). Bug não paga XP. Sem retroativo.
+static func _pagar_xp(s: GameState, card: Dictionary) -> Array[String]:
+	if str(card.get("tipo", "atividade")) == "bug" or card.get("xp_pago", false):
+		return []
+	var evento := "trabalho:%s:%s" % [str(s.emprego.get("candidatura", "emprego")), str(card.get("codigo", card.get("id", "")))]
+	var quantidade := XP_POR_PONTO * maxi(1, int(card.get("pontos", 1)))
+	var r := Progressao.conceder_xp(s, quantidade, evento)
+	if not r["ok"]:
+		return []
+	card["xp_pago"] = true
+	s.trabalho["ultimo_xp"] = {"xp": quantidade, "card": str(card.get("codigo", "")), "de": int(r["de"]), "para": int(r["para"]), "minuto": s.minuto, "dia": s.dia}
+	var ev: Array[String] = ["progressao", "xp_ganho"]
+	if int(r["niveis"]) > 0:
+		ev.append("level_up")
+	return ev
 
 ## Registra a entrada uma vez só. O atraso é o minuto efetivo da confirmação (ou da chegada,
 ## no presencial) menos o início do contrato; entrar antes ou exatamente no horário é pontual.
@@ -285,6 +319,8 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		return []
 	if acao == "adiar_daily":
 		return AgendaTrabalho.adiar(s)
+	if acao == "recusar_daily":
+		return AgendaTrabalho.recusar(s)
 	if acao == "adiar_entrada":
 		# "Agora não": o relógio volta a andar; entrar depois do início conta atraso real.
 		if not decisao_entrada_pendente(s):
@@ -352,10 +388,18 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		j["agenda_daily"]["alerta"] = false
 		j["fase"] = str(j.get("retorno_daily", "quadro"))
 		j.erase("retorno_daily")
+		# Lote 3: o minigame aberto antes da daily continua de onde parou; os 15 min da
+		# reunião não comem o cronômetro nem o bloco de 90 min.
+		if j["fase"] == "desafio" and j.has("desafio"):
+			var aberto: Dictionary = j["desafio"]
+			if aberto.has("prazo"):
+				aberto["prazo"] = int(aberto["prazo"]) + DURACAO_DAILY
+			if aberto.has("inicio"):
+				aberto["inicio"] = int(aberto["inicio"]) + DURACAO_DAILY
 		_confianca(s, -3 if valor == 2 else 2)
 		j["ajuda"] = valor == 1
 		_nota(s, str(colega(s)["fala"]) if valor == 1 else "Daily concluída. Os cinco minutinhos custaram quinze.")
-		eventos.append_array(_gastar(s, 15, 2, 2 if valor == 2 else 0))
+		eventos.append_array(_gastar(s, DURACAO_DAILY, 2, 2 if valor == 2 else 0))
 	elif acao == "tarefa" and fase == "quadro":
 		var tarefas: Array = t["sprint"]["tarefas"]
 		if valor < 0 or valor >= tarefas.size() or tarefas[valor]["etapa"] == "concluida" or s.energia < 10 or AgendaTrabalho.bloqueia_bloco(s) or s.minuto > int(horario(s)["fim"]) - 90:
@@ -407,14 +451,14 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			# errada (ou tempo esgotado) não conclui e abre 10 bugs. Bugs viram card de retrabalho.
 			var r := QuadroSprint.aplicar_resultado(s, int(d["tarefa"]), "correta" if acertou else ("parcial" if parcial else "errada"))
 			if r["concluiu"] and str(tarefa.get("tipo", "atividade")) != "bug":
-				DesafiosTrabalho.aprender(s)
 				Consequencias.registrar_entrega(s)
 				j["entregas"] = int(j["entregas"]) + 1
+				# Lote 3: XP é a única recompensa de progressão (50 por ponto, uma vez por atividade).
+				eventos.append_array(_pagar_xp(s, tarefa))
 			_confianca(s, 1 if acertou else (-1 if parcial else -2))
 			s.humor = clampi(s.humor + (3 if acertou else (0 if parcial else -3)), 0, 100)
 		elif acertou or parcial:
 			if tarefa["etapa"] == "revisao" and acertou:
-				DesafiosTrabalho.aprender(s)
 				Consequencias.registrar_entrega(s)
 				tarefa["bug"] = false
 				tarefa["etapa"] = "concluida"

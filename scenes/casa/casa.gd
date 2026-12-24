@@ -295,10 +295,7 @@ func _on_evento(nome: String) -> void:
 			Game.pausar(Game.MOTIVO_FIM_DO_DIA, Game.TIPO_AUTOMATICA)
 			_fechar_celular()
 			_mostrar_fim_do_dia()
-		"level_up":
-			# Um aviso só, mesmo com vários levels de uma vez; o detalhe fica no app Evolução.
-			if not has_node("Palco/Celular"):
-				_avisar("Level %d! Pontos novos no app Evolução." % Progressao.level(Game.state))
+		# "level_up": o aviso agora é do ToastProgresso global (Expediente V2, lote 3).
 		"conta_vencendo":
 			_avisar("Boleto não tira folga. Confira as contas no Banco.")
 		"salario_recebido":

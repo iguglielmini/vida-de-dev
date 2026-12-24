@@ -1,6 +1,7 @@
 extends Control
 ## Expediente completo; interface lê o estado e envia comandos ao autoload.
 var _computador: Control
+var _videochamada: Control
 var _conteudo: VBoxContainer
 var _scroll: ScrollContainer
 var _hud: Label
@@ -60,6 +61,13 @@ func _ready() -> void:
 	_computador.agir.connect(_agir)
 	$Palco.add_child(_computador)
 	$Palco.move_child(_computador, $Palco.get_children().find(_scroll))
+	# Expediente V2, lote 3: reuniões como videochamada no estilo da Entrevista V2.
+	_videochamada = load("res://ui/videochamada_trabalho.gd").new()
+	_videochamada.name = "Videochamada"
+	_videochamada.position = Vector2(12, 48)
+	_videochamada.size = Vector2(820, 286)
+	_videochamada.agir.connect(_agir)
+	$Palco.add_child(_videochamada)
 	var rodape := HBoxContainer.new()
 	rodape.position = Vector2(12, 342)
 	rodape.size = Vector2(820, 36)
@@ -140,7 +148,10 @@ func _mostrar() -> void:
 	var conversa: bool = str(j.get("fase", "")) in ["daily", "justificativa", "onboarding", "interrupcao"]
 	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
 	_computador.visible = desktop and not _pausado and not conversa
-	_ambiente.visible = not desktop or conversa
+	_videochamada.visible = conversa and not _pausado and not s.emprego.is_empty()
+	if _videochamada.visible:
+		_videochamada.atualizar()
+	_ambiente.visible = (not desktop or conversa) and not _videochamada.visible
 	_local.visible = _ambiente.visible and not bool(_ambiente.get("mostra_posto"))
 	_scroll.visible = not quadro
 	_scroll.position = Vector2(264, 56) if not desktop or conversa else Vector2(24, 86)
@@ -157,7 +168,8 @@ func _mostrar() -> void:
 	if s.emprego.is_empty():
 		_texto("Você ainda não tem emprego. Confira o Linkadão.")
 		return
-	if quadro:
+	if quadro or _videochamada.visible:
+		_scroll.visible = not quadro and not _videochamada.visible
 		return
 	var h := Trabalho.horario(s)
 	_texto("%s às %s · confiança %d/100" % [GameClock.formatar_hora(int(h["inicio"])), GameClock.formatar_hora(int(h["fim"])), int(t.get("confianca", 60))], Paleta.AZUL_FOCO)
