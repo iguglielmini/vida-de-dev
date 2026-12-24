@@ -15,6 +15,8 @@ A graça está na sátira do processo seletivo e do dia de trabalho. Os nomes de
 
 O áudio usa os arquivos autorizados: trilha do título, digitação, clique, erro, vibração, bug e ambiente do expediente. Não há preset de exportação versionado.
 
+No ritmo normal, 1 hora de jogo dura 60 segundos reais. A HUD da casa controla pausa, normal, rápido e muito rápido.
+
 ## Requisitos
 
 - Godot 4.8 padrão.

@@ -7,6 +7,13 @@ const COLEGAS := [
 	{"nome": "Lia", "fala": "Esse TODO já pode votar.", "ajuda": 3, "aparencia": {"sexo": "f", "altura": "alto", "cabelo": "longo", "cor_roupa": "8e5bd6"}},
 	{"nome": "Caio", "fala": "Abri um ticket para descobrir onde abre ticket.", "ajuda": 1, "aparencia": {"oculos": true, "corpo": "magro", "pele": "c08552", "cor_roupa": "f2c14e"}},
 ]
+## Entrada antecipada (Expediente V2, ADR 0025): a partir de 30 minutos DE JOGO antes do
+## início do contrato a entrada conta como pontual. Em tempo real: 30 s no ritmo normal,
+## 20 s no rápido e 10 s no máximo. Não é uma janela em segundos reais.
+const JANELA_ENTRADA := 30
+## Presencial recebe o aviso para sair 2 horas de jogo antes do início (o trajeto mais longo).
+const ANTECEDENCIA_PRESENCIAL := 120
+
 static func horario(s: GameState) -> Dictionary:
 	var escala := str(s.emprego.get("escala", ""))
 	var inicio := 540
@@ -17,7 +24,11 @@ static func horario(s: GameState) -> Dictionary:
 	return {"inicio": int(s.emprego.get("entrada_minuto", inicio)), "fim": int(s.emprego.get("saida_minuto", inicio + 540))}
 
 static func dia_util(s: GameState) -> bool:
-	return not s.emprego.is_empty() and s.dia >= maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1))) and GameClock.eh_dia_util(s.dia, s.dias_de_trabalho) and (s.dia < int(s.emprego.get("feriados_inicio_dia", 1)) or Feriados.nome(s.dia, Feriados.pais(s)).is_empty())
+	return dia_util_em(s, s.dia)
+
+## Mesmo critério de dia_util para qualquer dia (planejamento de prazo das features).
+static func dia_util_em(s: GameState, dia: int) -> bool:
+	return not s.emprego.is_empty() and dia >= maxi(int(s.emprego.get("inicio_dia", 1)), int(s.emprego.get("trabalho_inicio_dia", 1))) and GameClock.eh_dia_util(dia, s.dias_de_trabalho) and (dia < int(s.emprego.get("feriados_inicio_dia", 1)) or Feriados.nome(dia, Feriados.pais(s)).is_empty())
 
 static func remoto(s: GameState) -> bool:
 	if int(s.trabalho.get("home_dia", 0)) == s.dia:
@@ -38,6 +49,9 @@ static func preparar(s: GameState) -> void:
 		s.trabalho = {"vinculo": vinculo, "onboarding": false, "manual": false, "confianca": 60,
 			"sprint_numero": 0, "historico": [], "resumo": "", "ultimo_dia": s.dia - 1}
 		_nova_sprint(s)
+	# Expediente V2: sprint de save antigo vira quadro com pontos, sem mudar dias nem estado.
+	if not QuadroSprint.eh_v2(s.trabalho.get("sprint", {})):
+		QuadroSprint.migrar_legado(s)
 	var j: Dictionary = s.trabalho.get("jornada", {})
 	if int(j.get("dia", 0)) != s.dia:
 		s.trabalho["aviso"] = ""
@@ -47,15 +61,12 @@ static func preparar(s: GameState) -> void:
 
 	AgendaTrabalho.preparar(s)
 
-static func _nova_sprint(s: GameState) -> void:
+## Expediente V2: sprint de 10 dias úteis com features e atividades em pontos Fibonacci
+## (QuadroSprint). Pendências da sprint anterior entram primeiro, com a feature de origem.
+static func _nova_sprint(s: GameState, pendencias: Dictionary = {}) -> void:
 	var t := s.trabalho
 	t["sprint_numero"] = int(t.get("sprint_numero", 0)) + 1
-	var dias := 7 + posmod(s.semente + int(t["sprint_numero"]), 9)
-	var tarefas: Array[Dictionary] = []
-	for i in dias * 2:
-		var desafio_id := posmod(i + int(t["sprint_numero"]) - 1, 3)
-		tarefas.append({"id": i, "desafio": desafio_id, "variante": desafio_id, "bug": false, "titulo": DesafiosTrabalho.titulo(s, desafio_id), "etapa": "a_fazer", "tentativas": 0})
-	t["sprint"] = {"dias": dias, "decorridos": 0, "tarefas": tarefas, "entregas": 0}
+	t["sprint"] = QuadroSprint.criar_sprint(s, int(t["sprint_numero"]), pendencias.get("cards", []), pendencias.get("features", []))
 
 static func colega(s: GameState) -> Dictionary:
 	return COLEGAS[int(s.trabalho.get("jornada", {}).get("colega", 0)) % COLEGAS.size()]
@@ -71,11 +82,18 @@ static func _gastar(s: GameState, minutos: int, energia: int = 0, estresse: int 
 	s.estresse = clampi(s.estresse + estresse, 0, 100)
 	return Simulation.avancar_tempo(s, minutos)
 
+## Registra a entrada uma vez só. O atraso é o minuto efetivo da confirmação (ou da chegada,
+## no presencial) menos o início do contrato; entrar antes ou exatamente no horário é pontual.
 static func _entrar(s: GameState, chegada: int = -1) -> void:
 	var j: Dictionary = s.trabalho["jornada"]
+	if j.get("iniciou", false):
+		return
+	var momento := s.minuto if chegada < 0 else chegada
 	j["local"] = "casa" if remoto(s) else "escritorio"
-	j["atraso"] = maxi(0, (s.minuto if chegada < 0 else chegada) - int(horario(s)["inicio"]))
+	j["entrada_minuto"] = momento
+	j["atraso"] = maxi(0, momento - int(horario(s)["inicio"]))
 	j["iniciou"] = true
+	j.erase("entrada_adiada")
 	if int(j["atraso"]) > 0:
 		_confianca(s, -mini(12, ceili(int(j["atraso"]) / 15.0)))
 		_nota(s, "Chegou %d min atrasado. O chefe já mandou um 'bom dia?'" % int(j["atraso"]))
@@ -109,11 +127,37 @@ static func atualizar(s: GameState) -> Array[String]:
 	if dia_util(s) and s.minuto >= int(horario(s)["fim"]) and not j.get("fechada", false) and j.get("fase", "") != "trajeto":
 		_fechar_dia(s)
 		eventos.append("trabalho_atualizado")
-	var sair := int(horario(s)["inicio"]) - (0 if remoto(s) else 120)
+	var sair := aviso_entrada(s)
 	if dia_util(s) and s.minuto >= sair and s.minuto < int(horario(s)["fim"]) and not j.get("lembrete", false):
 		j["lembrete"] = true
 		eventos.append("hora_trabalho")
 	return eventos
+
+## Minuto em que a decisão de entrada é oferecida: remoto na abertura da janela de entrada,
+## presencial com a antecedência do trajeto. Remoto não tem deslocamento.
+static func aviso_entrada(s: GameState) -> int:
+	var inicio := int(horario(s)["inicio"])
+	return inicio - (JANELA_ENTRADA if remoto(s) else ANTECEDENCIA_PRESENCIAL)
+
+
+## Decisão de entrada aberta: o relógio fica congelado (pausa automática "expediente")
+## até o jogador entrar, sair para o trabalho ou escolher "Agora não".
+static func decisao_entrada_pendente(s: GameState) -> bool:
+	if s == null or s.emprego.is_empty() or not dia_util(s):
+		return false
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	if j.is_empty() or int(j.get("dia", 0)) != s.dia:
+		return false
+	return str(j.get("fase", "")) == "pronto" and not j.get("iniciou", false) and not j.get("fechada", false) \
+		and not j.get("entrada_adiada", false) and s.minuto >= aviso_entrada(s) and s.minuto < int(horario(s)["fim"])
+
+
+## Remoto pode iniciar da abertura da janela até o fim do expediente.
+static func pode_iniciar(s: GameState) -> bool:
+	var j: Dictionary = s.trabalho.get("jornada", {})
+	return dia_util(s) and remoto(s) and str(j.get("fase", "")) == "pronto" and not j.get("iniciou", false) \
+		and s.minuto >= int(horario(s)["inicio"]) - JANELA_ENTRADA and s.minuto < int(horario(s)["fim"])
+
 
 static func _fechar_dia(s: GameState) -> void:
 	var t := s.trabalho
@@ -137,7 +181,16 @@ static func _fechar_dia(s: GameState) -> void:
 	sprint["decorridos"] = int(sprint["decorridos"]) + 1
 	t["resumo"] = "%s · %d entrega(s), %d min de atraso. Confiança: %d/100." % [
 		"Expediente encerrado" if j.get("iniciou", false) else "Falta registrada", int(j["entregas"]), int(j["atraso"]), int(t["confianca"])]
-	if int(sprint["decorridos"]) >= int(sprint["dias"]):
+	if int(sprint["decorridos"]) >= int(sprint["dias"]) and QuadroSprint.eh_v2(sprint):
+		var ind := QuadroSprint.indicadores(sprint)
+		var cumprida := QuadroSprint.meta_cumprida(sprint)
+		_confianca(s, 8 if cumprida else -8)
+		Consequencias.avaliar_sprint(s, cumprida)
+		t["resumo"] += "\nReview da sprint %d: %d de %d pontos (%d de retrabalho). %s" % [int(t["sprint_numero"]),
+			int(ind["concluidos"]), int(ind["esforco"]), int(ind["retrabalho"]),
+			"As features planejadas foram entregues." if cumprida else "Pendências voltam ao backlog da próxima sprint."]
+		_nova_sprint(s, QuadroSprint.pendencias(sprint))
+	elif int(sprint["decorridos"]) >= int(sprint["dias"]):
 		var entregas := int(sprint["entregas"])
 		var meta := int(sprint["dias"]) * 2
 		_confianca(s, 8 if entregas >= meta else -8)
@@ -209,6 +262,8 @@ static func viajar(s: GameState, modo: String, volta: bool = false) -> Array[Str
 	return ["trabalho_atualizado", "banco_atualizado"]
 
 static func desafio(s: GameState, id: int) -> Dictionary:
+	if QuadroSprint.eh_v2(s.trabalho["sprint"]):
+		return QuadroSprint.criar_desafio(s, id)
 	return DesafiosTrabalho.criar(s, id, s.trabalho["sprint"]["tarefas"][id]["etapa"] == "revisao")
 
 static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
@@ -230,6 +285,12 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		return []
 	if acao == "adiar_daily":
 		return AgendaTrabalho.adiar(s)
+	if acao == "adiar_entrada":
+		# "Agora não": o relógio volta a andar; entrar depois do início conta atraso real.
+		if not decisao_entrada_pendente(s):
+			return []
+		j["entrada_adiada"] = true
+		return ["trabalho_atualizado"]
 	if acao == "esperar_daily" and fase == "quadro":
 		var a: Dictionary = j["agenda_daily"]
 		if a["status"] not in ["agendada", "adiada"]:
@@ -270,7 +331,7 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			t["home_dia"] = s.dia
 		_nota(s, "Home office autorizado hoje. A VPN acredita na sua história." if autorizado else "Pedido negado. O chefe precisa ver sua cadeira ocupada.")
 		return ["trabalho_atualizado"]
-	if acao == "iniciar" and fase == "pronto" and remoto(s) and s.minuto >= int(horario(s)["inicio"]) and s.minuto < int(horario(s)["fim"]):
+	if acao == "iniciar" and pode_iniciar(s):
 		_entrar(s)
 		return ["trabalho_atualizado"]
 	if acao == "encerrar" and j.get("iniciou", false) and not j["fechada"]:
@@ -341,8 +402,17 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 			valor = int(d["correta"]) if int(d["qualidade"]) == 0 else (int(d["parcial"]) if int(d["qualidade"]) == 1 else posmod(int(d["correta"]) + 2, 4))
 		var acertou := valor == int(d["correta"])
 		var parcial := valor >= 0 and valor == int(d.get("parcial", -2))
-		tarefa["tentativas"] = int(tarefa["tentativas"]) + 1
-		if acertou or parcial:
+		if QuadroSprint.eh_v2(t["sprint"]):
+			# Expediente V2: um desafio decide o card. Correta conclui; parcial conclui com 2 bugs;
+			# errada (ou tempo esgotado) não conclui e abre 10 bugs. Bugs viram card de retrabalho.
+			var r := QuadroSprint.aplicar_resultado(s, int(d["tarefa"]), "correta" if acertou else ("parcial" if parcial else "errada"))
+			if r["concluiu"] and str(tarefa.get("tipo", "atividade")) != "bug":
+				DesafiosTrabalho.aprender(s)
+				Consequencias.registrar_entrega(s)
+				j["entregas"] = int(j["entregas"]) + 1
+			_confianca(s, 1 if acertou else (-1 if parcial else -2))
+			s.humor = clampi(s.humor + (3 if acertou else (0 if parcial else -3)), 0, 100)
+		elif acertou or parcial:
 			if tarefa["etapa"] == "revisao" and acertou:
 				DesafiosTrabalho.aprender(s)
 				Consequencias.registrar_entrega(s)
@@ -360,10 +430,15 @@ static func agir(s: GameState, acao: String, valor: int = 0) -> Array[String]:
 		else:
 			_confianca(s, -2)
 			s.humor = clampi(s.humor - 3, 0, 100)
+		if not QuadroSprint.eh_v2(t["sprint"]):
+			tarefa["tentativas"] = int(tarefa["tentativas"]) + 1
 		j["blocos"] = int(j["blocos"]) + 1
 		j.erase("desafio")
 		j["fase"] = "interrupcao" if int(j["blocos"]) == 2 and not j["interrupcao"] else "quadro"
-		_nota(s, ("Boa! " if acertou else ("Funciona, mas gerou bug. Corrija na revisão. " if parcial else ("Tempo esgotado. " if valor == -1 else "Retrabalho. "))) + str(d["explicacao"]))
+		if QuadroSprint.eh_v2(t["sprint"]):
+			_nota(s, ("Boa! Concluída sem bug. " if acertou else ("Concluída, mas abriu 2 bugs. " if parcial else ("Tempo esgotado: 10 bugs. " if valor == -1 else "Não concluiu e abriu 10 bugs. "))) + str(d["explicacao"]))
+		else:
+			_nota(s, ("Boa! " if acertou else ("Funciona, mas gerou bug. Corrija na revisão. " if parcial else ("Tempo esgotado. " if valor == -1 else "Retrabalho. "))) + str(d["explicacao"]))
 		var custo := 14 - (4 if t.get("manual", false) else 0) - (int(colega(s)["ajuda"]) if j.get("ajuda", false) else 0)
 		eventos.append_array(_gastar(s, mini(maxi(0, 90 - (s.minuto - int(d.get("inicio", s.minuto)))), int(horario(s)["fim"]) - s.minuto), custo, 1 if acertou else 6))
 	elif acao == "interrupcao" and fase == "interrupcao" and valor in [0, 1, 2]:

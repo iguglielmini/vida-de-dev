@@ -12,6 +12,7 @@ var caminhada_casa := true
 var volume_musica := 0.8
 var volume_efeitos := 0.8
 var tela_cheia := false
+var velocidade_tempo := "normal"
 
 
 func _ready() -> void:
@@ -29,6 +30,7 @@ func carregar() -> void:
 	volume_musica = cfg.get_value("audio", "musica", volume_musica)
 	volume_efeitos = cfg.get_value("audio", "efeitos", volume_efeitos)
 	tela_cheia = cfg.get_value("tela", "cheia", tela_cheia)
+	velocidade_tempo = GameClock.velocidade_valida(str(cfg.get_value("tempo", "velocidade", velocidade_tempo)))
 
 
 func salvar() -> void:
@@ -38,6 +40,7 @@ func salvar() -> void:
 	cfg.set_value("audio", "musica", volume_musica)
 	cfg.set_value("audio", "efeitos", volume_efeitos)
 	cfg.set_value("tela", "cheia", tela_cheia)
+	cfg.set_value("tempo", "velocidade", velocidade_tempo)
 	cfg.save(CAMINHO)
 
 
@@ -83,6 +86,12 @@ func set_tela_cheia(valor: bool) -> void:
 	tela_cheia = valor
 	aplicar()
 	salvar()
+
+
+func set_velocidade_tempo(valor: String) -> void:
+	velocidade_tempo = GameClock.velocidade_valida(valor)
+	salvar()
+	mudou.emit()
 
 
 ## Cria os barramentos de áudio se ainda não existirem. Música e efeitos têm volume separado.

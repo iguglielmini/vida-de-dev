@@ -73,7 +73,7 @@ func rodar() -> void:
 					await apertar(str(d["opcoes"][int(d["correta"])]))
 				await captura("pipeline-montada")
 			await apertar("Executar ▶")
-			verificar(game.state.trabalho["sprint"]["tarefas"][id]["etapa"] == "revisao", "execução do minigame: " + area)
+			verificar(game.state.trabalho["sprint"]["tarefas"][id]["etapa"] == "concluida", "execução do minigame: " + area)
 		if area == "dados":
 			game.state.minuto = 600
 			game.state.trabalho["jornada"]["fase"] = "quadro"
@@ -87,7 +87,7 @@ func rodar() -> void:
 			verificar(cena._computador._executando, "execução animada em andamento")
 			await create_timer(0.8).timeout
 			game.rodando = false
-			verificar(game.state.trabalho["sprint"]["tarefas"][1]["etapa"] == "revisao", "animação conclui uma única resposta")
+			verificar(game.state.trabalho["sprint"]["tarefas"][1]["etapa"] == "concluida", "animação conclui uma única resposta")
 			root.get_node("Settings").reduzir_movimento = true
 		cena.queue_free()
 		await process_frame

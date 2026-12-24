@@ -1,0 +1,85 @@
+# ADR 0025 — Expediente V2: pontualidade, quadro de sprint, daily, reuniões, XP e Agenda
+
+| Campo | Valor |
+|---|---|
+| Identificador | ADR-0025 |
+| Versão de destino | V1 |
+| Status da decisão | Parâmetros CONFIRMADOS pelo proprietário em 2026-12-24 (ver Decisões). |
+| Status de execução | Lote 1 (pontualidade) CANDIDATO; lotes 2, 3 e 4 PLANEJADOS. |
+| Aceite visual | Pendente |
+| Relacionados | [0015](0015-progressao-origens-e-atributos.md), [0018](0018-remoto-e-minigames.md), [0023](0023-entrevista-v2-dialogos.md), [0024](0024-hud-e-controle-temporal.md) |
+
+## Contexto
+
+O expediente está em `Trabalho` (jornada, sprint, entrada, justificativa), `AgendaTrabalho` (daily), `DesafiosTrabalho` (desafios por stack) e na cena `scenes/trabalho/`. O relógio é central em `Game` + `GameClock`, com motivos de pausa ([0024](0024-hud-e-controle-temporal.md)). O pedido "Expediente V2" foi dividido em quatro lotes.
+
+## Lote 1 — Pontualidade (P0)
+
+### Causa raiz
+
+No remoto, `Trabalho.agir("iniciar")` só aceitava a partir do minuto exato do início, e o atraso era `minuto da ação − início`. O aviso `hora_trabalho` chegava às 09:00 e pausava o relógio, mas abrir o celular e entrar na cena do expediente **retomavam** a pausa. A navegação até o botão (celular → Expediente → transição de cena → Iniciar) acontecia com o relógio andando: a 20 s por hora, 5 s reais viram 15 minutos de jogo. Resultado: quem iniciava "às 09:00" registrava atraso, perdia confiança e caía na conversa de justificativa.
+
+O pedido citava uma "janela de liberação de 30 segundos". Ela não existia no código; a única janela de 30 era a da daily, em minutos de jogo.
+
+### Decisão (confirmada pelo proprietário)
+
+- `Trabalho.JANELA_ENTRADA = 30` **minutos de jogo**: a partir de 30 minutos antes do início a entrada é pontual. Em tempo real: 30 s no ritmo normal, 20 s no rápido, 10 s no máximo.
+- Remoto recebe o aviso na abertura da janela (`Trabalho.aviso_entrada`); presencial continua com 120 minutos de antecedência para o trajeto. Remoto não tem deslocamento.
+- `Trabalho.decisao_entrada_pendente(s)`: enquanto a entrada não for decidida, `Game` mantém a pausa automática `expediente` em qualquer cena. Abrir o celular e trocar de cena não retomam mais o relógio. Saem da decisão: iniciar (remoto), sair para o trabalho (presencial) ou "Agora não".
+- `_entrar` registra `jornada.entrada_minuto` uma vez só. Atraso = max(0, minuto efetivo − início): na janela ou exatamente no horário não há atraso, penalidade nem conversa. No presencial o minuto efetivo é a chegada; atraso de trajeto continua real.
+- Modal global de entrada (no mesmo `ConviteDaily` da daily): "Iniciar expediente" (remoto, registra a entrada com o relógio parado e só depois troca de cena), "Ir para o trabalho" (presencial) e "Agora não".
+- Sem campo novo no save: os dados ficam em `trabalho.jornada` (schema 15).
+
+## Decisões dos lotes seguintes (confirmadas em 2026-12-24)
+
+- **Sprint:** 10 dias úteis. Sprint em andamento num save antigo termina como está; as novas nascem com 10 dias.
+- **Fibonacci:** 1 = 4 h, 2 = 1 dia, 3 = 2 dias, 5 = 3 dias, 8 = 4 dias, 13 = 5 dias, 21 = 1 sprint.
+- **Retrabalho:** 1 ponto por bug (parcial gera 2 bugs, errada gera 10). A estimativa original não muda; o retrabalho é somado à parte.
+- **XP:** 50 XP por ponto Fibonacci concluído, uma vez por atividade, pelo motor da [0015](0015-progressao-origens-e-atributos.md). Retrabalho de bug não dá XP.
+
+## Lote 2 — Quadro de sprint, Fibonacci e bugs
+
+Regras confirmadas pelo proprietário em 2026-12-24: a estimativa é só planejamento; um desafio decide o card; card de bug segue a mesma regra; desafios novos por stack e senioridade.
+
+### Modelo (`core/quadro_sprint.gd`, sem campo novo no save)
+
+- `trabalho.sprint` ganha `versao: 2`, `numero`, `inicio_dia` e `features` (`id`, `nome`, `pontos`, `inicio_dia`, `prazo_dia`). Os cards continuam em `sprint.tarefas` para não quebrar quem lê o quadro.
+- Cada sprint nova planeja 21 pontos (`CAPACIDADE`) em features Fibonacci (`PLANOS`: 13+8, 8+8+5, 13+5+3 ou 21, por semente). Cada feature se divide em atividades (`DIVISOES`) cuja soma é exatamente a pontuação da feature. O prazo da feature vem da tabela Fibonacci contada em dias úteis e não é recalculado pelas atividades.
+- Card: `codigo` (T-sprint.nn, B-sprint.nn para bug, L-nn para legado), `feature`, `tipo` (atividade ou bug), `titulo`, `pontos`, `etapa` (a_fazer, andamento, concluida), `bugs`, `tentativas`, `variante`; bug tem `origem` e `origem_codigo`.
+- Cada atividade é um bloco de 90 min com um desafio, como antes. A estimativa aparece no quadro, nas colunas e nos indicadores, mas não muda o tempo do bloco.
+
+### Resultado do desafio (`QuadroSprint.aplicar_resultado`)
+
+| Resposta | Card | Bugs | Card novo |
+|---|---|---|---|
+| Correta | concluída | 0 | nenhum |
+| Parcial | concluída | +2 | bug de 2 pontos |
+| Errada ou tempo esgotado | volta para andamento | +10 | bug de 10 pontos |
+
+A mesma tabela vale para o card de bug. A estimativa original nunca muda. Indicadores calculados dos cards (`QuadroSprint.indicadores`): planejados, retrabalho, esforço total, concluídos e restantes, por sprint ou por feature.
+
+`aprender` (+1 stack a cada 3 entregas) e `Consequencias.registrar_entrega` continuam valendo só para atividades concluídas; card de bug não conta como entrega. A troca dessa recompensa pelo XP fica para o lote 3.
+
+### Desafios
+
+- Novo catálogo `data/expediente_v2/desafios.json`: front, back, mobile, devops e dados × júnior, pleno e sênior, 3 por combinação (45), cada um com 1 correta, 1 parcial e 2 erradas, embaralhadas de forma estável por partida, card e tentativa. Também traz nomes de features e atividades por stack.
+- Senioridade vem do emprego (`nivel` da candidatura, com o cargo como reserva).
+- Para preservar os minigames visuais que já funcionavam (prévia de cor, login, dashboard e a pipeline de três etapas), cards de índice par usam o catálogo antigo `DesafiosTrabalho.CATALOGO`; no card de bug par, o desafio de revisão. Cards ímpares usam o catálogo novo.
+
+### Fim da sprint e save antigo
+
+- Review por pontos: meta cumprida quando todas as atividades planejadas foram concluídas. Cards pendentes (bugs incluídos) e suas features passam para a próxima sprint; a sprint nova completa a capacidade só com o que sobrar de 21 pontos.
+- Sprint de save antigo é convertida na primeira atualização (`QuadroSprint.migrar_legado`): mantém dias e dias decorridos, cada tarefa vira card de 1 ponto na feature "Backlog da sprint anterior", revisão volta para andamento e nenhum bug é criado retroativamente.
+
+### Interface (`ui/computador_trabalho.gd`)
+
+Cabeçalho com data e hora (o nome da empresa já está no título da cena, logo acima), sprint e dia, nível e XP, feature atual com pontos e prazo, próxima daily. Três colunas com soma de pontos, borda lilás discreta e rolagem própria; card escuro com código, pontos, estado (Iniciar, Continuar, Concluído), título e bugs; faixa à esquerda vermelha para bug, dourada para a feature atual e lilás para as demais; concluído em verde; foco de teclado com borda azul. A primeira versão usava texto dourado sobre card claro e ficou ilegível na captura; foi trocada. Rodapé com pausa, almoço, cumprir restante e indicadores. Não recebemos a referência visual aprovada do quadro; a composição segue a identidade do jogo (azul-noite, lilás, dourado) e fica candidata a aceite visual.
+
+### Compromissos
+
+- Errar repetidamente acumula bugs sem teto. É intencional (retrabalho é custo), mas pode precisar de limite se o playtest mostrar backlog impossível.
+- O texto dos 45 desafios novos é conteúdo candidato e deve ser revisado.
+
+## Pendências
+
+Transição de `DesafiosTrabalho.aprender` (+1 stack a cada 3 entregas) quando o XP entrar, para não pagar as duas recompensas; reuniões com gestor no estilo da Entrevista V2; Agenda mensal.

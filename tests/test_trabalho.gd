@@ -32,17 +32,17 @@ func test_home_office_do_onboarding_ao_resumo() -> void:
 	igual(s.trabalho["jornada"]["fase"], "quadro")
 	verdadeiro(s.trabalho["manual"])
 	resolver(s, 0)
-	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
-	resolver(s, 0)
+	igual(s.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida", "Expediente V2: correta conclui")
+	resolver(s, 2)
 	igual(s.trabalho["jornada"]["fase"], "interrupcao")
 	Trabalho.agir(s, "interrupcao", 1)
 	Trabalho.agir(s, "almoco")
 	resolver(s, 1)
-	resolver(s, 1)
+	resolver(s, 3)
 	Trabalho.agir(s, "cumprir")
 	igual(s.minuto, 1080)
 	igual(s.trabalho["jornada"]["fase"], "concluido")
-	igual(s.trabalho["sprint"]["entregas"], 2)
+	igual(s.trabalho["sprint"]["entregas"], 4)
 	igual(s.trabalho["historico"].size(), 1)
 	verdadeiro(Trabalho.agir(s, "encerrar").is_empty(), "não encerra duas vezes")
 	Simulation.dormir(s)
@@ -212,12 +212,12 @@ func test_save_reabre_desafio_e_preserva_inteiros() -> void:
 	verdadeiro(salvo.trabalho["jornada"]["dia"] is int)
 	var d: Dictionary = salvo.trabalho["jornada"]["desafio"]
 	Trabalho.agir(salvo, "responder", int(d["correta"]))
-	igual(salvo.trabalho["sprint"]["tarefas"][0]["etapa"], "revisao")
+	igual(salvo.trabalho["sprint"]["tarefas"][0]["etapa"], "concluida")
 
 func test_sprint_usa_dias_uteis_e_fecha_com_review() -> void:
 	var s := partida()
 	var dias := int(s.trabalho["sprint"]["dias"])
-	verdadeiro(dias >= 7 and dias <= 15)
+	igual(dias, 10, "Expediente V2: sprint de 10 dias úteis")
 	for i in 23:
 		if int(s.trabalho["sprint_numero"]) > 1:
 			break

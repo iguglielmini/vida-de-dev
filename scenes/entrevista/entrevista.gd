@@ -100,6 +100,8 @@ func _ready() -> void:
 	_montar()
 	_aplicar_fase("introducao")
 	_conectar()
+	Game.rodando = false
+	Game.pausar(Game.MOTIVO_ENTREVISTA, Game.TIPO_AUTOMATICA)
 
 
 # ---------- Consultas (testes e verificadores) ----------
@@ -1054,6 +1056,10 @@ func _textos_do_status(estado: String) -> Array:
 		"exemplo":
 			return ["Chamada de treino", "Nada foi registrado no Linkadão."]
 	return ["Resultado não registrado", "A candidatura já não estava na etapa de entrevista."]
+
+
+func _exit_tree() -> void:
+	Game.retomar(Game.MOTIVO_ENTREVISTA)
 
 
 func _sair(para_o_linkadao: bool) -> void:

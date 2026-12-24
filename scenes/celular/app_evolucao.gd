@@ -7,9 +7,9 @@ extends AppCelular
 
 const CABECALHO := Rect2(24, 18, 536, 44)
 const SELETOR := Rect2(24, 66, 536, 28)
-const GRUPO_HARD := Rect2(24, 100, 264, 182)
-const GRUPO_PESSOAL := Rect2(296, 100, 264, 182)
-const AVISO_RECT := Rect2(24, 283, 536, 19)
+const GRUPO_HARD := Rect2(24, 100, 264, 178)
+const GRUPO_PESSOAL := Rect2(296, 100, 264, 178)
+const AVISO_RECT := Rect2(24, 280, 536, 22)
 const RODAPE := Rect2(16, 304, 552, 34)
 const LINHA_TOPO := 28.0
 const LINHA_PASSO := 30.0
@@ -50,7 +50,7 @@ func montar() -> void:
 	_montar_seletor()
 	_grupo("GrupoHard", GRUPO_HARD, "grupo_hard", "</>  Habilidades técnicas", TemaCelularV4.AZUL, Progressao.HARD)
 	_grupo("GrupoPessoal", GRUPO_PESSOAL, "grupo_pessoal", "Atributos pessoais", TemaCelularV4.LILAS, Progressao.PESSOAIS)
-	_aviso = TemaEvolucao.rotulo("", 16, TemaCelularV4.CREME)
+	_aviso = TemaEvolucao.rotulo("", 15, TemaCelularV4.CREME)
 	_aviso.name = "Aviso"
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_aviso.clip_text = true

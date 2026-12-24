@@ -73,7 +73,7 @@ func rodar() -> void:
 	verificar(game.state.trabalho["jornada"]["fase"] == "quadro", "daily abre quadro")
 	limites()
 	await captura("quadro")
-	await apertar("A fazer")
+	await apertar("T-") # Expediente V2: card com código e pontos
 	await captura("desafio")
 	var dados: Dictionary = JSON.parse_string(JSON.stringify(game.state.to_dict()))
 	game.state = GameState.from_dict(dados)
@@ -85,7 +85,7 @@ func rodar() -> void:
 	if d.has("opcoes") and d.has("correta"):
 		await apertar(str(d["opcoes"][int(d["correta"])]))
 		await apertar("Executar")
-		await apertar("Revisão")
+		await apertar("T-") # correta conclui; abre o próximo card
 		d = game.state.trabalho["jornada"].get("desafio", {})
 		if d.has("opcoes") and d.has("correta"):
 			await apertar(str(d["opcoes"][int(d["correta"])]))

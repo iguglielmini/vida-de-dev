@@ -10,7 +10,7 @@ A cena usa o candidato `CompositorMoradia` com a quitinete inicial. O rollback p
 
 O pet terrestre percorre `area_passeio` com posição lógica contínua. As caixas da mudança ficam no piso, à frente da geladeira, fora do vão da porta. Os potes da cena são só visuais: a casa continua sem estoque de comida e de água.
 
-A iluminação segue o período do relógio: manhã, dia, tarde e noite. Há pausa e o botão do celular, que vibra com notificação. Pausar → Opções abre a mesma tela do menu, por cima do personagem, do pet e do HUD. Detalhe em [docs/art/moradias.md](../art/moradias.md).
+A iluminação segue o período do relógio: manhã, dia, tarde e noite. A HUD candidata mostra data, hora, velocidades, saldo, energia, humor e estresse. Pausar fica na HUD e abre o modal JOGO PAUSADO. Opções abre a mesma tela do menu, por cima do personagem, do pet e do HUD, e ao fechar devolve o modal. O rodapé fica com Celular e Dormir. Detalhe em [ADR 0024](../decisions/v1/0024-hud-e-controle-temporal.md) e [docs/art/moradias.md](../art/moradias.md).
 
 A quitinete candidata V3B.1 deixa o personagem circular quando a aparência tem preset de caminhada. Clique no piso, rotina autônoma e chegada pela porta entram nesse candidato. A chegada espera o personagem no interior e o pet em `pe_pet` antes de fechar a porta. Sem pose compatível, a identidade permanece e o personagem não atravessa a porta. A mobília inicial candidata V1.2 troca só o desenho da cama e da estação. Não há pose nova de sentar, dormir ou programar na casa. Detalhe em [docs/art/caminhada.md](../art/caminhada.md) e [docs/art/moradias.md](../art/moradias.md).
 

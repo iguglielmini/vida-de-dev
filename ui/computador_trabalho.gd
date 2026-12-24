@@ -107,55 +107,119 @@ func atualizar() -> void:
 		_ultimo_aviso = aviso
 		_notificar(aviso)
 
+## Expediente V2 (ADR 0025): cabeçalho com empresa, data, sprint, feature, prazo, daily e
+## nível; três colunas com soma de pontos e rolagem própria; indicadores no rodapé.
 func _quadro() -> void:
 	var s := Game.state
 	var j: Dictionary = s.trabalho["jornada"]
-	_label(_conteudo, AgendaTrabalho.descricao(s), Rect2(10, 32, 575, 24), 17, Paleta.AZUL_FOCO)
+	var sprint: Dictionary = s.trabalho["sprint"]
+	var numero := int(s.trabalho.get("sprint_numero", 1))
+	_label(_conteudo, "%s %s · Sprint %d · dia %d/%d" % [
+		GameClock.formatar_data_compacta(s.dia), GameClock.formatar_hora(s.minuto), numero,
+		mini(int(sprint.get("decorridos", 0)) + 1, int(sprint.get("dias", QuadroSprint.DIAS_SPRINT))), int(sprint.get("dias", QuadroSprint.DIAS_SPRINT))],
+		Rect2(10, 32, 560, 20), 16, Paleta.PAPEL).clip_text = true
+	if Progressao.ativa(s):
+		var nivel := _label(_conteudo, "Nível %d · %d/%d XP" % [Progressao.level(s), Progressao.xp_da_faixa(s), Progressao.xp_da_proxima(s)], Rect2(580, 32, 232, 20), 16, Paleta.AMARELO)
+		nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var atual := QuadroSprint.feature_atual(sprint)
+	var texto_feature := "Todas as features entregues. Bugs e revisão em dia."
+	if not atual.is_empty():
+		texto_feature = "%s · %s · %d pts · prazo %s" % [str(atual["id"]), str(atual["nome"]), int(atual["pontos"]), GameClock.formatar_data_compacta(int(atual.get("prazo_dia", s.dia)))]
+	var lf := _label(_conteudo, texto_feature, Rect2(10, 53, 400, 20), 15, Paleta.AZUL_FOCO)
+	lf.clip_text = true
+	lf.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var ld := _label(_conteudo, AgendaTrabalho.descricao(s).split("\n")[0], Rect2(414, 53, 192, 20), 15, Paleta.CINZA_CLARO)
+	ld.clip_text = true
+	ld.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if AgendaTrabalho.pode_entrar(s):
-		_botao(_conteudo, "Entrar na daily", Rect2(600, 32, 212, 26), func(): agir.emit("entrar_daily", 0))
+		_botao(_conteudo, "Entrar na daily", Rect2(610, 51, 202, 24), func(): agir.emit("entrar_daily", 0)).add_theme_font_size_override("font_size", 15)
 	elif j.get("agenda_daily", {}).get("status", "") in ["agendada", "adiada"]:
-		_botao(_conteudo, "Aguardar chamada", Rect2(600, 32, 212, 26), func(): agir.emit("esperar_daily", 0))
-	var nomes := ["A FAZER", "EM ANDAMENTO / REVISÃO", "CONCLUÍDO"]
+		_botao(_conteudo, "Aguardar chamada", Rect2(610, 51, 202, 24), func(): agir.emit("esperar_daily", 0)).add_theme_font_size_override("font_size", 15)
 	var cores := [Paleta.AZUL_FOCO, Paleta.AMARELO, Paleta.VERDE]
 	var bloqueado := AgendaTrabalho.bloqueia_bloco(s) or s.energia < 10 or s.minuto > int(Trabalho.horario(s)["fim"]) - 90
 	for col in 3:
 		var x := 8 + col * 270
-		_caixa(_conteudo, Rect2(x, 62, 264, 180), Paleta.AZUL_NOITE)
-		_label(_conteudo, nomes[col], Rect2(x + 8, 65, 248, 22), 17, cores[col])
+		_caixa(_conteudo, Rect2(x, 78, 264, 166), Paleta.LILAS.darkened(0.35))
+		_caixa(_conteudo, Rect2(x + 1, 79, 262, 164), Paleta.AZUL_NOITE)
+		_label(_conteudo, "%s · %d pts" % [QuadroSprint.COLUNAS[col], QuadroSprint.soma_coluna(sprint, col)], Rect2(x + 8, 80, 250, 20), 15, cores[col])
 		var scroll := ScrollContainer.new()
-		scroll.position = Vector2(x + 6, 91)
-		scroll.size = Vector2(252, 145)
+		scroll.name = "Coluna%d" % col
+		scroll.position = Vector2(x + 5, 101)
+		scroll.size = Vector2(254, 139)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		_conteudo.add_child(scroll)
 		var lista := VBoxContainer.new()
 		lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lista.add_theme_constant_override("separation", 4)
 		scroll.add_child(lista)
 		var quantidade := 0
-		for t in s.trabalho["sprint"]["tarefas"]:
-			var etapa := str(t["etapa"])
-			var grupo := 0 if etapa == "a_fazer" else (2 if etapa == "concluida" else 1)
-			if grupo != col:
+		for t in sprint["tarefas"]:
+			if QuadroSprint.coluna(t) != col:
 				continue
 			quantidade += 1
-			var b := Button.new()
-			var prefixo := "A fazer" if col == 0 else ("Revisão" if etapa == "revisao" else ("Entregue" if col == 2 else "Retomar"))
-			b.text = "%s · DEV-%02d\n%s%s" % [prefixo, int(t["id"]) + 1, t["titulo"], " · BUG" if t.get("bug", false) else ""]
-			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.add_theme_font_size_override("font_size", 18)
-			b.custom_minimum_size = Vector2(0, 62)
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			b.disabled = col == 2 or bloqueado
-			b.pressed.connect(func(): agir.emit("tarefa", int(t["id"])))
-			lista.add_child(b)
+			lista.add_child(_card(t, col, bloqueado, str(t.get("feature", "")) == str(atual.get("id", "-"))))
 		if quantidade == 0:
 			var vazio := Label.new()
 			vazio.text = "Nada aqui. Ainda."
-			vazio.add_theme_font_size_override("font_size", 18)
+			vazio.add_theme_font_size_override("font_size", 16)
+			vazio.add_theme_color_override("font_color", Paleta.CINZA_CLARO)
 			lista.add_child(vazio)
-	_botao(_conteudo, "Pausa · 15 min", Rect2(8, 250, 155, 32), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
-	_botao(_conteudo, "Almoço · 1h", Rect2(169, 250, 147, 32), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
-	_botao(_conteudo, "Cumprir restante", Rect2(322, 250, 178, 32), func(): agir.emit("cumprir", 0))
-	_label(_conteudo, "Daily primeiro; tickets depois." if AgendaTrabalho.bloqueia_bloco(s) else "3 entregas revisadas = +1 skill.", Rect2(510, 252, 302, 30), 17, Paleta.CINZA_CLARO)
+	_botao(_conteudo, "Pausa · 15 min", Rect2(8, 250, 124, 32), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
+	_botao(_conteudo, "Almoço · 1h", Rect2(136, 250, 112, 32), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
+	_botao(_conteudo, "Cumprir restante", Rect2(252, 250, 150, 32), func(): agir.emit("cumprir", 0))
+	var ind := QuadroSprint.indicadores(sprint)
+	var texto_ind := "Daily primeiro; tickets depois." if AgendaTrabalho.bloqueia_bloco(s) else \
+		"Planejado %d · Retrabalho %d · Total %d\nConcluído %d · Restante %d pts" % [int(ind["planejados"]), int(ind["retrabalho"]), int(ind["esforco"]), int(ind["concluidos"]), int(ind["restantes"])]
+	var li := _label(_conteudo, texto_ind, Rect2(410, 248, 402, 36), 15, Paleta.CINZA_CLARO)
+	li.name = "Indicadores"
+
+
+## Card do quadro: código, pontos, estado, bugs e ação. Bug em rosa; feature atual com borda dourada.
+func _card(t: Dictionary, col: int, bloqueado: bool, destaque: bool) -> Button:
+	var bug := str(t.get("tipo", "atividade")) == "bug"
+	var etapa := str(t.get("etapa", "a_fazer"))
+	var estado := "Concluído" if col == 2 else ("Continuar" if etapa == "andamento" else "Iniciar")
+	var linha2 := str(t.get("titulo", ""))
+	if int(t.get("bugs", 0)) > 0 and not bug:
+		linha2 += " · %d bug%s" % [int(t["bugs"]), "" if int(t["bugs"]) == 1 else "s"]
+	var b := Button.new()
+	b.name = str(t.get("codigo", "T"))
+	b.text = "%s%s · %d pt%s · %s\n%s" % ["BUG " if bug else "", str(t.get("codigo", "T-%02d" % (int(t["id"]) + 1))), int(t.get("pontos", 1)), "" if int(t.get("pontos", 1)) == 1 else "s", estado, linha2]
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 15)
+	# Card escuro sobre a coluna: texto claro com contraste alto. A faixa à esquerda diz o tipo
+	# (vermelho = bug, dourado = feature atual, lilás = demais); concluído fica esmaecido em verde.
+	var faixa: Color = Paleta.VERMELHO if bug else (Paleta.AMARELO if destaque and col != 2 else Paleta.LILAS)
+	var texto: Color = Paleta.ROSA if bug else (Paleta.AMARELO if destaque and col != 2 else Paleta.PAPEL)
+	if col == 2:
+		faixa = Paleta.VERDE.darkened(0.3)
+		texto = Paleta.VERDE
+	for estado_estilo in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var caixa := StyleBoxFlat.new()
+		caixa.bg_color = Paleta.FUNDO_MENU.lightened(0.06 if estado_estilo in ["hover", "pressed"] else 0.0)
+		caixa.border_color = Paleta.AZUL_FOCO if estado_estilo in ["hover", "focus"] else faixa
+		caixa.border_width_left = 4
+		caixa.border_width_top = 1 if estado_estilo in ["hover", "focus"] else 0
+		caixa.border_width_bottom = caixa.border_width_top
+		caixa.border_width_right = caixa.border_width_top
+		caixa.content_margin_left = 10
+		caixa.content_margin_right = 6
+		caixa.content_margin_top = 4
+		caixa.content_margin_bottom = 4
+		if estado_estilo == "focus":
+			caixa.draw_center = false
+		b.add_theme_stylebox_override(estado_estilo, caixa)
+	for chave in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(chave, texto)
+	b.add_theme_color_override("font_disabled_color", texto if col == 2 else Paleta.CINZA_CLARO.darkened(0.15))
+	b.custom_minimum_size = Vector2(0, 50)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = col == 2 or bloqueado
+	b.tooltip_text = "Estimativa %s. Um bloco de 90 min com um desafio." % QuadroSprint.ESTIMATIVA.get(int(t.get("pontos", 1)), "?")
+	b.pressed.connect(func(): agir.emit("tarefa", int(t["id"])))
+	return b
 
 func _chat_view() -> void:
 	var s := Game.state
@@ -194,6 +258,8 @@ func _minigame() -> void:
 	_label(_conteudo, "PRÉVIA · selecione e execute", Rect2(12, 232, 240, 24), 16, Paleta.AZUL_FOCO)
 	for i in d["opcoes"].size():
 		var b := _botao(_conteudo, str(d["opcoes"][i]), Rect2(262 + (i % 2) * 277, 86 + int(i / 2.0) * 69, 270, 63), func(): agir.emit("selecionar", i))
+		if str(d["opcoes"][i]).length() > 60:
+			b.add_theme_font_size_override("font_size", 14)
 		b.disabled = d.get("eliminadas", []).has(i)
 		if int(d.get("selecao", -1)) == i:
 			b.theme_type_variation = "Primario"

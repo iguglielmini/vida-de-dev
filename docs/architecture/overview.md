@@ -25,11 +25,11 @@ Ordem em `project.godot`:
 
 | Nome | Arquivo | Função |
 |---|---|---|
-| Settings | `autoload/settings.gd` | Reduzir movimento, volumes, tela cheia. `user://config.cfg` |
+| Settings | `autoload/settings.gd` | Reduzir movimento, volumes, tela cheia, velocidade do relógio. `user://config.cfg` |
 | SaveSystem | `autoload/save_system.gd` | `user://save.json` |
 | UiTheme | `autoload/ui_theme.gd` | Tema pixelado. Fontes com `load()` |
 | Transicao | `autoload/transicao.gd` | Troca de cena com fade |
-| Game | `autoload/game.gd` | Partida, relógio, sinais, atalhos de regra |
+| Game | `autoload/game.gd` | Partida, relógio, velocidades, motivos de pausa, sinais, atalhos de regra |
 | Som | `autoload/som.gd` | Trilha, ambiente e efeitos. Volumes em `Settings` |
 
 ## Catálogos e dados

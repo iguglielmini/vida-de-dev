@@ -74,6 +74,7 @@ func _ready() -> void:
 	Game.tempo_mudou.connect(_relogio)
 	Game.evento.connect(_evento)
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
+	# A pausa "expediente" é sincronizada pelo Game: continua enquanto a entrada não for decidida.
 	_mostrar()
 	_relogio(Game.state)
 	Som.tocar_escritorio()
@@ -83,6 +84,8 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Game.rodando = false
+	Game.retomar(Game.MOTIVO_TRABALHO)
+	Game.retomar(Game.MOTIVO_EXPEDIENTE)
 	Som.parar_escritorio()
 
 func _notification(what: int) -> void:
@@ -91,7 +94,11 @@ func _notification(what: int) -> void:
 
 func _alternar_pausa() -> void:
 	_pausado = not _pausado
-	Game.rodando = not _pausado and Game.state.minuto < GameClock.FIM_DIA
+	if _pausado:
+		Game.pausar(Game.MOTIVO_TRABALHO, Game.TIPO_MANUAL)
+	else:
+		Game.retomar(Game.MOTIVO_TRABALHO)
+	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
 	_pausa.text = "Retomar" if _pausado else "Pausar"
 	_mostrar()
 
@@ -162,16 +169,22 @@ func _mostrar() -> void:
 		return
 	match fase:
 		"pronto":
+			var abre := int(h["inicio"]) - Trabalho.JANELA_ENTRADA
 			if Trabalho.remoto(s):
 				_texto("O escritório fica a uma cadeira de distância.")
-				_acao("Iniciar expediente", "iniciar", 0, s.minuto < int(h["inicio"]))
-				if s.minuto < int(h["inicio"]):
-					_texto("Pode entrar a partir das %s." % GameClock.formatar_hora(int(h["inicio"])))
+				_acao("Iniciar expediente", "iniciar", 0, not Trabalho.pode_iniciar(s))
+				if s.minuto < abre:
+					_texto("Pode entrar a partir das %s." % GameClock.formatar_hora(abre))
+				elif s.minuto <= int(h["inicio"]):
+					_texto("Entrando agora você chega no horário (até %s)." % GameClock.formatar_hora(int(h["inicio"])), Paleta.VERDE, 17)
 			else:
 				_texto("Escolha como ir ao escritório", Paleta.AMARELO, 24)
 				_transportes(false)
 				_acao("Pedir home office: 'vou receber o técnico da internet'", "home", 0,
 					int(t.get("pedido_dia", 0)) == s.dia or s.minuto >= int(h["inicio"]))
+			if Trabalho.decisao_entrada_pendente(s):
+				_texto("Relógio parado enquanto você decide.", Paleta.CINZA_CLARO, 16)
+				_acao("Agora não (o relógio volta a correr)", "adiar_entrada")
 		"trajeto":
 			_texto("Chegada prevista: %s" % GameClock.formatar_hora(int(j["chegada"])), Paleta.VERDE, 26)
 			_texto("O relógio segue no trajeto. Você pode usar o celular ou avançar até a chegada.")
@@ -235,14 +248,15 @@ func _quadro() -> void:
 	var t := s.trabalho
 	var j: Dictionary = t["jornada"]
 	var sprint: Dictionary = t["sprint"]
-	_texto("SPRINT %d · dia útil %d/%d · %d entregas" % [int(t["sprint_numero"]), int(sprint["decorridos"]) + 1, int(sprint["dias"]), int(sprint["entregas"])], Paleta.AMARELO, 22)
+	var ind := QuadroSprint.indicadores(sprint)
+	_texto("SPRINT %d · dia útil %d/%d · %d de %d pts" % [int(t["sprint_numero"]), int(sprint["decorridos"]) + 1, int(sprint["dias"]), int(ind["concluidos"]), int(ind["esforco"])], Paleta.AMARELO, 22)
 	_texto(AgendaTrabalho.descricao(s), Paleta.AZUL_FOCO, 18)
 	if AgendaTrabalho.pode_entrar(s):
 		_acao("Entrar na daily ▶", "entrar_daily")
 	elif j.get("agenda_daily", {}).get("status", "") in ["agendada", "adiada"]:
 		_acao("Aguardar chamada da daily", "esperar_daily")
 	_texto("ATIVIDADES DO DIA · minigames de solução e revisão", Paleta.PAPEL, 18)
-	_texto("A fazer → Em andamento → Revisão → Concluído", Paleta.CINZA_CLARO, 17)
+	_texto("A fazer → Em andamento / Revisão → Concluído · errou abre bug", Paleta.CINZA_CLARO, 17)
 	var barra := HBoxContainer.new()
 	_conteudo.add_child(barra)
 	_botao(barra, "Pausa · 15 min", _agir.bind("pausa", 0)).disabled = int(j["pausas"]) >= 2
@@ -264,7 +278,7 @@ func _quadro() -> void:
 	for tarefa in sprint["tarefas"]:
 		var etapa := str(tarefa["etapa"])
 		var nomes := {"a_fazer": "A fazer", "andamento": "Em andamento", "revisao": "Revisão", "concluida": "Concluído"}
-		_acao("%s · %s" % [nomes[etapa], tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or daily_proxima or s.energia < 10)
+		_acao("%s · %s · %d pt · %s" % [nomes[etapa], str(tarefa.get("codigo", "")), int(tarefa.get("pontos", 1)), tarefa["titulo"]], "tarefa", int(tarefa["id"]), etapa == "concluida" or pouco_tempo or daily_proxima or s.energia < 10)
 
 func _transportes(volta: bool) -> void:
 	var s := Game.state

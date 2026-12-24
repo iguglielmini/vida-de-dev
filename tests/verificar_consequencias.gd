@@ -55,8 +55,10 @@ func rodar() -> void:
 	current_scene = casa
 	await acomodar()
 	game.rodando = false
-	var hud: Label = casa.get_node("Palco/ChipStatus/Itens/SaudeHud")
-	verificar(hud != null and hud.text.contains("Humor 50%") and hud.text.contains("Estresse 65%"), "HUD da casa mostra humor e estresse")
+	var humor: Label = casa.get_node("%HumorValor")
+	var estresse: Label = casa.get_node("%EstresseValor")
+	verificar(humor != null and humor.text.contains("50%"), "HUD da casa mostra humor")
+	verificar(estresse != null and estresse.text.contains("65%"), "HUD da casa mostra estresse")
 
 	# 2. Abre Celular e acessa app Saúde pelo dock.
 	var celular: Control = load("res://scenes/celular/celular.tscn").instantiate()

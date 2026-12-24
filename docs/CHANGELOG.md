@@ -1,5 +1,48 @@
 # Registro
 
+## 2026-12-24 — Expediente V2, lote 2: quadro de sprint candidato
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md). Sem mudança de schema (15); sprint antiga é convertida ao abrir.
+
+- Sprint de 10 dias úteis com features e atividades em pontos Fibonacci (`core/quadro_sprint.gd`). A soma das atividades fecha a pontuação da feature.
+- Um desafio decide o card: correta conclui; parcial conclui e abre bug de 2 pontos; errada não conclui e abre bug de 10 pontos. Mesma regra no card de bug. Retrabalho somado à parte.
+- 45 desafios novos por stack e senioridade (`data/expediente_v2/desafios.json`); cards pares mantêm os minigames visuais antigos.
+- Quadro do desktop redesenhado: cabeçalho com empresa, sprint, feature, prazo, daily e nível; colunas com soma de pontos e rolagem própria; indicadores no rodapé.
+- Testes: `tests/test_sprint_v2.gd` (novo) e `tests/verificar_quadro_sprint.gd` (novo). `test_trabalho`, `test_desafios_trabalho` e `verificar_desktop` atualizados para a regra aprovada (correta conclui sem revisão).
+
+## 2026-12-24 — Expediente V2, lote 1: pontualidade candidata
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md). Sem mudança de save (schema 15).
+
+- Causa raiz: o relógio voltava a andar ao abrir o celular e ao entrar na cena do expediente, e o remoto só podia iniciar no minuto exato; a navegação virava atraso.
+- Janela de entrada de 30 minutos de jogo (`Trabalho.JANELA_ENTRADA`). Entrar na janela ou às 09:00 em ponto é pontual. Minuto efetivo registrado em `jornada.entrada_minuto`, uma vez.
+- Decisão de entrada congela o relógio em qualquer cena (`Trabalho.decisao_entrada_pendente`, sincronizada pela pausa automática `expediente` em `Game`). Modal global com Iniciar/Ir para o trabalho e "Agora não".
+- Remoto sem deslocamento; presencial mantém o aviso com 120 minutos e o atraso real do trajeto.
+- Testes: `tests/test_pontualidade.gd` e `tests/verificar_pontualidade.gd` (três velocidades). `verificar_hud_relogio` passou a esperar o aviso remoto às 08:30.
+
+## 2026-12-24 — HUD V1.1: redesign candidato
+
+A HUD da casa da primeira versão foi reprovada (molduras exageradas, componentes desproporcionais, indicadores cortados). Redesign pela especificação do proprietário, registrado no [ADR 0024](decisions/v1/0024-hud-e-controle-temporal.md#revisão-2026-12-24--hud-v11-redesign-visual). Sem mudança no relógio, na pausa, nas velocidades ou no save (schema 15).
+
+- Painéis leves (fundo azul-escuro, borda roxa de 1 px), sem a moldura do celular. Margens de 8 a 10 px.
+- Relógio 200×58: dia/noite, hora em dourado e data compacta com ano numa linha; Pausa, Normal, Rápido e Máximo na outra, só o ativo em dourado.
+- Indicadores 215×58: saldo verde à direita (encolhe até 14 px antes de cortar); energia, humor e estresse lado a lado com percentual e minibarra.
+- Rodapé: Celular, Dormir e Trabalhar com ícones de 16 px e 30 px de altura; selo dourado de mensagens no Celular no lugar de "Celular (n)" e da tremida.
+- `GameClock.formatar_data_compacta`, `TemaHudV1.painel_hud`/`aplicar_botao_tempo`/`aplicar_botao_rodape`/`aplicar_minibarra`, ícones `celular.png` e `trabalhar.png`.
+- Teste novo `tests/verificar_hud_v11.gd` (geometria, extremos, clique real, capturas 1× e 2×).
+
+## 2026-12-22 — HUD e controle temporal candidatos
+
+Candidata a aceite visual e funcional ([ADR 0024](decisions/v1/0024-hud-e-controle-temporal.md)). Sem campo novo no save (schema 15).
+
+- HUD da casa: dia, data, hora, ícone de dia/noite, quatro controles temporais, saldo, energia, humor e estresse com valores reais.
+- Relógio em `Game`: normal 1× (1 h = 60 s), rápido 1,5×, muito rápido 3×. Sem `Engine.time_scale`. Avanço minuto a minuto, acumulado preservado na troca de ritmo.
+- Pausa manual com modal JOGO PAUSADO. Opções voltam ao modal. Salvar e sair só depois de `salvar_ok()`.
+- Pausa automática para introdução, distribuição inicial, expediente, daily, entrevista, teste e fim do dia. Motivos centralizados em `Game`.
+- Rodapé da casa: Celular e Dormir. Pausar saiu do rodapé.
+- Preferência de velocidade em `Settings`, fora do save. Padrão: normal.
+- Testes: `test_game_clock.gd`, `verificar_hud_relogio.gd`. Suíte: 371 testes, 0 falharam (baseline 370).
+
 ## 2026-12-22 — Home do celular sem pontos de página
 
 A paginação da home mostra só "1 / 2" entre as setas. Os pontos ao lado do indicador saíram.

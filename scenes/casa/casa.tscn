@@ -71,69 +71,203 @@ mouse_filter = 2
 
 [node name="ChipTempo" type="PanelContainer" parent="Palco"]
 layout_mode = 0
-offset_left = 8.0
+offset_left = 10.0
 offset_top = 8.0
-offset_right = 168.0
-offset_bottom = 60.0
+offset_right = 210.0
+offset_bottom = 66.0
 z_index = 400
-theme_type_variation = &"Chip"
+mouse_filter = 0
 
 [node name="Itens" type="VBoxContainer" parent="Palco/ChipTempo"]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 3
 
-[node name="Data" type="Label" parent="Palco/ChipTempo/Itens"]
+[node name="LinhaData" type="HBoxContainer" parent="Palco/ChipTempo/Itens"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Periodo" type="TextureRect" parent="Palco/ChipTempo/Itens/LinhaData"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="Hora" type="Label" parent="Palco/ChipTempo/Itens/LinhaData"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Sub"
-theme_override_font_sizes/font_size = 18
-text = "Seg · Dia 1"
-
-[node name="Hora" type="Label" parent="Palco/ChipTempo/Itens"]
-unique_name_in_owner = true
-layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"Titulo"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 12
 text = "07:00"
+vertical_alignment = 1
+
+[node name="Data" type="Label" parent="Palco/ChipTempo/Itens/LinhaData"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+text = "Seg 01/01/24"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Controles" type="HBoxContainer" parent="Palco/ChipTempo/Itens"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Pausar" type="Button" parent="Palco/ChipTempo/Itens/Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Pausa"
+
+[node name="Normal" type="Button" parent="Palco/ChipTempo/Itens/Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Normal: 1 hora em 60 s"
+
+[node name="Rapido" type="Button" parent="Palco/ChipTempo/Itens/Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Rápido: 1 hora em 40 s"
+
+[node name="MuitoRapido" type="Button" parent="Palco/ChipTempo/Itens/Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Máximo: 1 hora em 20 s"
 
 [node name="ChipStatus" type="PanelContainer" parent="Palco"]
 layout_mode = 0
-offset_left = 636.0
+offset_left = 619.0
 offset_top = 8.0
-offset_right = 836.0
-offset_bottom = 60.0
+offset_right = 834.0
+offset_bottom = 66.0
 z_index = 400
-theme_type_variation = &"Chip"
+mouse_filter = 2
 
 [node name="Itens" type="VBoxContainer" parent="Palco/ChipStatus"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
 [node name="Saldo" type="Label" parent="Palco/ChipStatus/Itens"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.3686, 0.8784, 0.6275, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.3882, 0.8941, 0.6588, 1)
+theme_override_font_sizes/font_size = 20
 text = "R$ 1.200,00"
 horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="LinhaEnergia" type="HBoxContainer" parent="Palco/ChipStatus/Itens"]
+[node name="Medidores" type="HBoxContainer" parent="Palco/ChipStatus/Itens"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 7
 
-[node name="Rotulo" type="Label" parent="Palco/ChipStatus/Itens/LinhaEnergia"]
-layout_mode = 2
-theme_type_variation = &"Sub"
-text = "Energia"
-
-[node name="Energia" type="ProgressBar" parent="Palco/ChipStatus/Itens/LinhaEnergia"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 12)
+[node name="LinhaEnergia" type="HBoxContainer" parent="Palco/ChipStatus/Itens/Medidores"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="IconeEnergia" type="TextureRect" parent="Palco/ChipStatus/Itens/Medidores/LinhaEnergia"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coluna" type="VBoxContainer" parent="Palco/ChipStatus/Itens/Medidores/LinhaEnergia"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="EnergiaValor" type="Label" parent="Palco/ChipStatus/Itens/Medidores/LinhaEnergia/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "100%"
+vertical_alignment = 1
+
+[node name="Energia" type="ProgressBar" parent="Palco/ChipStatus/Itens/Medidores/LinhaEnergia/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
 value = 100.0
+show_percentage = false
+
+[node name="LinhaHumor" type="HBoxContainer" parent="Palco/ChipStatus/Itens/Medidores"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="IconeHumor" type="TextureRect" parent="Palco/ChipStatus/Itens/Medidores/LinhaHumor"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coluna" type="VBoxContainer" parent="Palco/ChipStatus/Itens/Medidores/LinhaHumor"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="HumorValor" type="Label" parent="Palco/ChipStatus/Itens/Medidores/LinhaHumor/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "70%"
+vertical_alignment = 1
+
+[node name="Humor" type="ProgressBar" parent="Palco/ChipStatus/Itens/Medidores/LinhaHumor/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+value = 70.0
+show_percentage = false
+
+[node name="LinhaEstresse" type="HBoxContainer" parent="Palco/ChipStatus/Itens/Medidores"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="IconeEstresse" type="TextureRect" parent="Palco/ChipStatus/Itens/Medidores/LinhaEstresse"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coluna" type="VBoxContainer" parent="Palco/ChipStatus/Itens/Medidores/LinhaEstresse"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="EstresseValor" type="Label" parent="Palco/ChipStatus/Itens/Medidores/LinhaEstresse/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "10%"
+vertical_alignment = 1
+
+[node name="Estresse" type="ProgressBar" parent="Palco/ChipStatus/Itens/Medidores/LinhaEstresse/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+value = 10.0
 show_percentage = false
 
 [node name="AvisoChip" type="PanelContainer" parent="Palco"]
@@ -141,9 +275,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 222.0
-offset_top = 66.0
+offset_top = 134.0
 offset_right = 622.0
-offset_bottom = 96.0
+offset_bottom = 164.0
 z_index = 400
 mouse_filter = 2
 theme_type_variation = &"Chip"
@@ -158,27 +292,26 @@ autowrap_mode = 3
 
 [node name="Botoes" type="HBoxContainer" parent="Palco"]
 layout_mode = 0
-offset_left = 436.0
-offset_top = 340.0
-offset_right = 836.0
+offset_left = 334.0
+offset_top = 350.0
+offset_right = 834.0
 offset_bottom = 382.0
 z_index = 400
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="Pausar" type="Button" parent="Palco/Botoes"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Pausar"
-
 [node name="Celular" type="Button" parent="Palco/Botoes"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+size_flags_vertical = 4
 text = "Celular"
 
 [node name="Dormir" type="Button" parent="Palco/Botoes"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+size_flags_vertical = 4
 text = "Dormir"
 
 [node name="Pausa" type="Control" parent="Palco"]
@@ -188,44 +321,68 @@ layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
 z_index = 410
+mouse_filter = 0
 
 [node name="Escurecer" type="ColorRect" parent="Palco/Pausa"]
 layout_mode = 0
 offset_right = 844.0
 offset_bottom = 390.0
-color = Color(0.102, 0.0784, 0.1373, 0.6)
+mouse_filter = 0
+color = Color(0.0471, 0.0784, 0.149, 0.72)
 
 [node name="Janela" type="PanelContainer" parent="Palco/Pausa"]
 layout_mode = 0
-offset_left = 292.0
-offset_top = 120.0
-offset_right = 552.0
-offset_bottom = 220.0
-theme_type_variation = &"Janela"
+offset_left = 262.0
+offset_top = 78.0
+offset_right = 582.0
+offset_bottom = 312.0
 
 [node name="Itens" type="VBoxContainer" parent="Palco/Pausa/Janela"]
 layout_mode = 2
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Titulo" type="Label" parent="Palco/Pausa/Janela/Itens"]
 layout_mode = 2
 theme_type_variation = &"Titulo"
-text = "PAUSADO"
+theme_override_font_sizes/font_size = 14
+text = "JOGO PAUSADO"
+horizontal_alignment = 1
+
+[node name="TextoPausa" type="Label" parent="Palco/Pausa/Janela/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "O tempo está parado."
+horizontal_alignment = 1
 
 [node name="Retomar" type="Button" parent="Palco/Pausa/Janela/Itens"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Continuar"
 
 [node name="AbrirOpcoes" type="Button" parent="Palco/Pausa/Janela/Itens"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Opções"
 
 [node name="SalvarESair" type="Button" parent="Palco/Pausa/Janela/Itens"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Salvar e voltar ao menu"
+
+[node name="ErroSalvar" type="Label" parent="Palco/Pausa/Janela/Itens"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.498, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "Não foi possível salvar. Tente de novo."
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="FimDoDia" type="Control" parent="Palco"]
 unique_name_in_owner = true

@@ -63,5 +63,7 @@ Rótulos de planejamento, não versões publicadas nem nomes de asset.
 - [0019 — Estudo e banco de questões](0019-estudo-e-banco-de-questoes.md)
 - [0020 — Vida doméstica e qualidade visual](0020-vida-domestica-e-qualidade-visual.md)
 - [0023 — Entrevista V2: videochamada e diálogos](0023-entrevista-v2-dialogos.md) (revisão da entrevista do MVP; os atributos do lote V1.4 continuam no 0017)
+- [0024 — HUD e controle temporal](0024-hud-e-controle-temporal.md)
+- [0025 — Expediente V2](0025-expediente-v2.md)
 
 ADRs anteriores que também servem à V1 e ficam na raiz: [0011 — Pets](../0011-cuidados-pets-v2.md), [0012 — Débito técnico](../0012-melhorias-e-debito-tecnico.md), [0013 — Linkadão V1](../0013-linkadao-v1.md).
