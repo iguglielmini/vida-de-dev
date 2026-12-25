@@ -184,6 +184,14 @@ func rodar() -> void:
 	verificar(l._pending, "fica pendente quando o save falha")
 	verificar(s.energia == energia and int(s.progressao["xp"]) == xp, "rollback: sem custo nem XP")
 	verificar(l._message.visible, "mensagem de falha visível")
+	var botoes_falha := l._base.find_children("*", "Button", true, false)
+	var msg_rect: Rect2 = l._message.get_global_rect()
+	var coberta := false
+	for item in botoes_falha:
+		var bt := item as Button
+		if bt.visible and bt.get_global_rect().intersects(msg_rect):
+			coberta = true
+	verificar(not coberta and msg_rect.size.y <= 60.0, "mensagem de falha não fica sob o botão nem estoura a caixa")
 	await captura("05-falha-ao-gravar")
 	root.get_node("SaveSystem").set_script(ok_script)
 	l._retry_commit()
@@ -271,6 +279,32 @@ func rodar() -> void:
 	verificar(casa.devlab() == null, "DevLab fecha")
 	verificar(casa.get_node("Palco/ChipTempo").visible and casa.get_node("Palco/Botoes").visible, "HUD volta")
 	verificar(not game.pausa_automatica(), "relógio liberado ao sair")
+
+	# App Estudos do celular abre o mesmo DevLab (guarda o celular antes).
+	casa._abrir_celular()
+	await acomodar()
+	var cel: Node = casa.get_node_or_null("Palco/Celular")
+	verificar(cel != null, "celular abre")
+	if cel != null:
+		var home: Node = null
+		for n in cel.find_children("*", "", true, false):
+			if n.has_method("_abrir_estudos"):
+				home = n
+				break
+		verificar(home != null, "home do celular com app Estudos")
+		if home != null:
+			home.call("_abrir_estudos")
+		for i in 90:
+			if casa.devlab() != null:
+				break
+			await process_frame
+		verificar(casa.devlab() != null, "Estudos no celular abre o DevLab")
+		verificar(not casa.has_node("Palco/Celular"), "celular guardado ao abrir o DevLab")
+		verificar(not casa.get_node("Palco/ChipTempo").visible, "HUD escondida com o DevLab do celular")
+		if casa.devlab() != null:
+			casa.devlab().fechar()
+			await acomodar()
+		verificar(casa.devlab() == null and casa.get_node("Palco/ChipTempo").visible, "fecha e devolve a HUD")
 	settings.reduzir_movimento = reduzir
 	print("DevLab no jogo: %d falhas" % falhas)
 	quit(0 if falhas == 0 else 1)

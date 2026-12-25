@@ -372,6 +372,9 @@ func _retomar_jogo() -> void:
 	_atualizar_controles()
 
 
+var _estudos_apos_celular := false
+
+
 func _abrir_celular() -> void:
 	if has_node("Palco/Celular") or _gate != null or _intro != null or Game.pausa_manual():
 		return
@@ -397,6 +400,17 @@ func _abrir_celular() -> void:
 		_aviso_chip.visible = aviso_visivel and _aviso_chip.modulate.a > 0.0)
 	celular.fechado.connect(%Celular.grab_focus)
 	celular.fechado.connect(_atualizar_notificacoes)
+	# App Estudos: depois de guardar o celular (HUD já restaurada), abre o DevLab.
+	_estudos_apos_celular = false
+	celular.estudos_pedido.connect(func() -> void: _estudos_apos_celular = true)
+	celular.fechado.connect(_ao_fechar_celular_estudos)
+
+
+func _ao_fechar_celular_estudos() -> void:
+	if not _estudos_apos_celular:
+		return
+	_estudos_apos_celular = false
+	_abrir_devlab.call_deferred()
 
 
 ## Com mensagem não lida, o botão do celular mostra quantas são e fica vibrando

@@ -94,6 +94,10 @@ func _label(parent: Control, text: String, x: float,y: float,w: float,h: float, 
 	l.clip_text = not wrap_
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if wrap_:
+		# Sem largura mínima o Label com quebra calcula a altura com largura 0 (uma palavra
+		# por linha), cresce além de `h` e o texto centralizado desce para fora da caixa.
+		l.custom_minimum_size = Vector2(w, 0)
 	parent.add_child(l)
 	_place(l,x,y,w,h)
 	return l
@@ -302,6 +306,10 @@ func mostrar_trilhas(a: String) -> void:
 func informar_rejeicao(motivo: String) -> void:
 	if is_instance_valid(_message):
 		_message.text = motivo
+		if tela == "pendente":
+			# No rodapé desta tela fica o botão de tentar de novo: o aviso sobe para o corpo.
+			_place(_message,16,140,812,48)
+			_message.add_theme_font_size_override("font_size",16)
 		_message.show()
 
 ## Atualiza o perfil fora de uma tentativa (ex.: energia mudou) e redesenha a tela atual.
@@ -368,6 +376,11 @@ func _render_quiz() -> void:
 			hl.add_keyword_color(key,GOLD)
 		hl.number_color = TEAL
 		hl.symbol_color = Color("#bca3dc")
+		hl.function_color = TEAL
+		hl.member_variable_color = TEXT
+		# Somente leitura não pode esmaecer o código (contraste no celular).
+		editor.add_theme_color_override("font_readonly_color", TEXT)
+		editor.add_theme_color_override("font_color", TEXT)
 		editor.syntax_highlighter = hl
 		_base.add_child(editor)
 		_place(editor,22,92,336,125 if _d.modo=="query" else 227)
@@ -628,7 +641,7 @@ func _submit() -> void:
 	# Adaptador síncrono ou assíncrono; UI bloqueada até confirmar persistência.
 	_result = result
 	_screen("pendente","Registrando resultado")
-	_label(_base,"Aguardando confirmação do controlador",16,85,812,48,18,TEAL)
+	_label(_base,"Gravando seu resultado…",16,85,812,48,18,TEAL)
 	_button(_base,"Tentar gravar novamente",228,344,388,42,_retry_commit)
 	confirmar_pedido.emit(result.duplicate(true))
 

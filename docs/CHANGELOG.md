@@ -5,6 +5,7 @@
 [ADR 0019](decisions/v1/0019-estudo-e-banco-de-questoes.md). Save schema 16 (`GameState.estudos`), com migração do 15 sem XP retroativo.
 
 - Acesso pelo notebook da quitinete, só fora do expediente. Relógio parado com o DevLab aberto.
+- App **Estudos** do celular (antes "em breve") abre o mesmo DevLab: guarda o celular e a casa abre a janela; bloqueado, mostra o motivo na home. `test_celular_v4` e `verificar_celular_v4_interacao` deixaram de tratar Estudos como planejado (mudança de regra, não regressão).
 - Motor puro do pacote (`core/devlab_regras.gd`, `core/devlab_sessao.gd`), domínio `core/estudos.gd`, UI `ui/devlab/devlab.gd` e adaptador `ui/devlab/janela_devlab.gd`. Catálogo piloto de 25 desafios em `data/devlab/catalogo.json`.
 - Tabela aprovada: 20–60 min, 5–13 de energia, 15–55 XP na correta, metade na parcial; repetir paga só a diferença para o melhor XP. Save com falha desfaz e permite retentar com o mesmo id.
 - Pranchas de direção em `referencia/devlab_v1/`. Ícones da Evolução V1 reaproveitados (hashes idênticos, sem cópia).

@@ -50,8 +50,10 @@ func test_rotas_reais_e_planejados_sem_rota() -> void:
 	var inicio := FileAccess.get_file_as_string("res://scenes/celular/app_inicio.gd")
 	for par in [["vagas", "Linkadão"], ["empregos", "Contratos"], ["trabalho", "Expediente"], ["transporte", "Garagem"], ["banco", "Banco"], ["mensagens", "Mensagens"], ["agenda", "Agenda"], ["saude", "Saúde"]]:
 		verdadeiro(inicio.contains("[\"%s\", \"%s\"" % par), "rota " + par[1])
-	verdadeiro(inicio.contains("[\"\", \"Estudos\""), "Estudos sem rota")
-	# Lote Evolução V1: Evolução ganhou app real; Estudos continua planejado.
+	# DevLab V1 (ADR 0019): Estudos deixou de ser planejado e abre o DevLab pela casa.
+	verdadeiro(inicio.contains("[\"estudos\", \"Estudos\", \"estudos.png\", 1, \"ativo\"]"), "Estudos com rota real (DevLab)")
+	verdadeiro(inicio.contains("Game.estudo_bloqueio()") and inicio.contains("celular.pedir_estudos()"), "Estudos respeita o bloqueio e pede o DevLab à casa")
+	# Lote Evolução V1: Evolução ganhou app real.
 	verdadeiro(inicio.contains("[\"evolucao\", \"Evolução\", \"evolucao.png\", 1, \"ativo\"]"), "Evolução com rota real")
 	verdadeiro(not inicio.contains("\"Dormir\""), "home V4 sem Dormir duplicado")
 	var celular := FileAccess.get_file_as_string("res://scenes/celular/celular.gd")

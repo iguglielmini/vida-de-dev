@@ -604,11 +604,10 @@ func _testar_home() -> void:
 	_verificar(home.pagina() == 1 and home.botoes().size() == 5, "seta › (clique) vai para a página 2")
 	await _verificar_telefone("home página 2")
 	await _capturar("02-telefone-pagina-2")
-	# Bloqueado e planejado: toque não abre painel nem inventa rota.
+	# Bloqueado: toque não abre painel nem inventa rota. Estudos (DevLab V1) não abre painel
+	# no celular: guarda o celular e abre o DevLab na casa (coberto em verificar_devlab_jogo).
 	await _tocar(_botao_home("Casa"))
 	_verificar(not _celular.painel_aberto(), "app bloqueado não abre painel")
-	await _clicar(_botao_home("Estudos"))
-	_verificar(not _celular.painel_aberto(), "app planejado não abre painel")
 	await _verificar_telefone("home página 2 com aviso")
 	await _tocar(home.get_node("Paginacao/Anterior"))
 	_verificar(home.pagina() == 0, "seta ‹ (toque) volta à página 1")

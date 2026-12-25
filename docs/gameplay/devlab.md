@@ -4,7 +4,7 @@ Estado: CANDIDATO A ACEITE VISUAL/FUNCIONAL ([ADR 0019](../decisions/v1/0019-est
 
 ## Acesso
 
-Toque no notebook da quitinete (`Palco/AcessoDevLab`, área mínima de 42×42). Abre sobre a casa inteira, sem a HUD por trás. Fica bloqueado, com o motivo em aviso e sem mexer no relógio nem no save, quando:
+Toque no notebook da quitinete (`Palco/AcessoDevLab`, área mínima de 42×42) ou no app **Estudos** do celular (página 2). Pelo celular, o app guarda o telefone e a casa abre o mesmo DevLab; se estiver bloqueado, o motivo aparece na home do celular e ele continua aberto. Abre sobre a casa inteira, sem a HUD por trás. Fica bloqueado, com o motivo em aviso e sem mexer no relógio nem no save, quando:
 
 - a distribuição inicial de pontos ainda não foi feita;
 - o jogo está em pausa manual;

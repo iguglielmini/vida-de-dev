@@ -27,7 +27,8 @@ const FECHAR := Rect2(45, 290, 100, 22)
 const TAMANHOS_NOME := [12, 11, 10]
 const LARGURA_NOME := 44.0
 ## [id ou "", rótulo, ícone, página, estado]. estado: ativo, bloqueado, planejado.
-## Rotas reais: vagas = Linkadão, empregos = Contratos, evolucao = Evolução. Estudos ainda não tem rota.
+## Rotas reais: vagas = Linkadão, empregos = Contratos, evolucao = Evolução, estudos = DevLab
+## (ADR 0019: guarda o celular e abre o DevLab na quitinete).
 const APPS := [
 	["vagas", "Linkadão", "linkadao.png", 0, "ativo"],
 	["empregos", "Contratos", "empregos.png", 0, "ativo"],
@@ -41,7 +42,7 @@ const APPS := [
 	["casa", "Casa", "casa.png", 1, "bloqueado"],
 	["mochila", "Mochila", "mochila.png", 1, "bloqueado"],
 	["startup", "AbreFácil", "startup.png", 1, "bloqueado"],
-	["", "Estudos", "estudos.png", 1, "planejado"],
+	["estudos", "Estudos", "estudos.png", 1, "ativo"],
 	["evolucao", "Evolução", "evolucao.png", 1, "ativo"],
 ]
 
@@ -315,8 +316,22 @@ func _badge(id: String) -> int:
 
 
 func _abrir(id: String) -> void:
+	if id == "estudos":
+		_abrir_estudos()
+		return
 	if celular:
 		celular.selecionar_app(id)
+
+
+## Estudos = DevLab (ADR 0019). Bloqueado (expediente, fora de casa, daily...): o motivo
+## aparece na home e o celular fica aberto. Liberado: o celular guarda e a casa abre o DevLab.
+func _abrir_estudos() -> void:
+	var motivo := Game.estudo_bloqueio()
+	if not motivo.is_empty():
+		avisar_home(motivo)
+		return
+	if celular:
+		celular.pedir_estudos()
 
 
 func _indisponivel(rotulo: String, estado: String) -> void:

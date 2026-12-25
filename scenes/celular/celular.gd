@@ -8,6 +8,8 @@ extends Control
 ## A carcaça paisagem V3 ficou só para rollback em referencia/celular/v3_rollback/.
 
 signal fechado
+## Estudos: a casa abre o DevLab depois que o celular terminar de guardar.
+signal estudos_pedido
 
 const APPS := {
 	"inicio": preload("res://scenes/celular/app_inicio.gd"),
@@ -319,6 +321,13 @@ func atualizar_cabecalho() -> void:
 func abrir_proposta(id: String) -> void:
 	abrir_app("mensagens")
 	_app.call("abrir_proposta", id)
+
+
+func pedir_estudos() -> void:
+	if _guardando:
+		return
+	estudos_pedido.emit()
+	fechar()
 
 
 func fechar() -> void:

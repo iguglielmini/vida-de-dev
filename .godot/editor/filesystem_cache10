@@ -5644,7 +5644,7 @@ identidade_v1.json::JSON::-1::1797864047::0::1::::<><><>0<>0<><>::
 integracao_v1.json::JSON::-1::1797863955::0::1::::<><><>0<>0<><>::
 textos_v1.json::JSON::-1::1797864145::0::1::::<><><>0<>0<><>::
 ::res://docs/::1797713568
-CHANGELOG.md::TextFile::-1::1798158708::0::1::::<><><>0<>0<><>::
+CHANGELOG.md::TextFile::-1::1798175009::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1797867577::0::1::::<><><>0<>0<><>::
 ::res://docs/architecture/::1797950009
 directory-structure.md::TextFile::-1::1798158683::0::1::::<><><>0<>0<><>::
@@ -5745,7 +5745,7 @@ PROMPT-INTEGRACAO-PETS-V2-COMPLETO.md::TextFile::-1::1797713568::0::1::::<><><>0
 career-progression.md::TextFile::-1::1798137238::0::1::::<><><>0<>0<><>::
 character-creation.md::TextFile::-1::1797988730::0::1::::<><><>0<>0<><>::
 daily-meetings.md::TextFile::-1::1798155203::0::1::::<><><>0<>0<><>::
-devlab.md::TextFile::-1::1798158683::0::1::::<><><>0<>0<><>::
+devlab.md::TextFile::-1::1798174999::0::1::::<><><>0<>0<><>::
 economy.md::TextFile::-1::1797867602::0::1::::<><><>0<>0<><>::
 employment.md::TextFile::-1::1797417175::0::1::::<><><>0<>0<><>::
 end-game.md::TextFile::-1::1797417202::0::1::::<><><>0<>0<><>::
@@ -5775,7 +5775,7 @@ testing.md::TextFile::-1::1798155205::0::1::::<><><>0<>0<><>::
 abertura.gd::GDScript::52672970984469523::1797869111::0::1::::<>Control<><>0<>0<><>::
 abertura.tscn::PackedScene::-1::1797259546::0::1::::<><><>0<>0<><>::res://scenes/abertura/abertura.gd<>res://assets/art/abertura/logo.png
 ::res://scenes/casa/::1798135856
-casa.gd::GDScript::8560318168348225186::1798158508::0::1::::<>Control<><>0<>0<><>::
+casa.gd::GDScript::8560318168348225186::1798174966::0::1::::<>Control<><>0<>0<><>::
 casa.tscn::PackedScene::-1::1798125374::0::1::::<><><>0<>0<><>::res://scenes/casa/casa.gd<>res://assets/art/casa/quitinete.png<>res://assets/art/casa/quitinete_noite.png
 ::res://scenes/celular/::1797988632
 app_agenda.gd::GDScript::1354107529619513483::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
@@ -5783,13 +5783,13 @@ app_banco.gd::GDScript::903448768322069512::1797901098::0::1::::<>AppCelular<><>
 app_celular.gd::GDScript::1125957127472063255::1797900288::0::1::::AppCelular<>Control<><>0<>0<><>::
 app_empregos.gd::GDScript::7189251799300199481::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
 app_evolucao.gd::GDScript::3108832349844147130::1798126848::0::1::::<>AppCelular<><>0<>0<><>::
-app_inicio.gd::GDScript::4079118963485361003::1797988777::0::1::::<>AppCelular<><>0<>0<><>::
+app_inicio.gd::GDScript::4079118963485361003::1798174966::0::1::::<>AppCelular<><>0<>0<><>::
 app_mensagens.gd::GDScript::9084581718159231149::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
 app_saude.gd::GDScript::2485163335666116096::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
 app_trabalho.gd::GDScript::6971024305743913734::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
 app_transporte.gd::GDScript::1998956160352907872::1797901106::0::1::::<>AppCelular<><>0<>0<><>::
 app_vagas.gd::GDScript::3506660363474961898::1797946341::0::1::::<>AppCelular<><>0<>0<><>::
-celular.gd::GDScript::2174120218599582078::1797973763::0::1::::Celular<>Control<><>0<>0<><>::
+celular.gd::GDScript::2174120218599582078::1798174966::0::1::::Celular<>Control<><>0<>0<><>::
 celular.tscn::PackedScene::-1::1797900288::0::1::::<><><>0<>0<><>::res://scenes/celular/celular.gd<>res://assets/art/ui/celular_v4/componentes/carcaca-vertical.png<>res://assets/art/ui/celular_v4/componentes/painel.png
 ::res://scenes/dev/::1797809159
 character_lab.gd::GDScript::1436000562196683838::1797813960::0::1::::<>Control<><>0<>0<><>::
@@ -5853,7 +5853,7 @@ test_cabelos_frontais_v2.gd::GDScript::6768117455906586705::1797703288::0::1::::
 test_calendario.gd::GDScript::6801700541888832243::1797344244::0::1::::<>RefCounted<><>0<>0<><>::
 test_caminhada_v3a.gd::GDScript::1793428160137398776::1797817521::0::1::::<>RefCounted<><>0<>0<><>::
 test_catalogo.gd::GDScript::2522195731065617121::1797865675::0::1::::<>RefCounted<><>0<>0<><>::
-test_celular_v4.gd::GDScript::6832941003216573089::1797973775::0::1::::<>RefCounted<><>0<>0<><>::
+test_celular_v4.gd::GDScript::6832941003216573089::1798174981::0::1::::<>RefCounted<><>0<>0<><>::
 test_consequencias.gd::GDScript::1537261732014240459::1797345637::0::1::::<>RefCounted<><>0<>0<><>::
 test_contratacao.gd::GDScript::3174199974496170671::1797344171::0::1::::<>RefCounted<><>0<>0<><>::
 test_desafios_trabalho.gd::GDScript::8122224631281475513::1798137190::0::1::::<>RefCounted<><>0<>0<><>::
@@ -5896,12 +5896,12 @@ verificar_animacao_pet_casa.gd::GDScript::1939907884403420910::1797973671::0::1:
 verificar_calendario.gd::GDScript::2135248014338807874::1797973671::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_caminhada_v3a.gd::GDScript::7549821753939870408::1797814020::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_celular.gd::GDScript::6295462935951189876::1797902237::0::1::::<>SceneTree<><>0<>0<><>::
-verificar_celular_v4_interacao.gd::GDScript::7574256727630759753::1797973671::0::1::::<>SceneTree<><>0<>0<><>::
+verificar_celular_v4_interacao.gd::GDScript::7574256727630759753::1798174981::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_comportamentos_pets_v2.gd::GDScript::4007067105177411020::1797713568::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_consequencias.gd::GDScript::5821574295385261707::1797990302::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_daily.gd::GDScript::9124317440932641273::1798137433::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_desktop.gd::GDScript::7230918606218385893::1798137434::0::1::::<>SceneTree<><>0<>0<><>::
-verificar_devlab_jogo.gd::GDScript::1948881580438051194::1798158647::0::1::::<>SceneTree<><>0<>0<><>::
+verificar_devlab_jogo.gd::GDScript::1948881580438051194::1798174989::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_entrevista_v2.gd::GDScript::4673624751911915474::1797973671::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_evolucao.gd::GDScript::1345408565742717411::1797988687::0::1::::<>SceneTree<><>0<>0<><>::
 verificar_expediente_lote3.gd::GDScript::6155299415109320129::1798151455::0::1::::<>SceneTree<><>0<>0<><>::
@@ -5961,8 +5961,8 @@ cartao_v4.gd::GDScript::7571105510956290797::1797900481::0::1::::CartaoV4<>Panel
 status_candidatura_v4.gd::GDScript::4305323725034541988::1797877735::0::1::::StatusCandidaturaV4<>RefCounted<><>0<>0<><>::
 tema_celular_v4.gd::GDScript::2421239342225420411::1797900272::0::1::::TemaCelularV4<>RefCounted<><>0<>0<><>::
 ::res://ui/devlab/::1798158939
-devlab.gd::GDScript::1885686669514513796::1798174186::0::1::::DevLab<>Control<><>0<>0<><>::
-janela_devlab.gd::GDScript::8916932410575196490::1798158488::0::1::::JanelaDevLab<>Control<><>0<>0<><>::
+devlab.gd::GDScript::1885686669514513796::1798174552::0::1::::DevLab<>Control<><>0<>0<><>::
+janela_devlab.gd::GDScript::8916932410575196490::1798174332::0::1::::JanelaDevLab<>Control<><>0<>0<><>::
 ::res://ui/evolucao_v1/::1797988299
 gate_habilidades.gd::GDScript::5527505423905230115::1797988678::0::1::::GateHabilidades<>Control<><>0<>0<><>::
 linha_atributo.gd::GDScript::301830484805753925::1797988678::0::1::::LinhaAtributo<>PanelContainer<><>0<>0<><>::
