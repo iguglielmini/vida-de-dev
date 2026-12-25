@@ -3,7 +3,7 @@
 O desenho jogável é `FiguraPersonagem` (`ui/figura_personagem.gd`). Ele escolhe:
 
 - `PaperDoll`, quando `CatalogoPaper.combinacao_pronta` confirma cabeça, corpo, calça, calçado e roupa.
-- `BonecoDev`, quando falta arquivo. Cabelo `baguncado`, camisa xadrez e várias peças antigas caem aqui. O chefe Tito usa `baguncado` e permanece no boneco.
+- `BonecoDev`, quando falta arquivo. Cabelo `baguncado`, camisa xadrez e várias peças antigas caem aqui. O chefe Tito usa `cabelo: curto` e entra no Paper Doll.
 
 `RetratoDev` só aparece na vitrine da criação quando a combinação não está pronta. `BonecoDev.sentado` ainda existe para o personagem padrão antigo no expediente. Não é a pose aprovada de programar. Essa pose, de costas, está em `PostoTrabalho` e só entra quando `PostoV1.preset_de` reconhece a aparência: um dos 10 defaults do V1 e do V2A, ou a pose V2 da mesma geometria com cabelo e acessórios que têm arquivo. Cabelo longo e cacheado, na vista frontal, saem de `cabelos_frontais_v2/`.
 

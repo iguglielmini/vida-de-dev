@@ -212,7 +212,7 @@ func test_save_v14_migra_sem_orcamento_divida_nem_gate() -> void:
 		igual(lido.trabalho["experiencia"]["back"], 7, "experiência intacta")
 		igual(lido.dividas, s.dividas, "mesma dívida")
 		igual(lido.saldo, s.saldo, "mesmo saldo")
-		igual(lido.to_dict()["schema_version"], 15)
+		igual(lido.to_dict()["schema_version"], GameState.SCHEMA_VERSION, "migra até o schema atual")
 
 
 func test_normalizar_limita_valores_corrompidos() -> void:

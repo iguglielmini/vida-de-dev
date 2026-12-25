@@ -26,7 +26,7 @@ V1, V2 e V3 são versões do produto. Pets V2, Novo Jogo V2.1, Moradias V1.2 e C
 | [0020](v1/0020-vida-domestica-e-qualidade-visual.md) | Moradias, mobília, pets e visual | Direção CONFIRMADA, regras PROPOSTAS | PARCIAL | PENDENTE |
 | [0023](v1/0023-entrevista-v2-dialogos.md) | Entrevista V2: videochamada e diálogos | Direção e balanceamento CONFIRMADOS | IMPLEMENTADA como candidata | PENDENTE |
 | [0024](v1/0024-hud-e-controle-temporal.md) | HUD e controle temporal | CONFIRMADA | IMPLEMENTADA como candidata | PENDENTE |
-| [0025](v1/0025-expediente-v2.md) | Expediente V2 | Parâmetros CONFIRMADOS | Lote 1 candidato; lotes 2–4 planejados | PENDENTE |
+| [0025](v1/0025-expediente-v2.md) | Expediente V2 | Parâmetros CONFIRMADOS | Lotes 1–3, Videochamada V3 e Kanban candidatos; lote 4 planejado | PENDENTE |
 
 ## [V2 — Rede social](v2/README.md)
 

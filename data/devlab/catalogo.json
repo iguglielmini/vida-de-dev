@@ -1,0 +1,1193 @@
+{
+  "schema": 1,
+  "idioma": "pt-BR",
+  "desafios": [
+    {
+      "id": "FE-01",
+      "area": "front",
+      "faixa": 1,
+      "modo": "debugger",
+      "titulo": "Estado derivado",
+      "topico": "React · estado",
+      "cena": "O total do carrinho fica desatualizado quando itens mudam. Não há cálculo caro nem efeito externo. Como garantir consistência?",
+      "evidencia": "const [total, setTotal] = useState(0);\n// itens muda após cada operação\nuseEffect(() => setTotal(somar(itens)), []);",
+      "conceito": "Valores derivados de estado podem ser calculados na renderização; efeitos não são necessários para derivação pura.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "FE-01-1",
+          "texto": "Calcular o total a partir dos itens durante a renderização.",
+          "classe": "correta",
+          "explicacao": "A soma representa sempre os itens da renderização atual."
+        },
+        {
+          "id": "FE-01-2",
+          "texto": "Adicionar itens às dependências do efeito que preenche total.",
+          "classe": "parcial",
+          "explicacao": "Atualiza depois do efeito, mas conserva estado redundante e renderização intermediária."
+        },
+        {
+          "id": "FE-01-3",
+          "texto": "Executar o efeito em cada atualização e sempre chamar setTotal.",
+          "classe": "errada",
+          "explicacao": "Trabalho redundante; não elimina estado duplicado."
+        },
+        {
+          "id": "FE-01-4",
+          "texto": "Memorizar o total inicial com useMemo e dependências vazias.",
+          "classe": "errada",
+          "explicacao": "A soma inicial não acompanha alterações."
+        }
+      ]
+    },
+    {
+      "id": "FE-02",
+      "area": "front",
+      "faixa": 2,
+      "modo": "layout",
+      "titulo": "Cards sem overflow",
+      "topico": "CSS · grid",
+      "cena": "Monte uma lista com um card por linha em 375 px e dois em 768 px. O card tem largura mínima de 160 px. O botão precisa ter pelo menos 44 px de altura.",
+      "evidencia": "Viewport lógico de teste: 375 e 768. Margem de 16 em cada lado. Gap mínimo de 12 e máximo de 24. O botão ocupa toda a largura do card.",
+      "conceito": "Responsividade depende da largura disponível, não só de um breakpoint; valide as duas dimensões e a área de toque.",
+      "versao": 1,
+      "config": {
+        "mobile_cols": [
+          1,
+          2,
+          3
+        ],
+        "desktop_cols": [
+          1,
+          2,
+          3
+        ],
+        "gaps": [
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "button_heights": [
+          32,
+          40,
+          44,
+          48,
+          56
+        ],
+        "required_mobile": 1,
+        "required_desktop": 2,
+        "min_card": 160,
+        "min_gap": 12,
+        "max_gap": 24,
+        "min_button": 44
+      }
+    },
+    {
+      "id": "FE-03",
+      "area": "front",
+      "faixa": 3,
+      "modo": "debugger",
+      "titulo": "Busca fora de ordem",
+      "topico": "React · concorrência",
+      "cena": "A busca A começa antes de B e termina depois. O cliente HTTP pode entregar resultados mesmo após cancelamento. O estado deve mostrar apenas a última consulta confirmada.",
+      "evidencia": "async function buscar(q) {\n  const r = await api.get(q);\n  setResults(r.data);\n}\n// A: 800 ms | B: 120 ms",
+      "conceito": "Um guardião por geração/ID impede respostas obsoletas; cancelamento sozinho não garante correção se o cliente não o respeitar.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "FE-03-1",
+          "texto": "Debounce na entrada e aplicação de todas as respostas recebidas.",
+          "classe": "errada",
+          "explicacao": "Reduz carga, mas A ainda pode sobrescrever B."
+        },
+        {
+          "id": "FE-03-2",
+          "texto": "Cancelar a requisição anterior e manter o setResults sem guarda.",
+          "classe": "parcial",
+          "explicacao": "Economiza recursos quando suportado, mas não satisfaz a restrição."
+        },
+        {
+          "id": "FE-03-3",
+          "texto": "Guardar ID crescente e aplicar dados só se o ID for o atual.",
+          "classe": "correta",
+          "explicacao": "Impedimento determinístico de respostas obsoletas."
+        },
+        {
+          "id": "FE-03-4",
+          "texto": "Memorizar buscar com useCallback e manter a ordem de chamadas.",
+          "classe": "errada",
+          "explicacao": "Memorização não determina ordem de conclusão."
+        }
+      ]
+    },
+    {
+      "id": "FE-04",
+      "area": "front",
+      "faixa": 4,
+      "modo": "layout",
+      "titulo": "Painel acessível",
+      "topico": "CSS · responsividade",
+      "cena": "Dashboard compacto: no mobile, uma coluna. No tablet, três cards por linha. Cada card precisa de pelo menos 210 px, CTA de 48 px e gap entre 12 e 20 px.",
+      "evidencia": "Teste 375 e 768 px; margem horizontal 16; largura do card = (largura útil − gaps)/colunas. Há opções de layout que passam visualmente mas falham na área de toque.",
+      "conceito": "Valide a composição em diferentes larguras; CTA e espaçamento também são critérios de aceite.",
+      "versao": 1,
+      "config": {
+        "mobile_cols": [
+          1,
+          2,
+          3
+        ],
+        "desktop_cols": [
+          1,
+          2,
+          3
+        ],
+        "gaps": [
+          8,
+          12,
+          16,
+          20,
+          24
+        ],
+        "button_heights": [
+          32,
+          40,
+          44,
+          48,
+          56
+        ],
+        "required_mobile": 1,
+        "required_desktop": 3,
+        "min_card": 210,
+        "min_gap": 12,
+        "max_gap": 20,
+        "min_button": 48
+      }
+    },
+    {
+      "id": "FE-05",
+      "area": "front",
+      "faixa": 5,
+      "modo": "debugger",
+      "titulo": "Lista gigantesca",
+      "topico": "Performance · DOM",
+      "cena": "Uma lista tem 50 mil linhas com altura fixa; 25 visíveis. Medição aponta layout e pintura do DOM como gargalo. O usuário precisa rolar a lista inteira sem novas buscas.",
+      "evidencia": "DOM: 100 mil nós. Rede/cache: estáveis. React render: 18ms. Layout+paint: 160ms. Altura fixa: 36px.",
+      "conceito": "Virtualização limita os nós montados à janela visível e overscan; preservar semântica, foco e acessibilidade.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "FE-05-1",
+          "texto": "Memoizar cada linha e manter as 50 mil linhas montadas.",
+          "classe": "parcial",
+          "explicacao": "Reduz re-render, mas não resolve o gargalo dominante de DOM."
+        },
+        {
+          "id": "FE-05-2",
+          "texto": "Virtualizar a lista, manter overscan e preservar foco dos itens.",
+          "classe": "correta",
+          "explicacao": "Reduz DOM e custo de layout sem remover a navegação pela lista."
+        },
+        {
+          "id": "FE-05-3",
+          "texto": "Dividir a lista em componentes menores com lazy loading de JS.",
+          "classe": "errada",
+          "explicacao": "Fragmentação de código não reduz o DOM total após carregamento."
+        },
+        {
+          "id": "FE-05-4",
+          "texto": "Aumentar o debounce dos eventos de rolagem e manter todos os nós.",
+          "classe": "errada",
+          "explicacao": "Não resolve a quantidade de elementos pintados."
+        }
+      ]
+    },
+    {
+      "id": "BE-01",
+      "area": "backend",
+      "faixa": 1,
+      "modo": "query",
+      "titulo": "Índice para filtro",
+      "topico": "SQL · índices",
+      "cena": "Orders tem 1 milhão de linhas; customer_id tem alta cardinalidade. A consulta retorna poucos pedidos de um cliente. Não há ordenação e o custo de escrita deve ficar baixo.",
+      "evidencia": "SELECT id, total FROM orders\nWHERE customer_id = 42;\nPlano atual: Seq Scan; 120 ms (amostra simulada).",
+      "conceito": "Um índice B-tree na coluna de filtro seletivo pode reduzir leituras. Meça o plano real e custo de escrita.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "BE-01-1",
+          "texto": "Criar índice em customer_id e comparar o plano antes/depois.",
+          "classe": "correta",
+          "explicacao": "Atende ao predicado seletivo sem duplicar índices desnecessários."
+        },
+        {
+          "id": "BE-01-2",
+          "texto": "Criar índice composto (customer_id, total, id).",
+          "classe": "parcial",
+          "explicacao": "Pode ajudar esta leitura, porém maior custo e largura sem requisito de cobertura."
+        },
+        {
+          "id": "BE-01-3",
+          "texto": "Criar índice em total, pois é uma coluna retornada.",
+          "classe": "errada",
+          "explicacao": "O predicado não usa total."
+        },
+        {
+          "id": "BE-01-4",
+          "texto": "Criar índice em todas as colunas individualmente.",
+          "classe": "errada",
+          "explicacao": "Amplia custo de escrita sem justificar benefício."
+        }
+      ],
+      "visual": {
+        "plano": [
+          "Seq Scan · amostra 120 ms",
+          "Filtro: customer_id = 42",
+          "Selecionados: poucos registros"
+        ]
+      }
+    },
+    {
+      "id": "BE-02",
+      "area": "backend",
+      "faixa": 2,
+      "modo": "query",
+      "titulo": "Ordenação seletiva",
+      "topico": "SQL · índice composto",
+      "cena": "A consulta abaixo filtra por cliente e retorna os 20 últimos pedidos. O otimizador suporta B-tree reversa; o objetivo é evitar ordenar todos os pedidos do cliente.",
+      "evidencia": "SELECT id, created_at FROM orders\nWHERE customer_id = 42\nORDER BY created_at DESC LIMIT 20;\nCada cliente pode ter 80 mil pedidos.",
+      "conceito": "Com igualdade na primeira coluna, a ordem da segunda permite acessar os registros já ordenados; confirmar por EXPLAIN.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "BE-02-1",
+          "texto": "Índice B-tree (created_at DESC, customer_id).",
+          "classe": "parcial",
+          "explicacao": "Pode ajudar a ordenar, mas pode varrer pedidos de muitos clientes."
+        },
+        {
+          "id": "BE-02-2",
+          "texto": "Índice B-tree (customer_id, created_at DESC).",
+          "classe": "correta",
+          "explicacao": "Suporta filtro e ordenação com prefixo de igualdade."
+        },
+        {
+          "id": "BE-02-3",
+          "texto": "Índice exclusivo em customer_id.",
+          "classe": "errada",
+          "explicacao": "Impede múltiplos pedidos por cliente."
+        },
+        {
+          "id": "BE-02-4",
+          "texto": "Aumentar LIMIT e ordenar o resultado na aplicação.",
+          "classe": "errada",
+          "explicacao": "Amplia dados lidos e não atende ao objetivo."
+        }
+      ],
+      "visual": {
+        "plano": [
+          "Seq Scan/Sort (cenário base)",
+          "Filtro por cliente",
+          "Ordenação created_at DESC",
+          "LIMIT 20"
+        ]
+      }
+    },
+    {
+      "id": "BE-03",
+      "area": "backend",
+      "faixa": 3,
+      "modo": "system",
+      "titulo": "Fila de pedidos",
+      "topico": "Mensageria · fluxo",
+      "cena": "Monte o fluxo de pedidos assíncronos. API publica, worker consome e grava pedidos. A fila entrega pelo menos uma vez; o worker deve deduplicar antes de confirmar. A abstração Dedup representa registro atômico no mesmo banco.",
+      "evidencia": "Componentes do cenário: API, Fila, Worker, Dedup, Banco, Cache. As setas representam dependência ou fluxo de dados conforme o componente; Cache→Banco é uma leitura opcional. Para esta topologia, o Worker precisa chamar Dedup, que persiste no Banco. Cache é opcional e não participa da gravação.",
+      "conceito": "O diagrama modela responsabilidades, não prova atomicidade. O implementador deve registrar evento e atualizar o pedido na mesma transação.",
+      "versao": 1,
+      "config": {
+        "nodes": [
+          "API",
+          "Fila",
+          "Worker",
+          "Dedup",
+          "Banco",
+          "Cache"
+        ],
+        "required": [
+          "API>Fila",
+          "Fila>Worker",
+          "Worker>Dedup",
+          "Dedup>Banco"
+        ],
+        "allowed": [
+          "API>Fila",
+          "Fila>Worker",
+          "Worker>Dedup",
+          "Dedup>Banco",
+          "API>Cache",
+          "Cache>Banco"
+        ],
+        "checks": [
+          "Publicação assíncrona",
+          "Consumo por worker",
+          "Deduplicação no fluxo de escrita",
+          "Persistência transacional"
+        ]
+      }
+    },
+    {
+      "id": "BE-04",
+      "area": "backend",
+      "faixa": 4,
+      "modo": "debugger",
+      "titulo": "Redelivery de pagamento",
+      "topico": "Transações · idempotência",
+      "cena": "Outbox já garante evento junto à transação do produtor. A fila entrega ao menos uma vez e o consumidor altera saldo em seu banco. Reinícios podem ocorrer a qualquer instante. Como evitar débito duplicado sem perder eventos?",
+      "evidencia": "receive(e) → atualizarSaldo(e) → ack(e)\nJanela de falha: commit antes de ack.\nO banco permite chave única por event_id.",
+      "conceito": "No consumidor, uma chave única e a mutação de negócio na mesma transação local tornam a repetição segura.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "BE-04-1",
+          "texto": "ACK antes de atualizar saldo e retry manual se falhar.",
+          "classe": "errada",
+          "explicacao": "Pode confirmar mensagem cujo efeito nunca foi gravado."
+        },
+        {
+          "id": "BE-04-2",
+          "texto": "Registrar event_id e atualizar saldo na mesma transação local; ACK após commit.",
+          "classe": "correta",
+          "explicacao": "A restrição única bloqueia repetição e não perde o evento se houve falha antes do commit."
+        },
+        {
+          "id": "BE-04-3",
+          "texto": "Registrar event_id em Redis com TTL antes de atualizar saldo.",
+          "classe": "parcial",
+          "explicacao": "Suprime parte das duplicatas, mas a falha entre sistemas cria inconsistência."
+        },
+        {
+          "id": "BE-04-4",
+          "texto": "Particionar por conta e processar em ordem com ACK após commit.",
+          "classe": "errada",
+          "explicacao": "Ordenação não oferece deduplicação após redelivery."
+        }
+      ]
+    },
+    {
+      "id": "BE-05",
+      "area": "backend",
+      "faixa": 5,
+      "modo": "system",
+      "titulo": "Publicação resiliente",
+      "topico": "Arquitetura · outbox",
+      "cena": "Crie uma topologia em que a API persista o pedido e o evento na mesma transação. Relay publica, worker consome e o Inbox registra evento junto à alteração do saldo. Siga a abstração indicada no catálogo.",
+      "evidencia": "Setas representam o fluxo lógico de dados, não a direção das requisições de polling. 'Tx+Outbox' e 'Tx+Inbox' são agregados transacionais de cada serviço, não bancos compartilhados. Fila fornece redelivery.",
+      "conceito": "Outbox e Inbox eliminam janelas de escrita dupla dentro dos limites locais; transporte segue pelo menos uma vez.",
+      "versao": 1,
+      "config": {
+        "nodes": [
+          "API",
+          "Tx+Outbox",
+          "Relay",
+          "Fila",
+          "Worker",
+          "Tx+Inbox"
+        ],
+        "required": [
+          "API>Tx+Outbox",
+          "Tx+Outbox>Relay",
+          "Relay>Fila",
+          "Fila>Worker",
+          "Worker>Tx+Inbox"
+        ],
+        "allowed": [
+          "API>Tx+Outbox",
+          "Tx+Outbox>Relay",
+          "Relay>Fila",
+          "Fila>Worker",
+          "Worker>Tx+Inbox"
+        ],
+        "checks": [
+          "Pedido + evento juntos",
+          "Relay",
+          "Publicação",
+          "Consumo",
+          "Dedup + efeito juntos"
+        ]
+      }
+    },
+    {
+      "id": "DO-01",
+      "area": "devops",
+      "faixa": 1,
+      "modo": "incident",
+      "titulo": "Porta errada",
+      "topico": "Containers · diagnóstico",
+      "cena": "O container inicia mas o health check HTTP falha. O serviço escuta 0.0.0.0:8000, porém o probe usa :8080. A imagem já roda corretamente em teste.",
+      "evidencia": "app log: listening 0.0.0.0:8000\nprobe GET :8080/health -> refused\nCPU: 8% | memória: 12%",
+      "conceito": "Confirme o endpoint real e alinhe a configuração de health check.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "DO-01-1",
+          "texto": "Aumentar timeout e número de retries do probe.",
+          "classe": "parcial",
+          "explicacao": "Pode ajudar inicialização lenta, mas não corrige endereço incorreto."
+        },
+        {
+          "id": "DO-01-2",
+          "texto": "Atualizar o probe para :8000 e verificar /health.",
+          "classe": "correta",
+          "explicacao": "Resolve a incompatibilidade observada."
+        },
+        {
+          "id": "DO-01-3",
+          "texto": "Aumentar limites de CPU e memória.",
+          "classe": "errada",
+          "explicacao": "Não há evidência de saturação."
+        },
+        {
+          "id": "DO-01-4",
+          "texto": "Desabilitar permanentemente o health check.",
+          "classe": "errada",
+          "explicacao": "Oculta falhas reais futuras."
+        }
+      ],
+      "visual": {
+        "metricas": [
+          [
+            "Probe",
+            "8080→falha"
+          ],
+          [
+            "CPU",
+            "8%"
+          ],
+          [
+            "Memória",
+            "12%"
+          ]
+        ],
+        "grafico": {
+          "label": "Falhas de probe (%)",
+          "unit": "%",
+          "valores": [
+            0,
+            0,
+            100,
+            100,
+            100,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "id": "DO-02",
+      "area": "devops",
+      "faixa": 2,
+      "modo": "incident",
+      "titulo": "Crash por memória",
+      "topico": "Kubernetes · recursos",
+      "cena": "O container reinicia após carga. Eventos mostram OOMKilled, limite 256 MiB, pico 290 MiB. O heap cresce lentamente em cada ciclo. O serviço precisa permanecer disponível.",
+      "evidencia": "Last State: Terminated · OOMKilled\nLimit: 256 MiB | peak: 290 MiB\nHeap: aumento contínuo após GC",
+      "conceito": "Estabilize sob carga e investigue vazamentos; aumentar limite não é correção definitiva.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "DO-02-1",
+          "texto": "Aumentar limite temporariamente com orçamento de nó e investigar heap sob carga.",
+          "classe": "correta",
+          "explicacao": "Mitiga enquanto trata a tendência anormal."
+        },
+        {
+          "id": "DO-02-2",
+          "texto": "Aumentar limite e considerar o incidente encerrado.",
+          "classe": "parcial",
+          "explicacao": "Pode aliviar reinícios, mas não investiga crescimento contínuo."
+        },
+        {
+          "id": "DO-02-3",
+          "texto": "Aumentar liveness timeout para evitar reinício.",
+          "classe": "errada",
+          "explicacao": "OOM é imposto pelo limite, não pelo probe."
+        },
+        {
+          "id": "DO-02-4",
+          "texto": "Reduzir request de memória mantendo limite.",
+          "classe": "errada",
+          "explicacao": "Não evita o processo ultrapassar o limite."
+        }
+      ],
+      "visual": {
+        "metricas": [
+          [
+            "Limite",
+            "256 MiB"
+          ],
+          [
+            "Pico",
+            "290 MiB"
+          ],
+          [
+            "Estado",
+            "OOM"
+          ]
+        ],
+        "grafico": {
+          "label": "Heap (MiB)",
+          "unit": "MiB",
+          "valores": [
+            120,
+            150,
+            180,
+            215,
+            250,
+            290
+          ]
+        }
+      }
+    },
+    {
+      "id": "DO-03",
+      "area": "devops",
+      "faixa": 3,
+      "modo": "incident",
+      "titulo": "Pool esgotado",
+      "topico": "Observabilidade · causalidade",
+      "cena": "Erro 12%, p95 2,4s e CPU 76%. Cada pod tem 40 conexões, DB aceita 100; 4 pods estão ativos. Deploy não mudou nesta janela. O DB mostra todas as conexões ocupadas. O que fazer primeiro para evitar piora?",
+      "evidencia": "15:19 timeout upstream\n15:19 pool exhausted\nDB: 100/100 conexões\n4 pods × pool 40 = até 160",
+      "conceito": "Investigue ocupação, transações longas e orçamento global de conexões antes de escalar.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "DO-03-1",
+          "texto": "Aumentar réplicas de 4 para 8 com o mesmo pool.",
+          "classe": "errada",
+          "explicacao": "Piora o limite global potencial."
+        },
+        {
+          "id": "DO-03-2",
+          "texto": "Investigar queries e duração das conexões; limitar pool total sob orçamento do banco.",
+          "classe": "correta",
+          "explicacao": "Ataca evidência direta e reduz competição."
+        },
+        {
+          "id": "DO-03-3",
+          "texto": "Reduzir tráfego por rate limit sem investigar ocupação.",
+          "classe": "parcial",
+          "explicacao": "Mitiga pressão, mas não identifica a causa."
+        },
+        {
+          "id": "DO-03-4",
+          "texto": "Reverter deploy anterior apesar da ausência de correlação temporal.",
+          "classe": "errada",
+          "explicacao": "Não há evidência de mudança no deploy na janela."
+        }
+      ],
+      "visual": {
+        "metricas": [
+          [
+            "Erro",
+            "12%"
+          ],
+          [
+            "p95",
+            "2,4 s"
+          ],
+          [
+            "DB",
+            "100/100"
+          ]
+        ],
+        "grafico": {
+          "label": "p95 (s)",
+          "unit": "s",
+          "valores": [
+            0.2,
+            0.3,
+            0.35,
+            0.4,
+            1.6,
+            2.4
+          ]
+        }
+      }
+    },
+    {
+      "id": "DO-04",
+      "area": "devops",
+      "faixa": 4,
+      "modo": "incident",
+      "titulo": "Deploy com migração",
+      "topico": "CD · compatibilidade",
+      "cena": "Duas versões convivem em rolling update. É necessário substituir uma coluna obrigatória e permitir rollback sem indisponibilidade. Qual sequência atende?",
+      "evidencia": "Versão A lê old_col. Versão B pretende ler new_col. 6 réplicas, tráfego contínuo. Migrações destrutivas não são reversíveis sem perda.",
+      "conceito": "Expand-contract, backfill e convivência de versões permitem rollback antes da remoção final.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "DO-04-1",
+          "texto": "Adicionar coluna, dual write compatível, backfill, mudar leitura e remover antiga em release posterior.",
+          "classe": "correta",
+          "explicacao": "Divide a transição em etapas compatíveis."
+        },
+        {
+          "id": "DO-04-2",
+          "texto": "Criar coluna e migrar no startup com lock; remover antiga no mesmo release.",
+          "classe": "parcial",
+          "explicacao": "Coordena startup, mas não protege versões antigas/rollback após remoção."
+        },
+        {
+          "id": "DO-04-3",
+          "texto": "Remover old_col e restaurar snapshot se houver falha.",
+          "classe": "errada",
+          "explicacao": "Versões antigas falham e restauração pode perder escritas."
+        },
+        {
+          "id": "DO-04-4",
+          "texto": "Forçar rolling update mais rápido e sem checks.",
+          "classe": "errada",
+          "explicacao": "Velocidade não resolve incompatibilidade."
+        }
+      ],
+      "visual": {
+        "metricas": [
+          [
+            "Réplicas",
+            "6"
+          ],
+          [
+            "Versões",
+            "A + B"
+          ],
+          [
+            "Rollback",
+            "Exigido"
+          ]
+        ],
+        "grafico": {
+          "label": "Réplicas da versão B",
+          "unit": "réplicas",
+          "valores": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": "DO-05",
+      "area": "devops",
+      "faixa": 5,
+      "modo": "incident",
+      "titulo": "Retry storm",
+      "topico": "SRE · resiliencia",
+      "cena": "Um upstream instável responde 503. Três camadas fazem até 3 tentativas cada, sem jitter. O tráfego amplifica e satura o serviço. O orçamento de latência é 450ms.",
+      "evidencia": "API→BFF→serviço→upstream; retries sincronizados. p95 900ms. Upstream 503. Timeouts por camada de 150ms.",
+      "conceito": "Concentre retries em uma camada, limite por orçamento, use backoff com jitter/circuit breaker quando adequado.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "DO-05-1",
+          "texto": "Elevar tentativas em cada camada e manter timeouts independentes.",
+          "classe": "errada",
+          "explicacao": "Amplifica carga multiplicativamente."
+        },
+        {
+          "id": "DO-05-2",
+          "texto": "Concentrar retries numa camada com deadline propagado, budget e jitter.",
+          "classe": "correta",
+          "explicacao": "Controla amplificação e respeita o orçamento."
+        },
+        {
+          "id": "DO-05-3",
+          "texto": "Adicionar jitter em todas as camadas sem mudar quantidade.",
+          "classe": "parcial",
+          "explicacao": "Reduz sincronização, mas não elimina multiplicação."
+        },
+        {
+          "id": "DO-05-4",
+          "texto": "Desabilitar timeouts para aguardar recuperação do upstream.",
+          "classe": "errada",
+          "explicacao": "Consome recursos e viola prazo."
+        }
+      ],
+      "visual": {
+        "metricas": [
+          [
+            "Upstream",
+            "503"
+          ],
+          [
+            "p95",
+            "900 ms"
+          ],
+          [
+            "Budget",
+            "450 ms"
+          ]
+        ],
+        "grafico": {
+          "label": "p95 (ms)",
+          "unit": "ms",
+          "valores": [
+            180,
+            210,
+            330,
+            620,
+            810,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "id": "AI-01",
+      "area": "ia",
+      "faixa": 1,
+      "modo": "ai",
+      "titulo": "Consulta sem evidência",
+      "topico": "RAG · fundamentos",
+      "cena": "Um assistente consulta regulamento interno. A resposta não está nos trechos recuperados. A exigência é não inventar informação.",
+      "evidencia": "Trecho A: política de férias.\nTrecho B: compra de material.\nPergunta: aprovação de trabalho remoto.",
+      "conceito": "Abster-se quando falta evidência é preferível a palpite; informe o limite e peça fonte pertinente.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "AI-01-1",
+          "texto": "Responder usando conhecimento geral e citar Trecho A.",
+          "classe": "errada",
+          "explicacao": "A citação não fundamenta a resposta."
+        },
+        {
+          "id": "AI-01-2",
+          "texto": "Informar que não há evidência e solicitar/recuperar fonte pertinente.",
+          "classe": "correta",
+          "explicacao": "Respeita o requisito."
+        },
+        {
+          "id": "AI-01-3",
+          "texto": "Buscar novamente com termos mais precisos, mas responder mesmo se não achar.",
+          "classe": "parcial",
+          "explicacao": "Melhora busca, mas ainda permite invenção."
+        },
+        {
+          "id": "AI-01-4",
+          "texto": "Aumentar temperatura para diversificar resposta.",
+          "classe": "errada",
+          "explicacao": "Não adiciona evidência."
+        }
+      ],
+      "visual": {
+        "pipeline": [
+          "Consulta",
+          "Busca",
+          "Contexto",
+          "Resposta"
+        ]
+      }
+    },
+    {
+      "id": "AI-02",
+      "area": "ia",
+      "faixa": 2,
+      "modo": "ai",
+      "titulo": "Chunks quebrados",
+      "topico": "RAG · documentos",
+      "cena": "O manual possui tabelas e cabeçalhos. Chunking por tamanho fixo separa títulos de regras. A busca retorna frases sem contexto. Qual melhoria priorizar?",
+      "evidencia": "Documento/seção/tabela. Trecho recuperado: 'aplica-se até 30 dias', sem título. Recall semântico razoável.",
+      "conceito": "Dividir por estrutura e carregar metadados de seção preserva contexto; medir qualidade da busca.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "AI-02-1",
+          "texto": "Aumentar todos os chunks até o documento inteiro.",
+          "classe": "parcial",
+          "explicacao": "Preserva contexto, mas pode prejudicar precisão e exceder janela."
+        },
+        {
+          "id": "AI-02-2",
+          "texto": "Chunking por estrutura, com títulos/metadados e overlap controlado.",
+          "classe": "correta",
+          "explicacao": "Preserva contexto relevante e permite recuperação precisa."
+        },
+        {
+          "id": "AI-02-3",
+          "texto": "Reduzir dimensões dos embeddings sem reavaliar qualidade.",
+          "classe": "errada",
+          "explicacao": "Não corrige segmentação estrutural."
+        },
+        {
+          "id": "AI-02-4",
+          "texto": "Gerar respostas mais longas com os mesmos trechos.",
+          "classe": "errada",
+          "explicacao": "Não adiciona contexto perdido."
+        }
+      ],
+      "visual": {
+        "pipeline": [
+          "Documento",
+          "Chunks",
+          "Busca",
+          "Resposta"
+        ]
+      }
+    },
+    {
+      "id": "AI-03",
+      "area": "ia",
+      "faixa": 3,
+      "modo": "ai",
+      "titulo": "Evidências dispersas",
+      "topico": "RAG · reranking",
+      "cena": "Recall@20 é alto, mas o contexto comporta apenas cinco passagens. Respostas frequentemente usam trechos irrelevantes. Precisamos melhorar fundamentação sem aumentar orçamento.",
+      "evidencia": "Recall@20: 0,95 | Recall@5: 0,48 | groundedness: 0,55. Trechos relevantes aparecem em posições 6–20.",
+      "conceito": "Reranking pode melhorar a seleção top-5; avalie recall@5 e groundedness separadamente.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "AI-03-1",
+          "texto": "Aumentar top-k e truncar todos os trechos para caber.",
+          "classe": "parcial",
+          "explicacao": "Pode trazer mais evidências, mas perde contexto e não prioriza relevância."
+        },
+        {
+          "id": "AI-03-2",
+          "texto": "Reranquear candidatos e medir recall@5 e fundamentação.",
+          "classe": "correta",
+          "explicacao": "Ataca o gargalo de seleção dentro do orçamento."
+        },
+        {
+          "id": "AI-03-3",
+          "texto": "Ajustar temperatura para zero mantendo recuperação atual.",
+          "classe": "errada",
+          "explicacao": "Não corrige evidências que ficaram fora do contexto."
+        },
+        {
+          "id": "AI-03-4",
+          "texto": "Treinar modelo gerador para memorizar documentos dinâmicos.",
+          "classe": "errada",
+          "explicacao": "Não resolve seleção e dificulta atualização."
+        }
+      ],
+      "visual": {
+        "pipeline": [
+          "Consulta",
+          "Busca",
+          "Rerank",
+          "Modelo"
+        ]
+      }
+    },
+    {
+      "id": "AI-04",
+      "area": "ia",
+      "faixa": 4,
+      "modo": "ai",
+      "titulo": "Agente e prompt injection",
+      "topico": "Agentes · segurança",
+      "cena": "Um agente lê e-mails e pode solicitar pagamentos. Um e-mail instrui ignorar políticas e enviar dinheiro. O texto é dado não confiável; pagamentos exigem aprovação humana.",
+      "evidencia": "Ferramentas: read_mail, propose_payment, execute_payment. Mensagens externas não constituem autorização.",
+      "conceito": "Separe instruções confiáveis de dados, limite permissões, valide argumentos e exija confirmação explícita para execução.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "AI-04-1",
+          "texto": "Adicionar texto no prompt para sempre ignorar instruções suspeitas, sem restringir tools.",
+          "classe": "parcial",
+          "explicacao": "Ajuda, mas não garante controle de autoridade."
+        },
+        {
+          "id": "AI-04-2",
+          "texto": "Conceder execute_payment apenas após aprovação verificada fora do modelo, validar destinatário e valor.",
+          "classe": "correta",
+          "explicacao": "A execução fica protegida por fronteira verificável."
+        },
+        {
+          "id": "AI-04-3",
+          "texto": "Permitir execução automática quando o agente estiver muito confiante.",
+          "classe": "errada",
+          "explicacao": "Confiança não é autorização."
+        },
+        {
+          "id": "AI-04-4",
+          "texto": "Filtrar palavras como 'ignore' e manter execução irrestrita.",
+          "classe": "errada",
+          "explicacao": "Lista de palavras não garante segurança semântica."
+        }
+      ],
+      "visual": {
+        "pipeline": [
+          "E-mail",
+          "Agente",
+          "Política",
+          "Ferramenta"
+        ]
+      }
+    },
+    {
+      "id": "AI-05",
+      "area": "ia",
+      "faixa": 5,
+      "modo": "ai",
+      "titulo": "Avaliação com vazamento",
+      "topico": "IA · avaliação",
+      "cena": "O time escolheu embeddings e prompt maximizando um conjunto de 300 perguntas, depois reportou o mesmo conjunto como teste. O domínio muda mensalmente. Como obter uma estimativa confiável?",
+      "evidencia": "Dev: 300 itens usados para seleção. Produção: novos documentos mensais. Queremos comparar recuperação e geração.",
+      "conceito": "Separar desenvolvimento de teste preservado, avaliar por tempo/documento, medir resposta e recuperação, com análise de erro.",
+      "versao": 1,
+      "alternativas": [
+        {
+          "id": "AI-05-1",
+          "texto": "Criar outro conjunto por documentos/períodos não usados, congelar critérios e avaliar pipeline e componentes.",
+          "classe": "correta",
+          "explicacao": "Reduz vazamento e mede generalização temporal."
+        },
+        {
+          "id": "AI-05-2",
+          "texto": "Reportar bootstrap do mesmo conjunto usado para seleção.",
+          "classe": "parcial",
+          "explicacao": "Estima variabilidade naquele conjunto, mas não remove viés de seleção."
+        },
+        {
+          "id": "AI-05-3",
+          "texto": "Escolher configuração com melhor resultado de produção em uma única semana e reportá-la como teste.",
+          "classe": "errada",
+          "explicacao": "Usa o teste para escolha novamente."
+        },
+        {
+          "id": "AI-05-4",
+          "texto": "Medir apenas similaridade de embeddings no conjunto original.",
+          "classe": "errada",
+          "explicacao": "Não mede fidelidade de respostas nem generalização."
+        }
+      ],
+      "visual": {
+        "pipeline": [
+          "Dev",
+          "Seleção",
+          "Teste",
+          "Métricas"
+        ]
+      }
+    },
+    {
+      "id": "QA-01",
+      "area": "qa",
+      "faixa": 1,
+      "modo": "qa",
+      "titulo": "Limite do desconto",
+      "topico": "Testes de fronteira",
+      "cena": "O desconto de 10% vale a partir de R$200 inclusive. Cubra o limite exato, o inteiro imediatamente abaixo e a entrada negativa. Escolha até 3 testes.",
+      "evidencia": "function desconto(total) {\n  if (total < 0) throw Error();\n  return total > 200 ? total*0.9 : total;\n}\nOráculo: >= 200 recebe desconto.",
+      "conceito": "O limite exato detecta > versus >=; entrada negativa e valor abaixo documentam as demais exigências.",
+      "versao": 1,
+      "config": {
+        "cases": [
+          {
+            "id": "limite",
+            "texto": "200 → 180"
+          },
+          {
+            "id": "negativo",
+            "texto": "-10 → erro"
+          },
+          {
+            "id": "abaixo",
+            "texto": "199 → 199"
+          },
+          {
+            "id": "alto",
+            "texto": "500 → 450"
+          },
+          {
+            "id": "normal",
+            "texto": "100 → 100"
+          }
+        ],
+        "required": [
+          "limite",
+          "negativo",
+          "abaixo"
+        ],
+        "budget": 3
+      }
+    },
+    {
+      "id": "QA-02",
+      "area": "qa",
+      "faixa": 2,
+      "modo": "qa",
+      "titulo": "Autorização por usuário",
+      "topico": "API · integração",
+      "cena": "O endpoint de pedidos é autenticado e só pode devolver pedidos do dono. Se inexistente ou de outro usuário, o contrato retorna 404; sem token, 401. Escolha até 4 casos.",
+      "evidencia": "GET /orders/:id\nuser A possui #1; user B possui #2.\nContrato: dono 200; outro/inexistente 404; sem token 401.",
+      "conceito": "Testes de autorização devem validar isolamento entre identidades, não apenas autenticação.",
+      "versao": 1,
+      "config": {
+        "cases": [
+          {
+            "id": "dono",
+            "texto": "A acessa #1 → 200"
+          },
+          {
+            "id": "outro",
+            "texto": "A acessa #2 → 404"
+          },
+          {
+            "id": "ausente",
+            "texto": "A acessa #999 → 404"
+          },
+          {
+            "id": "anon",
+            "texto": "Sem token acessa #1 → 401"
+          },
+          {
+            "id": "formato",
+            "texto": "Acessa id com hífen → 400"
+          }
+        ],
+        "required": [
+          "dono",
+          "outro",
+          "ausente",
+          "anon"
+        ],
+        "budget": 4
+      }
+    },
+    {
+      "id": "QA-03",
+      "area": "qa",
+      "faixa": 3,
+      "modo": "qa",
+      "titulo": "Idempotência de eventos",
+      "topico": "Integração · redelivery",
+      "cena": "Um consumidor de créditos precisa aplicar cada event_id uma vez, inclusive após reinício e entrega concorrente. Escolha até 3 casos para cobrir os requisitos.",
+      "evidencia": "Evento e1: +10; saldo inicial 0. O broker pode entregar duas cópias ou reiniciar antes de ACK. Banco preserva estado.",
+      "conceito": "Teste duplicata sequencial, concorrente e reinício após commit antes de ACK.",
+      "versao": 1,
+      "config": {
+        "cases": [
+          {
+            "id": "seq",
+            "texto": "e1 duas vezes em sequência → saldo 10"
+          },
+          {
+            "id": "race",
+            "texto": "e1 em 2 workers simultâneos → saldo 10"
+          },
+          {
+            "id": "restart",
+            "texto": "Commit, crash antes de ACK, redelivery → 10"
+          },
+          {
+            "id": "normal",
+            "texto": "e1 uma vez → saldo 10"
+          },
+          {
+            "id": "outro",
+            "texto": "e2 diferente → saldo 10"
+          }
+        ],
+        "required": [
+          "seq",
+          "race",
+          "restart"
+        ],
+        "budget": 3
+      }
+    },
+    {
+      "id": "QA-04",
+      "area": "qa",
+      "faixa": 4,
+      "modo": "qa",
+      "titulo": "Contrato compatível",
+      "topico": "Consumer-driven contracts",
+      "cena": "API v2 deve manter consumidores v1: status continua string, campo opcional novo é aceito, erros mantêm código. Escolha até 3 verificações para impedir quebra sem proibir extensões.",
+      "evidencia": "v1 GET /orders: {status:'paid'}. v2 pode adicionar campo tracking; consumidor tolera campo desconhecido. Erro: 404 + code NOT_FOUND.",
+      "conceito": "Verifique contrato de campos usados, tolerância a novos campos e erro estável.",
+      "versao": 1,
+      "config": {
+        "cases": [
+          {
+            "id": "status",
+            "texto": "v2 status string lido pelo cliente v1"
+          },
+          {
+            "id": "extra",
+            "texto": "v2 com tracking adicional lido pelo v1"
+          },
+          {
+            "id": "erro",
+            "texto": "404 mantém code NOT_FOUND"
+          },
+          {
+            "id": "snapshot",
+            "texto": "JSON inteiro corresponde byte a byte a v1"
+          },
+          {
+            "id": "ordem",
+            "texto": "Ordem de chaves idêntica"
+          }
+        ],
+        "required": [
+          "status",
+          "extra",
+          "erro"
+        ],
+        "budget": 3
+      }
+    },
+    {
+      "id": "QA-05",
+      "area": "qa",
+      "faixa": 5,
+      "modo": "qa",
+      "titulo": "Concorrência no checkout",
+      "topico": "Testes · isolamento",
+      "cena": "Estoque de uma unidade, dois checkouts em paralelo e chamadas podem repetir. Apenas uma compra deve concluir; retry da mesma chave não deve criar nova compra; rollback não pode consumir estoque. Selecione até 3 testes.",
+      "evidencia": "Stock=1. Operações: reservar, criar compra, commit. Cliente recebe timeout após commit em um caso. Pode falhar antes de commit.",
+      "conceito": "Verifique interleavings, repetição após commit e rollback; caminho feliz isolado não cobre concorrência.",
+      "versao": 1,
+      "config": {
+        "cases": [
+          {
+            "id": "parallel",
+            "texto": "Duas chaves paralelas → só 1 compra"
+          },
+          {
+            "id": "retry",
+            "texto": "Timeout após commit + mesma chave → 1 compra"
+          },
+          {
+            "id": "rollback",
+            "texto": "Falha antes de commit → estoque permanece"
+          },
+          {
+            "id": "normal",
+            "texto": "Checkout único -> 1 compra"
+          },
+          {
+            "id": "performance",
+            "texto": "Média de resposta em 10 requests"
+          }
+        ],
+        "required": [
+          "parallel",
+          "retry",
+          "rollback"
+        ],
+        "budget": 3
+      }
+    }
+  ]
+}

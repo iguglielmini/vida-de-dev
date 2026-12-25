@@ -10,7 +10,7 @@ Antes de implementar, leia o [ADR 0014](0014-escopo-e-evolucao-do-jogo.md) e con
 |---|---|---|---|
 | [0001](0001-godot-gdscript.md) | Godot 4.8 e GDScript | Transversal | em uso |
 | [0002](0002-core-e-eventos.md) | Regras puras e eventos | Transversal | em uso |
-| [0003](0003-persistencia-versionada.md) | Save versionado | Transversal | em uso, schema 14 |
+| [0003](0003-persistencia-versionada.md) | Save versionado | Transversal | em uso, schema 16 |
 | [0004](0004-celular-menu.md) | Celular como menu | Transversal | em uso |
 | [0005](0005-paper-doll.md) | Paper doll e FiguraPersonagem | Transversal | em uso |
 | [0006](0006-arte-externa-e-mascara.md) | Arte externa e recoloração por máscara | Transversal | em uso |
@@ -26,13 +26,13 @@ Antes de implementar, leia o [ADR 0014](0014-escopo-e-evolucao-do-jogo.md) e con
 | [0016](v1/0016-financiamento-e-economia.md) | Financiamento estudantil e economia da formação | V1 | valor CONFIRMADO, operação PROPOSTA |
 | [0017](v1/0017-recrutamento-entrevista-e-estagio.md) | Recrutamento: atributos na entrevista, origem e estágio | V1 | parte CONFIRMADA, fórmula PROPOSTA |
 | [0018](v1/0018-remoto-e-minigames.md) | Trabalho remoto, minigames e senioridade | V1 | escopo CONFIRMADO, modelo PROPOSTO |
-| [0019](v1/0019-estudo-e-banco-de-questoes.md) | Área de estudos e XP fora do expediente | V1 | CONFIRMADO, parâmetros PROPOSTOS |
+| [0019](v1/0019-estudo-e-banco-de-questoes.md) | Área de estudos e XP fora do expediente (DevLab V1) | V1 | CONFIRMADO, parâmetros aprovados; execução candidata |
 | [0020](v1/0020-vida-domestica-e-qualidade-visual.md) | Vida doméstica: moradias, mobília, pets e visual | V1 | direção CONFIRMADA, regras PROPOSTAS |
 | [0021](v2/0021-linkadao-rede-social.md) | Linkadão social: feed satírico fictício | V2 | PLANEJADO, não iniciar |
 | [0022](v3/0022-networking-e-reputacao.md) | Networking, indicações e reputação | V3 | PLANEJADO, não iniciar |
 | [0023](v1/0023-entrevista-v2-dialogos.md) | Entrevista V2: videochamada e conversa por diálogos | V1 | CONFIRMADO, execução candidata |
 | [0024](v1/0024-hud-e-controle-temporal.md) | HUD e controle temporal | V1 | CONFIRMADO, execução candidata |
-| [0025](v1/0025-expediente-v2.md) | Expediente V2: pontualidade, sprint, daily, reuniões, XP e Agenda | V1 | parâmetros CONFIRMADOS; lote 1 candidato |
+| [0025](v1/0025-expediente-v2.md) | Expediente V2: pontualidade, sprint, daily, reuniões, XP e Agenda | V1 | parâmetros CONFIRMADOS; lotes 1–3, Videochamada V3 e Kanban candidatos |
 
 ## Governança
 

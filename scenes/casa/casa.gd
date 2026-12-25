@@ -79,6 +79,7 @@ func _ready() -> void:
 	trabalho.custom_minimum_size = Vector2(0, 30)
 	trabalho.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	TemaHudV1.aplicar_botao_rodape(trabalho, TemaHudV1.ICONE_TRABALHAR)
+	_montar_acesso_devlab.call_deferred()
 	_noite.visible = false
 	_noite.color = Color.WHITE
 	Game.tempo_mudou.connect(_atualizar)
@@ -473,6 +474,69 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif not _fim_do_dia.visible:
 			_pausar()
 		get_viewport().set_input_as_handled()
+
+
+# ---------- DevLab (ADR 0019) ----------
+
+## Área de toque sobre o notebook da quitinete. Mínimo de 42×42; foco e hover visíveis.
+func _montar_acesso_devlab() -> void:
+	if not is_inside_tree() or has_node("Palco/AcessoDevLab"):
+		return
+	var r: Rect2 = _quarto.retangulo_slot("computador")
+	if r.size == Vector2.ZERO:
+		return
+	var b := Button.new()
+	b.name = "AcessoDevLab"
+	b.flat = true
+	b.tooltip_text = "DevLab: estudar no notebook"
+	b.focus_mode = Control.FOCUS_ALL
+	var area := Rect2(_quarto.position + r.position, r.size)
+	area = area.grow_individual(maxf(0, (42 - area.size.x) / 2), maxf(0, (42 - area.size.y) / 2), maxf(0, (42 - area.size.x) / 2), maxf(0, (42 - area.size.y) / 2))
+	b.position = area.position
+	b.size = area.size
+	var vazio := StyleBoxEmpty.new()
+	var destaque := StyleBoxFlat.new()
+	destaque.bg_color = Color(Paleta.AMARELO, 0.12)
+	destaque.border_color = Paleta.AMARELO
+	destaque.set_border_width_all(2)
+	destaque.set_corner_radius_all(4)
+	b.add_theme_stylebox_override("normal", vazio)
+	b.add_theme_stylebox_override("hover", destaque)
+	b.add_theme_stylebox_override("focus", destaque)
+	b.add_theme_stylebox_override("pressed", destaque)
+	b.pressed.connect(_abrir_devlab)
+	$Palco.add_child(b)
+	# Acima do piso clicável e da luz noturna, abaixo da HUD.
+	$Palco.move_child(b, $Palco/ChipTempo.get_index())
+
+
+func _abrir_devlab() -> void:
+	if has_node("Palco/DevLab") or has_node("Palco/Celular") or _gate != null or _intro != null or _pausa.visible:
+		return
+	var motivo := Game.estudo_abrir()
+	if not motivo.is_empty():
+		_avisar(motivo)
+		return
+	_moradores.cancelar_rotas()
+	# Aviso antigo (ex.: "jogo pausado") não fica por cima da janela.
+	if _tween_aviso:
+		_tween_aviso.kill()
+	_aviso_chip.hide()
+	var janela := JanelaDevLab.new()
+	janela.fechado.connect(_ao_fechar_devlab)
+	$Palco.add_child(janela)
+	for no in _hud():
+		no.visible = false
+
+
+func _ao_fechar_devlab() -> void:
+	for no in _hud():
+		no.visible = true
+	_atualizar(Game.state)
+
+
+func devlab() -> JanelaDevLab:
+	return get_node_or_null("Palco/DevLab") as JanelaDevLab
 
 
 func _montar_hud() -> void:

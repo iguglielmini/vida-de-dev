@@ -4,9 +4,9 @@
 |---|---|
 | Identificador | ADR-0019 |
 | Versão de destino | V1 |
-| Status da decisão | Área de estudos com XP por acerto: CONFIRMADA. Quantidade de perguntas, XP, duração, energia e repetição: PROPOSTOS. |
-| Status de execução | PLANEJADA. Não há modo de estudo. O banco de perguntas existe. |
-| Aceite visual | Não se aplica até haver tela |
+| Status da decisão | Área de estudos: CONFIRMADA. DevLab V1 (sete modos, direção visual, tabela de tempo/energia/XP, antirrepetição por melhor XP, política de relógio, schema 16, acesso fora do expediente): CONFIRMADO em 2026-12-24. Expansão de catálogo e evolução dos modos: PROPOSTAS. |
+| Status de execução | IMPLEMENTADA como candidata (DevLab V1, 25 desafios piloto). |
+| Aceite visual | PENDENTE |
 | Data | 2026-12-21 |
 | Origem | Pacote, onde era o ADR 0018 |
 | Relacionados | [0015](0015-progressao-origens-e-atributos.md), [0017](0017-recrutamento-entrevista-e-estagio.md), [0018](0018-remoto-e-minigames.md) |
@@ -85,6 +85,32 @@ O teste técnico atual não muda. Perguntas novas não alteram ids existentes. E
 
 Quantidade de perguntas, XP por dificuldade, janela de repetição, energia e duração, retomada de sessão, nome da plataforma, banco mínimo de IA e QA.
 
+## Revisão 2026-12-24 — DevLab V1
+
+Origem: pacote `vida-de-dev-devlab-v1.zip` (direção visual em cinco pranchas aprovada, protótipo isolado). Integrado no jogo real; o protótipo continua em `_arquivo_local/pacotes/importados/devlab_v1/`.
+
+### Confirmado pelo proprietário (2026-12-24)
+
+- **Nome e acesso:** DevLab, pelo notebook da quitinete. Só fora do expediente: bloqueado em trânsito ou no escritório, com expediente aberto, com decisão de entrada ou daily pendente, com pausa manual, com distribuição inicial pendente e depois das 23:00.
+- **Economia:** por faixa do atributo da área (1–20, 21–40, 41–60, 61–80, 81–100): 20/30/40/50/60 minutos, 5/7/9/11/13 de energia, 15/25/35/45/55 XP na correta, metade arredondada para baixo na parcial, 0 na errada. Repetir paga só a diferença para o melhor XP já ganho no id do desafio. Revisão e histórico não pagam.
+- **Relógio:** parado com o DevLab aberto. Tempo e energia cobrados ao confirmar. Evento obrigatório no meio (aviso de entrada, chamada da daily, fim do dia) para o avanço e descarta o resto. Cancelar antes de confirmar não custa.
+- **Save:** campo `GameState.estudos`, schema 16. Save 15 entra vazio, sem XP retroativo.
+
+### Decisão técnica
+
+- `DevLabRegras` (motor puro, avaliação dos sete modos e recompensa) e `DevLabSessao` (estado da tentativa na UI) vêm do pacote, adaptados aos ids do jogo (`back`).
+- `Estudos` é o domínio: acesso, tentativa com id único persistido, reavaliação canônica da submission, energia, XP por `Progressao.conceder_xp` (evento `estudo:<tentativa>`) e histórico. Repetir o mesmo id de tentativa devolve o resultado já aplicado.
+- `Game.estudo_confirmar` aplica, grava e desfaz em memória se a gravação falhar; só depois avança o relógio. O delta de XP calculado pela UI é ignorado.
+- `JanelaDevLab` liga o componente `DevLab` ao Game e cobre o palco inteiro (sem HUD por trás).
+- O banco de perguntas do teste técnico (`data/perguntas.json`) não foi reutilizado: o DevLab tem catálogo próprio com contexto, restrições e explicação por alternativa. Isso substitui a frase "Reusar o banco de perguntas existente" e a alternativa antes rejeitada de um segundo banco, de forma consciente: o teste técnico mede seleção com prazo; o estudo ensina com cenário.
+- Estudo não gera bug do expediente, não muda confiança, não sobe stack e não atribui pontos.
+
+### Proposta aguardando aprovação
+
+- Expansão do catálogo e revisão técnica especializada das 25 questões piloto.
+- Evolução dos modos (patches no Debugger, arrastar no Layout, inserir nós no System, sequência de ações no Incident, EXPLAIN comparável no Query, montar pipeline no AI Lab, oráculos e mutação no Test Lab), um modo por lote.
+- Atalho pelo celular.
+
 ## Status
 
-Funcionalidade CONFIRMADA; parâmetros PROPOSTOS. Execução PLANEJADA.
+DevLab V1 CONFIRMADO com parâmetros aprovados em 2026-12-24. Execução CANDIDATA. Aceite visual e funcional PENDENTE.

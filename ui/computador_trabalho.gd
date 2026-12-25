@@ -4,10 +4,10 @@ signal agir(acao: String, valor: int)
 var _conteudo: Control
 var _relogio: Label
 var _tempo: Label
-var _toast: PanelContainer
 var _chat := false
-var _ultimo_aviso := ""
 var _fase := ""
+var _aviso_zlack := ""
+var _aviso_ate_ms := 0
 var _animacao := 0.0
 var _preview: Control
 var _executando := false
@@ -33,6 +33,8 @@ func _evento(nome: String) -> void:
 		atualizar.call_deferred()
 
 func _tick(s: GameState) -> void:
+	if is_instance_valid(_relogio) and _fase == "quadro":
+		_relogio.text = GameClock.formatar_hora(s.minuto)
 	if is_instance_valid(_tempo):
 		var d: Dictionary = s.trabalho.get("jornada", {}).get("desafio", {})
 		_tempo.text = ("%d min de jogo" % maxi(0, int(d["prazo"]) - s.minuto)) if d.has("prazo") else "Sem cronômetro"
@@ -75,6 +77,28 @@ func _botao(pai: Control, texto: String, rect: Rect2, callback: Callable) -> But
 	b.size = rect.size
 	return b
 
+
+## Controles escuros do Kanban: fundo da paleta, borda lilás, texto claro.
+func _botao_escuro(pai: Control, texto: String, rect: Rect2, callback: Callable) -> Button:
+	var b := _botao(pai, texto, rect, callback)
+	b.add_theme_font_size_override("font_size", 15)
+	for estado in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var caixa := StyleBoxFlat.new()
+		caixa.bg_color = Paleta.AZUL_NOITE.lightened(0.08 if estado in ["hover", "pressed"] else 0.0)
+		caixa.border_color = Paleta.AMARELO if estado in ["hover", "focus"] else Paleta.LILAS
+		caixa.set_border_width_all(1)
+		caixa.content_margin_left = 6
+		caixa.content_margin_right = 6
+		caixa.content_margin_top = 2
+		caixa.content_margin_bottom = 2
+		if estado == "focus":
+			caixa.draw_center = false
+		b.add_theme_stylebox_override(estado, caixa)
+	for chave in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(chave, Paleta.PAPEL)
+	b.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
+	return b
+
 func atualizar() -> void:
 	if not is_inside_tree():
 		return
@@ -83,69 +107,105 @@ func atualizar() -> void:
 		c.queue_free()
 	_tempo = null
 	_preview = null
+	_relogio = null
 	var s := Game.state
 	var j: Dictionary = s.trabalho.get("jornada", {})
 	_fase = str(j.get("fase", ""))
 	if _fase not in ["quadro", "desafio"]:
 		_chat = false
-	if _fase != "quadro" and is_instance_valid(_toast):
-		_toast.hide()
-	_caixa(_conteudo, Rect2(0, 0, size.x, size.y), Paleta.FUNDO_MENU)
-	_caixa(_conteudo, Rect2(0, 0, 820, 30), Paleta.AZUL_NOITE)
-	_label(_conteudo, "DEV OS  /  %s" % ("Editor de gambiarra" if _fase == "desafio" else ("Tralha · sprint %d" % int(s.trabalho.get("sprint_numero", 1)) if _fase == "quadro" else "Zlack · sala do time")), Rect2(10, 3, 480, 24), 21, Paleta.AMARELO)
-	_botao(_conteudo, "# Zlack", Rect2(690, 2, 122, 26), func():
-		_chat = not _chat
-		atualizar()).disabled = _fase not in ["quadro", "desafio"]
+	_caixa(_conteudo, Rect2(0, 0, size.x, size.y), Paleta.FUNDO_TERMINAL)
+	if _fase != "quadro" or _chat:
+		_caixa(_conteudo, Rect2(0, 0, size.x, 30), Paleta.AZUL_NOITE)
+		_label(_conteudo, "DEV OS  /  %s" % ("Editor de gambiarra" if _fase == "desafio" else ("Zlack · sala do time" if _chat else "Tralha")), Rect2(10, 3, 480, 24), 21, Paleta.AMARELO)
+		var zlack := _botao_escuro(_conteudo, "# Zlack", Rect2(size.x - 130, 2, 122, 26), func():
+			_chat = not _chat
+			atualizar())
+		zlack.disabled = _fase not in ["quadro", "desafio"]
+	var aviso := str(s.trabalho.get("aviso", ""))
+	if _fase == "quadro" and not aviso.is_empty() and aviso != _aviso_zlack:
+		_aviso_zlack = aviso
+		_aviso_ate_ms = Time.get_ticks_msec() + 4000
+		get_tree().create_timer(4.0).timeout.connect(func():
+			if is_instance_valid(self) and Time.get_ticks_msec() >= _aviso_ate_ms:
+				atualizar())
 	if _chat:
 		_chat_view()
 	elif _fase == "quadro":
 		_quadro()
 	elif _fase == "desafio":
 		_minigame()
-	var aviso := str(s.trabalho.get("aviso", ""))
-	if _fase == "quadro" and not aviso.is_empty() and aviso != _ultimo_aviso:
-		_ultimo_aviso = aviso
-		_notificar(aviso)
 
-## Expediente V2 (ADR 0025): cabeçalho com empresa, data, sprint, feature, prazo, daily e
-## nível; três colunas com soma de pontos e rolagem própria; indicadores no rodapé.
+## Kanban do expediente: cabeçalho único com o relógio oficial, faixa da sprint, daily
+## em área própria, três colunas com rolagem independente e ações escuras no rodapé.
 func _quadro() -> void:
 	var s := Game.state
 	var j: Dictionary = s.trabalho["jornada"]
 	var sprint: Dictionary = s.trabalho["sprint"]
 	var numero := int(s.trabalho.get("sprint_numero", 1))
-	_label(_conteudo, "%s %s · Sprint %d · dia %d/%d" % [
-		GameClock.formatar_data_compacta(s.dia), GameClock.formatar_hora(s.minuto), numero,
-		mini(int(sprint.get("decorridos", 0)) + 1, int(sprint.get("dias", QuadroSprint.DIAS_SPRINT))), int(sprint.get("dias", QuadroSprint.DIAS_SPRINT))],
-		Rect2(10, 32, 560, 20), 16, Paleta.PAPEL).clip_text = true
+	var largura := size.x
+	var altura := size.y
+	_caixa(_conteudo, Rect2(0, 0, largura, 32), Paleta.AZUL_NOITE)
+	_label(_conteudo, str(s.emprego.get("empresa", "Expediente")), Rect2(8, 4, 168, 24), 18, Paleta.AMARELO).clip_text = true
+	_label(_conteudo, GameClock.formatar_data_compacta(s.dia), Rect2(178, 4, 92, 24), 16, Paleta.PAPEL)
+	_relogio = _label(_conteudo, GameClock.formatar_hora(s.minuto), Rect2(270, 4, 58, 24), 18, Paleta.AMARELO)
+	_relogio.name = "Relogio"
+	_label(_conteudo, "E%d · S%d" % [s.energia, s.estresse], Rect2(330, 4, 70, 24), 15, Paleta.CINZA_CLARO)
 	if Progressao.ativa(s):
-		var nivel := _label(_conteudo, "Nível %d · %d/%d XP" % [Progressao.level(s), Progressao.xp_da_faixa(s), Progressao.xp_da_proxima(s)], Rect2(580, 32, 232, 20), 16, Paleta.AMARELO)
-		nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var nivel := _label(_conteudo, "Nv %d · %d/%d XP" % [Progressao.level(s), Progressao.xp_da_faixa(s), Progressao.xp_da_proxima(s)], Rect2(400, 4, 168, 24), 15, Paleta.AMARELO)
+		nivel.clip_text = true
+	_botao_escuro(_conteudo, "# Zlack", Rect2(largura - 118, 3, 110, 26), func():
+		_chat = not _chat
+		atualizar())
+	# Faixa 46–74 do palco (computador em y=8) fica livre para o toast de XP/nível.
+	_caixa(_conteudo, Rect2(0, 32, largura, 36), Paleta.AZUL_NOITE)
+	var y_sprint := 70.0
+	var dia_sprint := mini(int(sprint.get("decorridos", 0)) + 1, int(sprint.get("dias", QuadroSprint.DIAS_SPRINT)))
+	var dias := int(sprint.get("dias", QuadroSprint.DIAS_SPRINT))
 	var atual := QuadroSprint.feature_atual(sprint)
-	var texto_feature := "Todas as features entregues. Bugs e revisão em dia."
-	if not atual.is_empty():
-		texto_feature = "%s · %s · %d pts · prazo %s" % [str(atual["id"]), str(atual["nome"]), int(atual["pontos"]), GameClock.formatar_data_compacta(int(atual.get("prazo_dia", s.dia)))]
-	var lf := _label(_conteudo, texto_feature, Rect2(10, 53, 400, 20), 15, Paleta.AZUL_FOCO)
-	lf.clip_text = true
-	lf.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var ld := _label(_conteudo, AgendaTrabalho.descricao(s).split("\n")[0], Rect2(414, 53, 192, 20), 15, Paleta.CINZA_CLARO)
-	ld.clip_text = true
-	ld.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var prazo := GameClock.formatar_data_compacta(int(atual.get("prazo_dia", s.dia))) if not atual.is_empty() else "—"
+	var ind := QuadroSprint.indicadores(sprint)
+	var texto_ind := "Sprint %d · dia %d/%d · prazo %s · Planejado %d · Concluído %d · Restante %d · Retrabalho %d" % [
+		numero, dia_sprint, dias, prazo, int(ind["planejados"]), int(ind["concluidos"]), int(ind["restantes"]), int(ind["retrabalho"])]
+	var li := _label(_conteudo, texto_ind, Rect2(8, y_sprint, largura - 16, 18), 14, Paleta.CINZA_CLARO)
+	li.name = "Indicadores"
+	li.clip_text = true
+	li.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var y_daily := 90.0
+	_caixa(_conteudo, Rect2(8, y_daily, largura - 16, 24), Paleta.AZUL_NOITE)
+	var texto_daily := AgendaTrabalho.descricao(s).split("\n")[0]
+	if AgendaTrabalho.bloqueia_bloco(s):
+		texto_daily = "Daily primeiro; tickets depois.  " + texto_daily
+	var daily := _label(_conteudo, texto_daily, Rect2(14, y_daily + 2, largura - 250, 20), 14, Paleta.PAPEL)
+	daily.name = "Daily"
+	daily.clip_text = true
+	daily.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if AgendaTrabalho.pode_entrar(s):
-		_botao(_conteudo, "Entrar na daily", Rect2(610, 51, 202, 24), func(): agir.emit("entrar_daily", 0)).add_theme_font_size_override("font_size", 15)
+		_botao_escuro(_conteudo, "Entrar na daily", Rect2(largura - 196, y_daily + 1, 180, 22), func(): agir.emit("entrar_daily", 0))
 	elif j.get("agenda_daily", {}).get("status", "") in ["agendada", "adiada"]:
-		_botao(_conteudo, "Aguardar chamada", Rect2(610, 51, 202, 24), func(): agir.emit("esperar_daily", 0)).add_theme_font_size_override("font_size", 15)
+		_botao_escuro(_conteudo, "Aguardar chamada", Rect2(largura - 196, y_daily + 1, 180, 22), func(): agir.emit("esperar_daily", 0))
+	var y_col := 118.0
+	var aviso_visivel := not _aviso_zlack.is_empty() and Time.get_ticks_msec() < _aviso_ate_ms
+	if aviso_visivel:
+		var zlack := _label(_conteudo, "# Zlack · " + _aviso_zlack, Rect2(8, 116, largura - 16, 18), 14, Paleta.VERDE)
+		zlack.name = "ZlackAviso"
+		zlack.clip_text = true
+		zlack.autowrap_mode = TextServer.AUTOWRAP_OFF
+		y_col = 136.0
 	var cores := [Paleta.AZUL_FOCO, Paleta.AMARELO, Paleta.VERDE]
 	var bloqueado := AgendaTrabalho.bloqueia_bloco(s) or s.energia < 10 or s.minuto > int(Trabalho.horario(s)["fim"]) - 90
+	var h_rodape := 30.0
+	var h_col := altura - y_col - h_rodape - 6.0
+	var gap := 6.0
+	var w_col := (largura - 16.0 - gap * 2.0) / 3.0
 	for col in 3:
-		var x := 8 + col * 270
-		_caixa(_conteudo, Rect2(x, 78, 264, 138), Paleta.LILAS.darkened(0.35))
-		_caixa(_conteudo, Rect2(x + 1, 79, 262, 136), Paleta.AZUL_NOITE)
-		_label(_conteudo, "%s · %d pts" % [QuadroSprint.COLUNAS[col], QuadroSprint.soma_coluna(sprint, col)], Rect2(x + 8, 80, 250, 20), 15, cores[col])
+		var x := 8.0 + col * (w_col + gap)
+		_caixa(_conteudo, Rect2(x, y_col, w_col, h_col), Paleta.LILAS.darkened(0.45))
+		_caixa(_conteudo, Rect2(x + 1, y_col + 1, w_col - 2, h_col - 2), Paleta.AZUL_NOITE)
+		_label(_conteudo, "%s · %d pts" % [QuadroSprint.COLUNAS[col], QuadroSprint.soma_coluna(sprint, col)], Rect2(x + 8, y_col + 2, w_col - 16, 18), 14, cores[col])
 		var scroll := ScrollContainer.new()
 		scroll.name = "Coluna%d" % col
-		scroll.position = Vector2(x + 5, 101)
-		scroll.size = Vector2(254, 111)
+		scroll.position = Vector2(x + 4, y_col + 22)
+		scroll.size = Vector2(w_col - 8, h_col - 26)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		_conteudo.add_child(scroll)
 		var lista := VBoxContainer.new()
@@ -161,17 +221,13 @@ func _quadro() -> void:
 		if quantidade == 0:
 			var vazio := Label.new()
 			vazio.text = "Nada aqui. Ainda."
-			vazio.add_theme_font_size_override("font_size", 16)
+			vazio.add_theme_font_size_override("font_size", 15)
 			vazio.add_theme_color_override("font_color", Paleta.CINZA_CLARO)
 			lista.add_child(vazio)
-	_botao(_conteudo, "Pausa · 15 min", Rect2(8, 222, 124, 32), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
-	_botao(_conteudo, "Almoço · 1h", Rect2(136, 222, 112, 32), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
-	_botao(_conteudo, "Cumprir restante", Rect2(252, 222, 150, 32), func(): agir.emit("cumprir", 0))
-	var ind := QuadroSprint.indicadores(sprint)
-	var texto_ind := "Daily primeiro; tickets depois." if AgendaTrabalho.bloqueia_bloco(s) else \
-		"Planejado %d · Retrabalho %d · Total %d\nConcluído %d · Restante %d pts" % [int(ind["planejados"]), int(ind["retrabalho"]), int(ind["esforco"]), int(ind["concluidos"]), int(ind["restantes"])]
-	var li := _label(_conteudo, texto_ind, Rect2(410, 220, 402, 36), 15, Paleta.CINZA_CLARO)
-	li.name = "Indicadores"
+	var y_acao := altura - h_rodape
+	_botao_escuro(_conteudo, "Pausa · 15 min", Rect2(8, y_acao, 124, 26), func(): agir.emit("pausa", 0)).disabled = int(j["pausas"]) >= 2
+	_botao_escuro(_conteudo, "Almoço · 1h", Rect2(136, y_acao, 112, 26), func(): agir.emit("almoco", 0)).disabled = j["almoco"]
+	_botao_escuro(_conteudo, "Cumprir restante", Rect2(252, y_acao, 150, 26), func(): agir.emit("cumprir", 0))
 
 
 ## Card do quadro: código, pontos, estado, bugs e ação. Bug em rosa; feature atual com borda dourada.
@@ -179,12 +235,13 @@ func _card(t: Dictionary, col: int, bloqueado: bool, destaque: bool) -> Button:
 	var bug := str(t.get("tipo", "atividade")) == "bug"
 	var etapa := str(t.get("etapa", "a_fazer"))
 	var estado := "Concluído" if col == 2 else ("Continuar" if etapa == "andamento" else "Iniciar")
+	var tipo := "bug" if bug else "atividade"
 	var linha2 := str(t.get("titulo", ""))
 	if int(t.get("bugs", 0)) > 0 and not bug:
 		linha2 += " · %d bug%s" % [int(t["bugs"]), "" if int(t["bugs"]) == 1 else "s"]
 	var b := Button.new()
 	b.name = str(t.get("codigo", "T"))
-	b.text = "%s%s · %d pt%s · %s\n%s" % ["BUG " if bug else "", str(t.get("codigo", "T-%02d" % (int(t["id"]) + 1))), int(t.get("pontos", 1)), "" if int(t.get("pontos", 1)) == 1 else "s", estado, linha2]
+	b.text = "%s · %d pts · %s · %s\n%s · %s" % [str(t.get("codigo", "T-%02d" % (int(t["id"]) + 1))), int(t.get("pontos", 1)), tipo, estado, str(t.get("feature", "")), linha2]
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.clip_text = true
@@ -330,33 +387,6 @@ func _desenhar_preview(c: Control) -> void:
 		c.draw_string(fonte, Vector2(12, 130), "Prévia carregada" if escolhido >= 0 else "Aguardando comando_", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Paleta.AMARELO)
 	if _executando:
 		c.draw_rect(Rect2(0, 138, 244 * _progresso_execucao, 6), Paleta.VERDE)
-
-func _notificar(texto: String) -> void:
-	if is_instance_valid(_toast):
-		_toast.queue_free()
-	_toast = PanelContainer.new()
-	_toast.theme_type_variation = "Janela"
-	_toast.position = Vector2(410, 164)
-	_toast.size = Vector2(398, 78)
-	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := Label.new()
-	l.text = "# Zlack · " + texto
-	l.max_lines_visible = 3
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", 17)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toast.add_child(l)
-	add_child(_toast)
-	var toast := _toast
-	if not Settings.reduzir_movimento:
-		toast.position.y = 286
-		create_tween().tween_property(toast, "position:y", 164.0, 0.25)
-	var referencia: WeakRef = weakref(toast)
-	get_tree().create_timer(4).timeout.connect(func():
-		var atual: Object = referencia.get_ref()
-		if is_instance_valid(atual):
-			atual.queue_free())
 
 func _executar(d: Dictionary) -> void:
 	if _executando:

@@ -161,7 +161,7 @@ func rodar() -> void:
 	registrar(moradores.controle_liberado, "controle liberado depois da chegada")
 	registrar(str(game.state.personagem.get("nome", "")) == "Lia" or str(game.state.personagem.get("cabelo", "")) == "curto", "identidade da criação preservada")
 	registrar(int(game.state.saldo) > 0, "saldo inicial presente")
-	registrar(GameState.SCHEMA_VERSION == 15, "schema 15 (progressão)")
+	registrar(GameState.SCHEMA_VERSION == 16, "schema 16 (estudos do DevLab, ADR 0019)")
 	registrar(not game.state.to_dict().has("mobilia"), "save sem campo de mobília")
 
 	# Períodos

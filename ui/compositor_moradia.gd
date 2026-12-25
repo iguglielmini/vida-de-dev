@@ -115,6 +115,15 @@ func retangulo_porta() -> Rect2:
 	return Rect2(pos, CatalogoPortaV3B.tamanho_batente())
 
 
+## Retângulo (no espaço do compositor) do primeiro móvel de um slot, ou Rect2() se não há.
+## Usado pela casa para a área de toque do notebook (DevLab).
+func retangulo_slot(slot: String) -> Rect2:
+	for img in _moveis:
+		if is_instance_valid(img) and str(img.get_meta("slot", "")) == slot:
+			return Rect2(img.position, img.size)
+	return Rect2()
+
+
 func anexar_ator(no: CanvasItem) -> void:
 	if no == null or _raiz == null:
 		return

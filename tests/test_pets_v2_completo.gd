@@ -86,7 +86,7 @@ func test_save_antigo_e_sem_pet() -> void:
 	igual(s.pet["raca"], "golden")
 	igual(s.pet["nome"], "Sol")
 	igual(float(s.pet["necessidades"]["fome"]), 20.0)
-	igual(GameState.SCHEMA_VERSION, 15)
+	igual(GameState.SCHEMA_VERSION, 16)
 	var vazio := GameState.from_dict({"schema_version": 13, "pet": {}})
 	verdadeiro(vazio.pet.is_empty())
 	var serial := Motor.new()

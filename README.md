@@ -11,7 +11,7 @@ A graça está na sátira do processo seletivo e do dia de trabalho. Os nomes de
 - Viewport 844×390, stretch `canvas_items`, aspecto `expand`, filtro Nearest.
 - Fontes OFL: VT323 e Press Start 2P.
 - Versão do projeto em `project.godot`: 0.1.0.
-- Save schema 14.
+- Save schema 16.
 
 O áudio usa os arquivos autorizados: trilha do título, digitação, clique, erro, vibração, bug e ambiente do expediente. Não há preset de exportação versionado.
 

@@ -336,7 +336,7 @@ const CHEFES := [
 		"aparencia": {"sexo": "f", "corpo": "magro", "altura": "alto", "pele": "5a3a24", "cabelo": "longo", "cor_cabelo": "1a1423", "oculos": false, "barba": false, "peca": "camisa", "cor_roupa": "8e5bd6", "cor_calca": "34508a"},
 		"saudacao": "Bora alinhar expectativas. A minha é entregar ontem."},
 	{"id": "tito", "nome": "Tito", "cargo": "Coordenador", "estresse": -1,
-		"aparencia": {"sexo": "m", "corpo": "medio", "altura": "alto", "pele": "e9a070", "cabelo": "baguncado", "cor_cabelo": "a8a8bc", "oculos": true, "barba": true, "peca": "moletom", "cor_roupa": "3f8fd6", "cor_calca": "8a7a5a"},
+		"aparencia": {"sexo": "m", "corpo": "medio", "altura": "alto", "pele": "e9a070", "cabelo": "curto", "cor_cabelo": "a8a8bc", "oculos": true, "barba": true, "peca": "moletom", "cor_roupa": "3f8fd6", "cor_calca": "8a7a5a"},
 		"saudacao": "Se der erro, reinicia. Se funcionar, não conta pro comercial."},
 ]
 

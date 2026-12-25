@@ -3,7 +3,7 @@ extends RefCounted
 ## Estado completo de uma partida. Só guarda dados: as regras ficam em Simulation.
 ## Dinheiro sempre em centavos (int) da moeda da região.
 
-const SCHEMA_VERSION := 15
+const SCHEMA_VERSION := 16
 const DIAS_ENTRE_ALUGUEIS := 30
 
 var nome: String = "Dev"
@@ -43,6 +43,7 @@ var semente: int = 0                      # sorteios da partida (vagas do dia) s
 var saude: Dictionary = {}                # autocuidado, alertas de saúde/inadimplência e contadores
 var fim_de_jogo: Dictionary = {}          # vazio enquanto jogando; preenchido ao encerrar a carreira
 var progressao: Dictionary = {}           # nível, XP e oito atributos de build (ver Progressao). Vazio = sem progressão
+var estudos: Dictionary = {}              # DevLab (ADR 0019): histórico por desafio, tentativas aplicadas (ver Estudos)
 
 
 func to_dict() -> Dictionary:
@@ -80,6 +81,7 @@ func to_dict() -> Dictionary:
 		"saude": saude.duplicate(true),
 		"fim_de_jogo": fim_de_jogo.duplicate(true),
 		"progressao": progressao.duplicate(true),
+		"estudos": estudos.duplicate(true),
 	}
 
 
@@ -128,6 +130,7 @@ static func from_dict(dados: Dictionary) -> GameState:
 	s.saude = _inteiros(d.get("saude", {}))
 	s.fim_de_jogo = _inteiros(d.get("fim_de_jogo", {}))
 	s.progressao = Progressao.normalizar(d.get("progressao", {}), s.origem)
+	s.estudos = Estudos.normalizar(d.get("estudos", {}))
 	s.extrato.assign(d.get("extrato", []))
 	s.contas.assign(d.get("contas", []))
 	s.folhas.assign(d.get("folhas", []))
@@ -298,6 +301,11 @@ static func migrar(dados: Dictionary) -> Dictionary:
 		# nem revê a abertura. s.stacks, experiência e medidores ficam como estavam.
 		d["progressao"] = Progressao.migrado(str(d.get("origem", "bootcamp")))
 		versao = 15
+	if versao < 16:
+		# v16: estudos do DevLab (ADR 0019). Save antigo entra com histórico vazio,
+		# sem XP retroativo nem tentativa aberta.
+		d["estudos"] = {}
+		versao = 16
 	d["schema_version"] = versao
 	return d
 

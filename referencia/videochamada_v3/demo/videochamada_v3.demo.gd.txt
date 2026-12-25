@@ -1,0 +1,299 @@
+extends Control
+## Apresentação somente. O controlador do jogo é dono do relógio e das regras.
+signal resposta_escolhida(id: String)
+signal microfone_alterado(ligado: bool)
+signal camera_alterada(ligada: bool)
+signal encerrar_solicitado
+
+@export var fonte_ui: Font
+const BASE := Vector2(844, 390)
+const BG := Color("#101222")
+const PANEL := Color("#222338")
+const LINE := Color("#826aa4")
+const GOLD := Color("#ffd16f")
+const TEXT := Color("#f4e8d4")
+const ACCENT := Color("#68d8d0")
+const RED := Color("#df514e")
+const ART := "res://assets/art/ui/entrevista_v2/"
+const RECT_MAIN := Rect2(19, 58, 330, 156)
+const RECT_A := Rect2(19, 222, 161, 108)
+const RECT_B := Rect2(188, 222, 161, 108)
+var _sala: Control
+var _titulo: Label
+var _hora: Label
+var _speaker: Label
+var _fala: Label
+var _scroll_fala: ScrollContainer
+var _scroll_respostas: ScrollContainer
+var _respostas: VBoxContainer
+var _cam_grid: Control
+var _controles: Array[Button] = []
+var _tiles: Dictionary = {}
+var _botoes: Array[Button] = []
+var _bloqueado := false
+var _mic := true
+var _cam := true
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# O projeto usa viewport lógico 844 x 390. Não escala cada elemento.
+	_sala = Control.new()
+	_sala.name = "Sala"
+	add_child(_sala)
+	_place(_sala, Rect2(Vector2.ZERO, BASE))
+	_sala.clip_contents = true
+	var fundo := ColorRect.new()
+	fundo.color = BG
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sala.add_child(fundo)
+	_place(fundo, Rect2(Vector2.ZERO, BASE))
+	_titulo = _label(_sala, Rect2(19, 13, 300, 27), "", 19, TEXT)
+	_hora = _label(_sala, Rect2(327, 13, 260, 27), "", 17, GOLD)
+	_hora.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var status := _label(_sala, Rect2(591, 13, 234, 27), "● AO VIVO", 17, TEXT)
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_rule(47)
+	_cam_grid = Control.new()
+	_sala.add_child(_cam_grid)
+	_place(_cam_grid, Rect2(Vector2.ZERO, BASE))
+	_cam_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_speaker = _label(_sala, Rect2(373, 56, 452, 24), "", 17, ACCENT)
+	var speech_panel := Panel.new()
+	speech_panel.add_theme_stylebox_override("panel", _style(PANEL, LINE, 1))
+	_sala.add_child(speech_panel)
+	_place(speech_panel, Rect2(373, 84, 452, 83))
+	_scroll_fala = ScrollContainer.new()
+	_scroll_fala.name = "FalaScroll"
+	speech_panel.add_child(_scroll_fala)
+	_place(_scroll_fala, Rect2(9, 6, 434, 71))
+	_scroll_fala.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll_fala.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_fala = Label.new()
+	_apply_label(_fala, 17, TEXT)
+	_fala.clip_text = false
+	_fala.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_fala.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_fala.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll_fala.add_child(_fala)
+	_scroll_respostas = ScrollContainer.new()
+	_scroll_respostas.name = "RespostasScroll"
+	_sala.add_child(_scroll_respostas)
+	_place(_scroll_respostas, Rect2(368, 174, 457, 156))
+	_scroll_respostas.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll_respostas.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_scroll_respostas.follow_focus = true
+	_respostas = VBoxContainer.new()
+	_respostas.name = "Alternativas"
+	_respostas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_respostas.add_theme_constant_override("separation", 7)
+	_scroll_respostas.add_child(_respostas)
+	_rule(341)
+	_controles.append(_call_button(Rect2(19, 350, 48, 31), "icone_microfone", "Microfone", false))
+	_controles.append(_call_button(Rect2(75, 350, 48, 31), "icone_camera", "Câmera", false))
+	_controles.append(_call_button(Rect2(131, 350, 48, 31), "icone_encerrar", "Encerrar chamada", true))
+	_controles[0].pressed.connect(_toggle_mic)
+	_controles[1].pressed.connect(_toggle_cam)
+	_controles[2].pressed.connect(func(): encerrar_solicitado.emit())
+	var hint := _label(_sala, Rect2(199, 350, 626, 31), "Escolha sua resposta", 16, TEXT)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+func _place(c: Control, r: Rect2) -> void:
+	c.position = r.position
+	c.size = r.size
+
+func _style(fill: Color, border: Color, width: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fill
+	s.border_color = border
+	s.set_border_width_all(width)
+	s.set_corner_radius_all(4)
+	s.anti_aliasing = false
+	s.content_margin_left = 10
+	s.content_margin_right = 10
+	s.content_margin_top = 5
+	s.content_margin_bottom = 5
+	return s
+
+func _apply_label(l: Label, n: int, c: Color) -> void:
+	l.add_theme_font_size_override("font_size", n)
+	l.add_theme_color_override("font_color", c)
+	if fonte_ui != null:
+		l.add_theme_font_override("font", fonte_ui)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.clip_text = true
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _label(parent: Control, r: Rect2, txt: String, n: int, c: Color) -> Label:
+	var l := Label.new()
+	_apply_label(l, n, c)
+	l.text = txt
+	parent.add_child(l)
+	_place(l, r)
+	return l
+
+func _rule(y: int) -> void:
+	var line := ColorRect.new()
+	line.color = LINE
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sala.add_child(line)
+	_place(line, Rect2(8, y, 828, 1))
+
+func _button_theme(b: Button, red := false) -> void:
+	var fill := RED if red else PANEL
+	b.add_theme_stylebox_override("normal", _style(fill, LINE if not red else RED, 1))
+	b.add_theme_stylebox_override("hover", _style(fill.lightened(0.12), GOLD, 2))
+	b.add_theme_stylebox_override("pressed", _style(fill.darkened(0.13), GOLD, 2))
+	var focus := _style(Color.TRANSPARENT, GOLD, 2)
+	focus.draw_center = false
+	b.add_theme_stylebox_override("focus", focus)
+	b.add_theme_stylebox_override("disabled", _style(fill.darkened(0.25), LINE.darkened(0.3), 1))
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(key, TEXT)
+	b.add_theme_font_size_override("font_size", 17)
+	if fonte_ui != null:
+		b.add_theme_font_override("font", fonte_ui)
+
+func _icon(name_: String) -> Texture2D:
+	return load(ART + "ui/" + name_ + ".png") as Texture2D
+
+func _call_button(r: Rect2, ico: String, hint: String, red: bool) -> Button:
+	var b := Button.new()
+	_button_theme(b, red)
+	b.icon = _icon(ico)
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_theme_constant_override("icon_max_width", 22)
+	b.tooltip_text = hint
+	_sala.add_child(b)
+	_place(b, r)
+	return b
+
+func _toggle_mic() -> void:
+	_mic = not _mic
+	_controles[0].icon = _icon("icone_microfone" if _mic else "icone_microfone_off")
+	_controles[0].tooltip_text = "Desligar microfone" if _mic else "Ligar microfone"
+	microfone_alterado.emit(_mic)
+
+func _toggle_cam() -> void:
+	_cam = not _cam
+	_controles[1].icon = _icon("icone_camera" if _cam else "icone_camera_off")
+	_controles[1].tooltip_text = "Desligar câmera" if _cam else "Ligar câmera"
+	camera_alterada.emit(_cam)
+
+## Participantes em ordem: principal, jogador, colega opcional.
+## {id, nome, cargo?, cenario?: Texture2D}. Configure após entrar na árvore.
+func configurar(tipo: String, empresa: String, hora: String, minutos: int, participantes: Array) -> void:
+	_titulo.text = tipo.to_upper() + " • " + empresa.to_upper()
+	_titulo.tooltip_text = tipo + " • " + empresa
+	_hora.text = "%s • %d min" % [hora, minutos]
+	for child in _cam_grid.get_children():
+		_cam_grid.remove_child(child)
+		child.queue_free()
+	_tiles.clear()
+	var rects: Array[Rect2] = [RECT_MAIN, RECT_A, RECT_B]
+	if participantes.size() == 2:
+		rects[1] = Rect2(19, 222, 330, 108)
+	# MVP: de 2 a 3 câmeras. Não omitir pessoas silenciosamente.
+	assert(participantes.size() >= 2 and participantes.size() <= 3)
+	for i in range(participantes.size()):
+		var d: Dictionary = participantes[i]
+		_add_tile(d, rects[i])
+
+func _add_tile(d: Dictionary, r: Rect2) -> void:
+	var id := String(d["id"])
+	var tile := Control.new()
+	_cam_grid.add_child(tile)
+	_place(tile, r)
+	tile.clip_contents = true
+	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var base := ColorRect.new()
+	base.color = PANEL
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(base)
+	_place(base, Rect2(Vector2.ZERO, r.size))
+	var cenario := TextureRect.new()
+	cenario.texture = d.get("cenario") as Texture2D
+	cenario.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cenario.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	cenario.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(cenario)
+	_place(cenario, Rect2(Vector2.ZERO, r.size))
+	var visual := Control.new()
+	visual.name = "Visual"
+	visual.clip_contents = true
+	visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(visual)
+	_place(visual, Rect2(Vector2.ZERO, r.size))
+	var caption := ColorRect.new()
+	caption.color = Color(0.065, 0.07, 0.13, 0.9)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(caption)
+	_place(caption, Rect2(1, r.size.y - 23, r.size.x - 2, 22))
+	var nome := String(d["nome"])
+	var cargo := String(d.get("cargo", ""))
+	var full := nome if cargo.is_empty() else nome + " • " + cargo
+	var label := _label(tile, Rect2(8, r.size.y - 23, r.size.x - 16, 22), full, 15, TEXT)
+	label.name = "Legenda"
+	label.tooltip_text = full
+	var moldura := Panel.new()
+	var borda := _style(Color.TRANSPARENT, LINE, 1)
+	borda.draw_center = false
+	moldura.add_theme_stylebox_override("panel", borda)
+	moldura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(moldura)
+	_place(moldura, Rect2(Vector2.ZERO, r.size))
+	_tiles[id] = {"tile": tile, "visual": visual, "legenda": label, "borda": moldura}
+
+## O adaptador existente da Entrevista V2 renderiza FiguraPersonagem/Paper Doll
+## dentro deste slot. Não ancorar a Figura para preencher a largura: preserve escala
+## uniforme e use a âncora facial para posicionar. O slot faz clipping.
+func slot_camera(id: String) -> Control:
+	return _tiles[id]["visual"] as Control if _tiles.has(id) else null
+
+func destacar(id: String) -> void:
+	for key in _tiles:
+		var p: Panel = _tiles[key]["borda"]
+		var style := _style(Color.TRANSPARENT, ACCENT if key == id else LINE, 2 if key == id else 1)
+		style.draw_center = false
+		p.add_theme_stylebox_override("panel", style)
+
+## Opções já vêm do motor do jogo: {id, texto}. Nenhum efeito é decidido aqui.
+func mostrar_turno(falante: String, fala: String, opcoes: Array) -> void:
+	_speaker.text = falante + " • Sua vez"
+	_fala.text = fala
+	_scroll_fala.scroll_vertical = 0
+	_scroll_respostas.scroll_vertical = 0
+	for child in _respostas.get_children():
+		_respostas.remove_child(child)
+		child.queue_free()
+	_botoes.clear()
+	_bloqueado = false
+	var font: Font = fonte_ui if fonte_ui != null else ThemeDB.fallback_font
+	_fala.custom_minimum_size.y = ceilf(font.get_multiline_string_size(fala, HORIZONTAL_ALIGNMENT_LEFT, 418, 17).y) + 2
+	for d in opcoes:
+		var b := Button.new()
+		var id := String(d["id"])
+		b.text = String(d["texto"])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		# Reserve margem e espaço para scrollbar; quebra nunca toca no rodapé.
+		var h := font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, 420, 17).y
+		b.custom_minimum_size = Vector2(0, maxf(42, ceilf(h) + 12))
+		_button_theme(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_respostas.add_child(b)
+		_botoes.append(b)
+		b.pressed.connect(_selecionar.bind(id))
+	# Não foca uma alternativa automaticamente no mouse; integração define navegação.
+	# Foco dourado indica hover/foco, nunca correção da resposta.
+
+func _selecionar(id: String) -> void:
+	if _bloqueado:
+		return
+	_bloqueado = true
+	for b in _botoes:
+		b.disabled = true
+	resposta_escolhida.emit(id)

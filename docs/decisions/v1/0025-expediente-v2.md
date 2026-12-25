@@ -5,7 +5,7 @@
 | Identificador | ADR-0025 |
 | Versão de destino | V1 |
 | Status da decisão | Parâmetros CONFIRMADOS pelo proprietário em 2026-12-24 (ver Decisões). |
-| Status de execução | Lotes 1, 2 e 3 CANDIDATOS; lote 4 PLANEJADO. |
+| Status de execução | Lotes 1, 2 e 3 CANDIDATOS; Videochamada V3 e Kanban do quadro CANDIDATOS; lote 4 PLANEJADO. |
 | Aceite visual | Pendente |
 | Relacionados | [0015](0015-progressao-origens-e-atributos.md), [0018](0018-remoto-e-minigames.md), [0023](0023-entrevista-v2-dialogos.md), [0024](0024-hud-e-controle-temporal.md) |
 
@@ -127,6 +127,26 @@ Nenhum atributo é convertido em stack, e nenhuma stack em atributo ([0015](0015
 
 `ui/videochamada_trabalho.gd` mostra onboarding, daily, conversa sobre ausência e a call do colega no visual da Entrevista V2 (tema, cenários, moldura, paper doll, legenda e respostas com 42 px de altura mínima). As respostas e consequências continuam nas mesmas ações de `Trabalho`; só a apresentação mudou. A sala do dev deixa de aparecer durante essas conversas.
 
+### Videochamada V3 (2026-12-24, candidata a aceite visual e funcional)
+
+Correção de apresentação a partir do mockup aprovado e do `layout.json` do pacote Videochamada V3 (referência em `referencia/videochamada_v3/`). Detalhe em [videochamada-v3-integracao.md](../../art/production/videochamada-v3-integracao.md).
+
+- Componente de apresentação `ui/videochamada_v3/videochamada_v3.tscn` (`VideochamadaV3`): cabeçalho único, corpo 40/60 (câmeras à esquerda, fala e alternativas à direita), rodapé exclusivo com microfone, câmera e encerrar. Tema e 9-slices da Entrevista V2, cores da `Paleta`, VT323. `ui/videochamada_trabalho.gd` virou o adaptador: monta participantes e Paper Doll com o enquadramento da Entrevista V2 e emite as mesmas ações.
+- A reunião ocupa o palco 844×390 e esconde título, HUD textual, rodapé global e celular aberto; nada fica clicável ou focável por trás.
+- Relógio: além da daily (motivo `daily`), onboarding, conversa e call do colega congelam pelo motivo automático `reuniao` (`Game.MOTIVO_REUNIAO`) enquanto a reunião está na tela. O custo em minutos de cada resposta não mudou.
+- Encerrar pede confirmação e só usa regra existente: no onboarding equivale a "pular em 5 min" e na call do colega a "Fingir que caiu a conexão"; daily e conversa só terminam com resposta.
+- Cadastro: `Trabalho.COLEGAS` declarava aparência sem `cabelo` para Beto e Caio, e o padrão `baguncado` (sem arte) os mandava ao `BonecoDev`. Ambos receberam `cabelo: curto`, do catálogo existente; as outras chaves não mudaram. Sem migração de save.
+- Sem campo novo no save, sem mudança em XP, sprint, agenda, progressão ou na Entrevista V2.
+
+### Refinamento visual e funcional (2026-12-24, candidato)
+
+Apresentação. Regras de XP, Fibonacci, bugs, confiança, pontualidade e expediente não mudaram. Schema do save inalterado. Lote 4 não começou.
+
+- Videochamada V3: estrutura aprovada (câmeras à esquerda, diálogo à direita, controles no rodapé). Principal em 2×, recorte de rosto, ombros e busto; secundárias na escala anterior. Paper Doll, proporção e pele preservados. Cenário com `modulate` leve, figura sem tintura. Daily e conversa: Encerrar desligado e motivo no rodapé. Onboarding e call: confirmação e consequências existentes.
+- Tito: `cabelo` de `baguncado` para `curto`. Demais chefes, colegas e recrutadores já tinham combinação no catálogo. `Aparencia.gerar_npc` ainda pode sortear `cavanhaque`, sem arte; isso não entra no elenco fixo das reuniões.
+- Quadro: Kanban com cabeçalho único (empresa, data, relógio oficial, energia, estresse, nível e XP), indicadores da sprint, daily em área própria, três colunas e rodapé escuro com as mesmas ações.
+- Pontos: sprint nova continua 21. Backlog legado de 30 tarefas de 1 ponto soma 30; um parcial abre bug de 2 e as colunas passam a 32. Valores intactos.
+
 ## Pendências
 
-Agenda mensal (lote 4; não iniciado). Revisar o texto dos 45 desafios e o custo de "Não participar". Integrar atributos de Evolução ao Linkadão, ao teste técnico e às entrevistas, no lugar da dependência permanente das stacks congeladas. Aceite visual do lote 3.
+Agenda mensal (lote 4; não iniciado). Revisar o texto dos 45 desafios e o custo de "Não participar". Integrar atributos de Evolução ao Linkadão, ao teste técnico e às entrevistas, no lugar da dependência permanente das stacks congeladas. Aceite visual do lote 3, da Videochamada V3 e do Kanban. Reunião com PO não existe no jogo.

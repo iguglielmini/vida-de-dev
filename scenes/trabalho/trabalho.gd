@@ -2,6 +2,8 @@ extends Control
 ## Expediente completo; interface lê o estado e envia comandos ao autoload.
 var _computador: Control
 var _videochamada: Control
+var _titulo: Label
+var _rodape: HBoxContainer
 var _conteudo: VBoxContainer
 var _scroll: ScrollContainer
 var _hud: Label
@@ -25,14 +27,14 @@ func _ready() -> void:
 		return
 	$Fundo.color = Paleta.FUNDO_TERMINAL
 	Trabalho.preparar(Game.state)
-	var titulo := Label.new()
-	titulo.text = str(Game.state.emprego.get("empresa", "Expediente"))
-	titulo.position = Vector2(12, 8)
-	titulo.size = Vector2(420, 36)
-	titulo.clip_text = true
-	titulo.add_theme_color_override("font_color", Paleta.AMARELO)
-	titulo.add_theme_font_size_override("font_size", 26)
-	$Palco.add_child(titulo)
+	_titulo = Label.new()
+	_titulo.text = str(Game.state.emprego.get("empresa", "Expediente"))
+	_titulo.position = Vector2(12, 8)
+	_titulo.size = Vector2(420, 36)
+	_titulo.clip_text = true
+	_titulo.add_theme_color_override("font_color", Paleta.AMARELO)
+	_titulo.add_theme_font_size_override("font_size", 26)
+	$Palco.add_child(_titulo)
 	_hud = Label.new()
 	_hud.position = Vector2(436, 8)
 	_hud.size = Vector2(396, 36)
@@ -65,24 +67,28 @@ func _ready() -> void:
 	_computador.agir.connect(_agir)
 	$Palco.add_child(_computador)
 	$Palco.move_child(_computador, $Palco.get_children().find(_scroll))
-	# Expediente V2, lote 3: reuniões como videochamada no estilo da Entrevista V2.
-	_videochamada = load("res://ui/videochamada_trabalho.gd").new()
-	_videochamada.name = "Videochamada"
-	_videochamada.position = Vector2(12, 48)
-	_videochamada.size = Vector2(820, 286)
-	_videochamada.agir.connect(_agir)
-	$Palco.add_child(_videochamada)
 	var rodape := HBoxContainer.new()
+	rodape.name = "Rodape"
 	rodape.position = Vector2(12, 342)
 	rodape.size = Vector2(820, 36)
 	rodape.add_theme_constant_override("separation", 8)
 	$Palco.add_child(rodape)
+	_rodape = rodape
 	_casa = _botao(rodape, "Voltar à casa", func(): Transicao.ir_para("res://scenes/casa/casa.tscn"))
 	_botao(rodape, "Celular", _abrir_celular)
 	_pausa = _botao(rodape, "Pausar", _alternar_pausa)
 	_botao(rodape, "Salvar e menu", func():
 		Game.salvar()
 		Transicao.ir_para("res://scenes/menu/tela_inicial.tscn"))
+	_estilo_rodape()
+	# Videochamada V3: a reunião ocupa o palco inteiro (cabeçalho e rodapé próprios) e fica
+	# por cima de tudo; o título, a HUD textual e o rodapé global somem enquanto ela está aberta.
+	_videochamada = load("res://ui/videochamada_trabalho.gd").new()
+	_videochamada.name = "Videochamada"
+	_videochamada.position = Vector2.ZERO
+	_videochamada.size = Vector2(844, 390)
+	_videochamada.agir.connect(_agir)
+	$Palco.add_child(_videochamada)
 	Game.tempo_mudou.connect(_relogio)
 	Game.evento.connect(_evento)
 	Game.rodando = Game.state.minuto < GameClock.FIM_DIA
@@ -98,6 +104,7 @@ func _exit_tree() -> void:
 	Game.rodando = false
 	Game.retomar(Game.MOTIVO_TRABALHO)
 	Game.retomar(Game.MOTIVO_EXPEDIENTE)
+	Game.retomar(Game.MOTIVO_REUNIAO)
 	Som.parar_escritorio()
 
 func _notification(what: int) -> void:
@@ -153,6 +160,8 @@ func _mostrar() -> void:
 	var quadro: bool = desktop and j.get("fase", "") in ["quadro", "desafio"] and not _pausado
 	_computador.visible = desktop and not _pausado and not conversa
 	_videochamada.visible = conversa and not _pausado and not s.emprego.is_empty()
+	_isolar_reuniao(_videochamada.visible)
+	_layout_quadro(quadro and str(j.get("fase", "")) == "quadro")
 	if _videochamada.visible:
 		_videochamada.atualizar()
 	_ambiente.visible = (not desktop or conversa) and not _videochamada.visible
@@ -254,6 +263,73 @@ func _mostrar() -> void:
 			_botao(_conteudo, "Dormir e começar outro dia", func():
 				Game.dormir()
 				Transicao.ir_para("res://scenes/casa/casa.tscn"))
+
+## Videochamada V3: com a reunião aberta, nada do expediente fica visível, focável ou
+## clicável por trás (título, HUD, rodapé global, celular aberto). O relógio fica parado pelo
+## motivo "reuniao" de Game, sem pausar a árvore. Ao fechar, tudo volta como estava.
+func _isolar_reuniao(aberta: bool) -> void:
+	_titulo.visible = not aberta
+	_hud.visible = not aberta
+	_rodape.visible = not aberta
+	var celular := $Palco.get_node_or_null("Celular") as Control
+	if celular != null:
+		celular.visible = not aberta
+		celular.process_mode = Node.PROCESS_MODE_DISABLED if aberta else Node.PROCESS_MODE_INHERIT
+		# O Celular V4 desenha num CanvasLayer próprio, que não herda a visibilidade do Control.
+		for camada in celular.find_children("*", "CanvasLayer", false, false):
+			(camada as CanvasLayer).visible = not aberta
+	if aberta:
+		$Palco.move_child(_videochamada, -1)
+		Game.pausar(Game.MOTIVO_REUNIAO, Game.TIPO_AUTOMATICA)
+	else:
+		Game.retomar(Game.MOTIVO_REUNIAO)
+
+
+## No Kanban o palco ganha o cabeçalho unificado do desktop; título e HUD textuais saem.
+func _layout_quadro(kanban: bool) -> void:
+	if _videochamada.visible:
+		return
+	if kanban:
+		_titulo.visible = false
+		_hud.visible = false
+		_computador.position = Vector2(8, 8)
+		_computador.size = Vector2(828, 332)
+		_rodape.position = Vector2(8, 344)
+		_rodape.size = Vector2(828, 30)
+	elif not _videochamada.visible:
+		_titulo.visible = not _pausado
+		_hud.visible = not _pausado
+		_computador.position = Vector2(12, 76)
+		_computador.size = Vector2(820, 258)
+		_rodape.position = Vector2(12, 342)
+		_rodape.size = Vector2(820, 36)
+
+
+func _estilo_rodape() -> void:
+	if _rodape == null:
+		return
+	for filho in _rodape.get_children():
+		if filho is Button:
+			_pintar_escuro(filho as Button)
+
+
+func _pintar_escuro(b: Button) -> void:
+	b.custom_minimum_size.y = 28
+	b.add_theme_font_size_override("font_size", 16)
+	for estado in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var caixa := StyleBoxFlat.new()
+		caixa.bg_color = Paleta.AZUL_NOITE.lightened(0.08 if estado in ["hover", "pressed"] else 0.0)
+		caixa.border_color = Paleta.AMARELO if estado in ["hover", "focus"] else Paleta.LILAS
+		caixa.set_border_width_all(1)
+		caixa.content_margin_left = 8
+		caixa.content_margin_right = 8
+		if estado == "focus":
+			caixa.draw_center = false
+		b.add_theme_stylebox_override(estado, caixa)
+	for chave in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(chave, Paleta.PAPEL)
+	b.add_theme_color_override("font_disabled_color", Paleta.TEXTO_DESATIVADO)
+
 
 func _chefe() -> void:
 	var chefe := Catalogo.chefe(str(Game.state.emprego.get("chefe", "")))

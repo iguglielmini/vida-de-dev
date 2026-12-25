@@ -1,11 +1,13 @@
 class_name Trabalho
 extends RefCounted
 ## Máquina de estados do expediente. Tudo persiste: viagem, desafio, sprint e resumo.
+## Aparência de colega: chaves ausentes vêm de Aparencia.padrao(). Todo colega declara um
+## cabelo com arte no Paper Doll; o padrão "baguncado" não tem arte e cairia no BonecoDev.
 const COLEGAS := [
 	{"nome": "Nina", "fala": "Vamos reproduzir antes de culpar a rede.", "ajuda": 2, "aparencia": {"sexo": "f", "cabelo": "cacheado", "pele": "8a5a3a", "cor_roupa": "3f8fd6"}},
-	{"nome": "Beto", "fala": "Na minha máquina funciona. Ela aceita visitas.", "ajuda": 1, "aparencia": {"barba": true, "corpo": "gordo", "cor_roupa": "3fa060"}},
+	{"nome": "Beto", "fala": "Na minha máquina funciona. Ela aceita visitas.", "ajuda": 1, "aparencia": {"cabelo": "curto", "barba": true, "corpo": "gordo", "cor_roupa": "3fa060"}},
 	{"nome": "Lia", "fala": "Esse TODO já pode votar.", "ajuda": 3, "aparencia": {"sexo": "f", "altura": "alto", "cabelo": "longo", "cor_roupa": "8e5bd6"}},
-	{"nome": "Caio", "fala": "Abri um ticket para descobrir onde abre ticket.", "ajuda": 1, "aparencia": {"oculos": true, "corpo": "magro", "pele": "c08552", "cor_roupa": "f2c14e"}},
+	{"nome": "Caio", "fala": "Abri um ticket para descobrir onde abre ticket.", "ajuda": 1, "aparencia": {"cabelo": "curto", "oculos": true, "corpo": "magro", "pele": "c08552", "cor_roupa": "f2c14e"}},
 ]
 ## Entrada antecipada (Expediente V2, ADR 0025): a partir de 30 minutos DE JOGO antes do
 ## início do contrato a entrada conta como pontual. Em tempo real: 30 s no ritmo normal,

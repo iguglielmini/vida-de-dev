@@ -1,5 +1,36 @@
 # Registro
 
+## 2026-12-24 — DevLab V1 candidato (estudos)
+
+[ADR 0019](decisions/v1/0019-estudo-e-banco-de-questoes.md). Save schema 16 (`GameState.estudos`), com migração do 15 sem XP retroativo.
+
+- Acesso pelo notebook da quitinete, só fora do expediente. Relógio parado com o DevLab aberto.
+- Motor puro do pacote (`core/devlab_regras.gd`, `core/devlab_sessao.gd`), domínio `core/estudos.gd`, UI `ui/devlab/devlab.gd` e adaptador `ui/devlab/janela_devlab.gd`. Catálogo piloto de 25 desafios em `data/devlab/catalogo.json`.
+- Tabela aprovada: 20–60 min, 5–13 de energia, 15–55 XP na correta, metade na parcial; repetir paga só a diferença para o melhor XP. Save com falha desfaz e permite retentar com o mesmo id.
+- Pranchas de direção em `referencia/devlab_v1/`. Ícones da Evolução V1 reaproveitados (hashes idênticos, sem cópia).
+- Testes: `tests/test_estudos.gd` e `tests/verificar_devlab_jogo.gd` (novos). Testes que travavam o schema em 15 passaram a 16 por decisão aprovada.
+
+## 2026-12-24 — Refinamento visual e funcional: Kanban e Videochamada V3
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md). Sem schema novo. Sem mudança de XP, Fibonacci, bugs, confiança, pontualidade ou expediente. Status: **CANDIDATA A ACEITE VISUAL/FUNCIONAL**. Lote 4 não começou.
+
+- Videochamada V3: o participante principal aproxima rosto, ombros e busto (escala inteira 2×); câmeras secundárias ficam na escala anterior. Cenário com contraste um pouco maior, sem tingir a figura. Daily e conversa obrigatórias desligam Encerrar e mostram o motivo; onboarding e call do colega mantêm a confirmação e a resposta de saída.
+- Tito passou de `cabelo: baguncado` para `curto`, com as outras chaves do cadastro. Chefes, colegas e recrutadores do catálogo de reunião ficam no Paper Doll.
+- Quadro do expediente virou Kanban: cabeçalho único com o relógio oficial, indicadores da sprint, daily em faixa própria, três colunas com rolagem independente e botões escuros. Aviso do Zlack fica numa linha própria, sem cobrir cards nem rodapé. A faixa do toast de XP/nível do lote 3 permanece.
+- Sprint nova continua com 21 pontos. A diferença 30 versus 32 aparece só em sprint legada de 30 tarefas de 1 ponto depois de um parcial, que abre bug de 2 pontos de retrabalho. Os valores não foram alterados.
+- Testes: `tests/test_refinamento_visual.gd` e `tests/verificar_refinamento_visual.gd`. Capturas e GIF em `_arquivo_local/relatorios_validacao/refinamento-visual/`.
+
+## 2026-12-24 — Videochamada V3: reuniões do expediente candidatas
+
+[ADR 0025](decisions/v1/0025-expediente-v2.md), seção Videochamada V3. Integração em [videochamada-v3-integracao.md](art/production/videochamada-v3-integracao.md). Sem schema novo. Status: candidata a aceite visual e funcional.
+
+- Componente de apresentação `ui/videochamada_v3/` (cabeçalho único, câmeras à esquerda, fala e alternativas à direita, rodapé com microfone, câmera e encerrar), no tema e nas molduras da Entrevista V2. `ui/videochamada_trabalho.gd` virou o adaptador das regras existentes.
+- Reunião em tela cheia do palco: sem título e HUD repetidos, sem Voltar à casa, Celular, Pausar e Salvar por trás; celular aberto fica escondido e inativo até a reunião acabar.
+- Legendas numa faixa de 22 px, uma linha, nome sempre inteiro; cargo só quando cabe.
+- Beto e Caio (colegas) caíam no `BonecoDev` por falta de `cabelo` no cadastro; receberam `curto`.
+- Relógio parado também no onboarding, na conversa e na call (`Game.MOTIVO_REUNIAO`). Encerrar pede confirmação e só aplica a resposta de saída que já existe.
+- Testes: `tests/test_videochamada_v3.gd` e `tests/verificar_videochamada_v3.gd` (novos); `tests/verificar_expediente_lote3.gd` com caminhos de nós atualizados. Capturas e GIFs em `_arquivo_local/relatorios_validacao/videochamada_v3/` (`tools/montar_gif_videochamada_v3.py`).
+
 ## 2026-12-24 — Expediente V2, lote 3: daily, reuniões e XP candidatos
 
 [ADR 0025](decisions/v1/0025-expediente-v2.md) e revisão no [0015](decisions/v1/0015-progressao-origens-e-atributos.md). Sem schema novo.

@@ -46,14 +46,16 @@ func conferir_videochamada(nome: String) -> void:
 	var area: Rect2 = v.get_global_rect()
 	var respostas: Array[Button] = v.respostas()
 	verificar(respostas.size() == 3, "três respostas: " + nome)
+	# Videochamada V3: a sala fica em v.chamada(); quadros por id (principal, voce, terceiro).
+	var sala := v.chamada().get_node("Sala") as Control
+	var rolagem := sala.get_node("Respostas") as Control
 	for b in respostas:
-		var rolagem := v.get_node("Respostas") as Control
 		verificar(rolagem.get_global_rect().grow(1).encloses(b.get_global_rect()) or b.get_global_rect().position.y >= rolagem.get_global_rect().end.y, "resposta dentro da rolagem: " + nome)
-	for quadro in ["Principal", "Voce"]:
-		var q := v.get_node_or_null(quadro) as Control
+	for quadro in ["principal", "voce"]:
+		var q: Control = v.chamada().tile(quadro)
 		verificar(q != null and area.encloses(q.get_global_rect()), "quadro %s dentro: %s" % [quadro, nome])
-	var fala := v.get_node_or_null("Fala") as Control
-	verificar(fala != null and not fala.get_global_rect().intersects(v.get_node("Respostas").get_global_rect()), "fala não cobre respostas: " + nome)
+	var fala := sala.get_node_or_null("Fala") as Control
+	verificar(fala != null and not fala.get_global_rect().intersects(rolagem.get_global_rect()), "fala não cobre respostas: " + nome)
 
 func rodar() -> void:
 	create_timer(180).timeout.connect(func(): quit(1))
@@ -122,7 +124,7 @@ func rodar() -> void:
 	verificar(s.minuto == minuto, "reunião não consome tempo real")
 	game.rodando = false
 	conferir_videochamada("daily")
-	verificar(cena._videochamada.get_node_or_null("Terceiro") != null, "daily mostra o colega")
+	verificar(cena._videochamada.chamada().tile("terceiro") != null, "daily mostra o colega")
 	await captura("03-daily")
 	var saldo := int(s.trabalho["jornada"].get("saldo_acao", {}).get("minutos", 0))
 	verificar(saldo > 0, "almoço interrompido guarda o saldo")
@@ -194,6 +196,13 @@ func rodar() -> void:
 	await acomodar(12)
 	verificar(casa.em_gate(), "casa abre a distribuição inicial")
 	verificar(not casa.em_introducao(), "save pendente não repete a chegada")
+	# Com janela, a captura espera o toast da cena anterior sumir.
+	if OS.get_cmdline_user_args().has("--capturas") and DisplayServer.get_name() != "headless":
+		var restam := 0
+		while toast.visivel() and restam < 20:
+			await create_timer(0.25).timeout
+			restam += 1
+		verificar(not toast.visivel(), "toast some antes da captura da distribuição")
 	await captura("06-distribuicao-pendente")
 	casa.queue_free()
 	settings.reduzir_movimento = reduzir_original

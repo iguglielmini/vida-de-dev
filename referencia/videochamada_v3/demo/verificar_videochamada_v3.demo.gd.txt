@@ -1,0 +1,100 @@
+extends SceneTree
+
+var checks := 0
+var failures := 0
+
+func check(ok: bool, msg: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FALHA: " + msg)
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var ui = load("res://ui/videochamada_v3/videochamada_v3.tscn").instantiate()
+	root.add_child(ui)
+	await process_frame
+	ui.configurar("Daily", "VendeEx", "09:45", 15, [
+		{"id":"iris","nome":"Íris","cargo":"Head de Engenharia"},
+		{"id":"player","nome":"Você"},
+		{"id":"beto","nome":"Beto"}
+	])
+	ui.destacar("iris")
+	var options := [
+		{"id":"a","texto":"Informar progresso e plano do dia"},
+		{"id":"b","texto":"Pedir ajuda com os impedimentos"},
+		{"id":"c","texto":"Dizer que está quase pronto sem olhar o ticket"}
+	]
+	ui.mostrar_turno("Íris", "Bom dia, time. Rodada rápida: o que fez, o que vai fazer e o que te trava?", options)
+	await process_frame
+	await process_frame
+	check(ui._sala.size == Vector2(844,390), "viewport lógico")
+	for id in ["iris", "player", "beto"]:
+		var slot: Control = ui.slot_camera(id)
+		check(slot != null and slot.clip_contents, id+" slot com clipping")
+		var label: Label = ui._tiles[id]["legenda"]
+		check(label.autowrap_mode == TextServer.AUTOWRAP_OFF, id+" sem quebra")
+		check(label.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS, id+" reticências")
+		check(label.size.x > label.size.y * 4, id+" legenda horizontal")
+		check(label.get_global_rect().end.y <= 330, id+" acima do rodapé")
+	var lane: Rect2 = ui._scroll_respostas.get_global_rect()
+	check(lane.end.y <= 341, "scroll antes do rodapé")
+	check(ui._scroll_fala.get_global_rect().end.y <= lane.position.y, "diálogo separado")
+	check(ui._botoes.size() == 3, "três alternativas")
+	for b: Button in ui._botoes:
+		check(b.size.y >= 42, "alvo de resposta >= 42 px")
+		check(b.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART, "resposta com quebra")
+		check(b.get_global_rect().end.y <= lane.end.y+0.1, "opção curta cabe")
+	for b: Button in ui._controles:
+		check(b.position.y >= 341 and b.position.y+b.size.y <= 390, "controle no rodapé")
+		check(b.icon != null, "ícone reaproveitado")
+	var events: Array[String] = []
+	ui.resposta_escolhida.connect(func(id): events.append(id))
+	ui._botoes[1].pressed.emit()
+	ui._botoes[1].pressed.emit()
+	check(events == ["b"], "ID correto, sem dupla escolha")
+	check(ui._botoes.all(func(b): return b.disabled), "bloqueio pós-escolha")
+	ui.mostrar_turno("Íris", "Mensagem muito longa. ".repeat(40), [
+		{"id":"1","texto":"Uma alternativa longa que precisa quebrar corretamente. ".repeat(8)},
+		{"id":"2","texto":"Uma segunda alternativa plausível que também não deve ser cortada. ".repeat(4)},
+		{"id":"3","texto":"Outra solução"},
+		{"id":"4","texto":"Mais uma resposta"}
+	])
+	await process_frame
+	await process_frame
+	check(ui._botoes.size() == 4 and not ui._botoes[0].disabled, "novo turno libera opções")
+	check(ui._botoes[0].size.y > 42, "resposta longa expande")
+	check(ui._scroll_respostas.get_v_scroll_bar().max_value > ui._scroll_respostas.size.y, "scroll das opções")
+	check(ui._scroll_fala.get_v_scroll_bar().max_value > ui._scroll_fala.size.y, "scroll da fala")
+	ui._botoes[3].grab_focus()
+	await process_frame
+	await process_frame
+	check(ui._botoes[3].has_focus(), "foco da alternativa abaixo da dobra")
+	var mids: Array[bool] = []
+	var cams: Array[bool] = []
+	var exits: Array[int] = []
+	ui.microfone_alterado.connect(func(state): mids.append(state))
+	ui.camera_alterada.connect(func(state): cams.append(state))
+	ui.encerrar_solicitado.connect(func(): exits.append(1))
+	ui._controles[0].pressed.emit()
+	ui._controles[0].pressed.emit()
+	ui._controles[1].pressed.emit()
+	ui._controles[2].pressed.emit()
+	check(mids == [false,true], "simulação microfone")
+	check(cams == [false], "simulação câmera")
+	check(exits == [1], "encerrar apenas solicita")
+	ui.configurar("1:1", "Empresa com um nome muito comprido para o cabeçalho", "10:00", 15, [
+		{"id":"gestor","nome":"Alexandra com nome muito longo","cargo":"Diretora de Engenharia e Arquitetura de Sistemas"},
+		{"id":"player","nome":"Você"}
+	])
+	await process_frame
+	var label: Label = ui._tiles["gestor"]["legenda"]
+	check(label.autowrap_mode == TextServer.AUTOWRAP_OFF, "nome longo não quebra")
+	check(label.size.x <= ui._tiles["gestor"]["tile"].size.x, "nome longo contido")
+	check(ui._tiles.size() == 2 and ui.slot_camera("beto") == null, "duas câmeras")
+	check(ui.slot_camera("player").size.x == 330, "secundário usa largura disponível")
+	check(ui._titulo.size.x <= 300 and ui._titulo.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS, "cabeçalho longo contido")
+	print("Videochamada V3: %d verificações, %d falhas." % [checks,failures])
+	quit(1 if failures else 0)

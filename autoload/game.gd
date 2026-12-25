@@ -19,6 +19,12 @@ const MOTIVO_EXPEDIENTE := "expediente"
 const MOTIVO_ENTREVISTA := "entrevista"
 const MOTIVO_TESTE := "teste"
 const MOTIVO_TRABALHO := "trabalho"
+## Videochamada V3: reunião do expediente aberta na tela (onboarding, conversa, call).
+## A daily já congela pelo motivo "daily"; a tela do expediente pede e libera este.
+const MOTIVO_REUNIAO := "reuniao"
+## DevLab (ADR 0019): relógio parado enquanto o DevLab está aberto; só a confirmação
+## de um desafio consome tempo.
+const MOTIVO_ESTUDO := "estudo"
 
 var state: GameState
 var rodando := false   # a cena de jogo autoriza o relógio; pausas entram pelos motivos
@@ -203,6 +209,89 @@ func conceder_xp(quantidade: int, evento: String) -> Dictionary:
 	if int(r["niveis"]) > 0:
 		eventos.append("level_up")
 	_emitir(eventos)
+	return r
+
+
+# ---------- Estudos / DevLab (ADR 0019) ----------
+# A UI pede; Estudos decide; o Game grava, desfaz se a gravação falhar e avança o relógio.
+
+## Motivo para não abrir o DevLab agora, ou "".
+func estudo_bloqueio() -> String:
+	if state == null:
+		return "Sem partida."
+	if pausa_manual():
+		return "O jogo está pausado."
+	return Estudos.motivo_bloqueio(state)
+
+
+## Abre o DevLab: congela o relógio. Devolve o motivo do bloqueio, ou "".
+func estudo_abrir() -> String:
+	var motivo := estudo_bloqueio()
+	if motivo.is_empty():
+		pausar(MOTIVO_ESTUDO, TIPO_AUTOMATICA)
+	return motivo
+
+
+## Fecha o DevLab: descarta tentativa aberta sem custo e libera o relógio.
+func estudo_fechar() -> void:
+	if state != null:
+		var e := Estudos.estado(state)
+		var ativa: Dictionary = e.get("ativa", {})
+		if not ativa.is_empty():
+			Estudos.cancelar(state, str(ativa.get("tentativa_id", "")))
+			salvar()
+	retomar(MOTIVO_ESTUDO)
+	if state != null:
+		_sincronizar_pausas_automaticas()
+
+
+func estudo_iniciar(desafio_id: String) -> Dictionary:
+	if state == null or pausa_manual():
+		return {"ok": false, "motivo": "O jogo está pausado."}
+	var antes: Dictionary = Estudos.estado(state).duplicate(true)
+	var r := Estudos.iniciar(state, desafio_id)
+	if not bool(r.get("ok", false)):
+		return r
+	if not salvar_ok():
+		state.estudos = antes
+		return {"ok": false, "motivo": "Não foi possível gravar. Tente de novo."}
+	return r
+
+
+func estudo_cancelar(tentativa_id: String) -> bool:
+	if state == null or not Estudos.cancelar(state, tentativa_id):
+		return false
+	salvar()
+	return true
+
+
+## Confirma uma tentativa: aplica, grava (ou desfaz) e só então avança o relógio, parando
+## no próximo evento obrigatório. Repetir o mesmo id devolve o mesmo resultado, sem custo.
+func estudo_confirmar(tentativa_id: String, submission: Dictionary) -> Dictionary:
+	if state == null or pausa_manual():
+		return {"ok": false, "motivo": "O jogo está pausado."}
+	var antes := {"estudos": Estudos.estado(state).duplicate(true), "progressao": state.progressao.duplicate(true), "energia": state.energia}
+	var r := Estudos.aplicar(state, tentativa_id, submission.duplicate(true))
+	if not bool(r.get("ok", false)) or bool(r.get("repetida", false)):
+		return r
+	if not salvar_ok():
+		state.estudos = antes["estudos"]
+		state.progressao = antes["progressao"]
+		state.energia = int(antes["energia"])
+		return {"ok": false, "motivo": "Não foi possível gravar. Tente de novo.", "falha_ao_salvar": true}
+	var minutos := Estudos.minutos_ate_evento(state, int(r.get("minutos", 0)))
+	var eventos: Array[String] = Simulation.avancar_tempo(state, minutos)
+	eventos.append_array(Trabalho.atualizar(state))
+	if int(r.get("xp", 0)) > 0:
+		eventos.append("progressao")
+	if int(r.get("niveis", 0)) > 0:
+		eventos.append("level_up")
+	eventos.append("estudo_aplicado")
+	salvar()
+	_sincronizar_pausas_automaticas()
+	_emitir(eventos)
+	tempo_mudou.emit(state)
+	r["minutos_aplicados"] = minutos
 	return r
 
 

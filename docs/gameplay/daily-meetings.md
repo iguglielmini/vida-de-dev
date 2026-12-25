@@ -4,7 +4,7 @@
 
 Faltar tira 6 de confiança uma vez e exige justificativa ao entrar, inclusive no dia seguinte. Atraso de entrada também abre conversa. Transparência dá +2. Cancelamento comprovado dá +4. Desculpa sem evidência tira 3. Culpar colega tira 4. O bônus não se repete.
 
-Na daily, na justificativa e no onboarding, o NPC visível é o chefe. Na interrupção, é o colega. Esse NPC fala enquanto a fase está aberta. Quando o jogador escolhe uma fala, a boca do jogador entra por cerca de 2,4 segundos e a do NPC para. Os outros só piscam.
+As reuniões aparecem na Videochamada V3 (candidata; [integração](../art/production/videochamada-v3-integracao.md)). Daily: chefe, você e o colega do dia. Onboarding e conversa sobre ausência (1:1): chefe e você. Interrupção: o colega chama, você e o chefe de câmera desligada. Quem fala tem a borda do quadro destacada e mexe a boca; os outros só piscam. Escolher uma resposta aplica a ação de `Trabalho` e fecha a reunião. O relógio fica parado enquanto a reunião está na tela (daily pelo motivo `daily`; as outras pelo motivo `reuniao`). Daily e conversa são obrigatórias: Encerrar fica desligado e o motivo aparece no rodapé. Onboarding e interrupção pedem confirmação e usam a resposta de saída que já existe. O convite automático, a pausa do relógio e o retorno ao desafio interrompido permanecem.
 
 O app Agenda mostra horário e status. O quadro não inicia bloco de 90 minutos que atravesse a daily pendente.
 

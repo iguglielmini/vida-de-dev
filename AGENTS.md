@@ -84,6 +84,10 @@ Celular V4 com entrada real e geometria contra as molduras: `godot --headless -s
 
 Entrevista V2 com entrada real: `godot --headless -s tests/verificar_entrevista_v2.gd`; com janela, `-- --escala=1 --capturas` e `-- --escala=2 --capturas --gif` gravam em `_arquivo_local/relatorios_validacao/entrevista_v2/`. Diálogos em `data/entrevista_v2/dialogos.json`, motor `DialogoEntrevista`, nunca texto de diálogo na cena. Fim de entrevista não é contratação: o status vem do domínio. Ver ADR 0023 e `docs/art/production/entrevista-v2-integracao.md`.
 
+Videochamada V3 (reuniões do expediente: daily, onboarding, conversa sobre ausência e call do colega), candidata: `godot --headless -s tests/verificar_videochamada_v3.gd`; com janela, `godot --resolution 844x390 -s tests/verificar_videochamada_v3.gd -- --capturas --gif` (e `1688x780`) gravam em `_arquivo_local/relatorios_validacao/videochamada_v3/<resolução>/`; `python3 tools/montar_gif_videochamada_v3.py` monta os GIFs. `ui/videochamada_v3/` só apresenta; `ui/videochamada_trabalho.gd` monta participantes e Paper Doll e emite as ações de `Trabalho`. O principal usa escala inteira 2×; as câmeras secundárias ficam na escala anterior. Relógio parado pelos motivos `daily` e `reuniao`. Daily e conversa desligam Encerrar e mostram o motivo. Onboarding e call do colega pedem confirmação e só aplicam a resposta de saída que já existe. Colega sem `cabelo` cai no `BonecoDev`: todo colega de `Trabalho.COLEGAS` declara um corte com arte. Tito usa `cabelo: curto`. Ver `docs/art/production/videochamada-v3-integracao.md`.
+
+Kanban do expediente, candidato: `godot --headless -s tests/verificar_refinamento_visual.gd`; com janela, `godot --resolution 844x390 -s tests/verificar_refinamento_visual.gd -- --capturas --gif` (também 1688×780, 1280×720 e 2340×1080) grava em `_arquivo_local/relatorios_validacao/refinamento-visual/<resolução>/`. O quadro usa o relógio oficial, indicadores da sprint, daily em faixa própria e três colunas. Não declare aceite antes da revisão.
+
 Evolução V1 (distribuição inicial e app Evolução): `godot --headless -s tests/verificar_evolucao.gd`; com janela, `godot --resolution 844x390 -s tests/verificar_evolucao.gd -- --capturas` e `--resolution 1688x780` gravam em `_arquivo_local/relatorios_validacao/evolucao_v1/<resolução>/`. GIF: `godot --write-movie _arquivo_local/relatorios_validacao/evolucao_v1/fluxo.avi --fixed-fps 30 --resolution 844x390 -s tests/gravar_evolucao_v1.gd` e `bash tools/video/montar_gif_evolucao_v1.sh` (precisa de ffmpeg). Validador do pacote: `python3 tools/validar_evolucao_v1.py`. Verificadores que abrem a casa precisam concluir a distribuição com `tests/apoio_progressao.gd`.
 
 HUD e controle temporal: `godot --headless -s tests/verificar_hud_relogio.gd`. Capturas: `godot -s tests/capturar_hud_relogio.gd` e `-- --escala=2`. GIF: `python3 tools/montar_gif_hud_relogio.py`. Saída em `_arquivo_local/relatorios_validacao/hud_relogio/`.
@@ -132,7 +136,7 @@ Coleção integrada: dois sexos, corpos magro, médio, musculoso e gordo, altura
 
 Recoloração: `{arquivo}_mapa.png`, verde 0 copia o pixel, outros verdes são sombra. Sem cor escolhida, fica o PNG original. "Pintada" limpa a chave.
 
-NPCs vêm de listas e de `Aparencia.gerar_npc`. Não há um entrevistador único. Cabelo `baguncado`, como o chefe Tito, fica no `BonecoDev`.
+NPCs vêm de listas e de `Aparencia.gerar_npc`. Não há um entrevistador único. Cabelo `baguncado` não tem arte de Paper Doll e fica no `BonecoDev`. O chefe Tito usa `cabelo: curto`.
 
 `Aparencia.CAMADAS` e a âncora (64, 120) são do boneco antigo. Não mande no paper doll. `paper/v1/` não é o renderizador.
 
@@ -197,6 +201,7 @@ Não copie números de memória. Os valores abaixo foram lidos do código nesta 
 - Transporte, minutos: ônibus 120, app 60, carro 45, moto 35, bicicleta 90, volta a pé 180. Cancelamento do app: 25% na primeira tentativa do trecho.
 - Habilidades 0–5. O trabalho não sobe mais stack. N5 de dados libera a Claudete.
 - Progressão (ADR 0015, candidato Evolução V1): `GameState.progressao`, schema 15. Nível 1–100, XP para o próximo = nível × 100, limiar 50×L×(L−1), máximo 495.000. Oito atributos 1–100 começando em 1. Origem: Faculdade nível 5 e 10 livres, Bootcamp 2 e 4, Autodidata 1 e 4. Cada nível dá 1 técnico (só hard skills) e 1 livre. Ponto permanente, sem respec. Save do schema 14 entra no nível da origem, 0 pontos, sem distribuição inicial. O expediente concede 50 XP por ponto de atividade concluída. Distribuição inicial pendente bloqueia o trabalho. Linkadão, teste técnico e entrevistas ainda leem `s.stacks`.
+- DevLab (ADR 0019, candidato): estudos fora do expediente pelo notebook da quitinete. `GameState.estudos`, schema 16. Motor puro em `core/devlab_regras.gd` e `core/devlab_sessao.gd`, domínio em `core/estudos.gd`, UI em `ui/devlab/`. Catálogo versionado `data/devlab/catalogo.json` (ids estáveis; mudar o exercício exige id novo). XP só por `Progressao.conceder_xp` com evento `estudo:<tentativa>`; repetir paga só a diferença para o melhor XP do id; revisar não paga. A UI nunca decide XP nem custo: `Game.estudo_confirmar` reavalia a submission, grava ou desfaz e só então avança o relógio. Estudo não gera bug, não mexe em confiança nem em stacks.
 - Aposentadoria: saldo de 120 aluguéis, sem dívida e sem conta vencida, pela ação de aposentar. Burnout e AVC exigem 3 dias nos limiares de `Consequencias`.
 
 Gameplay: [docs/gameplay/overview.md](docs/gameplay/overview.md).

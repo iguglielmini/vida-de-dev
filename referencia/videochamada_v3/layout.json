@@ -1,0 +1,30 @@
+{
+  "nome": "Videochamada V3",
+  "viewport_logico": [844, 390],
+  "escala": "viewport do jogo; nearest; sem redimensionar elementos isoladamente",
+  "retangulos": {
+    "cabecalho": [8, 8, 828, 39],
+    "titulo": [19, 13, 300, 27],
+    "horario": [327, 13, 260, 27],
+    "ao_vivo": [591, 13, 234, 27],
+    "divisor_cabecalho_y": 47,
+    "camera_principal": [19, 58, 330, 156],
+    "camera_jogador": [19, 222, 161, 108],
+    "camera_colega": [188, 222, 161, 108],
+    "camera_secundaria_se_duas": [19, 222, 330, 108],
+    "falante": [373, 56, 452, 24],
+    "painel_fala": [373, 84, 452, 83],
+    "scroll_fala_interno": [382, 90, 434, 71],
+    "scroll_respostas": [368, 174, 457, 156],
+    "divisor_rodape_y": 341,
+    "microfone": [19,350,48,31],
+    "camera": [75,350,48,31],
+    "encerrar": [131,350,48,31],
+    "instrucao": [199,350,626,31]
+  },
+  "legendas": { "altura": 22, "margem_horizontal": 8, "autowrap": false, "overflow": "ellipsis", "alinhamento": "esquerda" },
+  "tipografia": { "fonte": "VT323 do jogo", "titulo_px": 19, "fala_px": 17, "respostas_px": 17, "legenda_px": 15 },
+  "respostas": { "altura_minima_px": 42, "gap_px": 7, "autowrap": "WORD_SMART", "scroll": "vertical; segue o foco", "efeitos": "controlador real; nunca antes da escolha" },
+  "paleta": {"fundo":"#101222","painel":"#222338","borda":"#826AA4","foco":"#FFD16F","texto":"#F4E8D4","fala_ativa":"#68D8D0","encerrar":"#DF514E"},
+  "arte": {"cenarios":"reutilizar Entrevista V2, cover com clipping","retratos":"FiguraPersonagem/Paper Doll real, mesma âncora facial da entrevista, escala uniforme","icone":"reutilizar Entrevista V2","mockup":"somente referência"}
+}

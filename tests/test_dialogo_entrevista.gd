@@ -389,7 +389,7 @@ func test_save_nao_ganha_campo_novo() -> void:
 	igual(s.to_dict(), antes, "responder não mexe no save antes do fim")
 	_responder_tudo(sessao, true)
 	DialogoEntrevista.registrar(s, sessao)
-	igual(GameState.SCHEMA_VERSION, 15)
+	igual(GameState.SCHEMA_VERSION, 16)
 	var dados := s.to_dict()
 	igual(dados.keys(), antes.keys(), "mesmos campos de save")
 	# A candidatura fica com os mesmos campos do registro direto do domínio (fluxo V1).

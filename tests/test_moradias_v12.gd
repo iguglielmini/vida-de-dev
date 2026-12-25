@@ -213,7 +213,7 @@ func test_porta_hud_save_e_periodos_intactos() -> void:
 		if is_equal_approx(r.position.x, 436.0) and is_equal_approx(r.position.y, 350.0):
 			tem_hud = true
 	verdadeiro(tem_hud, "faixa do HUD permanece")
-	igual(GameState.SCHEMA_VERSION, 15, "schema 15 (progressão)")
+	igual(GameState.SCHEMA_VERSION, 16, "schema 16 (estudos do DevLab, ADR 0019)")
 	var s := GameState.new()
 	verdadeiro(not s.to_dict().has("mobilia"), "save sem mobília")
 	igual(CatalogoMoradiasV1.periodo_de(7 * 60), "manha", "manhã")

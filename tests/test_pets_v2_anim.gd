@@ -106,7 +106,7 @@ func test_fallback_estatico_sem_animacao() -> void:
 func test_save_antigo_continua_peixe() -> void:
 	var s := GameState.from_dict({"schema_version": 13, "pet": {"tipo": "peixe", "raca": "peixe", "nome": "Nemo"}})
 	igual(s.pet["raca"], "peixe")
-	igual(GameState.SCHEMA_VERSION, 15)
+	igual(GameState.SCHEMA_VERSION, 16)
 	igual(CatalogoPets.caminho_sprite_frames("peixe"), "res://assets/art/pets/v2_anim/peixinho/animacoes.tres")
 	var vazio := GameState.from_dict({"schema_version": 13, "pet": {}})
 	verdadeiro(vazio.pet.is_empty())
